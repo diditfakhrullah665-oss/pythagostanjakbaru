@@ -93,3 +93,20 @@ body[data-screen="menu"] #dock .dk[data-go="kuis"] .ico { background-image: url(
 body[data-screen="menu"] #dock .dk[data-go="jelajah"] .ico { background-image: url(../assets/ui/i_dk_jelajah.png) !important; }
 body[data-screen="menu"] #dock .dk[data-go="nilai"] .ico { background-image: url(../assets/ui/i_dk_nilai.png) !important; }
 @media (max-width: 520px) { body[data-screen="menu"] #hud .hud-clock, body[data-screen="menu"] #hud .hud-player, body[data-screen="menu"] #hud .hud-lv, body[data-screen="menu"] #hud .hud-stars { padding: 2px 4px; border-radius: 9px; } body[data-screen="menu"] #hud { gap: 4px; } }
+
+/* ---- 6. animasi ikon (pelan, bergaya pixel; dimatikan bila perangkat meminta gerak minimal) ---- */
+@keyframes tj-bob   { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.04); } }
+@keyframes tj-pop   { 0% { transform: scale(1); } 30% { transform: scale(1.22, .84); } 55% { transform: scale(.92, 1.16) translateY(-5px); } 80% { transform: scale(1.1) translateY(-1px); } 100% { transform: scale(1.12); } }
+@keyframes tj-spark { 0%, 72%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } 92% { opacity: .85; transform: scale(.55) rotate(90deg); } }
+body[data-screen="menu"] .hub .menu-card .mc-plate { animation: tj-bob 2.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.37s); transform-origin: 50% 70%; will-change: transform; }
+body[data-screen="menu"] .hub .menu-card:hover .mc-plate, body[data-screen="menu"] .hub .menu-card:focus-visible .mc-plate { animation: tj-pop .55s cubic-bezier(.3, 1.4, .5, 1) forwards; }
+body[data-screen="menu"] .hub .menu-card:active .mc-plate { animation: none; transform: scale(.88); }
+body[data-screen="menu"] .hub .menu-card .mc-ic::after { content: ""; position: absolute; top: 1px; right: 14%; width: 10px; height: 10px; pointer-events: none; z-index: 3;
+  background: linear-gradient(#fff, #fff) center / 2px 100% no-repeat, linear-gradient(#fff, #fff) center / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #ffe58f); opacity: 0; animation: tj-spark 3.6s linear infinite; animation-delay: calc(var(--i, 0) * -.53s); }
+body[data-screen="menu"] #dock .dk .ico { transform-origin: 50% 80%; transition: transform .15s; }
+body[data-screen="menu"] #dock .dk:hover .ico { animation: tj-pop .5s cubic-bezier(.3, 1.4, .5, 1) forwards; }
+body[data-screen="menu"] #dock .dk.on .ico { animation: tj-bob 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-screen="menu"] .hub .menu-card .mc-plate, body[data-screen="menu"] .hub .menu-card .mc-ic::after, body[data-screen="menu"] #dock .dk .ico { animation: none !important; }
+}
