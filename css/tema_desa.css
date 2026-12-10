@@ -15,7 +15,7 @@ body[data-screen="menu"] #hud { background: repeating-linear-gradient(180deg, rg
   border-bottom: 4px solid var(--tj-line) !important; box-shadow: inset 0 3px 0 #e0a965, 0 3px 0 rgba(0,0,0,.3) !important; }
 body[data-screen="menu"] #hudTitle { font-family: 'Pixelify Sans', var(--display); font-weight: 700; font-size: 1.35rem; color: #fff; display: flex; align-items: center; gap: 8px;
   text-shadow: -2px 0 #3a2012, 2px 0 #3a2012, 0 -2px #3a2012, 0 2px #3a2012, -1px -1px #3a2012, 1px 1px #3a2012, -1px 1px #3a2012, 1px -1px #3a2012; }
-body[data-screen="menu"] #hudTitle::before { content: ""; width: 34px; height: 36px; flex: none; background: url(../assets/ui/i_hud_rumah.png) center / contain no-repeat; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
+body[data-screen="menu"] #hudTitle::before { content: ""; width: 34px; height: 36px; flex: none; background: url(../assets/ui/ikon/dk_menu.svg) center / contain no-repeat; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
 body[data-screen="menu"] #hud .hud-clock, body[data-screen="menu"] #hud .hud-player, body[data-screen="menu"] #hud .hud-lv, body[data-screen="menu"] #hud .hud-stars { background: rgba(58,32,18,.62); border-radius: 12px; padding: 3px 9px; box-shadow: inset 0 0 0 2px rgba(255,214,150,.28); color: #fff7e0; }
 body[data-screen="menu"] #hud .hud-btn { background: linear-gradient(#fff3d0, #ecd195); border: 3px solid var(--tj-line); border-radius: 10px; box-shadow: inset 0 0 0 2px #fff9e6, 0 3px 0 var(--tj-line); }
 body[data-screen="menu"] #hud .hud-exit { background: linear-gradient(#ff6a5a, #d62d28) !important; color: #fff; }
@@ -97,15 +97,15 @@ body[data-screen="menu"] #dock .dk span:last-child { font-family: 'Pixelify Sans
   text-shadow: -1px 0 #2b160a, 1px 0 #2b160a, 0 -1px #2b160a, 0 1px #2b160a; }
 body[data-screen="menu"] #dock .dk.on { background: linear-gradient(#ffe36a, #f2a91c); box-shadow: inset 0 2px 0 rgba(255,255,255,.6), inset 0 -3px 0 rgba(0,0,0,.15), 0 0 0 2px #ffd86b; }
 body[data-screen="menu"] #dock .dk .ico { background-color: transparent !important; background-repeat: no-repeat !important; background-position: center !important; background-size: contain !important; border: 0 !important; box-shadow: none !important;
-  width: 34px !important; height: 30px !important; font-size: 0 !important; filter: drop-shadow(0 2px 0 rgba(0,0,0,.3)); }
+  width: 38px !important; height: 34px !important; font-size: 0 !important; filter: drop-shadow(0 2px 0 rgba(0,0,0,.3)); }
 body[data-screen="menu"] #dock .dk .ico > * { visibility: hidden; }
-body[data-screen="menu"] #dock .dk[data-go="menu"] .ico { background-image: url(../assets/ui/i_dk_menu.png) !important; }
-body[data-screen="menu"] #dock .dk[data-go="peta"] .ico { background-image: url(../assets/ui/i_dk_peta.png) !important; }
-body[data-screen="menu"] #dock .dk[data-go="materi_hub"] .ico { background-image: url(../assets/ui/i_dk_materi.png) !important; }
-body[data-screen="menu"] #dock .dk[data-go="games"] .ico { background-image: url(../assets/ui/i_dk_games.png) !important; }
-body[data-screen="menu"] #dock .dk[data-go="kuis"] .ico { background-image: url(../assets/ui/i_dk_kuis.png) !important; }
-body[data-screen="menu"] #dock .dk[data-go="jelajah"] .ico { background-image: url(../assets/ui/i_dk_jelajah.png) !important; }
-body[data-screen="menu"] #dock .dk[data-go="nilai"] .ico { background-image: url(../assets/ui/i_dk_nilai.png) !important; }
+body[data-screen="menu"] #dock .dk[data-go="menu"] .ico { background-image: url(../assets/ui/ikon/dk_menu.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="peta"] .ico { background-image: url(../assets/ui/ikon/dk_peta.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="materi_hub"] .ico { background-image: url(../assets/ui/ikon/dk_materi.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="games"] .ico { background-image: url(../assets/ui/ikon/dk_games.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="kuis"] .ico { background-image: url(../assets/ui/ikon/dk_kuis.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="jelajah"] .ico { background-image: url(../assets/ui/ikon/dk_jelajah.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="nilai"] .ico { background-image: url(../assets/ui/ikon/dk_nilai.svg) !important; }
 @media (max-width: 520px) { body[data-screen="menu"] #hud .hud-clock, body[data-screen="menu"] #hud .hud-player, body[data-screen="menu"] #hud .hud-lv, body[data-screen="menu"] #hud .hud-stars { padding: 2px 4px; border-radius: 9px; } body[data-screen="menu"] #hud { gap: 4px; } }
 
 /* ---- 6. animasi ikon (pelan, bergaya pixel; dimatikan bila perangkat meminta gerak minimal) ---- */
