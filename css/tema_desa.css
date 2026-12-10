@@ -47,32 +47,46 @@ body[data-screen="menu"] .hub .mc-plate { background-color: transparent !importa
 body[data-screen="menu"] .hub .mc-plate::after { display: none !important; }
 body[data-screen="menu"] .hub .mc-plate > * { visibility: hidden; }
 body[data-screen="menu"] .hub .menu-card:hover .mc-plate { transform: scale(1.08); }
-body[data-screen="menu"] .hub .menu-card[data-go="planning"], body[data-screen="menu"] .hub .menu-card[data-go="presentasi"] { background-image: repeating-linear-gradient(180deg, rgba(120,70,20,.16) 0 2px, transparent 2px 7px), linear-gradient(#f3cf8c, #d39a50) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="pendahuluan"], body[data-screen="menu"] .hub .menu-card[data-go="absen"], body[data-screen="menu"] .hub .menu-card[data-go="eksplorasi"], body[data-screen="menu"] .hub .menu-card[data-go="peta"] { background: linear-gradient(#79d654, #3ea62f) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="tujuan"], body[data-screen="menu"] .hub .menu-card[data-go="games"] { background: linear-gradient(#ffab4a, #e26d1b) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="video"], body[data-screen="menu"] .hub .menu-card[data-go="integrasi"], body[data-screen="menu"] .hub .menu-card[data-go="lomba"], body[data-screen="menu"] .hub .menu-card[data-go="pengaturan"] { background: linear-gradient(#bc77f5, #7b40d2) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="materi_hub"], body[data-screen="menu"] .hub .menu-card[data-go="kuis"], body[data-screen="menu"] .hub .menu-card[data-go="offline"] { background: linear-gradient(#52b0f7, #2b76da) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="refleksi"], body[data-screen="menu"] .hub .menu-card[data-go="rotasi"] { background: linear-gradient(#ff86b5, #e2477f) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="nilai"], body[data-screen="menu"] .hub .menu-card[data-go="stasiun_hub"] { background: linear-gradient(#ffd552, #f0a022) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="planning"] .mc-plate { background-image: url(../assets/ui/i_planning.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="pendahuluan"] .mc-plate { background-image: url(../assets/ui/i_pendahuluan.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="absen"] .mc-plate { background-image: url(../assets/ui/i_absen.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="tujuan"] .mc-plate { background-image: url(../assets/ui/i_tujuan.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="video"] .mc-plate { background-image: url(../assets/ui/i_video.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="materi_hub"] .mc-plate { background-image: url(../assets/ui/i_materi_hub.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="eksplorasi"] .mc-plate { background-image: url(../assets/ui/i_eksplorasi.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="peta"] .mc-plate { background-image: url(../assets/ui/i_peta.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="games"] .mc-plate { background-image: url(../assets/ui/i_games.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="kuis"] .mc-plate { background-image: url(../assets/ui/i_kuis.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="refleksi"] .mc-plate { background-image: url(../assets/ui/i_refleksi.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="nilai"] .mc-plate { background-image: url(../assets/ui/i_nilai.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="integrasi"] .mc-plate { background-image: url(../assets/ui/i_integrasi.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="offline"] .mc-plate { background-image: url(../assets/ui/i_offline.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="lomba"] .mc-plate { background-image: url(../assets/ui/i_lomba.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="presentasi"] .mc-plate { background-image: url(../assets/ui/i_presentasi.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="pengaturan"] .mc-plate { background-image: url(../assets/ui/i_pengaturan.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="rotasi"] .mc-plate { background-image: url(../assets/ui/i_rotasi.png) !important; }
-body[data-screen="menu"] .hub .menu-card[data-go="stasiun_hub"] .mc-plate { background-image: url(../assets/ui/i_stasiun_hub.png) !important; }
+
+/* ---- 4b. warna kartu (19 warna berbeda) + ikon SVG gambar sendiri (bentuk bangun datar berbeda-beda), lihat assets/ui/ikon/ ---- */
+body[data-screen="menu"] .hub .menu-card[data-go="planning"] { background: linear-gradient(#f68031, #d75b08) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="planning"] .mc-plate { background-image: url(../assets/ui/ikon/planning.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="pendahuluan"] { background: linear-gradient(#2eda62, #1b9c42) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="pendahuluan"] .mc-plate { background-image: url(../assets/ui/ikon/pendahuluan.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="absen"] { background: linear-gradient(#358df2, #0c64c9) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="absen"] .mc-plate { background-image: url(../assets/ui/ikon/absen.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="tujuan"] { background: linear-gradient(#f03756, #c70e2d) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="tujuan"] .mc-plate { background-image: url(../assets/ui/ikon/tujuan.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="video"] { background: linear-gradient(#9952e9, #6f19d0) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="video"] .mc-plate { background-image: url(../assets/ui/ikon/video.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="materi_hub"] { background: linear-gradient(#f25498, #e3116c) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="materi_hub"] .mc-plate { background-image: url(../assets/ui/ikon/materi_hub.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="eksplorasi"] { background: linear-gradient(#0ed7e6, #0a98a2) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="eksplorasi"] .mc-plate { background-image: url(../assets/ui/ikon/eksplorasi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="peta"] { background: linear-gradient(#85d826, #609c1b) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="peta"] .mc-plate { background-image: url(../assets/ui/ikon/peta.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="games"] { background: linear-gradient(#6050eb, #2a17d3) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="games"] .mc-plate { background-image: url(../assets/ui/ikon/games.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="kuis"] { background: linear-gradient(#fac32d, #e5a904) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="kuis"] .mc-plate { background-image: url(../assets/ui/ikon/kuis.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="refleksi"] { background: linear-gradient(#f46b5c, #f02e18) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="refleksi"] .mc-plate { background-image: url(../assets/ui/ikon/refleksi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="nilai"] { background: linear-gradient(#fae037, #efd004) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="nilai"] .mc-plate { background-image: url(../assets/ui/ikon/nilai.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="integrasi"] { background: linear-gradient(#d262e3, #b123c7) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="integrasi"] .mc-plate { background-image: url(../assets/ui/ikon/integrasi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="offline"] { background: linear-gradient(#27bbf6, #088ec3) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="offline"] .mc-plate { background-image: url(../assets/ui/ikon/offline.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="lomba"] { background: linear-gradient(#19d093, #119166) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="lomba"] .mc-plate { background-image: url(../assets/ui/ikon/lomba.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="presentasi"] { background: linear-gradient(#5776ee, #163ede) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="presentasi"] .mc-plate { background-image: url(../assets/ui/ikon/presentasi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="pengaturan"] { background: linear-gradient(#768aa7, #4f627c) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="pengaturan"] .mc-plate { background-image: url(../assets/ui/ikon/pengaturan.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="rotasi"] { background: linear-gradient(#ec45cb, #cc14a7) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="rotasi"] .mc-plate { background-image: url(../assets/ui/ikon/rotasi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="stasiun_hub"] { background: linear-gradient(#ad6a3c, #714527) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="stasiun_hub"] .mc-plate { background-image: url(../assets/ui/ikon/stasiun_hub.svg) !important; }
 
 /* ---- 5. dock kayu ---- */
 body[data-screen="menu"] #dock { background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,.05) 2px 4px), linear-gradient(#a8692c, #7b461d) !important;
