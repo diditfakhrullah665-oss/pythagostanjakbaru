@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b76b"/><stop offset="1" stop-color="#0c6e40"/></linearGradient>
+<clipPath id="c"><path d="M97.0 50.0 L73.5 90.7 L26.5 90.7 L3.0 50.0 L26.5 9.3 L73.5 9.3 Z"/></clipPath></defs>
+<path d="M97.0 50.0 L73.5 90.7 L26.5 90.7 L3.0 50.0 L26.5 9.3 L73.5 9.3 Z" transform="translate(0 3.5)" fill="#000" opacity=".28"/>
+<path d="M97.0 50.0 L73.5 90.7 L26.5 90.7 L3.0 50.0 L26.5 9.3 L73.5 9.3 Z" fill="url(#g)"/>
+<g clip-path="url(#c)"><path d="M97.0 50.0 L73.5 90.7 L26.5 90.7 L3.0 50.0 L26.5 9.3 L73.5 9.3 Z" fill="none" stroke="#fff" stroke-opacity=".30" stroke-width="9"/><ellipse cx="34" cy="20" rx="34" ry="13" fill="#fff" opacity=".20" transform="rotate(-18 34 20)"/></g>
+<path d="M97.0 50.0 L73.5 90.7 L26.5 90.7 L3.0 50.0 L26.5 9.3 L73.5 9.3 Z" fill="none" stroke="#2b1608" stroke-width="3.6" stroke-linejoin="round"/>
+<g transform="translate(50 50) scale(0.86) translate(-50 -50)"><rect x="12" y="36" width="76" height="26" rx="4" fill="#FFC93C" stroke="#2b1608" stroke-width="3.604651162790698"/><path d="M20.0 50 v8" stroke="#2b1608" stroke-width="2.1627906976744184"/><path d="M29.2 50 v5" stroke="#2b1608" stroke-width="2.1627906976744184"/><path d="M38.4 50 v8" stroke="#2b1608" stroke-width="2.1627906976744184"/><path d="M47.6 50 v5" stroke="#2b1608" stroke-width="2.1627906976744184"/><path d="M56.8 50 v8" stroke="#2b1608" stroke-width="2.1627906976744184"/><path d="M66.0 50 v5" stroke="#2b1608" stroke-width="2.1627906976744184"/><path d="M75.2 50 v8" stroke="#2b1608" stroke-width="2.1627906976744184"/><path d="M84.4 50 v5" stroke="#2b1608" stroke-width="2.1627906976744184"/>
+<path d="M24 80 L70 20 L78 26 L32 86 Z" fill="#FF5A4F" stroke="#2b1608" stroke-width="3.604651162790698" stroke-linejoin="round" transform="translate(6 0)"/>
+<path d="M24 80 L32 86 L22 90 Z" fill="#FFF6DC" stroke="#2b1608" stroke-width="2.8837209302325584" stroke-linejoin="round" transform="translate(6 0)"/>
+<path d="M70 20 L78 26 L82 21 L75 14 Z" fill="#46B8FF" stroke="#2b1608" stroke-width="2.8837209302325584" stroke-linejoin="round" transform="translate(6 0)"/></g></svg>
