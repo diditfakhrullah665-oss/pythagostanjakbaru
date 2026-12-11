@@ -41,13 +41,12 @@
           const grid = form.querySelector('.pf-grid'), av = form.querySelector('fieldset.avs');
           const rmLbl = [...form.children].filter(e => e.matches('label.fld')).pop(), note = form.querySelector('p.small');
           const err = form.querySelector('.err'), row = form.querySelector('.row');
-          const leg = av && av.querySelector('legend'); if (leg) leg.classList.add('mk-hide');
-          const L = document.createElement('div'); L.className = 'mk-col l';
-          L.appendChild(pan('id', who === 'guru' ? 'Data Guru' : 'Data Diri', [grid]));
-          if (rmLbl) L.appendChild(pan('rm', 'Ruang Kelas', [rmLbl, note]));
-          const R = pan('ch', who === 'guru' ? 'Pilih Karakter Guru' : 'Pilih Karakter', [av]); R.style.setProperty('--mk-cols', form.querySelectorAll('.av').length > 6 ? 5 : 3);
-          const wrap = document.createElement('div'); wrap.className = 'mk-form'; wrap.append(L, R);
-          form.insertBefore(wrap, form.firstChild);
+          
+          const wrap = document.createElement('div'); wrap.className = 'mk-form';
+          wrap.appendChild(pan('id', who === 'guru' ? 'Data Guru' : 'Data Diri', [grid]));
+          if (rmLbl) wrap.appendChild(pan('rm', 'Ruang Kelas', [rmLbl, note]));
+          form.insertBefore(wrap, form.firstChild);   /* pilihan karakter dibiarkan seperti semula */
+          if (av) { av.classList.remove('mk-hide'); form.insertBefore(av, err || row); }
           if (err) { err.classList.add('mk-err'); form.appendChild(err); } if (row) form.appendChild(row);
           panel.insertBefore(pantunBox(who, root), form);
         } catch (e) { }
