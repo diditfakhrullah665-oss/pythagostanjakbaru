@@ -28,10 +28,53 @@
   }
   const pan = (cls, title, nodes) => { const d = document.createElement('section'); d.className = 'mk-pan ' + cls; const h = document.createElement('h3'); h.className = 'mk-pt'; h.textContent = title; d.appendChild(h); nodes.forEach(n => n && d.appendChild(n)); return d; };
 
+
+  /* ---------- pilihan karakter: kartu + layar pilih penuh ---------- */
+  function buildPicker(form, av, who, root) {
+    const data = who === 'guru' ? PP.AV_GURU : PP.AV;
+    const groups = who === 'guru'
+      ? [['Bapak Guru', ['guru0', 'guru1', 'guru4']], ['Ibu Guru', ['guru2', 'guru3', 'guru5']]]
+      : [['Siswa', ['boy', 'boy2', 'boy3']], ['Siswi', ['girl', 'girl2', 'girl3']], ['Siswi Berhijab', ['hijab', 'hijab2', 'hijab3']]];
+    const lbl = who === 'guru' ? 'Pilih karakter guru' : 'Pilih karakter siswa';
+    const radios = [...av.querySelectorAll('input[type=radio]')];
+    const cur = () => (radios.find(r => r.checked) || {}).value || '';
+    const nm = k => (data[k] && data[k].name) || '';
+    const pic = k => (data[k] ? PP.img(data[k].idle) : '');
+    av.classList.add('mk-hide');
+    const card = document.createElement('div'); card.className = 'mk-ch';
+    card.innerHTML = '<span class="mk-cth"></span><div class="mk-ctx"><b>' + lbl + ' <i class="req">*</i></b><span class="mk-cnm"></span></div><button type="button" class="mk-cbtn nosfx">Pilih Karakter</button>';
+    av.parentNode.insertBefore(card, av);
+    const paint = () => { const k = cur(); card.querySelector('.mk-cth').innerHTML = k ? pic(k) : '?'; card.classList.toggle('on', !!k); card.querySelector('.mk-cnm').textContent = k ? nm(k) : 'Belum dipilih'; card.querySelector('.mk-cbtn').textContent = k ? 'Ganti Karakter' : 'Pilih Karakter'; };
+    paint(); radios.forEach(r => r.addEventListener('change', paint));
+    let ov = null, before = '', pend = '';
+    const close = () => { if (ov) { ov.remove(); ov = null; document.removeEventListener('keydown', onKey); } };
+    const onKey = e => { if (e.key === 'Escape') back(); };
+    const setPick = k => { pend = k; ov.querySelectorAll('.mk-tile').forEach(t => t.classList.toggle('on', t.dataset.k === k)); const st = ov.querySelector('.mk-stage-pic'); st.innerHTML = k ? pic(k) : '?'; st.classList.toggle('has', !!k); ov.querySelector('.mk-pillt').textContent = k ? nm(k) : 'Pilih karakter'; ov.querySelector('.mk-done').disabled = !k; try { PP.audio && 0; } catch (e) { } };
+    const back = () => { const r = radios.find(x => x.value === before); radios.forEach(x => x.checked = false); if (r) r.checked = true; paint(); close(); };
+    const open = () => {
+      before = cur(); ov = document.createElement('div'); ov.className = 'mk-pick';
+      const star = '<span class="mk-spk">✦</span>';
+      ov.innerHTML = '<div class="mk-ph">' + star + '<h3>Pilih Karakter ' + (who === 'guru' ? 'Guru' : 'Siswa') + '</h3>' + star + '<span class="mk-pal" aria-hidden="true">🎨</span></div>' +
+        '<div class="mk-stage"><div class="mk-rays"></div><div class="mk-pill"><span class="mk-pillt">Pilih karakter</span></div><div class="mk-disc"><div class="mk-stage-pic">?</div></div><div class="mk-plat"></div>' +
+        groups.map((g, gi) => '<section class="mk-gp g' + gi + '"><h4>' + g[0] + '</h4><div class="mk-gt">' + g[1].map(k => '<button type="button" class="mk-tile nosfx" data-k="' + k + '"><span class="mk-tp">' + pic(k) + '</span><span class="mk-tn">' + esc(nm(k)) + '</span></button>').join('') + '</div></section>').join('') +
+        '<div class="mk-hint">Ketuk salah satu karakter, lalu tekan <b>Selesai</b>.</div></div>' +
+        '<div class="mk-pf"><button type="button" class="mk-back nosfx">◀ Kembali</button><span>Kamu bisa mengubah karakter nanti.</span><button type="button" class="mk-done nosfx" disabled>Selesai ➜</button></div>';
+      document.body.appendChild(ov);
+      ov.querySelectorAll('.mk-tile').forEach(t => t.onclick = () => setPick(t.dataset.k));
+      ov.querySelector('.mk-back').onclick = back;
+      ov.querySelector('.mk-done').onclick = () => { if (!pend) return; radios.forEach(x => { x.checked = x.value === pend; }); const r = radios.find(x => x.value === pend); if (r) r.dispatchEvent(new Event('change', { bubbles: true })); paint(); close(); };
+      document.addEventListener('keydown', onKey);
+      setPick(before);
+    };
+    card.querySelector('.mk-cbtn').onclick = open; card.querySelector('.mk-cth').onclick = open;
+    root.__mkClose = close;
+  }
+
   function wrapProfile(name, who, fid) {
     const orig = PP.screens[name]; if (typeof orig !== 'function') return;
     PP.screens[name] = function () {
       const sc = orig.apply(this, arguments), om = sc.mount;
+      const ou = sc.unmount; sc.unmount = function () { document.querySelectorAll('.mk-pick').forEach(n => n.remove()); return ou ? ou.apply(this, arguments) : undefined; };
       sc.mount = function (root) {
         const r = om ? om.apply(this, arguments) : undefined;
         try {
@@ -46,7 +89,7 @@
           wrap.appendChild(pan('id', who === 'guru' ? 'Data Guru' : 'Data Diri', [grid]));
           if (rmLbl) wrap.appendChild(pan('rm', 'Ruang Kelas', [rmLbl, note]));
           form.insertBefore(wrap, form.firstChild);   /* pilihan karakter dibiarkan seperti semula */
-          if (av) { av.classList.remove('mk-hide'); form.insertBefore(av, err || row); }
+          if (av) buildPicker(form, av, who, root);
           if (err) { err.classList.add('mk-err'); form.appendChild(err); } if (row) form.appendChild(row);
           panel.insertBefore(pantunBox(who, root), form);
         } catch (e) { }
