@@ -50,6 +50,9 @@
       if (el.closest('[hidden],.sh-badge')) return;
       consider(el, false);
     });
+    /* jika tombol "Gulir ke bawah" bawaan aplikasi sedang tampil, jangan dobel */
+    const sa = [...document.querySelectorAll('.sa-b,.sa-dn,[class*="scroll-assist"],[data-scroll-assist]')].some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && /gulir/i.test(e.textContent || ''); });
+    if (sa) found.length = 0;
     found.sort((a, b) => b.area - a.area);
     const shown = [];
     found.forEach(f => {
