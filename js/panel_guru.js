@@ -109,9 +109,8 @@
     const cards = rows.map((tr, i) => { const c = tr.children;
       return '<div class="pgm-g g' + (i % 3) + '"><div class="pgm-gh"><b>' + (c[0] ? c[0].textContent : i + 1) + '</b><span>Kelompok ' + (c[0] ? c[0].textContent : i + 1) + '</span></div>' +
         '<div class="pgm-k">🃏 ' + (c[1] ? c[1].textContent : '') + '</div><div class="pgm-p">🖨️ ' + (c[2] ? c[2].innerHTML : '') + '</div></div>'; }).join('');
-    const stack = el('div', 'pgm-art', '<i>🔍</i><i>🃏</i><i>📐</i>'); stack.setAttribute('aria-hidden', 'true');
-    const g = el('div', 'pgm-groups', '<div class="pgm-gt">Cetak halaman sesuai kelompokmu</div>' + cards);
-    m.append(stack, g);
+        const g = el('div', 'pgm-groups', '<div class="pgm-gt">Cetak halaman sesuai kelompokmu</div>' + cards);
+    m.append(g);
     const d = m.querySelector('details'); if (d) d.style.display = 'none'; else t.style.display = 'none';
     const row2 = m.parentNode; if (row2 && row2.classList.contains('lk-row2')) row2.classList.add('pgm-wide');
   }
