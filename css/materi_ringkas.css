@@ -1,0 +1,42 @@
+/* Materi Pembelajaran: dipadatkan dan dibagi menjadi panel bergaya papan (mirip kartu pembagian karakter).
+   Hanya tampilan; isi dan fungsi tidak diubah. Bergantung pada tema_layar.css untuk latar/bar kayu. */
+body[data-screen="materi_hub"] .mh-page { --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 L19 10 L10 19 L1 10 Z' fill='%23ffd9a8' stroke='%23e8956a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 6 L14 10 L10 14 L6 10 Z' fill='%23fff4de'/%3E%3C/svg%3E"); }
+@media (min-aspect-ratio: 5/4) and (min-width: 860px) {
+  body[data-screen="materi_hub"] .mh-page { display: grid !important; grid-template-columns: 1fr 1.55fr 1.05fr; gap: 8px 12px; align-items: stretch; align-content: start; grid-auto-rows: max-content; max-width: 1180px; padding-top: 2px; padding-bottom: 4px; }
+  body[data-screen="materi_hub"] .mh-hero { grid-column: 1 / -1; padding: 6px 14px !important; margin: 0 !important; gap: 12px; }
+  body[data-screen="materi_hub"] .mh-hico { width: 40px; height: 40px; font-size: 24px; border-radius: 12px; }
+  body[data-screen="materi_hub"] .mh-hero h2 { font-size: 1.25rem; } body[data-screen="materi_hub"] .mh-hero p { margin: 0; font-size: .8rem; }
+  body[data-screen="materi_hub"] .mh-hdeco i { font-size: 12px; padding: 3px 7px; }
+  body[data-screen="materi_hub"] .mh-page > .mh-grid:not(.k) { grid-column: 1 / -1; }
+  body[data-screen="materi_hub"] .mh-page > .mh-by { grid-column: 1 / -1; margin: -4px 0 0; }
+}
+/* panel bergaya papan krem dengan sudut berlian */
+body[data-screen="materi_hub"] .mh-page > .mh-grid, body[data-screen="materi_hub"] .mh-sec {
+  position: relative; padding: 28px 10px 10px !important; margin: 0 !important; border: 3px solid #e8956a !important; border-radius: 14px !important;
+  background: var(--diamond) left -9px top -9px / 22px no-repeat, var(--diamond) right -9px top -9px / 22px no-repeat, var(--diamond) left -9px bottom -9px / 22px no-repeat, var(--diamond) right -9px bottom -9px / 22px no-repeat,
+    linear-gradient(#fff9ec, #fbe9c4) !important;
+  box-shadow: inset 0 0 0 2px #fff, 0 3px 0 rgba(58,32,18,.55) !important; }
+body[data-screen="materi_hub"] .mh-page > .mh-grid:not(.k)::before { content: "Pilih Bab Materi"; position: absolute; top: 5px; left: 0; right: 0; text-align: center; font: 700 1rem 'Pixelify Sans', var(--display), sans-serif; color: #3a2012; }
+body[data-screen="materi_hub"] .mh-sec > h3 { position: absolute; top: 5px; left: 0; right: 0; justify-content: center; margin: 0 !important; font: 700 1rem 'Pixelify Sans', var(--display), sans-serif !important; color: #3a2012 !important; }
+body[data-screen="materi_hub"] .mh-sec > h3 em { width: 22px !important; height: 22px !important; font-size: 13px !important; border-width: 2px !important; border-radius: 7px !important; }
+body[data-screen="materi_hub"] .mh-sec > p { display: none !important; }
+/* kartu bab: ringkas, ikon kecil */
+body[data-screen="materi_hub"] .mh-page > .mh-grid:not(.k) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+body[data-screen="materi_hub"] .mh-grid.k { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+body[data-screen="materi_hub"] .mh-grid.k .mh-lab { display: none; }
+body[data-screen="materi_hub"] .mh-card .mh-lab { white-space: nowrap; }
+body[data-screen="materi_hub"] .mh-card { display: grid !important; grid-template-columns: auto 1fr; grid-template-areas: "ic lab" "ic tt"; align-items: center; column-gap: 8px; row-gap: 0; min-height: 0 !important; padding: 5px 8px !important; border-radius: 8px !important; }
+body[data-screen="materi_hub"] .mh-card .mh-ico { grid-area: ic; width: 34px !important; height: 34px !important; font-size: 19px !important; border-radius: 10px !important; border-width: 2px !important; }
+body[data-screen="materi_hub"] .mh-card .mh-lab { grid-area: lab; font-size: 9.5px; padding: 0 8px; justify-self: start; }
+body[data-screen="materi_hub"] .mh-card b { grid-area: tt; font-size: .8rem; line-height: 1.15; }
+body[data-screen="materi_hub"] .mh-card .mh-d, body[data-screen="materi_hub"] .mh-card .mh-foot { display: none !important; }
+body[data-screen="materi_hub"] .mh-card::after { display: none; }
+/* baris tombol dalam panel */
+body[data-screen="materi_hub"] .mh-sec .mh-row { display: grid; grid-template-columns: 1fr; gap: 6px; }
+body[data-screen="materi_hub"] .mh-sec:has(.btn.purple) .mh-row { grid-template-columns: 1fr 1fr; }
+body[data-screen="materi_hub"] .mh-sec .btn { flex: none; min-height: 0; padding: 6px 8px !important; font-size: .82rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-aspect-ratio: 5/4), (max-width: 860px) {
+  body[data-screen="materi_hub"] .mh-page > .mh-grid:not(.k) { grid-template-columns: repeat(2, 1fr); }
+  body[data-screen="materi_hub"] .mh-page { display: flex; flex-direction: column; gap: 14px; }
+}
+@media (min-width: 1500px) and (min-height: 800px) { body[data-screen="materi_hub"] .mh-page { zoom: 1.3; } }
