@@ -7,8 +7,8 @@
   const $ = id => document.getElementById(id);
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   const TABS = [
-    ['home', '🏠', 'Beranda', 'c1'], ['rekap', '📊', 'Rekap & Nilai', 'c2'], ['pres', '🎬', 'Presentasi & Cek Hasil', 'c3'],
-    ['cetak', '🖨️', 'Cetak', 'c4'], ['aman', '🔐', 'Keamanan', 'c5']];
+    ['home', '🏠', 'Beranda', 'c1', 'Beranda'], ['rekap', '📊', 'Rekap & Nilai', 'c2', 'Rekap'], ['pres', '🎬', 'Presentasi & Cek Hasil', 'c3', 'Hasil'],
+    ['cetak', '🖨️', 'Cetak', 'c4', 'Cetak'], ['aman', '🔐', 'Keamanan', 'c5', 'Aman']];
   const ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pgg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#3e6fd8"/></linearGradient><linearGradient id="pgg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe36a"/><stop offset="1" stop-color="#f2a91c"/></linearGradient></defs>' +
     '<path class="pg-sh" d="M32 4 L56 12 V30 C56 45 46 55 32 60 C18 55 8 45 8 30 V12 Z" fill="url(#pgg1)" stroke="#3a2012" stroke-width="3.5" stroke-linejoin="round"/>' +
     '<path d="M32 9 L51 15 V30 C51 42 43 50 32 54 Z" fill="#fff" fill-opacity=".18"/>' +
@@ -18,7 +18,7 @@
   const ov = el('div'); ov.id = 'pg'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Panel Guru LKPD Detektif');
   ov.innerHTML =
     '<div class="pg-bar"><span class="pg-logo">' + ICON + '</span><div class="pg-tt"><h2>Panel Guru</h2><p>LKPD Detektif Pythagoras</p></div><button type="button" class="pg-x" id="pgX">✕ Tutup</button></div>' +
-    '<div class="pg-main"><nav class="pg-nav" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="pg-tab ' + t[3] + '" data-t="' + t[0] + '"><span class="pg-ti">' + t[1] + '</span><span class="pg-tl">' + t[2] + '</span></button>').join('') + '</nav>' +
+    '<div class="pg-main"><nav class="pg-nav" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="pg-tab ' + t[3] + '" data-t="' + t[0] + '"><span class="pg-ti">' + t[1] + '</span><span class="pg-tl"><span class="pg-lg">' + t[2] + '</span><span class="pg-sh2">' + t[4] + '</span></span></button>').join('') + '</nav>' +
     '<div class="pg-body" id="pgBody">' +
     '<section class="pg-sec" data-t="home"><div class="pg-card pg-gate"><h3>🔑 Buka Panel Guru</h3><p class="pg-d">Masukkan kode guru untuk membuka rekap dan fitur penilaian. Bila Anda sudah masuk sebagai guru di aplikasi, panel terbuka otomatis.</p><div class="pg-gr" id="pgGate"></div></div>' +
     '<div class="pg-cards">' +
@@ -101,5 +101,19 @@
   function cek() { if (ov.hidden || !body) { hint.hidden = true; return; } hint.hidden = !(body.scrollHeight - body.clientHeight > 20 && body.scrollTop + body.clientHeight < body.scrollHeight - 14); }
   body.addEventListener('scroll', cek, { passive: true }); addEventListener('resize', cek);
   hint.onclick = () => body.scrollBy({ top: Math.max(120, body.clientHeight * .8), behavior: 'smooth' });
-  setInterval(() => { pindah(); cek(); }, 900); pindah();
+  /* ---------- Media Kartu Detektif: isi penuh, kartu per kelompok ---------- */
+  function mediaCantik() {
+    const m = $('media'); if (!m || m.dataset.pgm) return;
+    const t = m.querySelector('table.kt'); if (!t) return; m.dataset.pgm = 1; m.classList.add('pgm');
+    const rows = [...t.querySelectorAll('tr')].slice(1);
+    const cards = rows.map((tr, i) => { const c = tr.children;
+      return '<div class="pgm-g g' + (i % 3) + '"><div class="pgm-gh"><b>' + (c[0] ? c[0].textContent : i + 1) + '</b><span>Kelompok ' + (c[0] ? c[0].textContent : i + 1) + '</span></div>' +
+        '<div class="pgm-k">🃏 ' + (c[1] ? c[1].textContent : '') + '</div><div class="pgm-p">🖨️ ' + (c[2] ? c[2].innerHTML : '') + '</div></div>'; }).join('');
+    const stack = el('div', 'pgm-art', '<i>🔍</i><i>🃏</i><i>📐</i>'); stack.setAttribute('aria-hidden', 'true');
+    const g = el('div', 'pgm-groups', '<div class="pgm-gt">Cetak halaman sesuai kelompokmu</div>' + cards);
+    m.append(stack, g);
+    const d = m.querySelector('details'); if (d) d.style.display = 'none'; else t.style.display = 'none';
+    const row2 = m.parentNode; if (row2 && row2.classList.contains('lk-row2')) row2.classList.add('pgm-wide');
+  }
+  setInterval(() => { pindah(); cek(); mediaCantik(); }, 900); pindah(); mediaCantik();
 })();
