@@ -196,3 +196,25 @@
 .mb .st-board{display:block;overflow:hidden;position:relative}
 .mb .st-bd{position:absolute;inset:4px;width:auto;height:auto;padding:0}
 .mb .st-bd .bdsvg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+
+/* ===== perbaikan: tidak menimpa (dikuatkan) + Didit berbicara kembali ===== */
+.mb .lesson-body .figure{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;overflow:hidden!important}
+.mb .lesson-body .figure>*{position:static!important;float:none!important;grid-area:auto!important;transform:none!important;inset:auto!important;margin:0!important}
+.mb .lesson-body .figure>svg,.mb .lesson-body .figure>.viz,.mb .lesson-body .figure>div:first-child{flex:1 1 0!important;min-height:0!important;width:100%!important;height:auto!important;max-height:none!important}
+.mb .lesson-body .figure>button,.mb .lesson-body .figure>.btn{flex:none!important;width:auto!important;z-index:1}
+.mb .lesson-body .figure>p,.mb .lesson-body .figure>.cap{flex:none!important;width:100%!important;height:auto!important}
+.mb .m3 .figure>.m3-rp{position:absolute!important;right:6px!important;bottom:6px!important;margin:0!important}
+@media (min-width:701px){
+  .mb .story{grid-template-columns:minmax(0,1.2fr) clamp(74px,9vw,120px) minmax(0,1fr)}
+  .mb .st-rafi{display:block!important;grid-column:2;grid-row:1;align-self:end;width:100%!important;height:auto!important;max-height:100%;filter:drop-shadow(0 4px 4px #0003)}
+  .mb .st-rafi svg{width:100%;height:auto;max-height:100%}
+  .mb .st-box{grid-column:3}
+}
+@media (max-width:700px){
+  .mb .st-rafi{display:none!important}
+  .mb .st-dialog{position:relative}
+  .mb .st-text{padding-right:56px!important}
+  .mb .st-portrait{display:block!important;position:absolute;z-index:2;right:12px;top:40px;width:44px;border:3px solid #8a5a2b;border-radius:12px;background:#fff3cf;box-shadow:0 3px 0 #5e3a16}
+}
+
+.mb .st-ctl .btn,.mb .st-ctl button{white-space:nowrap}
