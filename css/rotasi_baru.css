@@ -2,8 +2,7 @@
    STATION ROTATION (panel guru) — pembagian ikon, ringkas.
    File tambahan: hanya mengubah tampilan, tidak mengubah logika.
    ========================================================= */
-/* lebar sedang: pemandangan latar di kiri-kanan tetap terlihat */
-body[data-screen="rotasi"] .wrap.narrowish{max-width:min(900px,72vw)!important;width:100%}
+/* TIDAK ada aturan di luar #rtHub: latar/pemandangan aplikasi tidak disentuh */
 #rtHub{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);column-gap:12px;row-gap:8px;overflow:hidden!important;align-content:stretch}
 #rtHub>.ab-head{grid-column:1;grid-row:1;min-width:0}
 #rtHub>.ab-head h2{font-size:1.25rem!important}
@@ -99,7 +98,7 @@ body[data-screen="rotasi"] .wrap.narrowish{max-width:min(900px,72vw)!important;w
 #rtBody .btn.gold{background:linear-gradient(#ffe36b,#f2a912)!important;color:#3a2012!important}
 #rtBody [data-rt="start"]{animation:rtc-glow 1.8s ease-in-out infinite}
 @keyframes rtc-glow{50%{box-shadow:0 3px 0 #0003,0 0 14px #5fe04e}}
-@media (max-width:700px){#rtHub .ab-tab::before{width:26px;height:26px;font-size:.85rem!important}body[data-screen="rotasi"] .wrap.narrowish{max-width:100%!important}}
+@media (max-width:700px){#rtHub .ab-tab::before{width:26px;height:26px;font-size:.85rem!important}}
 @media (prefers-reduced-motion:reduce){#rtHub *{animation:none!important}}
 #rtHub .ab-tab.on{background:linear-gradient(var(--c1),var(--c2))!important;color:#fff!important}
 #rtHub>.ab-head h2::before{content:none!important}
