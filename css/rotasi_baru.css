@@ -1,0 +1,60 @@
+/* =========================================================
+   STATION ROTATION (panel guru) — pembagian ikon, ringkas.
+   File tambahan: hanya mengubah tampilan, tidak mengubah logika.
+   ========================================================= */
+body[data-screen="rotasi"] .wrap.narrowish{max-width:1120px!important;width:100%}
+#rtHub{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);column-gap:12px;row-gap:8px;overflow:hidden!important;align-content:stretch}
+#rtHub>.ab-head{grid-column:1;grid-row:1;min-width:0}
+#rtHub>.ab-head h2{font-size:1.25rem!important}
+#rtHub>.ab-head p{font-size:.78rem!important}
+#rtHub>label.ab-f{grid-column:2;grid-row:1;display:flex!important;align-items:center;gap:8px;font-family:'Pixelify Sans',Nunito,sans-serif;font-size:.85rem;color:#6a3b1c}
+#rtHub>label.ab-f select{width:min(240px,42vw);padding:6px 8px!important;border:3px solid #3a2012!important;border-radius:10px!important;background:#fffdf3;font-weight:800}
+#rtHub>p.small,#rtHub>p.err,#rtHub>button{grid-column:1/-1}
+
+/* ---- 5 ubin pembagian ---- */
+#rtHub .ab-tabs{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+#rtHub .ab-tab{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:0!important;padding:6px 4px 5px!important;
+  font:700 .92rem 'Pixelify Sans',Nunito,sans-serif!important;color:#4a2a14!important;text-align:center;
+  background:linear-gradient(#fdeeb9,#f1d58f)!important;border:3px solid #3a2012!important;border-radius:14px!important;box-shadow:0 3px 0 #b97a3c,0 5px 8px #0003!important;
+  cursor:pointer;transition:transform .15s,box-shadow .15s;animation:rtb-in .4s both}
+#rtHub .ab-tab::before{font-size:1.5rem;line-height:1.1;filter:drop-shadow(0 2px 0 #0002);transition:transform .2s}
+#rtHub .ab-tab:hover{transform:translateY(-2px)}#rtHub .ab-tab:hover::before{transform:scale(1.18) rotate(-6deg)}
+#rtHub .ab-tab:active{transform:translateY(2px);box-shadow:0 1px 0 #b97a3c!important}
+#rtHub .ab-tab[data-tab="kel"]::before{content:"👥"}
+#rtHub .ab-tab[data-tab="sta"]::before{content:"🚉"}
+#rtHub .ab-tab[data-tab="jad"]::before{content:"⏱️"}
+#rtHub .ab-tab[data-tab="nil"]::before{content:"⭐"}
+#rtHub .ab-tab[data-tab="tpl"]::before{content:"📄"}
+#rtHub .ab-tab:nth-child(2){animation-delay:.05s}#rtHub .ab-tab:nth-child(3){animation-delay:.1s}#rtHub .ab-tab:nth-child(4){animation-delay:.15s}#rtHub .ab-tab:nth-child(5){animation-delay:.2s}
+#rtHub .ab-tab.on{background:linear-gradient(#ffe27a,#ffb92e)!important;color:#3a2012!important;transform:translateY(-2px);box-shadow:0 4px 0 #a8640f,0 0 0 3px #fff6c9,0 6px 14px #ff9d0055!important}
+#rtHub .ab-tab.on::before{animation:rtb-bob 1.6s ease-in-out infinite}
+#rtHub .ab-tab.on::after{content:"";position:absolute}
+@keyframes rtb-in{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@keyframes rtb-bob{50%{transform:translateY(-3px) rotate(6deg)}}
+
+/* ---- isi ---- */
+#rtHub #rtBody{grid-column:1/-1;grid-row:3;min-height:0;overflow:auto;padding:10px 12px;border:3px solid #3a2012;border-radius:14px;background:linear-gradient(#fffaf0,#fff3d4);box-shadow:inset 0 0 0 2px #f1d58f;gap:8px!important}
+#rtBody .btn{min-height:0!important;padding:6px 12px!important;font-size:.82rem!important;border-radius:10px!important}
+#rtBody .rt-row{gap:6px!important;align-items:flex-end}
+#rtBody .rt-in{padding:5px 8px!important;font-size:.85rem}
+#rtBody .rt-note{font-size:.76rem!important;margin:2px 0!important;line-height:1.3}
+#rtBody .rt-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:8px!important}
+#rtBody .rt-g,#rtBody .rt-card{padding:6px 8px!important}
+#rtBody .rt-chip{min-height:30px!important;padding:3px 10px!important;font-size:.78rem}
+#rtBody .rt-card label{font-size:.72rem}#rtBody .rt-card textarea{min-height:42px}
+#rtBody .rt-tb{font-size:.78rem}#rtBody .rt-tb th,#rtBody .rt-tb td{padding:4px 6px!important}
+/* Templat: dua kolom (isian kiri, pratinjau kanan) */
+#rtBody:has(#rtOut){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-content:start;column-gap:12px}
+#rtBody:has(#rtOut)>.rt-row{grid-column:1}
+#rtBody:has(#rtOut)>.rt-pre{grid-column:2;grid-row:1/5;max-height:none;font-size:.72rem;margin:0}
+#rtBody:has(#rtOut) textarea{height:70px!important;min-height:0}
+
+@media (max-width:700px){
+  #rtHub{grid-template-columns:1fr}#rtHub>label.ab-f{grid-column:1;grid-row:2}#rtHub>label.ab-f select{width:100%;flex:1}
+  #rtHub .ab-tabs{grid-row:3}#rtHub #rtBody{grid-row:4}#rtHub{grid-template-rows:auto auto auto minmax(0,1fr)}
+  #rtHub .ab-tab{font-size:.68rem!important;padding:5px 1px!important;border-radius:11px!important}#rtHub .ab-tab::before{font-size:1.2rem}
+  #rtBody:has(#rtOut){display:flex!important}
+}
+@media (max-height:520px){#rtHub>.ab-head p{display:none}#rtHub .ab-tab::before{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){#rtHub .ab-tab,#rtHub .ab-tab.on::before{animation:none!important}}
+#rtBody .rt-card textarea{height:38px!important;min-height:0!important}
