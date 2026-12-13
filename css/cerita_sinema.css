@@ -95,5 +95,5 @@
 @media (prefers-reduced-motion:reduce){.cs *{animation:none!important;transition:none!important}.cs.has-board .cs-board{transform:translate(-44%,0)}}
 
 @media (max-height:700px){.cs-por{display:none}.cs-dlg{grid-template-columns:1fr}.cs-count{display:none}.cs{gap:6px}}
-.book-card:has(.cs) .bk-head{display:none}
-.book-card:has(.cs) .bk-foot{display:none}
+.book-card:has(.slide-pg:not([hidden]) .cs) .bk-head{display:none}
+.book-card:has(.slide-pg:not([hidden]) .cs) .bk-foot{display:none}

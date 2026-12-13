@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (!window.PP || !PP.CERITA || PP.__sinema) return; PP.__sinema = true;
-  const IDS = { s1: 1, s2: 1 };
+  const IDS = { s1: 1, s2: 1, i1: 1, i2: 1, i3: 1, i3b: 1, i4: 1, i5: 1, i6: 1 };
   const OWL = { name: 'Hoot', img: 'assets/img/owl_0.png' };
   const SC = {
     halaman: { nama: 'Halaman Sekolah', ikon: '🏫' },
@@ -13,7 +13,42 @@
     perpus: { nama: 'Perpustakaan Kuno', ikon: '📜' }
   };
   /* skenario: adegan + pembicara tiap ketukan */
+  /* pembuka sinematik tiap materi (slide pertama di tab materi) */
+  const S1 = k => () => PP.CERITA.s1.steps[k].b();
+  const INTRO = {
+    i1: [['kelas', 'o', 'Hoo hoo! Pak Didit, segitiga apa sih yang istimewa itu?'],
+      ['kelas', 'd', 'Segitiga siku-siku! Salah satu sudutnya tepat 90°, ditandai kotak kecil.', S1(0), 'point'],
+      ['kelas', 'o', 'Jadi dua sudut lainnya pasti lancip, ya?'],
+      ['kelas', 'd', 'Betul! Ketiga sudutnya selalu berjumlah 180°. Contohnya 30° + 60° + 90°.', S1(1), 'idea'],
+      ['kelas', 'o', 'Ayo lihat materinya, lalu coba putar segitiganya!', null, null, 'Lihat materi']],
+    i2: [['kelas', 'o', 'Hoo, apakah setiap sisi segitiga punya nama?'],
+      ['kelas', 'd', 'Ya! Sisi alas dan sisi tegak disebut sisi siku-siku. Keduanya menempel di sudut 90°.', S1(2), 'point'],
+      ['kelas', 'o', 'Lalu yang miring itu?'],
+      ['kelas', 'd', 'Sisi miring (hipotenusa) ada di depan sudut siku-siku, dan selalu yang paling panjang.', S1(2), 'idea'],
+      ['kelas', 'o', 'Siap! Ketuk sisi-sisinya di halaman berikutnya.', null, null, 'Lihat materi']],
+    i3: [['kelas', 'd', 'Sekarang rahasia besarnya! Gambar persegi pada setiap sisi segitiga siku-siku.', S1(4), 'point'],
+      ['kelas', 'o', 'Luasnya 9, 16, dan 25. Apakah ada hubungannya?'],
+      ['kelas', 'd', 'Betul! 9 + 16 = 25. Itulah Teorema Pythagoras: a² + b² = c².', S1(3), 'idea'],
+      ['kelas', 'o', 'Mari buktikan sendiri lewat kegiatan kelompok!', null, null, 'Lihat materi']],
+    i3b: [['kelas', 'o', 'Pak Didit, bagaimana kita yakin rumus ini selalu benar?'],
+      ['kelas', 'd', 'Kita buktikan! Susun empat segitiga yang sama di dalam sebuah persegi.', S1(5), 'point'],
+      ['kelas', 'd', 'Luas totalnya dihitung dengan dua cara. Hasilnya menunjukkan a² + b² = c².', S1(5), 'idea'],
+      ['kelas', 'o', 'Keren! Ayo ikuti langkah buktinya.', null, null, 'Lihat materi']],
+    i4: [['kelas', 'd', 'Saatnya menghitung! Sisi siku-siku 3 cm dan 4 cm. Berapa sisi miringnya?', S1(6), 'point'],
+      ['kelas', 'o', 'c² = 9 + 16 = 25. Jadi c = √25 = 5!'],
+      ['kelas', 'd', 'Tepat! Kalau yang dicari sisi siku-siku, kuadrat sisi miring dikurangi kuadrat sisi lain.', S1(7), 'idea'],
+      ['kelas', 'o', 'Ayo berlatih soal-soalnya!', null, null, 'Lihat materi']],
+    i5: [['halaman', 'o', 'Hoo hoo! Untuk apa belajar ini, Pak Didit?'],
+      ['halaman', 'd', 'Banyak gunanya! Mengukur tinggi tiang, panjang tangga, layar televisi, sampai layang-layang.', null, 'wave'],
+      ['kelas', 'd', 'Misalnya tangga 10 m bersandar di tembok, kakinya 6 m dari dinding. Tingginya bisa dihitung!', S1(9), 'point'],
+      ['kelas', 'o', 'Aku mau coba semua situasinya!', null, null, 'Lihat materi']],
+    i6: [['kelas', 'o', 'Pak Didit, bagaimana kalau kita ragu segitiganya siku-siku atau bukan?'],
+      ['kelas', 'd', 'Gunakan kebalikan teorema! Kuadratkan sisi terpanjang lalu bandingkan.', S1(12), 'point'],
+      ['kelas', 'd', 'Kalau sama dengan jumlah kuadrat dua sisi lain, pasti siku-siku. Contoh 6, 8, 10.', S1(8), 'idea'],
+      ['kelas', 'o', 'Ayo cek beberapa segitiga!', null, null, 'Lihat materi']]
+  };
   function script(id) {
+    if (INTRO[id]) return INTRO[id].map((x, k, a) => ({ sc: x[0], who: x[1] === 'd' ? 'didit' : 'owl', say: x[2], b: x[3] || undefined, keep: !x[3] && x[1] === 'o' && !!k, pose: x[4] || undefined, btn: x[5], last: k === a.length - 1 }));
     const st = PP.CERITA[id].steps, B = [];
     const D = (sc, say, o) => B.push(Object.assign({ sc, who: 'didit', say }, o || {}));
     const H = (sc, say, o) => B.push(Object.assign({ sc, who: 'owl', say }, o || {}));
@@ -98,7 +133,7 @@
         dots.innerHTML = B.map((_, j) => `<i class="${j === i ? 'on' : j < i ? 'done' : ''}"></i>`).join('');
         cnt.textContent = (i + 1) + '/' + B.length;
         prevB.disabled = i === 0;
-        nextB.textContent = b.last ? 'Materi berikutnya ➜' : (b.btn ? b.btn + ' ➜' : 'Lanjut ➜');
+        nextB.textContent = b.last ? ((b.btn || 'Materi berikutnya') + ' ➜') : (b.btn ? b.btn + ' ➜' : 'Lanjut ➜');
         txt.textContent = ''; typing = true; talk(true); owl.classList.toggle('talk', b.who === 'owl'); let n = 0; const full = b.say;
         const tick = () => {
           if (!el.isConnected) return;
@@ -124,6 +159,12 @@
     if (el.offsetParent && !started) { started = true; render(0, true); }
   }
 
+  const oP = PP.materiParts;
+  PP.materiParts = function (id) {
+    const p = oP.apply(this, arguments); if (!INTRO['i' + id]) return p;
+    const sid = 'i' + id;
+    return Object.assign({}, p, { body: html0(sid) + '<h4 class="cs-brk" hidden></h4>' + p.body, mount(root) { if (p.mount) p.mount(root); mount(root, sid); } });
+  };
   const oH = PP.storyHTML, oM = PP.storyMount;
   PP.storyHTML = id => IDS[id] ? html0(id) : oH(id);
   PP.storyMount = (root, id) => IDS[id] ? mount(root, id) : oM(root, id);
