@@ -41,7 +41,7 @@
 .bg-perpus .orb{width:2cqh;height:2cqh;border-radius:50%;background:#ffe9a0;box-shadow:0 0 12px 5px #ffe9a088;animation:csOrb 6s ease-in-out infinite}
 .bg-perpus .o1{left:30%;top:50%}.bg-perpus .o2{left:62%;top:38%;animation-delay:-2s}.bg-perpus .o3{left:82%;top:58%;animation-delay:-4s}@keyframes csOrb{50%{transform:translateY(-4cqh);opacity:.4}}
 /* ---------- papan tulis ---------- */
-.cs-board{position:absolute;left:50%;top:6cqh;width:min(68cqw,146cqh);aspect-ratio:400/230;transform:translate(-44%,-130%);opacity:0;transition:transform .7s cubic-bezier(.2,1.2,.3,1),opacity .4s;border:5px solid #8a5a2b;border-radius:12px;background:radial-gradient(circle at 30% 20%,#2f7d72,#17504a 70%);box-shadow:inset 0 0 0 2px #0004,0 5px 0 #5e3a16,0 10px 16px #0004}
+.cs-board{position:absolute;left:50%;top:6cqh;width:min(74cqw,158cqh);aspect-ratio:400/230;transform:translate(-44%,-130%);opacity:0;transition:transform .7s cubic-bezier(.2,1.2,.3,1),opacity .4s;border:5px solid #8a5a2b;border-radius:12px;background:radial-gradient(circle at 30% 20%,#2f7d72,#17504a 70%);box-shadow:inset 0 0 0 2px #0004,0 5px 0 #5e3a16,0 10px 16px #0004}
 .cs.has-board .cs-board{transform:translate(-44%,0);opacity:1}
 .cs[data-sc=perpus] .cs-board{border-color:#d9a82f;background:radial-gradient(circle at 30% 20%,#3b2a63,#1d1238 75%);box-shadow:inset 0 0 0 2px #ffe08a55,0 5px 0 #8a6a10,0 0 18px #ffd98a66}
 .cs-chalk{position:absolute;left:8%;right:8%;bottom:-11px;height:6px;border-radius:3px;background:#a8703a;box-shadow:0 2px 0 #5e3a16}
@@ -85,7 +85,7 @@
 .cs-next:active{transform:scale(.96)}
 /* HP / layar sempit */
 @media (max-width:700px){
-  .cs-board{width:min(92cqw,146cqh);top:11cqh}
+  .cs-board{width:min(94cqw,150cqh);top:9cqh}
   .cs[data-sc=kelas] .cs-didit .cs-fig,.cs[data-sc=perpus] .cs-didit .cs-fig{height:36cqh;width:calc(36cqh * .632)}.cs-owl .cs-fig{height:16cqh}
   .cs[data-sc=halaman] .cs-didit .cs-fig{height:46cqh;width:calc(46cqh * .632)}
   .cs[data-sc=kelas] .cs-didit,.cs[data-sc=perpus] .cs-didit{left:0}.cs[data-sc=kelas] .cs-owl,.cs[data-sc=perpus] .cs-owl{left:80%}
