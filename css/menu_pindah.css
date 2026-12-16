@@ -1,0 +1,4 @@
+/* Menu Utama: hapus kartu Integrasi Platform dan tombol Scan QR di video tutor; beri ikon tombol Jelajah Dunia / Peringkat. */
+.hub .menu-card[data-go="integrasi"], .pp-scan-top { display: none !important; }
+.pc-btns .pb-ic { width: 20px; height: 20px; flex: none; margin-right: 4px; vertical-align: -5px; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
+body .hub .prog-card .pc-btns .btn:has(.pb-ic) { display: inline-flex; align-items: center; justify-content: center; }
