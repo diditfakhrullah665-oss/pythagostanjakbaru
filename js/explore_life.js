@@ -65,6 +65,9 @@
     if (cut >= 1) {                                          // burung hantu: melayang
       bob = Math.abs(s) * 2.6 * amp + Math.sin(t * 2 + x * 0.05) * 0.7 * (1 - amp);
       ctx.translate(0, -bob); ctx.rotate(s * 0.055 * amp); ctx.drawImage(i, -w / 2, -h, w, h);
+    } else if (window.PPChibi && PPChibi.has(spr)) {         // guru vektor: langkah sungguhan (kaki bergantian, lengan mengayun)
+      bob = 0; const walk = amp > 0.2; if (!walk) ctx.scale(1, 1 + Math.sin(t * 2.2) * 0.012);
+      PPChibi.draw(ctx, spr, h, (ph / (2 * Math.PI)) * 0.85, walk ? Math.min(1, amp) : 0);
     } else if (amp > 0.2) {                                  // berjalan: kaki bergerak, badan utuh
       const fr = walkFrames(spr, i), k = ((Math.floor(ph / (2 * Math.PI) * NF) % NF) + NF) % NF, c = fr[k];
       bob = 0; ctx.rotate(s * 0.018 * amp);
@@ -284,8 +287,8 @@
         const s = a.sp, idle = a.mode === 'idle', fl = a.f < 0; let key = s.k, fr;
         if (a.kind === 'kijang') key = idle ? 'deer_idle' : a.mode === 'flee' ? 'deer_run' : 'deer'; else if (idle) key = s.k + '_idle';
         if (idle) fr = Math.floor(a.t * 4) % 8; else if (a.kind === 'kelinci') fr = Math.floor(a.t * 12) % 8; else fr = Math.floor(a.odo / s.stride * 8) % 8;
-        const sx = Math.max(0.15, Math.abs(a.f)), hop = 0;
-        shadow(a.x, a.y, s.sh); ctx.save(); ctx.translate(a.x, a.y); ctx.scale(sx * (fl ? -1 : 1), 1); Art.draw(ctx, key, fr, 0, 0); ctx.restore();
+        const sx = Math.max(0.15, Math.abs(a.f)), hop = 0, LFT = /^(kijang|gajah|monyet|singa|harimau|kelinci)$/.test(a.kind) ? -1 : 1;   // semua sprite hewan (v_*) aslinya menghadap kiri
+        shadow(a.x, a.y, s.sh); ctx.save(); ctx.translate(a.x, a.y); ctx.scale(sx * (fl ? -1 : 1) * LFT, 1); Art.draw(ctx, key, fr, 0, 0); ctx.restore();
         const dp = Math.hypot(P.x - a.x, P.y - a.y); if (dp < 80) { ctx.globalAlpha = clamp((80 - dp) / 30, 0, 1); label(s.nm, a.x, a.y - Art.size(key)[1] - 4, '#ffe9a0'); ctx.globalAlpha = 1; }
       } });
       for (const b of flies) if (inView(b.hx, b.hy, 60)) { const t = T + b.ph, x = b.hx + Math.cos(t * 0.7) * 34, y = b.hy + Math.sin(t * 1.1) * 18, alt = 16 + Math.sin(t * 3) * 6; list.push({ y, f: () => { shadow(x, y, 3); Art.draw(ctx, b.key, Math.floor(t * 10) % 6, x, y - alt); } }); }

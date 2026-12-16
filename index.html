@@ -3,19 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#5e3716">
+<meta name="theme-color" content="#4A0A18">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pythagoras">
+<meta name="apple-mobile-web-app-title" content="ZAPIN">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Petualangan Pythagoras</title>
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+<title>ZAPIN — Zona Belajar Mandiri Pythagoras</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Pixelify+Sans:wght@500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/menu_ringkas.css">
+<<<<<<< Updated upstream
+=======
+<link rel="stylesheet" href="css/tema_desa.css">
+<link rel="stylesheet" href="css/scan_ar.css">
+<link rel="stylesheet" href="css/percantik.css">
+<link rel="stylesheet" href="css/tema_layar.css">
+<link rel="stylesheet" href="css/dock_seragam.css">
+<link rel="stylesheet" href="css/peta_baru.css">
+<link rel="stylesheet" href="css/zapin_splash.css">
+<link rel="stylesheet" href="css/zapin_about.css">
+<link rel="stylesheet" href="css/presentasi_baru.css">
+<link rel="stylesheet" href="css/presentasi_foto_besar.css">
+<link rel="stylesheet" href="css/ikon_suara.css">
+<link rel="stylesheet" href="css/perbaikan_avatar.css">
+<link rel="stylesheet" href="css/planning_baru.css">
+<link rel="stylesheet" href="css/absen_baru.css">
+<link rel="stylesheet" href="css/absen_face_baru.css">
+<link rel="stylesheet" href="css/tujuan_baru.css">
+<link rel="stylesheet" href="css/games_ringkas.css">
+<link rel="stylesheet" href="css/materi_ringkas.css">
+<link rel="stylesheet" href="css/masuk_baru.css">
+<link rel="stylesheet" href="css/tampilan_masuk_final.css">
+<link rel="stylesheet" href="css/responsif_hp_ifp.css">
+<link rel="stylesheet" href="css/panduan_siswa.css">
+<link rel="stylesheet" href="css/jelajah_baru.css">
+<link rel="stylesheet" href="css/jelajah_hias.css">
+<link rel="stylesheet" href="css/rotasi_baru.css">
+<link rel="stylesheet" href="css/eksplor_tab.css">
+<link rel="stylesheet" href="css/materi_baru.css">
+<link rel="stylesheet" href="css/cerita_sinema.css">
+<link rel="stylesheet" href="css/memuat_hias.css">
+<link rel="stylesheet" href="css/puzzle_baru.css">
+<link rel="stylesheet" href="css/presentasi_stabil.css">
+<link rel="stylesheet" href="css/ikon_jelajah.css">
+<link rel="stylesheet" href="css/hp_mendatar.css">
+<link rel="stylesheet" href="css/cp_profil.css">
+>>>>>>> Stashed changes
 <style id="menu-pro">
 /* ==========================================================================
    TAMPILAN PRO — Layar Awal (splash), Menu Utama, HUD  |  HP tegak, HP landscape, tablet
@@ -209,6 +247,11 @@
 </style>
 </head>
 <body>
+<script src="js/keamanan0.js"></script>
+<script>window.ZAPIN_LOADER_SELECTOR='#ppLoad'</script>
+<script src="js/musik_zapin.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/preload.js"></script>
 <div id="fxSprite" hidden aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <!-- Sprite ikon Petualangan Pythagoras. Gaya: garis tepi cokelat tua 2px, warna datar.
        Pakai: <svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>
@@ -270,7 +313,7 @@
 <a class="skip" href="#app">Lewati ke konten</a>
 <div id="game">
   <header id="hud" hidden>
-    <button class="hud-btn nosfx" id="hudBack" aria-label="Kembali"><img src="assets/img/ic_left.png" class="px" alt=""></button>
+    <button class="hud-btn nosfx" id="hudBack" aria-label="Kembali"><img src="assets/ui/ikon/ic_back.svg" class="px" alt=""></button>
     <span class="hud-title" id="hudTitle"></span>
     <span class="hud-player" id="hudPlayer"></span>
     <span class="hud-lv"><b id="hudLv">Lv 1</b><span class="hud-bar"><i id="hudXp"></i></span></span>
@@ -282,7 +325,7 @@
 </div>
 <div id="wm" aria-hidden="true">Made by Didit Fakhrullah</div>
 <button id="audioBtn" class="nosfx" aria-label="Pengaturan suara" title="Pengaturan suara">
-  <img class="px on" src="assets/img/ic_vol_on.png" alt=""><img class="px off" src="assets/img/ic_vol_off.png" alt="">
+  <svg class="spk on" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="spkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A0"/><stop offset=".5" stop-color="#FFC83D"/><stop offset="1" stop-color="#E39A0A"/></linearGradient></defs><path d="M4 12h5l7-6v20l-7-6H4z" fill="url(#spkG)" stroke="#3a2012" stroke-width="2.2" stroke-linejoin="round"/><path class="w1" d="M20.5 12.5c1.8 1.9 1.8 5.1 0 7" fill="none" stroke="#fff7e0" stroke-width="2.4" stroke-linecap="round"/><path class="w2" d="M24 9.5c3.6 3.7 3.6 9.3 0 13" fill="none" stroke="#fff7e0" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="spk off" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 12h5l7-6v20l-7-6H4z" fill="#c9b99a" stroke="#3a2012" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 12l7 8M28 12l-7 8" stroke="#ff6a5a" stroke-width="3" stroke-linecap="round"/></svg>
   <span class="eq"><i></i><i></i><i></i><i></i></span></button>
 <div id="audioHint" hidden>Ketuk layar untuk menyalakan musik</div>
 <aside id="audioPanel" class="panel" hidden aria-label="Pengaturan suara"></aside>
@@ -315,6 +358,8 @@
 <script src="js/jalur.js"></script>
 <script src="js/absen.js"></script>
 <script src="js/absen_face.js"></script>
+<script src="js/absen_sync.js"></script>
+<script src="js/absen_face_cloud.js"></script>
 <script src="js/planning.js"></script>
 <script src="js/pend_art.js"></script>
 <script src="js/pendahuluan.js"></script>
@@ -969,7 +1014,12 @@
 <script src="js/shapes.js"></script>
 <script src="js/art.js"></script>
 <script src="js/art_city.js"></script>
+<script src="js/hewan_vektor.js"></script>
+<script src="js/dunia3d.js"></script>
+<script src="js/sfx_duel.js"></script>
+<script src="js/duel.js"></script>
 <script src="js/explore_life.js"></script>
+<script src="js/chibi_guru.js"></script>
 <script src="js/laut_data.js"></script>
 <script src="js/laut_atlas.js"></script>
 <script src="js/laut.js"></script>
@@ -979,6 +1029,7 @@
 <script src="js/portal_art.js"></script>
 <script src="js/nusantara.js"></script>
 <script src="js/explore.js"></script>
+<script src="js/jelajah3d.js"></script>
 <script src="js/online.js"></script>
 <script src="js/papan.js"></script>
 <script src="js/fx.js"></script>
@@ -1505,13 +1556,53 @@
 <script src="js/lomba.js"></script>
 <script src="js/jam.js"></script>
 <script src="js/jsetup.js"></script>
+<script src="js/pyth_soal.js"></script>
+<script src="js/jelajah_baru.js"></script>
+<script src="js/jelajah_hias.js"></script>
 <script src="js/flip_data.js"></script>
 <script src="js/flip.js"></script>
 <script src="js/presentasi_hub.js"></script>
 <script src="js/akses_siswa.js"></script>
+<script src="js/ar3d.js"></script>
 <script src="js/rotasi.js"></script>
+<<<<<<< Updated upstream
 <script src="js/denyut_guru.js"></script>
 <script src="js/panduan_guru.js"></script>
+=======
+<script src="js/stasiun_cantik.js"></script>
+<script src="js/ikon_jelajah.js"></script>
+<script src="js/tutor_scan.js"></script>
+<script src="js/alur_evaluasi.js"></script>
+<script src="js/karakter_kreator.js"></script>
+<script src="js/ui_polish.js"></script>
+<script src="js/denyut_guru.js"></script>
+<script src="js/panduan_guru.js"></script>
+<script src="js/denyut_siswa.js"></script>
+<script src="js/panduan_siswa.js"></script>
+<script src="js/materi_baru.js"></script>
+<script src="js/cerita_sinema.js"></script>
+<script src="js/panduan_cerita.js"></script>
+<script src="js/puzzle_baru.js"></script>
+<script src="js/scan_ar.js"></script>
+<script src="js/scenery_app.js"></script>
+<script src="js/charpick.js"></script>
+>>>>>>> Stashed changes
 <script src="js/tutor.js"></script>
+<script src="js/percantik.js"></script>
+<script src="js/tema_pilih.js"></script>
+<script src="js/peta_ikon.js"></script>
+<script src="js/icons_pro.js"></script>
+<script src="js/tujuan_baru.js"></script>
+<script src="js/petunjuk_gulir.js"></script>
+<script src="js/masuk_baru.js"></script>
+<script src="js/zapin_about.js"></script>
+<script src="js/zapin_identitas.js"></script>
+<script src="js/cp_profil.js"></script>
+<script src="js/zapin_masuk.js"></script>
+<script src="js/planning_baru.js"></script>
+<script src="js/absen_baru.js"></script>
+<script src="js/akun.js"></script>
+<script src="js/akun_guru.js"></script>
+<script src="js/keamanan.js"></script>
 </body>
 </html>

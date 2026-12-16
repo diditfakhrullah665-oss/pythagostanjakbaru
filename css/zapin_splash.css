@@ -1,0 +1,86 @@
+/* ZAPIN: layar pembuka (logo, tombol, kapal). Bagian layar awal dari paket menu_ui; kartu Menu Utama tidak diubah. */
+/* =========================================================
+   LOGO ZAPIN di layar pembuka: ukuran mengikuti tinggi layar + cahaya emas Lancang Kuning
+   ========================================================= */
+.logo-img { width: min(86vw, 480px, 31vh * 1.5625) !important; filter: drop-shadow(0 0 16px rgba(255, 210, 70, .6)) drop-shadow(0 5px 0 rgba(0,0,0,.22)) !important; animation: zpGlow 3.2s ease-in-out infinite; }
+@keyframes zpGlow { 0%,100% { filter: drop-shadow(0 0 12px rgba(255,210,70,.45)) drop-shadow(0 5px 0 rgba(0,0,0,.22)); } 50% { filter: drop-shadow(0 0 26px rgba(255,220,90,.9)) drop-shadow(0 5px 0 rgba(0,0,0,.22)); } }
+.sp-sub { max-width: min(92vw, 620px); line-height: 1.25 !important; font-size: clamp(.66rem, 1.9vh, .95rem) !important; text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .logo-img { animation: none; } }
+
+/* =========================================================
+   TOMBOL LAYAR PEMBUKA — gaya sama dengan kartu menu: bingkai navy tebal, kilau atas, bibir 3D bawah,
+   ikon vektor dalam piringan navy. Warna mengikuti palet Melayu (emas, merah marun, hijau toska, biru, ungu).
+   ========================================================= */
+.sp-btns .btn {
+  --b1: #b9e8fa; --b2: #6dbfe3; --bl: #3a86ad; --bt: #0b2f42;
+  background: linear-gradient(180deg, var(--b1), var(--b2)) !important; color: var(--bt) !important;
+  border: 3px solid #10181c !important; border-radius: 16px !important;
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.6), inset 0 -4px 0 var(--bl), 0 4px 0 #0b1216, 0 8px 12px rgba(0,0,0,.22) !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.55) !important; font-weight: 900 !important; letter-spacing: .01em;
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 0;
+}
+.sp-btns .btn:hover { filter: brightness(1.07) saturate(1.05); }
+.sp-btns .btn:active { transform: translateY(3px) !important; box-shadow: inset 0 3px 0 rgba(255,255,255,.5), inset 0 -2px 0 var(--bl), 0 1px 0 #0b1216 !important; }
+.sp-btns .btn .zi {
+  display: inline-grid; place-items: center; flex: none; width: 1.75em; height: 1.75em; margin-right: .5em; border-radius: 50%;
+  background: radial-gradient(circle at 34% 24%, #5a7489 0%, #34495a 55%, #22313e 100%); border: 2px solid #10181c;
+  box-shadow: 0 2px 0 rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.sp-btns .btn .zi svg { width: 76%; height: 76%; display: block; }
+.sp-btns .btn .zt { display: inline-block; }
+/* utama: emas bercahaya */
+.sp-btns .btn.xl { --b1: #fff0a6; --b2: #f4a91c; --bl: #b8690a; --bt: #4a0c1c; border-radius: 20px !important; padding-left: 14px !important; padding-right: 22px !important; animation: zpBtn 2.4s ease-in-out infinite !important; }
+.sp-btns .btn.xl .zi { width: 1.55em; height: 1.55em; margin-right: .6em; }
+@keyframes zpBtn { 0%,100% { box-shadow: inset 0 3px 0 rgba(255,255,255,.6), inset 0 -4px 0 var(--bl), 0 4px 0 #0b1216, 0 8px 12px rgba(0,0,0,.22), 0 0 0 0 rgba(255,210,70,.0); } 50% { box-shadow: inset 0 3px 0 rgba(255,255,255,.6), inset 0 -4px 0 var(--bl), 0 4px 0 #0b1216, 0 8px 12px rgba(0,0,0,.22), 0 0 22px 4px rgba(255,210,70,.75); } }
+/* sekunder */
+.sp-mini .btn.blue   { --b1: #b9e8fa; --b2: #6dbfe3; --bl: #3a86ad; --bt: #0b2f42; }
+.sp-mini .btn.purple { --b1: #f79bd5; --b2: #e354b2; --bl: #a02a7c; --bt: #4a0d36; }
+.sp-mini .btn.gold   { --b1: #ffd868; --b2: #f4a21a; --bl: #b8690a; --bt: #3b2305; }
+.sp-mini .btn.teal   { --b1: #3fdcb9; --b2: #16a487; --bl: #0b6e5a; --bt: #04332a; }
+.sp-mini .btn.red    { --b1: #d9c6ff; --b2: #9a78e6; --bl: #5f3fb3; --bt: #24104d; }
+.sp-btns .btn.sp-exit { --b1: #6b8397; --b2: #34495a; --bl: #1c2a36; --bt: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.5) !important; }
+.sp-btns .btn.sp-exit .zi, .sp-btns .btn.sp-exit svg { }
+
+/* kapal Lancang Kuning berlayar di langit layar pembuka */
+.zp-sail { position: fixed; left: -160px; top: 27vh; width: clamp(64px, 8vw, 118px); z-index: 1; pointer-events: none; animation: zpSail 90s linear infinite; }
+.zp-sail svg { width: 100%; height: auto; display: block; overflow: visible; animation: zpBob 3.2s ease-in-out infinite; filter: drop-shadow(0 4px 0 rgba(0,0,0,.16)) drop-shadow(0 0 12px rgba(255,214,70,.8)); }
+@keyframes zpSail { 0% { transform: translateX(0); opacity: 0; } 4% { opacity: 1; } 30% { opacity: 1; } 36% { opacity: 0; } 62% { opacity: 0; } 68% { opacity: 1; } 94% { opacity: 1; } 100% { transform: translateX(calc(100vw + 340px)); opacity: 0; } }
+@keyframes zpBob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-1.6deg); } }
+@media (max-height: 520px) { .zp-sail { top: 14vh; } }
+@media (prefers-reduced-motion: reduce) { .zp-sail { animation: none; left: 6vw; } .zp-sail svg, .sp-btns .btn.xl { animation: none !important; } }
+
+
+/* rumah adat Melayu (kiri) + miniatur Istana Siak (kanan) menggantikan kincir & pondok */
+.d-mill { left: 1%; bottom: 13%; height: clamp(76px, 22vh, 240px); }
+.d-house { right: 0; bottom: 12%; height: clamp(82px, 25vh, 270px); }
+.d-mill img, .d-house img { height: 100%; width: auto; max-width: none; display: block; filter: drop-shadow(0 6px 0 rgba(0,0,0,.22)); }
+@media (max-width: 760px) { .d-mill { left: -3%; bottom: 17%; height: clamp(60px, 13vh, 120px); z-index: 1; } .d-house { right: -4%; bottom: 17%; height: clamp(68px, 14vh, 135px); z-index: 1; } }
+@media (max-height: 420px) { .d-mill { height: 24vh; bottom: 6%; } .d-house { height: 27vh; bottom: 6%; } }
+
+/* =========================================================
+   LOGO LAMBANG ZAPIN (bulat) di layar awal: bergoyang pelan seperti perahu + cahaya bulat penuh (tidak terpotong)
+   ========================================================= */
+.sp-logo { position: relative; isolation: isolate; overflow: visible; }
+.sp-logo::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 40%; width: 128%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,246,170,.78) 0, rgba(255,222,90,.42) 38%, rgba(255,200,61,.14) 58%, rgba(255,200,61,0) 70%); animation: zpHalo 3.6s ease-in-out infinite; }
+@keyframes zpHalo { 0%,100% { opacity: .75; transform: translate(-50%, -50%) scale(.96); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
+.logo-img.zp-emblem { width: min(62vw, 330px, 29vh * .917) !important; height: auto; transform-origin: 50% 88%;
+  filter: drop-shadow(0 0 14px rgba(255,210,70,.55)) drop-shadow(0 6px 0 rgba(0,0,0,.22)) !important;
+  animation: zpSway 4.6s ease-in-out infinite !important; }
+@keyframes zpSway { 0%,100% { transform: rotate(-2.6deg) translateY(0); } 25% { transform: rotate(0deg) translateY(-5px); } 50% { transform: rotate(2.6deg) translateY(0); } 75% { transform: rotate(0deg) translateY(-5px); } }
+@media (max-height: 520px) { .logo-img.zp-emblem { width: min(40vw, 210px, 34vh * .917) !important; } }
+@media (prefers-reduced-motion: reduce) { .logo-img.zp-emblem, .sp-logo::before { animation: none !important; } }
+
+/* tulisan kepanjangan di atas logo layar awal */
+.sp-tag { margin: 0 0 4px; max-width: min(92vw, 680px); display: flex; flex-direction: column; align-items: center; gap: 1px; text-align: center; font-family: Nunito, system-ui, sans-serif; text-shadow: 0 2px 0 rgba(0,0,0,.55), 0 0 10px rgba(0,0,0,.4); }
+.sp-tag b { font-weight: 900; font-size: clamp(1.15rem, 3.6vh, 1.8rem); letter-spacing: .4px; color: #FFD34D; -webkit-text-stroke: .6px #4A0A18; text-shadow: 0 3px 0 #7a0f24, 0 0 14px rgba(255,200,61,.55); }
+.sp-jawi { font-family: 'Noto Naskh Arabic', 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif; font-weight: 700; font-size: clamp(1rem, 2.7vh, 1.35rem); line-height: 1.3; color: #fff3c0; text-shadow: 0 2px 0 rgba(74,10,24,.8); }
+.sp-t2 { font-weight: 800; font-size: clamp(.7rem, 1.8vh, .95rem); line-height: 1.3; color: #fff; }
+@media (max-height: 430px) { .sp-tag { display: none; } }
+body .sp-main .sp-sub { display: none !important; } /* sudah ada .sp-tag di atas logo */
+
+/* burung hantu pemandu (vektor): sayap mengepak, kedip, tampak lebih besar */
+.sp-owl { width: clamp(56px, 10vh, 92px) !important; filter: drop-shadow(0 4px 0 rgba(0,0,0,.2)); }
+.sp-owl img { animation: owBob 1.3s ease-in-out infinite; }
+@keyframes owBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .sp-owl img { animation: none; } }

@@ -13,7 +13,7 @@
   /* ---------- definisi dunia ---------- */
   const WORLDS = [
     { name: 'Desa Siku-siku', short: 'Desa', kind: 'grass', base: '#6dbb52', alt: '#5aa845', spawn: [230, 880], q: [0, 1, 2, 3, 4, 100, 101, 103, 106, 109],
-      trees: ['new/tree_a', 'new/tree_a', 'new/bush_b'], pond: [150, 170, 260, 150],
+      trees: ['new/tree_a', 'new/tree_b', 'new/tree_a', 'new/tree_pink', 'new/bush_b'], pond: [150, 170, 260, 150],
       npcs: [['Pak Budi', 'teacher_0', 410, 790], ['Bu Sari', 'girl_0', 560, 700], ['Si Dodo', 'boy_0', 700, 650], ['Pak Tani', 'teacher_1', 860, 610], ['Aisyah', 'hijab_0', 1000, 540],
         ['Kak Rani', 'girl_3', 1120, 450], ['Pak Eko', 'teacher_2', 1190, 580], ['Dimas', 'boy_5', 1130, 730], ['Bu Wati', 'hijab_1', 1000, 860], ['Pak Joko', 'teacher_3', 1190, 960]],
       build: [['new/cottage', 480, 520, 150], ['new/m_barn', 930, 400, 150], ['new/market', 1300, 700, 120], ['new/well', 780, 480, 44], ['school', 320, 620, 140]],
@@ -21,7 +21,7 @@
         { t: 'ss', x: 570, y: 300, s: 8, k: 10 }, { t: 'lingk', x: 160, y: 490, r: 5, k: 8 }, { t: 'jajar', x: 700, y: 1000, alas: 8, t2: 5, sisi: 7, k: 10 }],
       portals: [{ x: 1360, y: 980, to: 1 }], birds: 4, butterflies: 9, animals: { kelinci: 3 }, welcome: 'Selamat datang di Desa Siku-siku! Temui warga yang bertanda ! dan pelajari bangun datar di tanah.' },
     { name: 'Hutan Hipotenusa', short: 'Hutan', kind: 'forest', base: '#4f9b47', alt: '#438a3d', spawn: [150, 950], q: [5, 6, 7, 8, 9, 10, 102, 104, 107, 110, 111],
-      trees: ['new/pine', 'new/pine', 'new/tree_a'], pond: [1120, 790, 280, 170],
+      trees: ['new/pine', 'new/tree_m', 'new/pine', 'new/tree_orange', 'new/tree_a', 'new/tree_b'], pond: [1120, 790, 280, 170],
       npcs: [['Ranger Rimba', 'teacher_2', 320, 830], ['Bu Ratih', 'hijab_0', 460, 730], ['Kak Dimas', 'boy_0', 620, 800], ['Nenek Tuti', 'teacher_3', 780, 700], ['Hoo-Pytha', 'owl_0', 900, 830],
         ['Pak Anton', 'teacher_0', 980, 650], ['Didit', 'boy_6', 1100, 560], ['Mbak Nisa', 'hijab_1', 1220, 450], ['Tika', 'girl_3', 1100, 340], ['Kak Lina', 'girl_0', 960, 230], ['Hoo-Sigma', 'owl_1', 1230, 200]],
       build: [['new/cottage', 260, 520, 120], ['new/well', 700, 560, 40], ['new/sign', 220, 900, 34]],
@@ -53,14 +53,14 @@
     nusa_batik_0: ['nusa_batik_1', 'nusa_batik_0', 'nusa_batik_2', 'nusa_batik_0'],
     nusa_hijab_0: ['nusa_hijab_1', 'nusa_hijab_0'],
     // Karakter guru baru
-    guru_laki_0:      ['guru_laki_1',      'guru_laki_0'      ],
-    guru_laki_1:      ['guru_laki_0',      'guru_laki_1'      ],
-    guru_cewek_0:     ['guru_cewek_1',     'guru_cewek_0'     ],
-    guru_cewek_1:     ['guru_cewek_0',     'guru_cewek_1'     ],
-    guru_laki_kaca_0: ['guru_laki_kaca_1', 'guru_laki_kaca_0' ],
-    guru_laki_kaca_1: ['guru_laki_kaca_0', 'guru_laki_kaca_1' ],
-    guru_cewek_kaca_0:['guru_cewek_kaca_1','guru_cewek_kaca_0'],
-    guru_cewek_kaca_1:['guru_cewek_kaca_0','guru_cewek_kaca_1'] };
+    guru_laki_0:      ['guru_laki_0'],
+    guru_laki_1:      ['guru_laki_1'],
+    guru_cewek_0:     ['guru_cewek_0'],
+    guru_cewek_1:     ['guru_cewek_1'],
+    guru_laki_kaca_0: ['guru_laki_kaca_0'],
+    guru_laki_kaca_1: ['guru_laki_kaca_1'],
+    guru_cewek_kaca_0:['guru_cewek_kaca_0'],
+    guru_cewek_kaca_1:['guru_cewek_kaca_1'] };
   const OWLF = ['owl_0', 'owl_1', 'owl_2', 'owl_1'];
   const ITEMS = [{ id: 'crown', name: 'Mahkota', price: 40, img: 'crown' }, { id: 'owl', name: 'Burung Hantu', price: 60, img: 'owl_0' }, { id: 'spark', name: 'Jejak Bintang', price: 30, img: 'sparkles' }];
   const REWARD = { Mudah: [8, 4], Sedang: [12, 6], Sulit: [18, 9], Tantangan: [14, 7] };
@@ -85,7 +85,7 @@
     const p = IM[name] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'assets/img/' + name + '.png'; });
     return p;
   }
-  const ALL = ['new/tree_a', 'new/pine', 'new/bush_b', 'new/cottage', 'new/m_barn', 'new/market', 'new/well', 'new/mosque', 'new/windmill', 'new/sign', 'new/lamp', 'new/flowers', 'new/m_coin', 'school', 'castle', 'portal', 'crown', 'sparkles', 'rock_a', 'owl_0', 'owl_1', 'owl_2', 'boy_5', 'boy_6', 'girl_3', 'hijab_2',
+  const ALL = ['new/tree_a', 'new/tree_b', 'new/tree_pink', 'new/tree_orange', 'new/tree_m', 'new/pine', 'new/bush_b', 'new/cottage', 'new/m_barn', 'new/market', 'new/well', 'new/mosque', 'new/windmill', 'new/sign', 'new/lamp', 'new/flowers', 'new/m_coin', 'school', 'castle', 'portal', 'crown', 'sparkles', 'rock_a', 'owl_0', 'owl_1', 'owl_2', 'boy_5', 'boy_6', 'girl_3', 'hijab_2',
     'boy_0', 'boy_1', 'boy_2', 'boy_3', 'boy_4', 'girl_0', 'girl_1', 'girl_2', 'hijab_0', 'hijab_1', 'teacher_0', 'teacher_1', 'teacher_2', 'teacher_3',
     'guru_laki_0', 'guru_laki_1', 'guru_cewek_0', 'guru_cewek_1',
     'guru_laki_kaca_0', 'guru_laki_kaca_1', 'guru_cewek_kaca_0', 'guru_cewek_kaca_1',
@@ -134,7 +134,7 @@
       if (d.pond) { const p = d.pond; if (x > p[0] - 14 && x < p[0] + p[2] + 14 && y > p[1] - 14 && y < p[1] + p[3] + 20) return false; }
       return true;
     };
-    const treeW = n => n === 'new/pine' ? 44 : n === 'new/bush_b' ? 40 : 58;
+    const treeW = n => n === 'new/pine' ? 44 : n === 'new/bush_b' ? 40 : n === 'new/tree_m' ? 50 : 58;
     const placed = [];
     const spot = (x, y, rad) => free(x, y, rad) && placed.every(p => Math.hypot(p[0] - x, p[1] - y) > rad * 1.1);
     // pagar pohon di tepi dunia

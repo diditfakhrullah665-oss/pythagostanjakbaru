@@ -35,12 +35,12 @@
   };
   PP.AVORDER = ['boy', 'boy2', 'boy3', 'girl', 'girl2', 'girl3', 'hijab', 'hijab2', 'hijab3'];
   PP.AV_GURU = {
-    guru0: { name: 'Pak Ahmad',  idle: 'guru_laki_0',      walk: ['guru_laki_0',      'guru_laki_1']      },
-    guru1: { name: 'Pak Bima',   idle: 'guru_laki_1',      walk: ['guru_laki_1',      'guru_laki_0']      },
-    guru2: { name: 'Bu Kartini', idle: 'guru_cewek_0',     walk: ['guru_cewek_0',     'guru_cewek_1']     },
-    guru3: { name: 'Bu Fatimah', idle: 'guru_cewek_1',     walk: ['guru_cewek_1',     'guru_cewek_0']     },
-    guru4: { name: 'Pak Guru',   idle: 'guru_laki_kaca_0', walk: ['guru_laki_kaca_0', 'guru_laki_kaca_1'] },
-    guru5: { name: 'Bu Guru',    idle: 'guru_cewek_kaca_0',walk: ['guru_cewek_kaca_0','guru_cewek_kaca_1']}
+    guru0: { name: 'Pak Ahmad',  idle: 'guru_laki_0',      walk: ['guru_laki_0'] },
+    guru1: { name: 'Pak Bima',   idle: 'guru_laki_1',      walk: ['guru_laki_1'] },
+    guru2: { name: 'Bu Kartini', idle: 'guru_cewek_0',     walk: ['guru_cewek_0'] },
+    guru3: { name: 'Bu Fatimah', idle: 'guru_cewek_1',     walk: ['guru_cewek_1'] },
+    guru4: { name: 'Pak Guru',   idle: 'guru_laki_kaca_0', walk: ['guru_laki_kaca_0'] },
+    guru5: { name: 'Bu Guru',    idle: 'guru_cewek_kaca_0',walk: ['guru_cewek_kaca_0'] }
   };
   PP.GURU_ORDER = ['guru0', 'guru1', 'guru2', 'guru3', 'guru4', 'guru5'];
   /* Akun guru = memilih tombol "Guru" di layar awal, ATAU memakai karakter guru. Tanpa PIN. */
@@ -306,13 +306,12 @@
   PP.screens.splash = function () {
     const me = PP.me();
     const has = S.doneCount() > 0 || S.data.name;
-    const roomVal = PPNet.configured() ? (PPNet.room() || PPNet.fromUrl() || '') : '';
     return {
       html: `<div class="splash">
         <div class="sp-bg"></div>
         <div class="cloud k1"></div><div class="cloud k2"></div><div class="cloud k3"></div>
-        <div class="sp-deco d-mill"><img src="assets/img/new/windmill.png" alt=""></div>
-        <div class="sp-deco d-house"><img src="assets/img/new/cottage.png" alt=""></div>
+        <div class="sp-deco d-mill"><img src="assets/img/rumah_melayu.svg" alt="Rumah adat Melayu" onerror="this.onerror=null;this.src='assets/img/new/windmill.png'"></div>
+        <div class="sp-deco d-house"><img src="assets/img/istana_siak.svg" alt="Istana Siak" onerror="this.onerror=null;this.src='assets/img/new/cottage.png'"></div>
         <div class="sp-deco d-t3">${PP.deco.pine()}</div>
         <div class="sp-deco d-t4">${PP.deco.tree('#ffa24a', '#e0791f', '#ffd08a')}</div>
         <div class="sp-deco d-t1">${PP.deco.tree()}</div>
@@ -320,21 +319,15 @@
         <div class="sp-deco d-b1">${PP.deco.bush()}</div><div class="sp-deco d-b2">${PP.deco.bush('#6fc94f')}</div>
         <div class="sp-deco d-f1">${PP.deco.flower()}</div><div class="sp-deco d-f2">${PP.deco.flower('#ffd34d')}</div><div class="sp-deco d-f3">${PP.deco.flower('#8ec5ff')}</div>
         <div class="sp-deco d-char d-teacher">${PP.img('guru_cewek_0', 'bob')}</div>
-        <div class="sp-deco d-char d-player">${PP.img(me.idle, 'bob b2', 'Karakter pemain')}</div>
+        <div class="sp-deco d-char d-player">${me.idle === 'boy_0' ? '<img class="bob b2 boy-svg" src="assets/img/boy_splash.svg" alt="Karakter pemain" draggable="false">' : PP.img(me.idle, 'bob b2', 'Karakter pemain')}</div>
         <div class="sparks">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 73) % 100}%;animation-delay:${(i * 0.27) % 4}s"></i>`).join('')}</div>
-        <div class="sp-owl">${PP.img('owl_0', '', 'Burung hantu pemandu')}</div>
+        <div class="sp-owl"><img src="assets/img/burung_hantu.svg" alt="Burung hantu pemandu" draggable="false"></div>
         <div class="sp-main">
-          <h1 class="sp-logo"><span class="sr-only">Petualangan Pythagoras</span>${PP.img('logo', 'logo-img float', 'Petualangan Pythagoras')}</h1>
-          <p class="sp-sub">Matematika SMP/MTs · Teorema Pythagoras</p>
-          <div class="speech" id="spSpeech">Halo, petualang matematika!</div>
-          ${PPNet.configured() ? `<div class="sp-room-box">
-            <label class="sp-room-label">🏫 Kode Ruang Kelas</label>
-            <div class="sp-room-row">
-              <input id="spRoomInput" class="sp-room-input" maxlength="10" value="${PP.esc(roomVal)}" placeholder="Masukkan kode dari guru" autocapitalize="characters" spellcheck="false">
-              <button class="btn green sm nosfx" id="spRoomSave">✓ Simpan</button>
-            </div>
-            <p class="sp-room-hint">Minta kode kepada gurumu. Tanpa kode, kamu masuk ke server umum.</p>
-          </div>` : ''}
+          <p class="sp-tag"><b>Zona Belajar Mandiri</b><span class="sp-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="sp-t2">Aplikasi Digital Pythagoras Interaktif<br>berbasis Navigasi Stasiun Rotasi</span></p>
+          <h1 class="sp-logo"><span class="sr-only">ZAPIN — Zona Belajar Mandiri, Aplikasi Digital Pythagoras Interaktif berbasis Navigasi Stasiun Rotasi</span><img class="logo-img zp-emblem" src="assets/img/zapin_lambang.svg" alt="ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"></h1>
+          <p class="sp-sub">Zona Belajar Mandiri · Aplikasi Digital Pythagoras Interaktif · Navigasi Stasiun Rotasi</p>
+          <div class="speech" id="spSpeech">Selamat datang, Ananda! 👋</div>
+
           <div class="sp-btns">
             <button class="btn xl green pulse" data-act="start"><span class="tri">▶</span> MULAI PETUALANGAN</button>
             <div class="sp-mini">
@@ -352,25 +345,11 @@
       </div>`,
       mount(root) {
         const owl = PP.$('.sp-owl img', root); let i = 0; const fr = ['owl_0', 'owl_1', 'owl_2', 'owl_1'];
-        const t1 = setInterval(() => { i = (i + 1) % fr.length; owl.src = `assets/img/${fr[i]}.png`; }, 420);
-        const lines = ['Halo, petualang matematika! 👋', 'Ayo kita temukan rahasia Pythagoras! 📐', 'Siap menjelajah semua dunia? 🗺️', 'Jawab soal, kumpulkan bintang! ⭐', 'Jangan menyerah, kamu pasti bisa! 💪'];
+        const t1 = setInterval(() => { /* burung hantu kini gambar vektor beranimasi (css) */ }, 60000);
+        const lines = ['Selamat datang, Ananda! 👋', 'Mari teroka rahasia Pythagoras! 📐', 'Siap berlayar menjelajah ilmu? ⛵', 'Jawab soal, kumpulkan bintang! ⭐', 'Sambil belajar, sambil bersenang hati! 💛'];
         let k = 0; const sp = PP.$('#spSpeech', root);
         const t2 = setInterval(() => { k = (k + 1) % lines.length; sp.textContent = lines[k]; }, 3200);
         this._t = [t1, t2];
-        // Tombol simpan kode ruang
-        const roomSave = PP.$('#spRoomSave', root);
-        if (roomSave) {
-          roomSave.onclick = () => {
-            const inp = PP.$('#spRoomInput', root);
-            const rc = PPNet.normRoom(inp.value);
-            if (rc && !PPNet.validRoom(rc)) { PP.ui.toast('Kode ruangan harus 3–10 huruf/angka.', 'x'); inp.focus(); return; }
-            if (rc) { PPNet.setRoom(rc); PP.ui.toast('Kode ruang "' + rc + '" tersimpan! 🏫'); }
-            else { PPNet.setRoom(PPNet.defaultRoom()); PP.ui.toast('Masuk ke server umum.'); }
-            try { window.PPServer && PPServer.join(); } catch (x) {}
-          };
-          const inp = PP.$('#spRoomInput', root);
-          if (inp) inp.addEventListener('input', e => { e.target.value = PPNet.normRoom(e.target.value); });
-        }
         // Tombol panduan
         PP.acts['show-panduan'] = () => {
           PP.ui.modal(`<div class="panduan-modal">
@@ -411,8 +390,8 @@
               <div class="pp-guide-pane" id="gOnline">
                 <div class="pp-ginfo">📡 Cara Bermain Online Bersama:</div>
                 <div class="pp-gs"><span class="pp-gnum">1</span><div><b>Minta Kode ke Guru</b><p>Guru membuat kode ruang kelas (misal: <code>KELAS8A</code>). Minta kode tersebut kepada gurumu.</p></div></div>
-                <div class="pp-gs"><span class="pp-gnum">2</span><div><b>Masukkan Kode</b><p>Ketik kode di kotak <b>Kode Ruang Kelas</b> di halaman utama, lalu klik tombol ✓ Simpan.</p></div></div>
-                <div class="pp-gs"><span class="pp-gnum">3</span><div><b>Mulai Bermain</b><p>Klik MULAI PETUALANGAN. Kamu otomatis terhubung ke server bersama teman sekelasmu.</p></div></div>
+                <div class="pp-gs"><span class="pp-gnum">2</span><div><b>Masukkan Kode</b><p>Klik <b>MULAI PETUALANGAN</b> → pilih <b>Siswa</b> → isi data diri dan <b>Kode Ruang Kelas</b>.</p></div></div>
+                <div class="pp-gs"><span class="pp-gnum">3</span><div><b>Mulai Bermain</b><p>Setelah masuk, kamu otomatis terhubung ke server bersama teman sekelasmu.</p></div></div>
                 <div class="pp-gs"><span class="pp-gnum">4</span><div><b>Lihat Teman Online</b><p>Di splash screen, klik tombol 👥 Pemain Online untuk melihat siapa saja yang aktif di ruangmu.</p></div></div>
                 <div class="pp-gtip">🔑 <b>Untuk Guru:</b> Klik MULAI PETUALANGAN → pilih <b>Guru</b> → masukkan PIN → di profil guru klik <b>Buat kode</b> → bagikan ke siswa.</div>
               </div>
@@ -695,6 +674,9 @@
   ];
   const FIN = { spr: ['finish'], l: [94, 82, 10], p: [48, 16, 26] };
 
+  /* ikon peta: pakai vektor baru (js/peta_ikon.js) bila ada, kalau tidak sprite lama */
+  const nodeSpr = (n, id) => (window.PP.nodeArt && PP.nodeArt[id]) ? PP.nodeArt[id]() : n.spr.map(s => PP.img(s)).join('');
+
   function trail(pts, vertical) {
     let d = 'M' + pts[0][0] + ',' + pts[0][1];
     for (let i = 1; i < pts.length; i++) {
@@ -724,12 +706,12 @@
     NODES.forEach((n, i) => {
       const id = i + 1, p = PP.POS[i], dn = S.missionDone(id), lk = !S.missionUnlocked(id), st = dn ? S.data.missions[id].stars : 0;
       h += `<button class="node ${dn ? 'done' : ''} ${lk ? 'locked' : ''} ${next === id ? 'current' : ''}" data-act="pos-open" data-id="${id}" style="${vars(n)}" aria-label="Pos ${id}: ${p.name}${lk ? ' (terkunci)' : ''}">
-        <span class="node-spr ${n.spr.length > 1 ? 'multi' : ''}">${n.spr.map(s => PP.img(s)).join('')}${next === id ? hero : ''}</span>
+        <span class="node-spr ${n.spr.length > 1 && !(PP.nodeArt && PP.nodeArt[id]) ? 'multi' : ''}">${nodeSpr(n, id)}${next === id ? hero : ''}</span>
         <span class="node-tag"><b>${id}</b>${lk ? lockSvg() : ''}<em>${p.name}</em></span>
         <span class="node-stars">${dn ? PP.stars(st) : ''}</span></button>`;
     });
     h += `<button class="node fin ${allDone ? 'current' : 'locked'}" data-act="finish-open" style="${vars(FIN)}" aria-label="FINISH${allDone ? '' : ' (terkunci)'}">
-        <span class="node-spr">${PP.img('finish')}${allDone ? hero : ''}</span><span class="node-tag"><b>★</b>${allDone ? '' : lockSvg()}<em>FINISH</em></span></button>
+        <span class="node-spr">${nodeSpr(FIN, 'fin')}${allDone ? hero : ''}</span><span class="node-tag"><b>★</b>${allDone ? '' : lockSvg()}<em>FINISH</em></span></button>
       </div></div></div>`;
     return {
       html: h,
@@ -753,7 +735,7 @@
   PP.acts['pos-open'] = (el) => {
     const id = +el.dataset.id, p = PP.POS[id - 1], lk = !S.missionUnlocked(id), dn = S.missionDone(id);
     A.sfx('selectPos');
-    PP.ui.modal(`<div class="pos-modal"><div class="pm-pic">${NODES[id - 1].spr.map(s => PP.img(s)).join('')}</div>
+    PP.ui.modal(`<div class="pos-modal"><div class="pm-pic">${nodeSpr(NODES[id - 1], id)}</div>
       <h3>Pos ${id} · ${p.name}</h3><p class="modal-text"><b>Misi:</b> ${p.mission}</p>
       ${lk ? `<p class="err">Terkunci. Selesaikan Pos ${id - 1} terlebih dahulu.</p>` : `<p class="modal-text">${p.intro}</p>`}
       ${dn ? PP.stars(S.data.missions[id].stars) : ''}
@@ -773,7 +755,7 @@
     const dn = S.missionDone(id);
     const intro = {
       label: 'Misi', title: `Pos ${id} dari 6 · ${p.name}`,
-      html: `<div class="pos-head"><div class="pc-pic big">${PP.img(NODES[id - 1].spr[0])}</div>
+      html: `<div class="pos-head"><div class="pc-pic big">${nodeSpr(NODES[id - 1], id)}</div>
           <div><h2 class="h-title">${p.name}</h2><p>${p.mission}</p>${dn ? PP.stars(S.data.missions[id].stars) + ' <span class="pill ok">Selesai</span>' : ''}</div></div>
         ${PP.guide(p.intro)}
         <ol class="how sm"><li><div><b>Baca materi</b><p>Geser dengan tombol Berikutnya atau pilih tab di atas.</p></div></li><li><div><b>Kerjakan tantangan</b><p>${p.kind === 'quick' ? 'Jawab 3 pertanyaan, minimal 2 benar.' : 'Mainkan Game ' + p.game + ' dan raih minimal 1 bintang.'}</p></div></li></ol>`
@@ -841,7 +823,7 @@
     const pr = S.predikat(S.finalScore());
     return {
       html: `<div class="wrap narrowish"><div class="panel fill pad center finish">
-        <div class="fin-banner">${PP.img('finish', 'float')}</div>
+        <div class="fin-banner">${nodeSpr(FIN, 'fin')}</div>
         <h2 class="h-title">Selamat, ${PP.esc(PP.nm())}!</h2>
         <p style="margin:0">Kamu berhasil menaklukkan semua pos dan mencapai garis FINISH.</p>
         <div class="fin-chest">${PP.img('chest_open', 'pop')}</div>
@@ -1156,8 +1138,12 @@ Sisi miring segitiga 10, alas 6, tinggi?|8|7|6|9|A|8²+6²=100=10²</pre>
     const msg = (e.message || '').toLowerCase();
     if (!msg || msg === 'script error' || msg.includes('network') || msg.includes('fetch') || msg.includes('load') || msg.includes('cors') || msg.includes('failed') || msg.includes('abort') || msg.includes('timeout')) return;
     // Throttle: hanya tampilkan max 1x per 15 detik
-    const n = Date.now(); if (n - _errT < 15000) return; _errT = n;
     console.warn('[PP error]', e.message, e.filename, e.lineno);
+    // Catat untuk diagnosis (20 terakhir). Toast hanya bila error berulang (>=3x dalam 60 dtk) → benar-benar ada yang rusak.
+    const n = Date.now();
+    try { const L = JSON.parse(localStorage.getItem('pp_errlog') || '[]'); L.push({ t: n, m: String(e.message).slice(0, 160), f: String(e.filename || '').split('/').pop(), l: e.lineno }); localStorage.setItem('pp_errlog', JSON.stringify(L.slice(-20))); } catch (_) { }
+    window._errN = (window._errN || []).filter(t => n - t < 60000); window._errN.push(n);
+    if (window._errN.length < 3 || n - _errT < 15000) return; _errT = n;
     PP.ui.toast('Terjadi kesalahan kecil. Coba lagi.', 'x');
   } catch (_) {} }, true);
   // Tangkap juga unhandledrejection (Promise gagal) agar tidak muncul sebagai error
