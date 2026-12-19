@@ -178,7 +178,7 @@
     while (prev && /^(splash|)$/.test(prev)) prev = navTrail.pop();
     PP.go(prev || 'menu');
   };
-  const TITLES = { 'profil-guru': 'Profil Guru', integrasi: 'Integrasi Platform', offline: 'Mode Offline', lkpd: 'LKPD Proyek', buku: 'Buku Digital', rekap: 'Rekap Nilai', lomba: 'Rekap dan Upload', game_pesawat: 'Pesawat Pemburu', game_tetris: 'Tetris Pythagoras', rangka3d: 'Rangka Atap 3D', materi_hub: 'Materi Pembelajaran', misi: 'Misi Harian', toko: 'Toko Kostum', lencana: 'Koleksi Lencana', buatsoal: 'Buat Soal', laporan: 'Sertifikat & Rapor', pendahuluan: 'Kegiatan Pendahuluan', absen: 'Absen Kehadiran', planning: 'Planning Pembelajaran', jalur: 'Jalur Belajar', menu: 'Menu Utama', tujuan: 'Tujuan Pembelajaran', peta: 'Peta Petualangan', materi: 'Materi Pembelajaran', video: 'Video Animasi', eksplorasi: 'Eksplorasi Pythagoras',
+  const TITLES = { 'profil-guru': 'Profil Guru', integrasi: 'Integrasi Platform', offline: 'Mode Offline', lkpd: 'LKPD Proyek', buku: 'Buku Digital', ebook: 'E-Book Materi', rekap: 'Rekap Nilai', lomba: 'Rekap dan Upload', game_pesawat: 'Pesawat Pemburu', game_tetris: 'Tetris Pythagoras', rangka3d: 'Rangka Atap 3D', materi_hub: 'Materi Pembelajaran', misi: 'Misi Harian', toko: 'Toko Kostum', lencana: 'Koleksi Lencana', buatsoal: 'Buat Soal', laporan: 'Sertifikat & Rapor', pendahuluan: 'Kegiatan Pendahuluan', absen: 'Absen Kehadiran', planning: 'Planning Pembelajaran', jalur: 'Jalur Belajar', menu: 'Menu Utama', tujuan: 'Tujuan Pembelajaran', capaian: 'Capaian Pembelajaran', peta: 'Peta Petualangan', materi: 'Materi Pembelajaran', video: 'Video Animasi', eksplorasi: 'Eksplorasi Pythagoras',
     games: 'Game dan Tantangan', jelajah: 'Jelajah Dunia', papan: 'Papan Peringkat', game: 'Game', kuis: 'Kuis Interaktif', refleksi: 'Refleksi', nilai: 'Program Penilaian', petunjuk: 'Petunjuk', profil: 'Profil', pos: 'Pos Petualangan', finish: 'FINISH',
     'upload-soal': 'Upload Soal', pengaturan: 'Pengaturan Akun', presentasi: 'Presentasi Kelas' };
 
@@ -189,7 +189,7 @@
     A.stopNarration();
     PP.ui.close();
     // Halaman yang bisa diakses tanpa registrasi
-    const openPages = /^(splash|petunjuk|profil|profil-guru|)$/;
+    const openPages = /^(splash|petunjuk|profil|profil-guru|capaian|)$/;
     // Halaman yang bisa diakses selama avatar guru valid (meski data lain belum lengkap)
     const guruPages = /^(upload-soal|pengaturan)$/;
     const hasGuruAv = !!(S.data.avatar && PP.AV_GURU[S.data.avatar]);
@@ -224,7 +224,7 @@
 
   /* ---------- HUD + dock ---------- */
   const DOCK = [['menu', 'Beranda', 'home'], ['peta', 'Peta', 'map'], ['materi_hub', 'Materi', 'book'], ['games', 'Game', 'game'], ['kuis', 'Kuis', 'quiz'], ['jelajah', 'Jelajah', 'explore'], ['nilai', 'Nilai', 'trophy']];
-  const DOCK_ON = { integrasi: 'menu', offline: 'menu', lkpd: 'menu', buku: 'menu', rekap: 'menu', lomba: 'menu', presentasi: 'menu', misi: 'menu', toko: 'menu', lencana: 'menu', buatsoal: 'menu', laporan: 'menu', pendahuluan: 'menu', absen: 'menu', planning: 'menu', jalur: 'menu', menu: 'menu', tujuan: 'menu', video: 'menu', eksplorasi: 'menu', refleksi: 'menu', petunjuk: 'menu', profil: 'menu', 'profil-guru': 'menu', finish: 'menu', peta: 'peta', pos: 'peta', materi: 'materi', materi_hub: 'materi', games: 'games', game: 'games', kuis: 'kuis', jelajah: 'jelajah', papan: 'nilai', nilai: 'nilai' };
+  const DOCK_ON = { integrasi: 'menu', offline: 'menu', lkpd: 'menu', buku: 'menu', rekap: 'menu', lomba: 'menu', presentasi: 'menu', misi: 'menu', toko: 'menu', lencana: 'menu', buatsoal: 'menu', laporan: 'menu', pendahuluan: 'menu', absen: 'menu', planning: 'menu', jalur: 'menu', menu: 'menu', tujuan: 'menu', capaian: 'menu', video: 'menu', eksplorasi: 'menu', refleksi: 'menu', petunjuk: 'menu', profil: 'menu', 'profil-guru': 'menu', finish: 'menu', peta: 'peta', pos: 'peta', materi: 'materi', materi_hub: 'materi', games: 'games', game: 'games', kuis: 'kuis', jelajah: 'jelajah', papan: 'nilai', nilai: 'nilai' };
   function buildDock() {
     PP.$('#dock').innerHTML = DOCK.map(d => `<button class="dk" data-go="${d[0]}" data-k="${d[0]}" aria-label="${d[1]}">${PP.ico(d[2])}<span>${d[1]}</span></button>`).join('');
   }
@@ -325,6 +325,7 @@
         <div class="sp-main">
           <p class="sp-tag"><b>Zona Belajar Mandiri</b><span class="sp-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="sp-t2">Aplikasi Digital Pythagoras Interaktif<br>berbasis Navigasi Stasiun Rotasi</span></p>
           <h1 class="sp-logo"><span class="sr-only">ZAPIN — Zona Belajar Mandiri, Aplikasi Digital Pythagoras Interaktif berbasis Navigasi Stasiun Rotasi</span><img class="logo-img zp-emblem" src="assets/img/zapin_lambang.svg" alt="ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"></h1>
+          <p class="sp-kur">Teorema Pythagoras · Kurikulum Merdeka · Fase D · Kelas 8 · Bab 2</p>
           <p class="sp-sub">Zona Belajar Mandiri · Aplikasi Digital Pythagoras Interaktif · Navigasi Stasiun Rotasi</p>
           <div class="speech" id="spSpeech">Selamat datang, Ananda! 👋</div>
 
@@ -614,6 +615,7 @@
       ['peta', 'Peta Petualangan', 'Enam pos misi menuju FINISH.', 'peta', 'c2'],
       ['materi_hub', 'Materi Pembelajaran', 'Konsep, contoh, dan penerapan.', 'materi', 'c3'],
       ['buku', 'Buku Digital', 'Baca seperti buku asli.', 'buku_digital', 'c14'],
+      ['ebook', 'E-Book Materi', 'Baca e-book materi interaktif.', 'buku_digital', 'c14'],
       ['video', 'Video Animasi', 'Tonton penjelasan bergerak.', 'video', 'c4'],
       ['eksplorasi', 'Eksplorasi Pythagoras', 'Ubah sisi, lihat luas persegi.', 'eksplorasi', 'c5'],
       ['games', 'Game dan Tantangan', 'Empat permainan seru.', 'games', 'c6'],
@@ -627,7 +629,11 @@
       ['presentasi', 'Presentasi Kelas', 'Upload foto, video, dan dokumen.', 'presentasi', 'c20'],
       ['pengaturan', 'Pengaturan Akun', 'Ubah nama, kata sandi, kode guru.', 'pengaturan', 'c19']
     ];
+<<<<<<< Updated upstream
     // LKPD Proyek disembunyikan dari menu utama (bukan dihapus): rute #lkpd tetap hidup dan dibuka lewat Presentasi Kelas.
+=======
+    // LKPD Proyek & Integrasi Platform disembunyikan dari menu utama (bukan dihapus): rute #lkpd tetap hidup dan dibuka lewat Presentasi Kelas.
+>>>>>>> Stashed changes
     const HIDDEN_CARDS = ['lkpd', 'integrasi'];
     // Planning Pembelajaran khusus akun/karakter guru: siswa tidak melihat kartunya.
     const GURU_ONLY = ['planning'];

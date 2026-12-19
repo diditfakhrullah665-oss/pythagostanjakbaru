@@ -10,7 +10,7 @@
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const C = () => window.PPCloud, GR = () => !!(window.PPGuru && PPGuru.isGuru());
-  const DEFAULT = { t: 'Assembler Edu · 3D Nyata Pythagoras', u: 'https://asblr.com/nQfSsdG' };
+  const DEFAULT = { t: 'Assembler Edu · 3D Nyata Pythagoras', u: 'https://asblr.com/nQfSsdG', e: 'https://viewer-edu.assemblrworld.com/Embed/-baRnR87qXuC9QHH5QmG' };
   /* QR bawaan — tersimpan di kode agar tetap ada di hosting manapun */
   const LS_QR = 'pp_qr_local';
   const DEFAULT_QR = [
@@ -26,6 +26,8 @@
   function lsGetQR() { try { return JSON.parse(localStorage.getItem(LS_QR) || '[]'); } catch(e) { return []; } }
   function lsSaveQR(arr) { try { localStorage.setItem(LS_QR, JSON.stringify(arr)); } catch(e) {} }
   const okUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; } catch (e) { return false; } };
+  /* kode embed Assemblr: boleh tempel <iframe ... src="..."> utuh atau cukup alamatnya */
+  const embedSrc = t => { t = String(t || '').trim(); if (!t) return ''; const m = t.match(/src\s*=\s*["']([^"']+)["']/i); const u = (m ? m[1] : t).trim(); return okUrl(u) && /^https:/i.test(u) ? u : ''; };
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
   const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   const canEditLinks = () => GR() || !C().online();           // tanpa server = perangkat pribadi
@@ -92,6 +94,78 @@
     });
   }
 
+  /* ---------- 3D Assemblr: daftar, pemuatan di latar, dan penempatan ---------- */
+  const NAVH = `<div class="x3-nav"><button class="x3-nb" data-v="3dlink"><img class="px" src="assets/lomba/ikon/ikon_topik.png" alt=""><b>Atur 3D</b><span>Tambah kode embed</span></button><button class="x3-nb" data-v="3dqr"><img class="px" src="assets/lomba/ikon/ikon_pratinjau.png" alt=""><b>Kode QR AR</b><span>Objek 3D Augmented Reality</span></button><button class="x3-nb" data-v="3dhelp"><img class="px" src="assets/lomba/ikon/ikon_tahukah_kamu.png" alt=""><b>Panduan</b><span>Cara memakai</span></button></div>`;
+  const X3_ITEMS = [
+    { id: 'pyth', t: '3D Teorema Pythagoras', ic: '📐', e: 'https://viewer-edu.assemblrworld.com/Embed/-baRnR87qXuC9QHH5QmG' },
+    { id: 'rumah', t: 'Rumah Adat', ic: '🏠', e: 'https://viewer-edu.assemblrworld.com/Embed/-q5ytAZZKp2CLWwl4EdK' },
+    { id: 'tiga', t: 'Rumah Adat 2', ic: '🏛️', e: 'https://viewer-edu.assemblrworld.com/Embed/-q5ytAZZKp2CLWwl4EdK' }
+  ];
+  const x3Items = lk => X3_ITEMS.concat((lk || []).filter(l => embedSrc(l.e) && !X3_ITEMS.some(z => z.e === embedSrc(l.e))).map(l => ({ id: 'l_' + l.id, t: l.t || '3D', ic: '🧊', e: embedSrc(l.e) })));
+  const x3F = {}, x3S = {};       // id -> pembungkus iframe ; id -> 0 belum, 1 memuat, 2 selesai
+  const x3State = id => x3S[id] || 0;
+  const x3Wrap = id => x3F[id] && x3F[id].w;
+  function x3Make(it) {
+    if (x3F[it.id]) return;
+    const w = document.createElement('div'); w.className = 'x3-fw'; w.dataset.id = it.id;
+    const f = document.createElement('iframe'); f.title = it.t; f.setAttribute('allowfullscreen', '');
+    f.setAttribute('allow', 'camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen; autoplay');
+    f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    x3S[it.id] = 1; f.addEventListener('load', () => { setTimeout(() => { x3S[it.id] = 2; }, 1200); });
+    f.src = it.e; w.appendChild(f);
+    const wt = document.createElement('div'); wt.className = 'x3-wait'; wt.innerHTML = '<div class="x3-spin" aria-hidden="true"></div><b>Mohon tunggu…</b><span>Objek 3D sedang dimuat. Bisa 10–30 detik tergantung sinyal. Tulisan ini hilang sendiri saat 3D sudah muncul.</span>'; w.appendChild(wt);
+    document.body.appendChild(w); x3F[it.id] = { w: w, f: f };
+  }
+  const x3Known = {}; let x3Timer = 0, x3Q = [];
+  function x3Preload(items) {          // muat semua 3D diam-diam, satu per satu, selama aplikasi dibuka
+    try { const c = navigator.connection; if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return; } catch (e) { }
+    items.forEach(it => { x3Known[it.id] = it; if (!x3F[it.id] && !x3Q.some(q => q.id === it.id)) x3Q.push(it); });
+    if (x3Timer) return;
+    const step = () => { const it = x3Q.shift(); if (it && !x3F[it.id]) x3Make(it); if (!x3Q.length) { clearInterval(x3Timer); x3Timer = 0; } };
+    step(); if (x3Q.length) x3Timer = setInterval(step, 9000);
+  }
+  function x3Destroy(id) { const o = x3F[id]; if (!o) return; try { o.f.src = 'about:blank'; o.w.remove(); } catch (e) { } delete x3F[id]; delete x3S[id]; }
+  function x3Hide() { Object.keys(x3F).forEach(k => { const w = x3F[k].w; w.classList.remove('show'); w.style.cssText = ''; }); }
+  function x3Place(id, host) {
+    const o = x3F[id]; if (!o || !host.isConnected) return; const r = host.getBoundingClientRect();
+    Object.keys(x3F).forEach(k => { if (k !== id) { x3F[k].w.classList.remove('show'); x3F[k].w.style.cssText = ''; } });
+    if (r.bottom < 70 || r.top > innerHeight - 40) { o.w.classList.remove('show'); o.w.style.cssText = ''; return; }
+    o.w.classList.add('show'); o.w.classList.toggle('loading', x3State(id) !== 2); o.w.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  }
+  function x3Show(id, host) { if (!x3F[id] && x3Known[id]) x3Make(x3Known[id]); x3Place(id, host); }
+  /* mulai memuat di latar setelah pengguna melewati layar pembuka */
+  (function () { let n = 0; const iv = setInterval(() => { n++; const sc = document.body && document.body.dataset.screen; if (sc && !/^(splash|masuk|petunjuk|profil|profil-guru)$/.test(sc) && !document.getElementById('ppLoad')) { clearInterval(iv); setTimeout(() => x3Preload(X3_ITEMS), 4000); } else if (n > 600) clearInterval(iv); }, 1000); })();
+  /* ---------- Cara Pakai Kode QR AR (dipercantik + animasi) ---------- */
+  const x3Step = (n, ic, t, d) => `<li class="x3c-st" style="--i:${n}"><span class="x3c-n">${n}</span><span class="x3c-ic" aria-hidden="true">${ic}</span><div><b>${t}</b><p>${d}</p></div></li>`;
+  const x3Guide = () => `<div class="x3c">
+    <div class="x3c-hero"><div class="x3c-phone" aria-hidden="true"><i class="x3c-qr"></i><i class="x3c-scan"></i></div><div><h3>Cara Memakai Kode QR 3D AR</h3><p>Ada <b>dua jenis kode</b> di galeri. Cara memindainya <b>berbeda</b>, jadi lihat dulu jenis kodenya.</p></div></div>
+    <section class="x3c-card x3c-a"><div class="x3c-hd"><span class="x3c-badge">A</span><div><b>Kode QR biasa</b><small>berjudul “AR · …” (kotak QR hitam putih)</small></div><span class="x3c-chip">Pindai di ZAPIN</span></div>
+      <p class="x3c-lead">Dipindai dengan <b>fitur Scan di aplikasi ZAPIN</b> ini. Tidak perlu keluar aplikasi.</p>
+      <div class="x3c-opt"><b>🅰 Cara 1 · Layar ke layar</b><ol class="x3c-steps">
+        ${x3Step(1, '🖼️', 'Tampilkan kodenya', 'Di perangkat pertama (laptop/HP/layar kelas), buka galeri ini lalu ketuk kode QR sampai besar. Boleh juga tekan <em>⬇ Unduh</em> dulu.')}
+        ${x3Step(2, '📱', 'Buka ZAPIN di perangkat lain', 'Pakai HP atau perangkat digital kedua, buka aplikasi ZAPIN seperti biasa.')}
+        ${x3Step(3, '📷', 'Buka fitur Scan', 'Di <b>Menu Utama</b>, ketuk kartu <b>Scan Kamera AR</b>, lalu izinkan kamera.')}
+        ${x3Step(4, '🎯', 'Pindai kodenya', 'Arahkan kamera ke QR di layar perangkat pertama sampai terbaca. Tunggu objek 3D dimuat lalu putar dengan jari.')}
+      </ol></div>
+      <div class="x3c-opt"><b>🅱 Cara 2 · Dicetak</b><ol class="x3c-steps">
+        ${x3Step(1, '⬇️', 'Unduh kode QR', 'Tekan tombol biru <em>⬇</em> di pojok kode QR yang kamu mau.')}
+        ${x3Step(2, '🖨️', 'Cetak', 'Cetak di kertas. Pastikan gambarnya jelas, tidak buram, dan tidak terlipat.')}
+        ${x3Step(3, '📷', 'Buka Scan di ZAPIN', 'Menu Utama → <b>Scan Kamera AR</b> → izinkan kamera.')}
+        ${x3Step(4, '🎯', 'Hadapkan ke kertas', 'Arahkan kamera ke QR yang sudah dicetak. Objek 3D akan muncul di layar.')}
+      </ol></div>
+      <button type="button" class="btn gold x3c-go" id="x3GoScan">📷 Buka Scan Kamera AR</button>
+    </section>
+    <section class="x3c-card x3c-b"><div class="x3c-hd"><span class="x3c-badge">B</span><div><b>Kode marker Assemblr</b><small>gambar bermotif kubus bertuliskan “ASSEMBLR”</small></div><span class="x3c-chip x3c-chip2">Pindai di Assemblr Edu</span></div>
+      <p class="x3c-lead">Kode ini <b>hanya bisa dipindai lewat Assemblr Edu</b> (platform pembuatnya), bukan lewat Scan ZAPIN.</p>
+      <ol class="x3c-steps">
+        ${x3Step(1, '🖼️', 'Siapkan markernya', 'Tampilkan marker di layar lain, atau unduh (<em>⬇</em>) lalu cetak.')}
+        ${x3Step(2, '🧊', 'Buka Assemblr Edu', 'Pakai aplikasi <b>Assemblr Edu</b> di HP, atau situs <b>edu.assemblrworld.com</b>, lalu masuk ke akunmu.')}
+        ${x3Step(3, '🔍', 'Pilih fitur Scan', 'Di Assemblr Edu cari menu <b>Scan</b> dan ketuk. Izinkan kamera.')}
+        ${x3Step(4, '🎯', 'Arahkan ke marker', 'Hadapkan kamera ke marker sampai objek 3D muncul di atasnya.')}
+      </ol>
+    </section>
+    <div class="x3c-tips"><b>💡 Tips supaya cepat terbaca</b><ul><li>Ruangan cukup terang, layar tidak silau.</li><li>Jarak kamera sekitar 15–30 cm, kode memenuhi layar.</li><li>Butuh internet saat objek pertama kali dibuka.</li><li>Geser satu jari untuk memutar, cubit untuk memperbesar.</li></ul></div>
+  </div>`;
   PP.screens.eksplorasi = function () {
     let view = 'home', stops = [], edu = null, cache = {}, links = [];
     const clearStops = () => { stops.forEach(f => { try { f(); } catch (e) { } }); stops = []; };
@@ -102,13 +176,14 @@
         const root = PP.$('#x3', app);
         const head = (title, back, sub) => `<div class="x3-top">${back ? `<button class="btn sm x3-back" data-v="${back}" aria-label="Kembali">← Kembali</button>` : ''}<div class="x3-tt"><h2 class="h-title" style="margin:0">${title}</h2>${sub ? `<p class="small" style="margin:0">${sub}</p>` : ''}</div></div>`;
         const go = v => { clearStops(); try { edu && edu.unmount && edu.unmount(); } catch (e) { } edu = null; view = v; draw(); };
-        const activeLink = () => { const a = links.find(l => l.a) || links[0]; return a || Object.assign({ id: 'def', a: 1, def: 1 }, DEFAULT); };
+        const activeLink = () => { const a = links.find(l => l.a) || links[0]; if (a && !a.e && a.u === DEFAULT.u) return Object.assign({}, a, { e: DEFAULT.e }); return a || Object.assign({ id: 'def', a: 1, def: 1 }, DEFAULT); };
 
         /* ----- beranda: dua pilihan ----- */
         const home = () => {
           root.innerHTML = `${head('Eksplorasi Pythagoras', '', 'Pilih cara belajarmu.')}<div class="x3-two">
             <button class="x3-card x3-edu" data-v="edu"><span class="x3-art"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="44" width="36" height="36" fill="#7fc3ff" stroke="#3b2412" stroke-width="3"/><rect x="44" y="52" width="28" height="28" fill="#9be38a" stroke="#3b2412" stroke-width="3" transform="translate(0 0)"/><polygon points="44,44 44,80 72,80" fill="#ffd36e" stroke="#3b2412" stroke-width="3" stroke-linejoin="round" opacity="0"/><polygon points="44,8 8,44 44,80" fill="#ffd36e" stroke="#3b2412" stroke-width="3" stroke-linejoin="round"/><text x="26" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#3b2412">a²</text><text x="58" y="71" text-anchor="middle" font-size="13" font-weight="800" fill="#3b2412">b²</text></svg></span><b>Eksplor Pythagoras dengan Edukasi</b><span class="x3-d">Geser sisi, bukti persegi, puzzle, cari hipotenusa, latihan, dan Jalur Belajar.</span><span class="x3-go">Buka semua fitur ›</span></button>
-            <button class="x3-card x3-3d" data-v="3d"><span class="x3-art" id="x3Mini"></span><b>Eksplor Pythagoras dengan 3D Nyata</b><span class="x3-d">Lihat bangun 3D asli lewat Assembler Edu. Ada tautan, kode QR, dan panduan.</span><span class="x3-go">Buka 3D Nyata ›</span></button></div>`;
+            <button class="x3-card x3-3d" data-v="3d"><span class="x3-art" id="x3Mini"></span><b>Eksplor Pythagoras dengan 3D Nyata</b><span class="x3-d">Lihat bangun 3D asli lewat Assembler Edu. Ada tautan, kode QR, dan panduan.</span><span class="x3-go">Buka 3D Nyata ›</span></button>
+            <button class="x3-card x3-scan" data-v="scanas"><span class="x3-art x3-camart" aria-hidden="true"><svg viewBox="0 0 120 90"><rect x="14" y="24" width="92" height="58" rx="12" fill="#2b3a4a" stroke="#3b2412" stroke-width="4"/><path d="M40 24l6-12h28l6 12" fill="#3d5166" stroke="#3b2412" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="53" r="21" fill="#10202b" stroke="#ffd23f" stroke-width="5"/><circle cx="60" cy="53" r="11" fill="#3aa0ff"/><circle cx="55" cy="48" r="4" fill="#fff" opacity=".85"/><circle cx="94" cy="36" r="4" fill="#ff5252"/></svg><i class="x3-camline"></i></span><b>Scan Assembler Edu</b><span class="x3-d">Pindai marker AR Assembler Edu dengan kamera, langsung di dalam aplikasi.</span><span class="x3-go">Buka Kamera ›</span></button></div>`;
           stops.push(scene3d(PP.$('#x3Mini', root), { s: 14, still: true }));
         };
 
@@ -120,17 +195,43 @@
           const w = PP.$('.wrap', h); if (w) w.style.padding = '0';
         };
 
-        /* ----- 3D nyata: beranda ----- */
+        /* ----- 3D nyata: tombol pilihan 3D, tampil langsung di aplikasi ----- */
+        let pick = null;
         const v3d = () => {
-          const L = activeLink();
-          root.innerHTML = `${head('3D Nyata', 'home', 'Belajar Pythagoras dengan objek 3D sungguhan.')}
-            <div class="x3-stage"><div class="x3-scene" id="x3Scene"></div>
-              <div class="x3-run"><p class="small x3-cap">${esc(L.t)}${L.def ? ' (bawaan)' : ''}${hostLine(L)}</p>
-                <a class="btn gold xl x3-jalan" id="x3Run" href="${esc(L.u)}" target="_blank" rel="noopener noreferrer">▶ Jalankan 3D Nyata</a>
-                <p class="small muted x3-hint">Terbuka di tab baru (Assembler Edu tidak bisa ditampilkan di dalam game).</p></div></div>
-            <div class="x3-nav"><button class="x3-nb" data-v="3dlink"><img class="px" src="assets/lomba/ikon/ikon_topik.png" alt=""><b>Atur Tautan</b><span>Simpan & pilih link</span></button><button class="x3-nb" data-v="3dqr"><img class="px" src="assets/lomba/ikon/ikon_pratinjau.png" alt=""><b>Kode QR AR</b><span>Objek 3D Augmented Reality</span></button><button class="x3-nb" data-v="3dhelp"><img class="px" src="assets/lomba/ikon/ikon_tahukah_kamu.png" alt=""><b>Panduan</b><span>Cara memakai</span></button></div>`;
-          stops.push(scene3d(PP.$('#x3Scene', root), { s: mqLand() ? 13 : 17 }));
-          stops.push(C().watch('eks3d/links', v => { links = lArr(v); const a = activeLink(), r = PP.$('#x3Run', root); if (r) { r.href = a.u; const c = PP.$('.x3-cap', root); if (c) c.innerHTML = `${esc(a.t)}${a.def ? ' (bawaan)' : ''}${hostLine(a)}`; } }, 5000));
+          const items = x3Items(links);
+          x3Preload(items);
+          const sel = pick && items.find(z => z.id === pick);
+          if (!sel) {
+            root.innerHTML = `${head('3D Nyata', 'home', 'Pilih objek 3D yang ingin dilihat.')}
+              <div class="x3-pick scrollbox">${items.map(z => `<button type="button" class="x3-pk" data-pick="${esc(z.id)}"><span class="x3-pk-i" aria-hidden="true">${z.ic}</span><b>${esc(z.t)}</b><span class="x3-pk-s">${x3State(z.id) === 2 ? 'Siap ✓' : 'Ketuk untuk menampilkan'}</span></button>`).join('')}</div>
+              <p class="small muted x3-pk-n">3D tampil langsung di sini. Pertama kali butuh waktu memuat, harap tunggu.</p>
+              ${NAVH}`;
+            PP.$$('[data-pick]', root).forEach(b => b.onclick = () => { pick = b.dataset.pick; v3d(); });
+            return;
+          }
+          root.innerHTML = `${head(esc(sel.t), '', 'Putar & geser dengan jari. Izinkan kamera bila diminta.')}
+            <div class="x3-vtop"><button type="button" class="btn sm x3-vback" id="x3Vb">← Pilih 3D lain</button><button type="button" class="btn sm gold" id="x3Fs">⛶ Layar penuh</button></div>
+            <div class="x3-embed" id="x3Vp"></div>
+            ${NAVH}`;
+          const vp = PP.$('#x3Vp', root);
+          PP.$('#x3Vb', root).onclick = () => { x3Hide(); pick = null; v3d(); };
+          PP.$('#x3Fs', root).onclick = () => { const w = x3Wrap(sel.id); try { (w.requestFullscreen || w.webkitRequestFullscreen).call(w); } catch (e) { PP.ui.toast('Layar penuh tidak didukung di perangkat ini.'); } };
+          x3Show(sel.id, vp);
+          let on = true; const loop = () => { if (!on) return; x3Place(sel.id, vp); requestAnimationFrame(loop); }; loop();
+          stops.push(() => { on = false; x3Hide(); });
+        };
+        /* ----- Scan Assembler Edu: kamera pemindai marker tampil di dalam aplikasi ----- */
+        const vScan = () => {
+          root.innerHTML = `${head('Scan Assembler Edu', 'home', 'Arahkan kamera ke marker Assemblr untuk memunculkan objek 3D AR.')}
+            <div class="x3-vtop"><button type="button" class="btn sm" id="x3Rs">↻ Mulai ulang</button><button type="button" class="btn sm gold" id="x3Fs2">⛶ Layar penuh</button></div>
+            <div class="x3-embed" id="x3Vp"></div>
+            <p class="small muted x3-pk-n">📷 Tekan <b>Izinkan</b> saat diminta akses kamera, lalu arahkan ke marker. Butuh internet.</p>`;
+          const vp = PP.$('#x3Vp', root), it = { id: 'scan', t: 'Scan Assembler Edu', e: 'https://viewer-edu.assemblrworld.com/Marker?sourceDomain=back', cam: 1 };
+          x3Known.scan = it; x3Destroy('scan'); x3Show('scan', vp);
+          PP.$('#x3Rs', root).onclick = () => { x3Destroy('scan'); x3Show('scan', vp); };
+          PP.$('#x3Fs2', root).onclick = () => { const w = x3Wrap('scan'); try { (w.requestFullscreen || w.webkitRequestFullscreen).call(w); } catch (e) { PP.ui.toast('Layar penuh tidak didukung di perangkat ini.'); } };
+          let on = true; const loop = () => { if (!on) return; x3Place('scan', vp); requestAnimationFrame(loop); }; loop();
+          stops.push(() => { on = false; x3Destroy('scan'); });   // kamera dimatikan saat keluar
         };
         /* alamat situs hanya ditampilkan bila berbeda dari judul tautan */
         const hostLine = l => String(l.t).trim().toLowerCase() === String(host(l.u)).toLowerCase() ? '' : `<span class="x3-host">${esc(host(l.u))}</span>`;
@@ -140,22 +241,29 @@
         const vLink = () => {
           const draw2 = () => {
             const can = canEditLinks(), act = activeLink();
-            root.innerHTML = `${head('Atur Tautan', '3d', 'Link yang dibuka saat menekan Jalankan.')}<div class="x3-body scrollbox">
+            root.innerHTML = `${head('Atur 3D', '3d', 'Tempel kode embed Assembler agar 3D tampil langsung di aplikasi.')}<div class="x3-body scrollbox">
               ${can ? '' : `<p class="small ab-note">Tautan kelas diatur oleh guru. Kamu hanya bisa membukanya. <button class="btn sm blue" id="x3In">Masuk Guru</button></p>`}
-              <div class="x3-lk-list">${(links.length ? links : [act]).map(l => `<div class="x3-lk ${(l.a || (!links.some(z => z.a) && l === (links[0] || act))) ? 'on' : ''}"><div class="x3-lk-t"><b>${esc(l.t)}</b><span class="small muted">${esc(host(l.u))}${l.def ? ' · bawaan' : ''}</span></div>
-                <a class="btn sm gold" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">Buka</a>${can && !l.def ? `<button class="btn sm green" data-act2="use" data-id="${l.id}">${l.a ? 'Aktif ✓' : 'Jadikan aktif'}</button><button class="btn sm" data-act2="del" data-id="${l.id}" aria-label="Hapus">×</button>` : ''}</div>`).join('')}</div>
-              ${can ? `<form class="x3-form" id="x3F"><input id="x3T" maxlength="60" placeholder="Nama tautan (mis. 3D Teorema Pythagoras)" aria-label="Nama tautan"><input id="x3U" type="url" inputmode="url" maxlength="300" placeholder="https://..." aria-label="Alamat tautan"><button class="btn green" type="submit">Simpan Tautan</button></form>` : ''}
-              <p class="small ab-note">${C().online() ? 'Tersimpan di server ruangan ' + esc(C().room()) + ': semua siswa membuka tautan aktif yang sama.' : 'Mode lokal: tersimpan di perangkat ini.'} Tombol Jalankan otomatis membuka tautan aktif.</p></div>`;
+              <div class="x3-lk-list">${X3_ITEMS.map(z => `<div class="x3-lk"><div class="x3-lk-t"><b>${esc(z.t)}</b><span class="small muted">bawaan · tampil di aplikasi</span></div><button type="button" class="btn sm gold" data-act2="view" data-id="${z.id}">Lihat</button></div>`).join('')}${links.filter(l => !X3_ITEMS.some(z => embedSrc(l.e) === embedSrc(z.e))).map(l => '').join('')}${(links.length ? links : []).map(l => `<div class="x3-lk ${(l.a || (!links.some(z => z.a) && l === (links[0] || act))) ? 'on' : ''}"><div class="x3-lk-t"><b>${esc(l.t)}</b><span class="small muted">${esc(host(l.u))}${l.def ? ' · bawaan' : ''}</span></div>
+                <button type="button" class="btn sm gold" data-act2="view" data-id="${l.id}">Lihat</button>${can && !l.def ? `<button class="btn sm green" data-act2="use" data-id="${l.id}">${l.a ? 'Aktif ✓' : 'Jadikan aktif'}</button><button class="btn sm" data-act2="del" data-id="${l.id}" aria-label="Hapus">×</button>` : ''}</div>`).join('')}</div>
+              ${can ? `<form class="x3-form" id="x3F"><input id="x3T" maxlength="60" placeholder="Nama 3D (mis. 3D Teorema Pythagoras)" aria-label="Nama 3D"><input id="x3E" maxlength="800" placeholder="Tempel KODE EMBED dari Assemblr (<iframe src=...>)" aria-label="Kode embed" required><input id="x3U" type="url" inputmode="url" maxlength="300" placeholder="Tautan cadangan (opsional) https://..." aria-label="Tautan cadangan"><button class="btn green" type="submit">Simpan 3D</button></form>` : ''}
+              <p class="small ab-note">${C().online() ? 'Tersimpan di server ruangan ' + esc(C().room()) + ': semua siswa melihat 3D aktif yang sama.' : 'Mode lokal: tersimpan di perangkat ini.'} Halaman 3D Nyata otomatis menampilkan 3D yang aktif.</p></div>`;
             const i = PP.$('#x3In', root); if (i) i.onclick = () => PPGuru.login(ok => ok && draw2());
             PP.$$('[data-act2]', root).forEach(b => b.onclick = async () => {
+              if (b.dataset.act2 === 'view') {
+                const bi = X3_ITEMS.find(z => z.id === b.dataset.id); if (bi) { pick = bi.id; go('3d'); return; }
+                const l = links.find(z => z.id === b.dataset.id) || activeLink(), em = embedSrc(l.e) || (l.u === DEFAULT.u ? embedSrc(DEFAULT.e) : '');
+                if (!em) { PP.ui.toast('Tautan ini belum punya kode embed. Hapus lalu simpan ulang dengan kode embed agar tampil di dalam aplikasi.'); return; }
+                const hit = x3Items(links).find(z => embedSrc(z.e) === em); pick = hit ? hit.id : null; go('3d'); return;
+              }
               if (b.dataset.act2 === 'del') { PP.ui.confirm('Hapus tautan ini?', 'Ya, hapus', async () => { await C().del('eks3d/links/' + b.dataset.id); await refresh(); }); return; }
               const upd = {}; links.forEach(l => { upd[l.id + '/a'] = l.id === b.dataset.id ? 1 : 0; }); await Promise.all(Object.keys(upd).map(p => C().put('eks3d/links/' + p, upd[p]))); await refresh();
             });
             const f = PP.$('#x3F', root); if (f) f.onsubmit = async e => {
-              e.preventDefault(); const t = PP.$('#x3T').value.trim().slice(0, 60), u = PP.$('#x3U').value.trim();
-              if (!okUrl(u)) return PP.ui.toast('Tautan harus diawali https://');
-              const id = C().uid(), first = !links.length; const ok = await C().put('eks3d/links/' + id, { t: t || host(u) || 'Tautan 3D', u, a: first ? 1 : 0, ts: Date.now() });
-              if (!ok) return PP.ui.toast('Belum tersimpan. Coba lagi.'); PP.ui.toast('✅ Tautan disimpan. Semua siswa di ruangan ini akan membuka tautan ini saat menekan Jalankan.'); await refresh();
+              e.preventDefault(); const t = PP.$('#x3T').value.trim().slice(0, 60), em = embedSrc(PP.$('#x3E').value); let u = PP.$('#x3U').value.trim();
+              if (!em) return PP.ui.toast('Kode embed tidak dikenali. Tempel kode iframe dari Assemblr atau alamat https://...');
+              if (!u) u = em; if (!okUrl(u)) return PP.ui.toast('Tautan cadangan harus diawali https://');
+              const id = C().uid(), first = !links.length; const ok = await C().put('eks3d/links/' + id, { t: t || host(u) || 'Tautan 3D', u, e: em, a: first ? 1 : 0, ts: Date.now() });
+              if (!ok) return PP.ui.toast('Belum tersimpan. Coba lagi.'); PP.ui.toast('✅ Tautan disimpan. Semua siswa di ruangan ini akan melihat 3D ini.'); await refresh();
             };
           };
           const refresh = async () => { const v = await C().get('eks3d/links'); if (v !== undefined) links = lArr(v); draw2(); };
@@ -178,11 +286,12 @@
           const nPaint = () => {
             const items = [{ id: 'ar', t: 'Cara menampilkan Objek 3D AR dari kode QR', b: (notes.ar && notes.ar.b) || PAN, def: !(notes.ar && notes.ar.b) }].concat(Object.keys(notes).filter(k => k !== 'ar' && notes[k] && notes[k].b).sort((a, b) => (+notes[a].ts || 0) - (+notes[b].ts || 0)).map(k => ({ id: k, t: notes[k].t || 'Catatan', b: notes[k].b })));
             const card = n => `<details class="x3-note" ${n.id === 'ar' ? 'open' : ''}><summary>${esc(n.t)}</summary><p>${esc(n.b).replace(/\n/g, '<br>')}</p>${GR() ? `<div class="row"><button class="btn xs" data-ne="${n.id}">Ubah</button>${n.id === 'ar' && n.def ? '' : `<button class="btn xs red" data-nd="${n.id}">${n.id === 'ar' ? 'Kembalikan bawaan' : 'Hapus'}</button>`}</div>` : ''}</details>`;
-            nBox.innerHTML = `<div class="x3-p-cara">${card(items[0])}</div><div class="x3-p-cat"><div class="x3-nh"><b>Catatan tambahan</b>${GR() ? '<button class="btn xs green" id="x3NAdd">+ Tambah catatan</button>' : ''}</div>${items.length > 1 ? items.slice(1).map(card).join('') : '<p class="small x3-empty">Belum ada catatan tambahan.</p>'}</div>`;
+            nBox.innerHTML = `<div class="x3-p-cara">${x3Guide()}${items[0].def ? '' : card(items[0])}${GR() && items[0].def ? '<div class="row"><button class="btn xs" data-ne="ar">Tambah catatan guru di sini</button></div>' : ''}</div><div class="x3-p-cat"><div class="x3-nh"><b>Catatan tambahan</b>${GR() ? '<button class="btn xs green" id="x3NAdd">+ Tambah catatan</button>' : ''}</div>${items.length > 1 ? items.slice(1).map(card).join('') : '<p class="small x3-empty">Belum ada catatan tambahan.</p>'}</div>`;
             const edit = id => PPGuru.require(() => { const cur = id ? (id === 'ar' ? { t: 'Cara menampilkan Objek 3D AR dari kode QR', b: (notes.ar && notes.ar.b) || PAN } : notes[id]) : { t: '', b: '' };
               PP.ui.modal(`<h3>${id ? 'Ubah catatan' : 'Catatan baru'}</h3><input id="x3NT" class="ab-inp" maxlength="80" placeholder="Judul catatan" value="${esc(cur.t || '')}"><textarea id="x3NB" class="ab-inp" rows="9" maxlength="2500" placeholder="Tulis keterangan, cara akses, atau tautan…">${esc(cur.b || '')}</textarea><div class="row end"><button class="btn" data-close>Batal</button><button class="btn green" id="x3NS">Simpan</button></div>`);
               PP.$('#x3NS').onclick = async () => { const t = PP.$('#x3NT').value.trim().slice(0, 80), b = PP.$('#x3NB').value.trim(); if (!b) return PP.ui.toast('Isi catatan dulu.'); const nid = id || C().uid(); const ok = await C().put('eks3d/notes/' + nid, { t: t || 'Catatan', b, ts: Date.now() }); notes[nid] = { t: t || 'Catatan', b, ts: Date.now() }; PP.ui.close(); PP.ui.toast(ok ? 'Catatan tersimpan.' : 'Gagal menyimpan.'); nPaint(); }; });
             const a = PP.$('#x3NAdd', nBox); if (a) a.onclick = () => edit(null);
+            const gs = PP.$('#x3GoScan', nBox); if (gs) gs.onclick = () => { try { PP.go('scan_ar'); } catch (e) { } };
             Array.from(nBox.querySelectorAll('[data-ne]')).forEach(b => b.onclick = () => edit(b.dataset.ne));
             Array.from(nBox.querySelectorAll('[data-nd]')).forEach(b => b.onclick = () => PPGuru.require(async () => { await C().del('eks3d/notes/' + b.dataset.nd); delete notes[b.dataset.nd]; nPaint(); }));
           };
@@ -236,18 +345,18 @@
         };
 
         const vHelp = () => {
-          root.innerHTML = `${head('Panduan 3D Nyata', '3d', 'Lima langkah singkat untuk menjalankan objek 3D.')}<div class="x3-body scrollbox x3-pg"><ol class="x3-pgl">
-            <li style="--i:0"><span class="pgn" data-c="g">1</span><span class="pgi" aria-hidden="true">🚀</span><div><b>Jalankan</b><p>Tekan <em>Jalankan 3D Nyata</em>. Tautan terbuka di tab baru, yaitu halaman Assembler Edu.</p></div></li>
+          root.innerHTML = `${head('Panduan 3D Nyata', '3d', 'Lima langkah singkat memakai objek 3D.')}<div class="x3-body scrollbox x3-pg"><ol class="x3-pgl">
+            <li style="--i:0"><span class="pgn" data-c="g">1</span><span class="pgi" aria-hidden="true">🚀</span><div><b>Pilih 3D</b><p>Di <em>3D Nyata</em> ketuk salah satu tombol. Tunggu tulisan <em>Mohon tunggu</em> hilang, lalu objek 3D muncul di sini. Putar dan geser dengan jari. Izinkan kamera bila diminta.</p></div></li>
             <li style="--i:1"><span class="pgn" data-c="b">2</span><span class="pgi" aria-hidden="true">📱</span><div><b>Pakai HP?</b><p>Buka tab <em>Kode QR</em>, tekan QR yang diinginkan, lalu pindai dengan kamera HP lain atau tekan <em>Buka tautan</em>.</p></div></li>
-            <li style="--i:2"><span class="pgn" data-c="o">3</span><span class="pgi" aria-hidden="true">🔑</span><div><b>Guru atur tautan</b><p>Masuk dengan PIN di <em>Atur Tautan</em> untuk menambah dan memilih tautan aktif. Semua siswa langsung memakai tautan itu.</p></div></li>
+            <li style="--i:2"><span class="pgn" data-c="o">3</span><span class="pgi" aria-hidden="true">🔑</span><div><b>Guru ganti 3D</b><p>Masuk dengan PIN di <em>Atur Tautan</em>, lalu tempel <em>kode embed</em> dari Assembler (Bagikan → Embed Code) dan simpan. 3D baru muncul sebagai tombol tambahan untuk semua siswa.</p></div></li>
             <li style="--i:3"><span class="pgn" data-c="p">4</span><span class="pgi" aria-hidden="true">⬆️</span><div><b>Unggah QR</b><p>Bisa dilakukan siapa saja dan sebanyak apa pun. Yang bisa menghapus: pengunggah atau guru.</p></div></li>
             <li style="--i:4"><span class="pgn" data-c="r">5</span><span class="pgi" aria-hidden="true">🧭</span><div><b>Lanjut belajar</b><p>Kembali ke <em>Eksplorasi dengan Edukasi</em> untuk Geser Sisi sampai Jalur Belajar.</p></div></li></ol>
-            <p class="x3-pgn"><span aria-hidden="true">💡</span> Objek 3D tampil di Assembler Edu (situs lain), bukan di dalam game. Gambar 3D di halaman ini hanya ilustrasi yang bisa kamu putar.</p></div>`;
+            <p class="x3-pgn"><span aria-hidden="true">💡</span> Objek 3D tampil langsung di dalam aplikasi lewat kode embed, dan tetap tampil setiap halaman dibuka lagi.</p></div>`;
         };
 
         function draw() {
           root.classList.toggle('x3-edu-on', view === 'edu');
-          ({ home, edu: eduV, '3d': v3d, '3dlink': vLink, '3dqr': vQr, '3dhelp': vHelp }[view] || home)();
+          ({ home, edu: eduV, scanas: vScan, '3d': v3d, '3dlink': vLink, '3dqr': vQr, '3dhelp': vHelp }[view] || home)();
           root.scrollTop = 0;
         }
         root.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b && root.contains(b)) go(b.dataset.v); });
