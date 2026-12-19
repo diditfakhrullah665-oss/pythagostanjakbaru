@@ -629,11 +629,7 @@
       ['presentasi', 'Presentasi Kelas', 'Upload foto, video, dan dokumen.', 'presentasi', 'c20'],
       ['pengaturan', 'Pengaturan Akun', 'Ubah nama, kata sandi, kode guru.', 'pengaturan', 'c19']
     ];
-<<<<<<< Updated upstream
-    // LKPD Proyek disembunyikan dari menu utama (bukan dihapus): rute #lkpd tetap hidup dan dibuka lewat Presentasi Kelas.
-=======
     // LKPD Proyek & Integrasi Platform disembunyikan dari menu utama (bukan dihapus): rute #lkpd tetap hidup dan dibuka lewat Presentasi Kelas.
->>>>>>> Stashed changes
     const HIDDEN_CARDS = ['lkpd', 'integrasi'];
     // Planning Pembelajaran khusus akun/karakter guru: siswa tidak melihat kartunya.
     const GURU_ONLY = ['planning'];
