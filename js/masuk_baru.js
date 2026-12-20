@@ -7,12 +7,12 @@
     guru: [
       ['Bunga melati harum mewangi,', 'Dipetik ibu di pagi hari.', 'Guru mengajar sepenuh hati,', 'Ilmu bermanfaat tiada henti.'],
       ['Pergi ke pasar membeli tiang,', 'Tiang dipasang di halaman rumah.', 'Rajin mengajar hati senang,', 'Murid pintar, ilmu bertambah.'],
-      ['Kapal berlayar menuju pulau,', 'Angin bertiup layar terkembang.', 'Segitiga siku-siku jangan risau,', 'Sisi miringnya yang paling panjang.']
+      ['Songket Melayu benangnya ragam,', 'Ditenun rapi menjadi selembar.', 'Murid berbeda beraneka macam,', 'Satu kelas rukun dan belajar.']
     ],
     siswa: [
-      ['Buah duku dimakan bersama,', 'Manis rasanya sampai ke hati.', 'Mari belajar bersama-sama,', 'Pythagoras mudah dipahami.'],
+      ['Pagi hari pergi ke laut,', 'Menjala ikan bersama kawan.', 'Berbeda rupa tak perlu takut,', 'Sama-sama menjadi teman.'],
       ['Jalan-jalan ke Pekanbaru,', 'Beli tali panjang ke atas.', 'Rajin belajar pantang malu,', 'Bertanya itu tak perlu cemas.'],
-      ['Kapal berlayar menuju pulau,', 'Angin bertiup layar terkembang.', 'Segitiga siku-siku jangan risau,', 'Sisi miringnya yang paling panjang.']
+      ['Kapal berlayar menuju pulau,', 'Angin bertiup layar terkembang.', 'Berbeda suku janganlah risau,', 'Hormati kawan hati pun lapang.']
     ]
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

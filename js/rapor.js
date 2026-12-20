@@ -65,8 +65,8 @@
     return { rows, ab: ab || {} };
   };
   R.HEAD = [
-    ['n', 'Nama'], ['k', 'Kelas'], ['q', 'Kuis (terbaik)'], ['qa', 'Percobaan kuis'], ['ga', 'Game A Susun Segitiga'], ['gb', 'Game B Temukan Sisi'], ['gc', 'Game C Misi Jembatan'], ['gd', 'Game D Tantangan Akhir'], ['gr', 'Rata-rata game'],
-    ['gp', 'Pesawat Pemburu (skor)'], ['gt', 'Tetris Pythagoras (skor)'],
+    ['n', 'Nama'], ['k', 'Kelas'], ['q', 'Kuis (terbaik)'], ['qa', 'Percobaan kuis'], ['ga', 'Game A Pasangkan Hobi'], ['gb', 'Game B Kenali Teman Kita'], ['gc', 'Game C Jembatan Persahabatan'], ['gd', 'Game D Tantangan Akhir'], ['gr', 'Rata-rata game'],
+    ['gp', 'Pesawat Pemburu (skor)'], ['gt', 'Game Bonus (skor)'],
     ['pos', 'Pos misi (dari 6)'], ['jb', 'Jalur Belajar (dari 6)'], ['ex', 'Soal Jelajah dijawab'], ['st', 'Bintang'], ['tc', 'Jawaban benar'], ['tw', 'Jawaban salah'], ['hn', 'Petunjuk dipakai'],
     ['xp', 'XP'], ['lv', 'Level'], ['co', 'Koin'], ['bd', 'Lencana'], ['rf', 'Refleksi'], ['rm', 'Perasaan belajar'], ['lkl', 'Level LKPD'], ['lkn', 'Nilai LKPD Proyek'], ['fn', 'Nilai akhir'], ['pr', 'Predikat'], ['H', 'Hadir'], ['I', 'Izin'], ['S', 'Sakit'], ['A', 'Alpa'], ['pct', '% Hadir'], ['ts', 'Terakhir aktif']
   ];

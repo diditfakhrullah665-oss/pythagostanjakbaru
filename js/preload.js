@@ -26,8 +26,8 @@
 
   const MEDIA = 'pp-media';                       // nama gudang yang sama dengan sw.js
   const MSG = [
-    'Menghamparkan layar songket…', 'Menyalakan lampu Lancang Kuning…', 'Menyusun segitiga siku-siku…', 'Menghitung sisi miring…',
-    'Membuka stasiun rotasi…', 'Menyiapkan papan tulis digital…', 'Mengasah nalar Pythagoras…', 'Memanggil para penjelajah…'
+    'Menghamparkan layar songket…', 'Menyalakan lampu Lancang Kuning…', 'Mengajak teman bermain…', 'Menyapa teman-teman baru…',
+    'Membuka gerbang hobi…', 'Menyiapkan papan tulis digital…', 'Belajar menghargai perbedaan…', 'Memanggil para penjelajah…'
   ];
 
   /* ---------- tampilan ---------- */
@@ -80,8 +80,8 @@
   const ov = D.createElement('div');
   ov.id = 'ppLoad'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Memuat aplikasi');
   ov.innerHTML = `<div class="pl-scene"></div><div class="pl-band t"></div><div class="pl-band b"></div><img class="pl-hal a" src="assets/img/motif_songket_siku.svg" alt="" aria-hidden="true"><img class="pl-hal c" src="assets/img/motif_songket_siku.svg" alt="" aria-hidden="true"><div class="pl-box">
-    <img class="pl-logo" src="assets/img/zapin_lambang.svg" alt="ZAPIN — Zona Belajar Mandiri Pythagoras" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'">
-    <p class="pl-tag"><b>Zona Belajar Mandiri</b><span class="pl-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="pl-t2">Aplikasi Digital Pythagoras Interaktif<br>berbasis Navigasi Stasiun Rotasi</span></p>
+    <img class="pl-logo" src="assets/img/zapin_lambang.svg" alt="ZAPIN — Zona Belajar Mandiri Pancasila" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'">
+    <p class="pl-tag"><b>Zona Belajar Mandiri</b><span class="pl-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="pl-t2">Aplikasi Digital Pendidikan Pancasila<br>Interaktif</span></p>
     <div class="pl-track"><div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-fill"></span></div><span class="pl-ship" aria-hidden="true"><i><svg viewBox="0 0 64 46" aria-hidden="true"><g stroke="#10181c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3V28" fill="none"/><path d="M19 6V27H49Z" fill="#a3193a"/><path d="M17 3Q24 0 30 3Q24 6 17 6Z" fill="#e63950" stroke-width="2.2"/><path d="M5 28Q3 21 8 17Q8 25 15 28H52Q57 26 59 19Q63 30 53 37Q47 41 40 41H21Q10 41 5 28Z" fill="#ffd23f"/><path d="M13 31H55" fill="none" stroke="#a3193a" stroke-width="3.4"/></g><path d="M27 21l4-4 4 4-4 4z" fill="#ffd23f"/><path d="M36 22l3-3 3 3-3 3z" fill="#ffd23f"/><circle cx="9" cy="24" r="3.2" fill="#fff6c0" stroke="#10181c" stroke-width="1.8"/></svg></i></span></div>
     <p class="pl-msg" aria-live="polite"></p><p class="pl-tip" aria-live="off"></p>
     <p class="pl-pct">0%</p>
@@ -100,13 +100,13 @@
   msgTimer = setInterval(() => { mi = (mi + 1 + Math.floor(Math.random() * (MSG.length - 1))) % MSG.length; say(MSG[mi]); }, 2300);
 
   const TIPS = [
-    'Tahukah kamu? Segitiga 3-4-5 adalah tripel Pythagoras: 3² + 4² = 5².',
+    'Tahukah kamu? Di Indonesia ada enam agama, dan kita belajar saling menghormati.',
     'Songket adalah kain tenun Melayu bertabur benang emas atau perak.',
     'Pucuk rebung: motif segitiga khas Melayu yang melambangkan pertumbuhan.',
     'Lancang Kuning: perahu legenda dari cerita rakyat dan lagu daerah Riau.',
     'Zapin: tari tradisional Melayu yang diiringi gambus dan marwas.',
-    'Teorema Pythagoras: kuadrat sisi miring = jumlah kuadrat kedua sisi siku-siku.',
-    'Belajar di stasiun rotasi: pindah pos, ganti cara, tambah paham!'
+    'Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu.',
+    'Hobi setiap orang boleh berbeda, dan itu tidak apa-apa!'
   ];
   { let ti = Math.floor(Math.random() * TIPS.length); const showTip = () => { if (!document.body.contains(tipEl)) { clearInterval(tid); return; } tipEl.style.opacity = 0; setTimeout(() => { tipEl.textContent = TIPS[ti]; tipEl.style.opacity = 1; ti = (ti + 1) % TIPS.length; }, 300); }; const tid = setInterval(showTip, 4200); tipEl.textContent = TIPS[ti]; ti = (ti + 1) % TIPS.length; }
   /* progres halus: angka yang tampil mengejar angka sebenarnya */

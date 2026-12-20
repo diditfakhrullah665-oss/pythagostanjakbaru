@@ -26,7 +26,7 @@
       ['halaman', O, 'Hoo hoo! Selamat datang, Petualang! Mau tahu cara bermain? Dengarkan Pak Didit ya.'],
       ['halaman', D, 'Pertama, daftar dulu. Tekan MULAI PETUALANGAN, pilih Siswa, isi nama, kelas, sekolah, lalu pilih karakter favoritmu.', null, 'wave'],
       ['kelas', D, 'Setelah masuk, buka menu Peta. Ada 6 pos misi, dan semuanya sudah terbuka. Pilih pos mana saja!', chalk('Cara Main', ['1 Daftar dulu', '2 Buka Peta', '3 Pelajari Materi', '4 Jawab Tantangan', '5 Game dan Kuis', '6 Jelajah Dunia']), 'point'],
-      ['kelas', O, 'Di setiap pos ada tab Materi. Baca penjelasan Teorema Pythagoras dulu, ya!'],
+      ['kelas', O, 'Di setiap pos ada tab Materi. Baca cerita tentang hobi, teman, dan keberagaman dulu, ya!'],
       ['kelas', D, 'Lalu buka tab Tantangan. Jawab 3 pertanyaan. Minimal 2 benar untuk mendapat bintang.', null, 'idea'],
       ['kelas', O, 'Ada juga Game dan Kuis yang seru. Kumpulkan bintang dan XP!'],
       ['kelas', D, 'Terakhir, menu Jelajah: gerakkan karakter dengan joystick, temui warga bertanda tanda seru, jawab soalnya, kumpulkan koin.', null, 'point', 'Selesai']],
@@ -36,13 +36,13 @@
       ['kelas', O, 'Apa yang ada di dalam setiap pos?'],
       ['kelas', D, 'Ada 4 tab: Materi, Tantangan, Game, dan Kuis. Kerjakan semuanya untuk nilai maksimal!', chalk('Isi Tiap Pos', ['Materi', 'Tantangan', 'Game', 'Kuis']), 'idea', 'Selesai']],
     jelajah: () => [
-      ['halaman', O, 'Hoo hoo! Mau berpetualang keliling dunia Pythagoras?'],
-      ['perpus', D, 'Ada 5 dunia yang bisa dijelajahi. Mulai dari yang mudah sampai yang sulit.', chalk('5 Dunia', ['Desa Siku-siku (Mudah)', 'Hutan Hipotenusa (Sedang)', 'Kota Kuadrat (Sulit)', 'Penjelajah Laut', 'Nusantara (Bonus)']), 'point'],
+      ['halaman', O, 'Hoo hoo! Mau berpetualang keliling dunia teman-teman kita?'],
+      ['perpus', D, 'Ada 5 dunia yang bisa dijelajahi. Mulai dari yang mudah sampai yang sulit.', chalk('5 Dunia', ['Desa Hobi (Mudah)', 'Hutan Ciri Fisik (Sedang)', 'Kota Beragam (Sulit)', 'Penjelajah Laut dan Bawah Laut', 'Nusantara (Bonus)']), 'point'],
       ['perpus', O, 'Bagaimana cara menggerakkan karakternya?'],
       ['perpus', D, 'Pakai joystick atau tombol panah untuk jalan. Shift atau LARI untuk lari cepat. E, Spasi, atau BICARA untuk bicara dengan warga.', chalk('Kontrol', ['Joystick / Panah = jalan', 'Shift / LARI = lari cepat', 'E / Spasi / BICARA = bicara']), 'idea', 'Selesai']],
     online: () => [
       ['halaman', O, 'Hoo! Main bersama teman sekelas lebih seru. Caranya mudah!'],
-      ['kelas', D, 'Langkah 1: minta kode ruang kelas ke gurumu. Contohnya KELAS8A.', chalk('Mode Online', ['1 Minta kode ke guru', '2 Masukkan kode', '3 Mulai bermain', '4 Lihat teman online']), 'point'],
+      ['kelas', D, 'Langkah 1: minta kode ruang kelas ke gurumu. Contohnya KELAS2A.', chalk('Mode Online', ['1 Minta kode ke guru', '2 Masukkan kode', '3 Mulai bermain', '4 Lihat teman online']), 'point'],
       ['kelas', D, 'Langkah 2: ketik kode di kotak Kode Ruang Kelas di halaman utama, lalu tekan Simpan.'],
       ['kelas', O, 'Setelah itu?'],
       ['kelas', D, 'Langkah 3: tekan MULAI PETUALANGAN. Kamu langsung terhubung dengan temanmu. Tekan Pemain Online untuk melihat siapa yang aktif.', null, 'idea'],
@@ -56,10 +56,10 @@
       ['kelas', O, 'Ingat ya, objek 3D tampil di Assembler Edu, bukan di dalam game.', null, null, 'Selesai']],
     fotocoret: () => [
       ['halaman', O, 'Hoo hoo! Foto dan Coret itu apa, Pak Didit?'],
-      ['halaman', D, 'Kita memotret benda di sekitar yang berbentuk segitiga siku-siku, lalu mencoret garisnya. Jangan sertakan wajah temanmu ya.', null, 'wave'],
-      ['kelas', D, 'Buka foto di galeri atau WhatsApp. Pakai alat pensil, tarik garis: tegak, alas, lalu sisi miring.', chalk('Foto dan Coret', ['1 Foto objek (tanpa wajah)', '2 Buka foto di galeri', '3 Gambar garis segitiga', '4 Tulis label dengan alat teks', '5 Simpan lalu unggah']), 'point'],
-      ['kelas', O, 'Lalu aku tulis nama sisinya?'],
-      ['kelas', D, 'Betul! Pakai alat teks untuk label. Simpan, lalu unggah di langkah 5.', null, 'idea', 'Selesai']]
+      ['halaman', D, 'Kita memotret simbol keberagaman di sekitar, misalnya tempat ibadah atau benda hobi, lalu menandainya. Jangan sertakan wajah temanmu ya.', null, 'wave'],
+      ['kelas', D, 'Buka foto di galeri atau WhatsApp. Pakai alat pensil, lingkari simbol yang kamu temukan.', chalk('Foto dan Coret', ['1 Foto simbol (tanpa wajah)', '2 Buka foto di galeri', '3 Lingkari simbolnya', '4 Tulis nama dengan alat teks', '5 Simpan lalu unggah']), 'point'],
+      ['kelas', O, 'Lalu aku tulis nama simbolnya?'],
+      ['kelas', D, 'Betul! Pakai alat teks untuk menulis nama. Simpan, lalu unggah di langkah 5.', null, 'idea', 'Selesai']]
   };
   const TAB2 = { gCara: 'cara', gPeta: 'peta', gJelajah: 'jelajah', gOnline: 'online' };
 

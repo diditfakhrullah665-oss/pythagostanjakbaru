@@ -88,9 +88,9 @@
   function hub(root) {
     const p = P(), nextK = (STEPS.find(s => !done(s[0])) || [])[0];
     const ic = { doa: A.crescent(), sepakat: A.icons.belajar, lagu: A.flag(), absen: PP.ICONS.absen, aps1: A.icons.perlengkapan, aps2: A.icons.waktu };
-    root.innerHTML = `<div class="pdk pd-hub"><div class="pd-hubhead"><div class="pd-hubic">${PP.ICONS.pendahuluan}</div><div><h2 class="h-title" style="margin:0">Kegiatan Pendahuluan</h2><p class="small" style="margin:0">Ikuti urutan ini sebelum masuk ke materi Teorema Pythagoras.</p></div></div>
+    root.innerHTML = `<div class="pdk pd-hub"><div class="pd-hubhead"><div class="pd-hubic">${PP.ICONS.pendahuluan}</div><div><h2 class="h-title" style="margin:0">Kegiatan Pendahuluan</h2><p class="small" style="margin:0">Ikuti urutan ini sebelum masuk ke materi Aku dan Teman-Temanku.</p></div></div>
       <ol class="pd-flow">${STEPS.map((s, i) => { const lock = false; return `<li><button class="pd-fl ${done(s[0]) ? 'ok' : ''} ${s[0] === nextK ? 'next' : ''}" data-s="${s[0]}" ${lock ? 'data-lock="1"' : ''}><span class="pd-fn">${done(s[0]) ? '✓' : i + 1}</span><span class="pd-fi">${ic[s[0]]}</span><b>${s[1]}</b><small>${lock ? 'Setelah absensi' : done(s[0]) ? 'Selesai' : s[0] === nextK ? 'Berikutnya' : 'Belum'}</small></button></li>`; }).join('')}</ol>
-      <div class="pd-hubnav"><button class="btn green lg" id="pdGo">${nextK ? (STEPS.some(s => done(s[0])) ? 'Lanjutkan' : 'Mulai Kegiatan') : 'Mulai Belajar Pythagoras'}</button><button class="btn" id="pdReset">Ulangi dari awal</button></div></div>`;
+      <div class="pd-hubnav"><button class="btn green lg" id="pdGo">${nextK ? (STEPS.some(s => done(s[0])) ? 'Lanjutkan' : 'Mulai Kegiatan') : 'Mulai Belajar'}</button><button class="btn" id="pdReset">Ulangi dari awal</button></div></div>`;
     $$('.pd-fl', root).forEach(b => b.onclick = () => { if (b.dataset.lock) { PP.ui.toast('Selesaikan absensi dulu, baru Apersepsi.'); sfx('wrong'); return; } p.flow = true; S.save(); goStep(b.dataset.s); });
     $('#pdGo').onclick = () => { p.flow = true; S.save(); goStep(nextK || null); };
     $('#pdReset').onclick = () => PP.ui.confirm('Ulangi kegiatan pendahuluan dari awal? Data absensi tidak dihapus.', 'Ya, ulangi', () => { p.done = {}; p.jawab = {}; S.save(); PP.go('pendahuluan'); });
@@ -261,45 +261,32 @@
   /* =====================================================
      4-5. APERSEPSI
      ===================================================== */
-  const Q1 = 'Pernahkah kalian melihat tukang bangunan yang sedang memasang tangga bersandar di tembok? Menurut kalian, bagaimana cara tukang tersebut memastikan tangganya tidak terlalu curam atau terlalu landai agar aman dinaiki?';
-  const D1 = 'Teman-teman, coba perhatikan tukang bangunan ini. Ia sedang memasang tangga untuk menjangkau bagian atas tembok. Menurut kalian, bagaimana cara mengetahui panjang tangga dan jaraknya dari tembok?';
-  const Q2 = 'Bayangkan kalian berdiri di pojok lapangan sekolah dan ingin menuju ke pojok seberangnya. Lebih cepat mana, berjalan memutari pinggir lapangan atau langsung memotong jalan secara diagonal? Mengapa?';
-  const D2 = 'Bayangkan kita sedang berada di pojok lapangan sekolah. Teman kita berada di pojok seberang. Kita bisa berjalan mengikuti pinggir lapangan, tetapi kita juga bisa memotongnya secara diagonal. Menurut kalian, jalan mana yang lebih pendek?';
-  const AKH = 'Nah, ternyata dalam kehidupan sehari-hari kita sering menemukan situasi yang berhubungan dengan jarak, tinggi, dan garis diagonal. Lalu, bagaimana cara menghitungnya dengan tepat? Hari ini kita akan mempelajari Teorema Pythagoras!';
+  const Q1 = 'Apa kegiatan yang paling kamu sukai? Apakah hobi temanmu sama dengan hobimu? Ceritakan kepada teman-temanmu.';
+  const D1 = 'Teman-teman, coba lihat anak-anak ini. Ada yang bermain bola, ada yang bersepeda, ada yang menggambar, dan ada yang membaca. Apa hobimu? Apakah hobi temanmu sama dengan hobimu?';
+  const Q2 = 'Di kelas ada teman yang rambutnya, kulitnya, dan agamanya berbeda denganmu. Teman itu mengajakmu bermain. Apa yang akan kamu lakukan?';
+  const D2 = 'Bayangkan di kelas kita ada banyak teman. Ada yang rambutnya keriting, ada yang lurus. Ada yang kulitnya putih, ada yang cokelat. Agama mereka juga bisa berbeda. Apa yang sebaiknya kita lakukan?';
+  const AKH = 'Nah, ternyata teman-teman kita punya hobi, ciri fisik, dan agama yang berbeda-beda. Walaupun berbeda, kita tetap bisa berteman dan bersama. Hari ini kita akan belajar tentang Aku dan Teman-Temanku!';
 
-  const sceneLadder = () => `<svg class="pd-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" aria-label="Tukang bangunan memasang tangga bersandar pada tembok">
+  const sceneHobi = () => `<svg class="pd-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" aria-label="Anak-anak sedang melakukan hobi yang berbeda-beda">
     <defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e8f6ff"/></linearGradient></defs>
-    <rect width="640" height="360" fill="url(#skyA)"/><g class="cloud" fill="#fff" opacity=".9"><ellipse cx="120" cy="60" rx="40" ry="14"/><ellipse cx="150" cy="52" rx="26" ry="12"/></g><g class="cloud c2" fill="#fff" opacity=".85"><ellipse cx="430" cy="42" rx="36" ry="12"/><ellipse cx="458" cy="36" rx="22" ry="10"/></g>
-    <rect y="300" width="640" height="60" fill="#79c553"/><rect y="300" width="640" height="10" fill="#5fae3f"/>
-    <g><rect x="470" y="40" width="150" height="262" fill="#f0c27a" stroke="#3b2412" stroke-width="4"/><path d="M470 40 H620 V30 H470Z" fill="#c6603f" stroke="#3b2412" stroke-width="4"/>
-      <g fill="#bfe6ff" stroke="#3b2412" stroke-width="3.5"><rect x="492" y="66" width="40" height="46"/><rect x="558" y="66" width="40" height="46"/><rect x="492" y="140" width="40" height="46"/><rect x="558" y="140" width="40" height="46"/></g>
-      <path d="M492 89 H532 M512 66 V112 M558 89 H598 M578 66 V112" stroke="#3b2412" stroke-width="2.4"/><rect x="520" y="228" width="52" height="74" fill="#8a5a2b" stroke="#3b2412" stroke-width="4"/><circle cx="562" cy="266" r="3.5" fill="#ffd34d"/></g>
-    <line x1="30" y1="300" x2="610" y2="300" stroke="#3b2412" stroke-width="0" />
-    <g class="ap-lines"><line class="l-base" x1="330" y1="318" x2="470" y2="318" stroke="#2a62d9" stroke-width="5" stroke-linecap="round"/><text class="l-tx t1" x="400" y="342" text-anchor="middle" font-weight="800" font-size="17" fill="#2a62d9">alas (jarak ke tembok)</text>
-      <line class="l-h" x1="452" y1="300" x2="452" y2="96" stroke="#2fa84f" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 7"/><text class="l-tx t2" x="436" y="205" text-anchor="end" font-weight="800" font-size="17" fill="#1c7a38">tinggi</text>
-      <line class="l-m" x1="330" y1="300" x2="452" y2="96" stroke="#ff8a1f" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 7"/><text class="l-tx t3" x="400" y="126" text-anchor="end" font-weight="800" font-size="17" fill="#c25a00">tangga (miring)</text>
-      <path class="l-right" d="M452 300 H434 V282 H452" fill="none" stroke="#e5484d" stroke-width="3.4"/><text class="l-tx t4" x="428" y="290" text-anchor="end" font-weight="800" font-size="14" fill="#e5484d">90°</text></g>
-    <g class="ap-ladder"><g class="ap-lad"><path d="M0 0 L122 -204" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"/><path d="M26 0 L148 -204" stroke="#a46b34" stroke-width="9" stroke-linecap="round"/><g stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"><path d="M16 -26 L40 -26 M28 -46 L52 -46 M40 -66 L64 -66 M52 -86 L76 -86 M64 -106 L88 -106 M76 -126 L100 -126 M88 -146 L112 -146 M100 -166 L124 -166 M112 -186 L136 -186"/></g></g></g>
-    <g class="ap-man">${A.char({ sex: 'm', mus: false, hat: 'helmet', pose: 'explain' }).replace('<svg ', '<svg x="176" y="148" width="128" height="166" ')}</g></svg>`;
+    <rect width="640" height="360" fill="url(#skyA)"/><g class="cloud" fill="#fff" opacity=".9"><ellipse cx="120" cy="60" rx="40" ry="14"/><ellipse cx="150" cy="52" rx="26" ry="12"/></g><g class="cloud c2" fill="#fff" opacity=".85"><ellipse cx="470" cy="42" rx="36" ry="12"/><ellipse cx="498" cy="36" rx="22" ry="10"/></g>
+    <rect y="270" width="640" height="90" fill="#79c553"/><rect y="270" width="640" height="10" fill="#5fae3f"/>
+    <g font-size="64" text-anchor="middle"><text x="110" y="150">⚽</text><text x="260" y="120">🚲</text><text x="410" y="150">🎨</text><text x="540" y="120">📖</text></g>
+    <g class="ap-man">${A.char({ sex: 'm', pose: 'wave' }).replace('<svg ', '<svg x="170" y="150" width="128" height="166" ')}</g>
+    <g class="fp-fr">${A.char({ sex: 'f', pose: 'wave' }).replace('<svg ', '<svg x="340" y="150" width="128" height="166" ')}</g></svg>`;
 
-  const sceneField = () => `<svg class="pd-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" aria-label="Lapangan sekolah dilihat dari atas: jalur pinggir dan jalur diagonal">
-    <rect width="640" height="360" fill="#cfeec0"/><g><rect x="150" y="10" width="340" height="44" rx="4" fill="#f0c27a" stroke="#3b2412" stroke-width="4"/><path d="M146 12 H494 V4 H146Z" fill="#c6603f" stroke="#3b2412" stroke-width="3.5"/><g fill="#bfe6ff" stroke="#3b2412" stroke-width="2.6"><rect x="170" y="22" width="28" height="22"/><rect x="214" y="22" width="28" height="22"/><rect x="258" y="22" width="28" height="22"/><rect x="354" y="22" width="28" height="22"/><rect x="398" y="22" width="28" height="22"/><rect x="442" y="22" width="28" height="22"/></g><rect x="300" y="22" width="40" height="32" fill="#8a5a2b" stroke="#3b2412" stroke-width="3"/></g>
-    <rect x="90" y="76" width="460" height="260" rx="8" fill="#5fc04a" stroke="#fff" stroke-width="5"/><g fill="#6dcf55"><rect x="90" y="76" width="77" height="260"/><rect x="244" y="76" width="77" height="260"/><rect x="398" y="76" width="77" height="260"/></g><rect x="90" y="76" width="460" height="260" rx="8" fill="none" stroke="#fff" stroke-width="5"/>
-    <circle cx="320" cy="206" r="40" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M320 76 V336" stroke="#fff" stroke-width="3" opacity=".55"/>
-    <rect x="76" y="62" width="488" height="288" rx="14" fill="none" stroke="#c9b17a" stroke-width="12" opacity=".75"/>
-    <path class="fp-edge" d="M104 322 V90 H536" fill="none" stroke="#2a62d9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
-    <path class="fp-diag" d="M104 322 L536 90" fill="none" stroke="#e5484d" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 9"/>
-    <g class="fp-arr"><path d="M104 214 l-9 14 h18z" fill="#2a62d9"/><path d="M320 90 l-14 -9 v18z" fill="#2a62d9" transform="translate(40 0)"/><path d="M320 206 l-16 4 l6 -14z" fill="#e5484d" transform="rotate(-30 320 206) translate(0 0)"/></g>
-    <g class="fp-lab"><rect x="116" y="188" width="96" height="26" rx="8" fill="#fff" stroke="#3b2412" stroke-width="2.4"/><text x="164" y="206" text-anchor="middle" font-weight="800" font-size="14" fill="#2a62d9">Jalur A</text>
-      <rect x="338" y="186" width="96" height="26" rx="8" fill="#fff" stroke="#3b2412" stroke-width="2.4"/><text x="386" y="204" text-anchor="middle" font-weight="800" font-size="14" fill="#e5484d">Jalur B</text></g>
-    <g class="fp-me">${A.char({ sex: 'm', pose: 'wave' }).replace('<svg ', '<svg x="70" y="262" width="62" height="80" ')}</g>
-    <g class="fp-fr">${A.char({ sex: 'f', pose: 'wave' }).replace('<svg ', '<svg x="510" y="30" width="62" height="80" ')}</g></svg>`;
+  const sceneTeman = () => `<svg class="pd-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" aria-label="Teman-teman berbeda ciri fisik dan agama bermain bersama">
+    <rect width="640" height="360" fill="#cfeec0"/><rect y="250" width="640" height="110" fill="#79c553"/><rect y="250" width="640" height="10" fill="#5fae3f"/>
+    <g font-size="52" text-anchor="middle"><text x="110" y="90">🕌</text><text x="230" y="70">⛪</text><text x="350" y="90">🛕</text><text x="470" y="70">☸️</text><text x="560" y="90">🏮</text></g>
+    <g class="fp-me">${A.char({ sex: 'm', pose: 'wave' }).replace('<svg ', '<svg x="150" y="130" width="128" height="166" ')}</g>
+    <g class="fp-fr">${A.char({ sex: 'f', pose: 'wave' }).replace('<svg ', '<svg x="360" y="130" width="128" height="166" ')}</g>
+    <text x="320" y="330" text-anchor="middle" font-size="30">🤝</text></svg>`;
 
   function aps(root, n) {
     const Q = n === 1 ? Q1 : Q2, D = n === 1 ? D1 : D2, key = 'aps' + n;
-    root.innerHTML = frame(key, `<div class="pd-ap n${n}"><div class="pd-vis">${n === 1 ? sceneLadder() : sceneField()}</div>
+    root.innerHTML = frame(key, `<div class="pd-ap n${n}"><div class="pd-vis">${n === 1 ? sceneHobi() : sceneTeman()}</div>
       <div class="pd-side"><div class="pd-guide" aria-hidden="true"><span class="pd-g boy">${A.char({ sex: 'm', pose: 'explain', talk: true })}</span></div>${bubble('Didit', 'apSay')}</div>
-      <div class="pd-q"><div class="pd-qtag">Apersepsi ${n}</div><p id="apQ">${esc(Q)}</p>${n === 2 ? `<div class="pd-ch" id="apCh"><button class="pd-cho" data-c="A"><b>A</b>Mengikuti pinggir lapangan.</button><button class="pd-cho" data-c="B"><b>B</b>Langsung melalui jalur diagonal.</button></div>` : ''}<div class="pd-resp" id="apResp" hidden></div>${audioBar()}</div></div>`);
+      <div class="pd-q"><div class="pd-qtag">Apersepsi ${n}</div><p id="apQ">${esc(Q)}</p>${n === 2 ? `<div class="pd-ch" id="apCh"><button class="pd-cho" data-c="A"><b>A</b>Mengajaknya bermain bersama.</button><button class="pd-cho" data-c="B"><b>B</b>Bermain dengan teman yang sama saja.</button></div>` : ''}<div class="pd-resp" id="apResp" hidden></div>${audioBar()}</div></div>`);
     const guide = $('.pd-guide'), say = $('#apSay');
     const speak = () => { typeInto(say, D, 20); talkFor(guide, D); Tts.say(D); };
     cur.off.push(() => Tts.stop()); later(speak, 400); wireAudio(() => Tts.say(D));
@@ -308,20 +295,20 @@
     const saved = P().jawab[key]; 
     if (n === 2) {
       $$('.pd-cho').forEach(b => { if (saved && saved.c === b.dataset.c) b.classList.add('on'); b.onclick = () => { $$('.pd-cho').forEach(x => x.classList.remove('on')); b.classList.add('on'); P().jawab[key] = { c: b.dataset.c }; S.save(); sfx('tick');
-        ans(b.dataset.c === 'A' ? '<b>Pilihanmu: mengikuti pinggir lapangan.</b><br>Jalur ini berbelok di sudut. Coba bayangkan lagi: kalau kamu berjalan lurus langsung ke pojok seberang, apakah jaraknya lebih panjang atau lebih pendek? Simpan idemu, nanti kita buktikan bersama.'
-          : '<b>Pilihanmu: langsung melalui jalur diagonal.</b><br>Wah, dugaan yang menarik! Tapi seberapa lebih pendek jalur itu? Bisakah kita menghitungnya dengan tepat? Simpan idemu, nanti kita buktikan bersama.'); }; });
+        ans(b.dataset.c === 'A' ? '<b>Pilihanmu: mengajaknya bermain bersama.</b><br>Bagus sekali! Teman yang berbeda tetap bisa menjadi sahabat. Mari kita belajar lebih banyak tentang teman-teman kita.'
+          : '<b>Pilihanmu: bermain dengan teman yang sama saja.</b><br>Terima kasih sudah menjawab. Coba pikirkan lagi: bagaimana perasaan teman yang tidak diajak bermain? Mari kita belajar bagaimana berteman dengan semua teman.'); }; });
       if (saved) $('.pd-cho.on') && $('.pd-cho.on').click();
     }
     const btns = [{ id: 'pdBack', t: 'Kembali', f: () => PP.go(n === 1 ? 'absen' : 'pendahuluan-aps1') }];
     if (n === 1) btns.push({ id: 'pdAns', t: 'Saya Punya Jawaban', c: 'gold', f: () => jawab1() });
-    btns.push({ id: 'pdNx', t: n === 1 ? 'Lanjut ke Situasi Berikutnya' : 'Selesai Apersepsi', c: 'green', big: true, f: () => { mark(key); P().flow = true; S.save(); if (n === 1) goStep('aps2'); else akhir(root); } });
+    btns.push({ id: 'pdNx', t: n === 1 ? 'Lanjut ke Cerita Berikutnya' : 'Selesai Apersepsi', c: 'green', big: true, f: () => { mark(key); P().flow = true; S.save(); if (n === 1) goStep('aps2'); else akhir(root); } });
     nav(btns);
     $('#pdStage') && $$('.pd-q p', root).forEach(e => fit(e, 12));
     function jawab1() {
-      const o = ['Mengukur panjang tangga dan jaraknya dari tembok', 'Memperkirakan saja dengan mata', 'Menghitung dengan sisi-sisi segitiga siku-siku', 'Belum tahu, ingin belajar dulu'], sv = P().jawab.aps1 || {};
+      const o = ['Hobiku bermain di luar rumah', 'Hobiku kegiatan di dalam rumah', 'Hobiku sama dengan hobi temanku', 'Belum tahu, ingin belajar dulu'], sv = P().jawab.aps1 || {};
       PP.ui.modal(`<h3>Saya Punya Jawaban</h3><p class="small muted">Pilih responsmu atau tulis dengan kata-katamu sendiri.</p><div class="pd-opts">${o.map((t, i) => `<button class="pd-cho ${sv.c === i ? 'on' : ''}" data-i="${i}"><b>${'ABCD'[i]}</b>${t}</button>`).join('')}</div><label class="pd-f">Tulis jawabanmu (boleh dikosongkan)<textarea id="jaw" rows="3" maxlength="300">${esc(sv.t || '')}</textarea></label><div class="row end"><button class="btn" data-close>Batal</button><button class="btn green" id="jawOk">Simpan</button></div>`);
       let ch = sv.c == null ? -1 : sv.c; $$('.pd-opts .pd-cho').forEach(b => b.onclick = () => { $$('.pd-opts .pd-cho').forEach(x => x.classList.remove('on')); b.classList.add('on'); ch = +b.dataset.i; });
-      $('#jawOk').onclick = () => { P().jawab.aps1 = { c: ch, t: $('#jaw').value.trim() }; S.save(); PP.ui.close(); ans('<b>Terima kasih atas jawabanmu!</b><br>Ide itu menarik. Nanti kita cek bersama apakah cara itu benar. Yuk lanjut ke situasi berikutnya.'); };
+      $('#jawOk').onclick = () => { P().jawab.aps1 = { c: ch, t: $('#jaw').value.trim() }; S.save(); PP.ui.close(); ans('<b>Terima kasih atas jawabanmu!</b><br>Cerita hobimu menarik. Setiap teman punya hobi yang berbeda. Yuk lanjut ke cerita berikutnya.'); };
     }
   }
   function akhir(root) {
