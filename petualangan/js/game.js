@@ -185,7 +185,7 @@ function typeLine(){clearInterval(D.iv);D.ch=0;D.typing=true;talking=true;$('#dc
 function endType(){clearInterval(D.iv);D.typing=false;talking=false;$('#dtext').textContent=D.lines[D.i];
  if(D.i<D.lines.length-1)$('#dnext').classList.remove('hidden');
  else{const c=$('#dchoices');c.innerHTML='';const b1=btn('pbtn','📖 Buka Materi'),b2=btn('pbtn alt','Nanti dulu');
-  b1.onclick=e=>{e.stopPropagation();closeDialog();openBook(D?D.n:talkNpc)};b2.onclick=e=>{e.stopPropagation();closeDialog()};c.append(b1,b2)}}
+  b1.onclick=e=>{e.stopPropagation();const nn=closeDialog();if(nn)openBook(nn)};b2.onclick=e=>{e.stopPropagation();closeDialog()};c.append(b1,b2)}}
 function advance(){if(!D)return;if(D.typing){D.ch=D.lines[D.i].length;endType()}else if(D.i<D.lines.length-1){D.i++;typeLine()}}
 function closeDialog(){if(D){clearInterval(D.iv)}const n=D&&D.n;D=null;talking=false;talkNpc=null;$('#dlg').classList.add('hidden');setMode('play');return n}
 $('#dbox').addEventListener('click',advance);
