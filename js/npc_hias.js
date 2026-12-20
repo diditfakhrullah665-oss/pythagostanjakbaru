@@ -32,7 +32,6 @@
     materi_hub: ['Pilih satu bab. Baca pelan-pelan, ya!', 'Setiap pelajaran punya gambar dan kegiatan seru.'],
     materi: ['Geser ke bawah untuk membaca semuanya.', 'Ada kegiatan kecil di akhir. Ayo coba!'],
     tujuan: ['Ini hal-hal yang akan kamu pelajari.'],
-    peta: ['Pilih pos yang menyala, lalu mulai misinya!', 'Selesaikan satu pos untuk membuka pos berikutnya.'],
     kuis: ['Baca soal dengan teliti, lalu pilih jawabanmu.', 'Tenang, kamu pasti bisa!'],
     games: ['Pilih permainan. Desa Teman-Temanku seru sekali!'],
     refleksi: ['Ceritakan apa yang kamu rasakan hari ini.'],
