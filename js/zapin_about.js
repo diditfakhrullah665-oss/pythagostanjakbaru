@@ -10,24 +10,23 @@
   if (!window.PP) return;
 
   /* ---------------- ISI TEKS (boleh diubah) ---------------- */
-  const NILAI_JUAL = 'Belajar Pythagoras mandiri lewat stasiun rotasi, bertema budaya Riau.';
+  const NILAI_JUAL = 'Belajar mandiri tentang hobi, ciri fisik, dan keberagaman agama, bersama budaya Melayu Riau.';
   const PANTUN = [
     'Lancang Kuning belayar tenang,',
     'Layarnya songket bersulam emas.',
-    'Rajin belajar hati pun senang,',
-    'Ilmu Pythagoras bekal yang cerdas.'
+    'Teman berbeda tetap disayang,',
+    'Saling menghargai dengan ikhlas.'
   ];
   const KEPANJANGAN = [
     ['Z', 'Zona Belajar Mandiri', 'Siswa belajar sendiri, sesuai langkah dan kecepatannya.'],
     ['A', 'Aplikasi Digital', 'Dipakai lewat HP, tablet, atau komputer — ada mode offline.'],
-    ['P', 'Pythagoras', 'Materi inti: sisi miring, tripel Pythagoras, dan soal cerita.'],
-    ['I', 'Interaktif', 'Kuis, game, dan tantangan dengan umpan balik langsung.'],
-    ['N', 'Navigasi Stasiun Rotasi', 'Siswa berpindah dari stasiun ke stasiun, seperti model Station Rotation.']
+    ['P', 'Pendidikan Pancasila', 'Materi inti: hobi, ciri fisik, dan simbol keberagaman agama (Bab 3 Kelas II).'],
+    ['I', 'Interaktif', 'Kuis, game, dan tantangan dengan umpan balik langsung.']
   ];
   const BUDAYA = [
     ['⛵', 'Lancang Kuning', 'Perahu legenda dalam cerita rakyat dan lagu daerah Riau. Di logo, Lancang Kuning membawa layar belajar; lampunya melambangkan cahaya ilmu.'],
-    ['🧵', 'Songket', 'Kain tenun Melayu yang disulam benang emas atau perak. Di logo, layar bercorak songket dan berbentuk segitiga siku-siku 3-4-5.'],
-    ['🔺', 'Pucuk Rebung', 'Motif segitiga pada tepi kain Melayu, lazim dimaknai sebagai lambang pertumbuhan dan harapan. Tampil di tepi layar logo dan pita loading.'],
+    ['🧵', 'Songket', 'Kain tenun Melayu yang disulam benang emas atau perak. Di logo, layar bercorak songket melambangkan kebersamaan: benang yang berbeda warna ditenun menjadi satu kain yang indah.'],
+    ['🌱', 'Pucuk Rebung', 'Motif tunas bambu muda pada tepi kain Melayu, lazim dimaknai sebagai lambang pertumbuhan dan harapan. Tampil di tepi layar logo dan pita loading.'],
     ['💃', 'Zapin', 'Tari tradisional Melayu yang diiringi gambus dan marwas, dikenal luas di Riau. Nama ZAPIN dipilih agar belajar terasa berirama dan bersemangat.']
   ];
   const WARNA = 'Kuning emas (kebesaran), merah marun (keberanian), dan hijau toska (kesuburan) — warna yang lazim dipakai dalam budaya Melayu.';

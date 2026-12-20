@@ -10,65 +10,75 @@
   /* papan 1: peta capaian (jalur + bendera) */
   const B1 = () => svg(
     '<path id="cpPath" d="M36 190 C110 190 100 110 180 120 S280 150 330 62" fill="none" stroke="#ffe08a" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 9" class="cpb-dash"/>' +
-    [[36, 190, '1', 'Memahami'], [182, 120, '2', 'Membuktikan'], [330, 62, '3', 'Menggunakan']].map((m, i) =>
+    [[36, 190, '1', 'Hobi'], [182, 120, '2', 'Ciri fisik'], [330, 62, '3', 'Agama']].map((m, i) =>
       '<g class="cpb-pop" style="animation-delay:' + (0.4 + i * 0.7) + 's"><circle cx="' + m[0] + '" cy="' + m[1] + '" r="15" fill="#ffd23f" stroke="#3a2012" stroke-width="3"/>' + W(m[0], m[1] + 5, m[2], { s: 15, c: '#3a2012' }) + W(m[0], m[1] + (i === 2 ? 38 : -22), m[3], { s: 13, c: '#fff' }) + '</g>').join('') +
     '<g class="cpb-flag"><path d="M330 62 V16" stroke="#fff" stroke-width="3"/><path d="M330 16 L362 26 L330 38 Z" fill="#ff5a4f" stroke="#3a2012" stroke-width="2"/></g>' +
     '<circle r="7" fill="#7be07b" stroke="#fff" stroke-width="2"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#cpPath"/></animateMotion></circle>' +
-    W(200, 222, 'Peta capaian: dari paham → bukti → pakai', { s: 12, c: '#cfeee8' }));
+    W(200, 222, 'Peta capaian: hobi → ciri fisik → agama', { s: 12, c: '#cfeee8' }));
 
-  /* papan 2: membuktikan 3-4-5 */
+  /* papan 2: hobi yang berbeda-beda */
   const B2 = () => svg(
-    '<polygon points="105,75 150,75 150,120" fill="none"/>' +
-    '<rect x="105" y="75" width="45" height="45" fill="#46b8ff" stroke="#fff" stroke-width="2" class="cpb-sq" style="animation-delay:.3s"/>' +
-    '<rect x="150" y="120" width="60" height="60" fill="#7be07b" stroke="#fff" stroke-width="2" class="cpb-sq" style="animation-delay:1s"/>' +
-    '<polygon points="210,120 150,75 195,15 255,60" fill="#ff7a6a" stroke="#fff" stroke-width="2" class="cpb-sq" style="animation-delay:1.7s"/>' +
-    '<polygon points="150,120 210,120 150,75" fill="#ffd978" stroke="#3a2012" stroke-width="3" stroke-linejoin="round"/><path d="M150 108 H162 V120" fill="none" stroke="#3a2012" stroke-width="2"/>' +
-    W(127, 102, '9', { s: 16, c: '#0b2f4a' }) + W(180, 155, '16', { s: 16, c: '#0b3d12' }) + W(205, 63, '25', { s: 17, c: '#5a0f08' }) +
-    '<g class="cpb-pop" style="animation-delay:2.5s">' + W(330, 112, '9 + 16', { s: 24 }) + W(330, 146, '= 25', { s: 26, c: '#ffe08a' }) + W(330, 176, 'a² + b² = c²', { s: 15, c: '#cfeee8' }) + '</g>');
+    [[70, '⚽', 'Bola'], [157, '🚲', 'Sepeda'], [243, '📖', 'Membaca'], [330, '🎨', 'Menggambar']].map((h, i) =>
+      '<g class="cpb-pop" style="animation-delay:' + (0.3 + i * 0.6) + 's"><circle cx="' + h[0] + '" cy="95" r="36" fill="#1b6f66" stroke="#ffe08a" stroke-width="4"/><text x="' + h[0] + '" y="107" text-anchor="middle" font-size="34">' + h[1] + '</text>' + W(h[0], 152, h[2], { s: 13 }) + '</g>').join('') +
+    '<g class="cpb-pop" style="animation-delay:2.9s">' + W(200, 38, 'Hobi kita boleh berbeda!', { s: 20, c: '#ffe08a' }) + '</g>' +
+    W(200, 200, 'Ujang suka bersepeda · Bela suka membaca', { s: 12, c: '#cfeee8' }));
 
-  /* papan 3: menggunakan (tiang & tali) */
+  /* papan 3: ciri fisik berbeda, tetap bersama (tiga wajah + tali persahabatan) */
+  const wajah = (x, kulit, rambut, delay) => '<g class="cpb-sq" style="animation-delay:' + delay + 's">' + rambut + '<circle cx="' + x + '" cy="98" r="34" fill="' + kulit + '" stroke="#3a2012" stroke-width="3"/>' +
+    '<circle cx="' + (x - 12) + '" cy="94" r="3.5" fill="#3a2012"/><circle cx="' + (x + 12) + '" cy="94" r="3.5" fill="#3a2012"/><path d="M' + (x - 11) + ' 110 Q' + x + ' 122 ' + (x + 11) + ' 110" fill="none" stroke="#3a2012" stroke-width="3" stroke-linecap="round"/></g>';
   const B3 = () => svg(
-    '<rect x="0" y="190" width="400" height="40" fill="#2c8f46" opacity=".6"/><path d="M0 190 H400" stroke="#fff" stroke-width="2" opacity=".7"/>' +
-    '<rect x="116" y="58" width="8" height="132" rx="3" fill="#d9a066" stroke="#3a2012" stroke-width="2"/><path d="M120 190 H132 V178" fill="none" stroke="#fff" stroke-width="2"/>' +
-    '<line x1="120" y1="58" x2="175" y2="190" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" class="cpb-rope"/><circle cx="175" cy="190" r="5" fill="#fff"/>' +
-    W(98, 128, '12 m', { s: 14, a: 'end' }) + W(148, 212, '5 m', { s: 14 }) + '<g class="cpb-pop" style="animation-delay:1.4s">' + W(168, 112, '13 m', { s: 16, c: '#ffe08a', a: 'start' }) + '</g>' +
-    '<g class="cpb-pop" style="animation-delay:2s">' + W(300, 100, 'c = √(12² + 5²)', { s: 17 }) + W(300, 128, '= √(144 + 25)', { s: 17 }) + W(300, 160, '= √169 = 13', { s: 20, c: '#ffe08a' }) + '</g>');
+    wajah(80, '#f6d2a8', '<path d="M46 96 Q46 52 80 52 Q114 52 114 96 Q100 74 80 74 Q60 74 46 96Z" fill="#3a2012"/>', 0.3) +
+    wajah(200, '#c68642', '<circle cx="170" cy="70" r="13" fill="#2a1608"/><circle cx="187" cy="58" r="14" fill="#2a1608"/><circle cx="213" cy="58" r="14" fill="#2a1608"/><circle cx="230" cy="70" r="13" fill="#2a1608"/><circle cx="200" cy="54" r="14" fill="#2a1608"/>', 1) +
+    wajah(320, '#8d5524', '<path d="M286 100 Q282 50 320 50 Q358 50 354 100 Q340 70 320 72 Q300 70 286 100Z" fill="#1a0e05"/><path d="M286 100 Q280 130 292 146 M354 100 Q360 130 348 146" fill="none" stroke="#1a0e05" stroke-width="7" stroke-linecap="round"/>', 1.7) +
+    '<path d="M80 160 L200 160" stroke="#ffe08a" stroke-width="5" stroke-linecap="round" class="cpb-rope" style="animation-delay:2s"/><path d="M200 160 L320 160" stroke="#ffe08a" stroke-width="5" stroke-linecap="round" class="cpb-rope" style="animation-delay:2.4s"/>' +
+    '<g class="cpb-pop" style="animation-delay:2.9s">' + W(200, 196, 'Berbeda, tetap bersama', { s: 20, c: '#ffe08a' }) + '</g>' +
+    W(200, 28, 'Rambut, kulit, dan mata kita berbeda', { s: 13, c: '#cfeee8' }));
 
-  /* papan 4: tiga stasiun */
+  /* papan 4: enam agama dan kepercayaan */
   const B4 = () => svg(
-    [[70, '1', '📱', 'Eksplorasi', 'memahami'], [200, '2', '🧩', 'Puzzle bukti', 'membuktikan'], [330, '3', '🕵️', 'Kartu detektif', 'menggunakan']].map((s, i) =>
+    [['🕌', 'Islam'], ['⛪', 'Kristen'], ['✝️', 'Katolik'], ['🛕', 'Hindu'], ['☸️', 'Buddha'], ['🏮', 'Khonghucu']].map((a, i) => {
+      const x = 40 + i * 64;
+      return '<g class="cpb-pop" style="animation-delay:' + (0.3 + i * 0.5) + 's"><circle cx="' + x + '" cy="88" r="27" fill="#1b6f66" stroke="#ffe08a" stroke-width="3.5"/><text x="' + x + '" y="99" text-anchor="middle" font-size="28">' + a[0] + '</text>' + W(x, 138, a[1], { s: i === 5 ? 9.5 : 11 }) + '</g>';
+    }).join('') +
+    '<g class="cpb-pop" style="animation-delay:3.4s">' + W(200, 40, 'Enam agama di Indonesia', { s: 20, c: '#ffe08a' }) + '</g>' +
+    W(200, 190, 'Kepercayaan juga dilindungi negara', { s: 13 }) + W(200, 212, 'Kita saling menghormati', { s: 12, c: '#cfeee8' }));
+
+  /* papan 5: tiga bagian bab */
+  const B5 = () => svg(
+    [[70, '1', '🎨', 'Hobi', 'hobiku, hobimu'], [200, '2', '🤝', 'Ciri Fisik', 'berbeda tetap bersama'], [330, '3', '🕌', 'Agama', 'simbol keberagaman']].map((s, i) =>
       '<g class="cpb-st" style="animation-delay:' + (i * 1.1) + 's"><circle cx="' + s[0] + '" cy="95" r="40" fill="#1b6f66" stroke="#ffe08a" stroke-width="4"/><text x="' + s[0] + '" y="108" text-anchor="middle" font-size="38">' + s[2] + '</text>' +
-      '<circle cx="' + (s[0] - 32) + '" cy="62" r="12" fill="#ffd23f" stroke="#3a2012" stroke-width="2.5"/>' + W(s[0] - 32, 67, s[1], { s: 13, c: '#3a2012' }) + W(s[0], 158, s[3], { s: 14 }) + W(s[0], 178, s[4], { s: 12, c: '#ffe08a' }) + '</g>').join('') +
+      '<circle cx="' + (s[0] - 32) + '" cy="62" r="12" fill="#ffd23f" stroke="#3a2012" stroke-width="2.5"/>' + W(s[0] - 32, 67, s[1], { s: 13, c: '#3a2012' }) + W(s[0], 158, s[3], { s: 14 }) + W(s[0], 178, s[4], { s: 11, c: '#ffe08a' }) + '</g>').join('') +
     '<path d="M112 95 H158 M242 95 H288" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 7" class="cpb-dash"/><path d="M152 87 L162 95 L152 103 M282 87 L292 95 L282 103" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' +
-    W(200, 215, 'Tiga stasiun rotasi = tiga langkah capaian', { s: 12, c: '#cfeee8' }));
+    W(200, 215, 'Tiga bagian Bab 3 = tiga langkah capaian', { s: 12, c: '#cfeee8' }));
 
   const BEATS = [
-    ['halaman', 'o', 'Hoo hoo! Petualang, pernah dengar istilah “Capaian Pembelajaran”? Apa sih itu?'],
-    ['halaman', 'd', 'Capaian Pembelajaran itu peta tujuan belajarmu: apa yang akan kamu kuasai di akhir Fase D, kelas VIII.', null, 'wave'],
+    ['halaman', 'o', 'Hoo hoo! Teman-teman, pernah dengar istilah “Capaian Pembelajaran”? Apa sih itu?'],
+    ['halaman', 'd', 'Capaian Pembelajaran itu peta tujuan belajarmu: apa yang akan kamu kuasai di akhir Fase A, yaitu kelas satu dan dua.', null, 'wave'],
     ['halaman', 'o', 'Seperti peta harta karun! Ayo masuk kelas dan kita lihat petanya.', null, null, 'Masuk kelas'],
-    ['kelas', 'd', 'Mata pelajaran kita Matematika, elemen Geometri. Di Teorema Pythagoras, capaiannya ada dua langkah besar.', B1, 'point'],
-    ['kelas', 'd', 'Langkah 1: MEMBUKTIKAN. Susun persegi di tiap sisi segitiga siku-siku, lalu lihat: 9 + 16 = 25!', B2, 'idea'],
-    ['kelas', 'o', 'Jadi a² + b² = c² bukan sekadar hafalan, tapi bisa dibuktikan dengan berbagai cara!'],
-    ['kelas', 'd', 'Langkah 2: MENGGUNAKAN. Tiang 12 m, jarak tali 5 m. Berapa panjang talinya? c = √169 = 13 m!', B3, 'point'],
-    ['kelas', 'o', 'Tangga, layar televisi, layang-layang… semuanya segitiga siku-siku, ya!'],
-    ['kelas', 'd', 'Kedua langkah itu kamu jalani lewat tiga stasiun rotasi: eksplorasi, puzzle bukti, dan kartu detektif.', B4, 'idea'],
-    ['kelas', 'd', 'Pertemuan ini fokus pada membuktikan dan menghitung sisi segitiga. Bangun datar dan jarak dua titik di koordinat kita dalami di pertemuan berikutnya.'],
-    ['kelas', 'o', 'Siap jadi Petualang Pythagoras? Ayo lihat ringkasannya dan cek dirimu!', null, null, 'Lihat ringkasan']
+    ['kelas', 'd', 'Pelajaran kita Pendidikan Pancasila, elemen Bhinneka Tunggal Ika. Di Bab 3, Aku dan Teman-Temanku, ada tiga langkah.', B1, 'point'],
+    ['kelas', 'd', 'Langkah 1: HOBI. Ujang suka bersepeda, Bela suka membaca. Hobi kita boleh berbeda-beda!', B2, 'idea'],
+    ['kelas', 'o', 'Hobinya beda, tetapi kita tetap bisa berteman dan bermain bergantian!'],
+    ['kelas', 'd', 'Langkah 2: CIRI FISIK. Rambut, kulit, dan mata kita berbeda-beda. Tubuh kita pantas disyukuri dan dijaga.', B3, 'point'],
+    ['kelas', 'o', 'Teman yang berbeda tidak boleh diejek. Kita saling menghormati, ya!'],
+    ['kelas', 'd', 'Langkah 3: AGAMA DAN KEPERCAYAAN. Ada enam agama di Indonesia, dan kepercayaan juga dilindungi negara. Kita menghormati teman yang berbeda agama.', B4, 'idea'],
+    ['kelas', 'o', 'Masjid, gereja, pura, vihara, kelenteng… semuanya tempat ibadah yang patut kita hormati!'],
+    ['kelas', 'd', 'Tiga langkah itu kamu pelajari lewat tiga bagian bab: A. Hobi, B. Berbeda Tetap Bersama, dan C. Simbol Keberagaman Agama.', B5, 'idea'],
+    ['kelas', 'd', 'Semuanya sejalan dengan semboyan kita, Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu.'],
+    ['kelas', 'o', 'Siap jadi Anak Bhinneka? Ayo lihat ringkasannya dan cek dirimu!', null, null, 'Lihat ringkasan']
   ];
   PP.csKit.add('cp', BEATS);
 
   const CEK = [
-    'Aku bisa menunjukkan sisi miring dan sisi siku-siku.',
-    'Aku bisa membuktikan a² + b² = c² dengan puzzle persegi.',
-    'Aku bisa menghitung sisi segitiga siku-siku dengan rumus.',
-    'Aku bisa memakai Pythagoras pada soal cerita.'
+    'Aku bisa menyebutkan hobiku dan hobi temanku.',
+    'Aku bisa menyebutkan ciri-ciri fisik dan menghargai teman yang berbeda.',
+    'Aku bisa menyebutkan agama di Indonesia dan menghormati teman yang berbeda agama.'
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const load = () => { try { const a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
   const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { } };
 
   function ringkasHTML() {
-    const C = PP._cp || { fase: 'Fase D (Kelas VIII)', elemen: 'Geometri', mapel: 'Matematika', poin: [], catatan: '' };
+    const C = PP._cp || { fase: 'Fase A (Kelas I-II)', elemen: 'Bhinneka Tunggal Ika', mapel: 'Pendidikan Pancasila', poin: [], catatan: 'Ringkasan; periksa kembali dengan dokumen resmi Capaian Pembelajaran.' };
     return '<div class="cpr-grid">' +
       '<section class="cpr-card cpr-cp"><div class="cpr-tag">🎯 Capaian Pembelajaran</div><div class="cpr-sub">' + esc(C.mapel) + ' · ' + esc(C.fase) + ' · Elemen ' + esc(C.elemen) + '</div>' +
       '<ol>' + C.poin.map((t, i) => '<li style="--i:' + i + '"><span class="cpr-n">' + (i + 1) + '</span><span>' + esc(t) + '</span></li>').join('') + '</ol><p class="cpr-cat">' + esc(C.catatan) + '</p></section>' +
@@ -79,7 +89,7 @@
 
   PP.screens.capaian = function () {
     return {
-      html: '<div class="wrap cp-wrap"><div class="cp-top"><div class="cp-ttl"><span class="cp-ico" aria-hidden="true">🎯</span><div><h2>Capaian Pembelajaran</h2><p>Matematika · Fase D · Geometri — Teorema Pythagoras</p></div></div>' +
+      html: '<div class="wrap cp-wrap"><div class="cp-top"><div class="cp-ttl"><span class="cp-ico" aria-hidden="true">🎯</span><div><h2>Capaian Pembelajaran</h2><p>Pendidikan Pancasila · Fase A · Bhinneka Tunggal Ika — Aku dan Teman-Temanku</p></div></div>' +
         '<div class="cp-tabs" role="tablist"><button type="button" class="cp-tab on" data-t="cerita" role="tab">📖 Cerita</button><button type="button" class="cp-tab" data-t="ringkas" role="tab">🎯 Ringkasan</button></div></div>' +
         '<div class="cp-pane cp-story on" data-p="cerita">' + PP.csKit.html('cp') + '</div>' +
         '<div class="cp-pane cp-ring" data-p="ringkas">' + ringkasHTML() + '</div></div>',

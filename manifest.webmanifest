@@ -1,7 +1,7 @@
 {
-  "name": "ZAPIN — Zona Belajar Mandiri Pythagoras Interaktif",
+  "name": "ZAPIN — Zona Belajar Mandiri Pancasila Interaktif",
   "short_name": "ZAPIN",
-  "description": "ZAPIN (Zona Belajar Mandiri Aplikasi Digital Pythagoras Interaktif berbasis Navigasi Stasiun Rotasi): game edukasi Teorema Pythagoras SMP Kelas VIII dengan LKPD Proyek, kuis, dan jelajah dunia.",
+  "description": "ZAPIN (Zona Belajar Mandiri, Aplikasi Digital Pendidikan Pancasila Interaktif): game edukasi Pendidikan Pancasila SD Kelas II Bab 3 Aku dan Teman-Temanku, dengan materi, kuis, dan jelajah dunia.",
   "lang": "id",
   "start_url": "./index.html",
   "scope": "./",

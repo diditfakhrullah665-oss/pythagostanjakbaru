@@ -1,30 +1,35 @@
 /* ZAPIN — Capaian Pembelajaran (di layar Tujuan) + Profil Pengembang (identitas resmi karya).
-   Hanya menambah. Isi diambil dari Modul Ajar Teorema Pythagoras ZAPIN. Ubah teks di blok DATA. */
+   Hanya menambah. Isi CP disusun ringkas dari Buku Siswa Pendidikan Pancasila SD/MI Kelas II Bab 3. Ubah teks di blok DATA. */
 (function () {
   'use strict';
   const PP = window.PP; if (!PP) return;
   /* ---------------- DATA (boleh diubah) ---------------- */
   const CP = {
-    fase: 'Fase D (Kelas VIII)', elemen: 'Geometri', mapel: 'Matematika',
+    fase: 'Fase A (Kelas I-II)', elemen: 'Bhinneka Tunggal Ika', mapel: 'Pendidikan Pancasila',
     poin: [
-      'Peserta didik dapat membuktikan keabsahan Teorema Pythagoras dengan berbagai cara.',
-      'Peserta didik dapat menggunakan Teorema Pythagoras untuk menyelesaikan masalah yang berkaitan dengan segitiga siku-siku, termasuk dalam konteks nyata, bangun datar, dan jarak dua titik pada bidang koordinat.'
+      'Peserta didik mengenal hobi dan ciri-ciri fisik diri sendiri dan teman, serta menerima bahwa setiap orang boleh berbeda.',
+      'Peserta didik mengenal keberagaman suku dan keturunan di sekitarnya, dan tetap bersahabat walaupun berbeda.',
+      'Peserta didik mengenal simbol agama dan kepercayaan (kitab suci, tempat ibadah, hari raya, salam), dan menghormati teman yang berbeda agama.'
     ],
-    catatan: 'Pertemuan ini menekankan pembuktian lewat puzzle dan penggunaan pada soal sederhana; bangun datar dan koordinat didalami di pertemuan berikutnya.'
+    catatan: 'Bab 3 menekankan hobi, ciri fisik, dan simbol keberagaman agama. Ringkasan; periksa kembali dengan dokumen resmi Capaian Pembelajaran.'
   };
   PP._cp = CP;
   const DEV = {
-    nama: 'Didit Fakhrullah, S.Pd.', sekolah: 'SMPIT Ibnu Qoyyim Pekanbaru', bidang: 'Guru Matematika SMP', nuptk: '4555775676130232',
-    karya: 'ZAPIN — Zona Belajar Mandiri · Aplikasi Digital Pythagoras Interaktif berbasis Navigasi Stasiun Rotasi',
-    materi: 'Teorema Pythagoras · Kelas VIII / Fase D', model: 'Station Rotation (3 stasiun) · Game-Based Learning · kooperatif & tutor sebaya',
+    nama: 'Didit Fakhrullah, S.Pd.', sekolah: 'SMPIT Ibnu Qoyyim Pekanbaru',
+    /* TODO-PENGEMBANG: 'bidang' adalah fakta pribadi (dibiarkan asli); sesuaikan bila bidang yang diampu sudah berubah. */
+    bidang: 'Guru Matematika SMP', nuptk: '4555775676130232',
+    karya: 'ZAPIN — Zona Belajar Mandiri · Aplikasi Digital Pendidikan Pancasila Interaktif',
+    materi: 'Pendidikan Pancasila · Kelas II SD / Fase A · Bab 3 Aku dan Teman-Temanku', model: 'Belajar mandiri · Game-Based Learning · kooperatif & tutor sebaya',
     tahun: '2026',
     bio: [
+      /* TODO-PENGEMBANG: kalimat pribadi ini dibiarkan persis aslinya (menyebut Guru Matematika SMP / Teorema Pythagoras kelas VIII); sesuaikan sendiri bila perlu. */
       'Didit Fakhrullah, S.Pd. adalah guru Matematika SMP di SMPIT Ibnu Qoyyim Pekanbaru yang mengampu Teorema Pythagoras di kelas VIII (Fase D).',
+      /* TODO-PENGEMBANG: paragraf riwayat (refleksi, asesmen awal, rancangan Station Rotation) dibiarkan asli; ini cerita ZAPIN versi Pythagoras. */
       'Dari refleksi di kelas, pembelajaran awal Pythagoras masih banyak bertumpu pada penjelasan guru, pemberian rumus, dan latihan tertulis. Asesmen awal terhadap 15 peserta didik menunjukkan rata-rata 62,7; 10 peserta didik (66,7%) belum mencapai KKM 70.',
       'Dari kebutuhan itu ia merancang dan membangun ZAPIN sendiri: aplikasi digital yang dipadukan dengan Station Rotation tiga stasiun (eksplorasi digital dan AR, puzzle fisik, serta Card Detektif dengan LKPD digital), dibalut nuansa budaya Melayu Riau.',
       'Pada catatan implementasi yang terpisah, rata-rata nilai 19 peserta didik tercatat naik dari 62,42 menjadi 88,53 (+26,11 poin). Ini indikasi positif pada kelompok yang diukur, bukan bukti sebab-akibat tunggal.'
     ],
-    orisinal: 'ZAPIN dirancang, dikembangkan, dan diujicobakan sendiri oleh pengembang di atas untuk pembelajaran Matematika di kelas. Nama pengembang tertera di setiap layar sebagai tanda identitas karya.'
+    orisinal: 'ZAPIN dirancang, dikembangkan, dan diujicobakan sendiri oleh pengembang di atas untuk pembelajaran di kelas. Nama pengembang tertera di setiap layar sebagai tanda identitas karya.'
   };
   /* ----------------------------------------------------- */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -64,6 +69,7 @@
     const d = document.createElement('div'); d.id = 'zdv'; d.className = 'zdv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Profil pengembang');
     d.innerHTML = '<div class="zdv-box"><button class="zdv-x" type="button" aria-label="Tutup">✕</button><i class="zdv-bg" aria-hidden="true"></i>' +
       '<div class="zdv-top"><img src="assets/img/zapin_lambang.png" alt="" draggable="false"><div class="zdv-id"><div class="zdv-k">Profil Pengembang</div><h2>' + esc(DEV.nama) + '</h2>' +
+      /* TODO-PENGEMBANG: dua label berikut ('Mengajar: Teorema Pythagoras · Kelas VIII' dan 'Mata pelajaran: Matematika') adalah fakta pribadi, dibiarkan asli. */
       '<div class="zdv-tags"><span>📐 Mengajar: Teorema Pythagoras · Kelas VIII</span><span>🎓 Mata pelajaran: Matematika</span><span>🏫 ' + esc(DEV.sekolah) + '</span></div></div></div>' +
       '<div class="zdv-h">Di balik ZAPIN</div><div class="zdv-grid">' + KRD.map((k, i) => '<div class="zdv-c" style="--i:' + i + '"><span class="zdv-e" aria-hidden="true">' + k[0] + '</span><div><b>' + esc(k[1]) + '</b><small>' + esc(k[2]) + '</small></div></div>').join('') + '</div>' +
       '<div class="zdv-kode"><span class="zdv-kk">🔑 Kode Akses</span><span class="zdv-kt">Akses Online · PIN · Panel Guru</span><b class="zdv-kb">230297</b><span class="zdv-ku">berlaku untuk semua</span></div>' +

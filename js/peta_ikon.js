@@ -51,18 +51,18 @@
     <rect x="59" y="-2" width="2.4" height="14" fill="#5b3b1a" transform="translate(0 4)"/><path d="M61.4 2l16 5-16 5z" fill="#ff3d6e"/>`,
     lg('pk3a', '#5ec8ff', '#2a7fe0') + lg('pk3b', '#ffb36b', '#ff6f4a') + lg('pk3c', '#ffd75e', '#ffa51f'));
 
-  /* 4. Lembah Pythagoras: segitiga siku-siku dengan tiga persegi a² b² c² */
+  /* 4. Kelas SD Nusantara: gedung kelas dengan tiga anak berbeda warna kulit dan rambut yang bersahabat */
   const lembah = () => svg('g4', `${shadow}
     <path d="M6 104Q40 94 60 100T114 104V112H6z" fill="#5cbf4d" opacity=".9"/>
-    <rect x="36" y="70" width="40" height="40" fill="url(#pk4b)" rx="2"/>
-    <rect x="6" y="40" width="30" height="30" fill="url(#pk4a)" rx="2"/>
-    <path d="M76 70L36 40L66 0L106 30z" fill="url(#pk4c)"/>
-    <path d="M36 70L76 70L36 40z" fill="url(#pk4t)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M36 62h8v8" fill="none" stroke="#fff" stroke-width="2"/>
-    <g font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="13" fill="#fff" text-anchor="middle" stroke="#00000033" stroke-width=".6">
-      <text x="56" y="95">b²</text><text x="21" y="60">a²</text><text x="86" y="23" transform="rotate(-37 86 23)">c²</text></g>
-    ${spark(100, 8, 6, '#fff3a0')}${spark(14, 22, 4)}`,
-    lg('pk4a', '#ff8fc4', '#e0408f') + lg('pk4b', '#6fd0ff', '#2c7be0') + lg('pk4c', '#ffbf54', '#ff7a1c') + lg('pk4t', '#a07bff', '#5a3bd6'));
+    <rect x="18" y="46" width="84" height="56" rx="4" fill="url(#pk4b)"/>
+    <path d="M12 48L60 14l48 34z" fill="url(#pk4c)"/>
+    <rect x="52" y="74" width="16" height="28" rx="3" fill="#7a4b12"/>
+    <rect x="26" y="56" width="18" height="14" rx="2" fill="#fff6c9"/><rect x="76" y="56" width="18" height="14" rx="2" fill="#fff6c9"/>
+    <circle cx="34" cy="92" r="7" fill="#f2c9a0"/><circle cx="60" cy="96" r="0" fill="none"/><circle cx="86" cy="92" r="7" fill="#8a5a3a"/><circle cx="60" cy="88" r="7" fill="#c68a5a"/>
+    <path d="M27 90a7 7 0 0 1 14 0z" fill="#2b1b10"/><path d="M79 90a7 7 0 0 1 14 0z" fill="#1b1008"/><path d="M53 86a7 7 0 0 1 14 0z" fill="#5a3418"/>
+    <rect x="59" y="-2" width="2.4" height="14" fill="#5b3b1a" transform="translate(0 6)"/><path d="M61.4 4l16 5-16 5z" fill="#ff3d6e"/>
+    ${spark(104, 22, 6, '#fff3a0')}${spark(12, 30, 4)}`,
+    lg('pk4b', '#7fd0ff', '#2c7be0') + lg('pk4c', '#ffbf54', '#ff7a1c'));
 
   /* 5. Jembatan Tantangan: jembatan lengkung di atas sungai */
   const jembatan = () => svg('g5', `<ellipse cx="60" cy="108" rx="54" ry="9" fill="url(#pk5w)"/>

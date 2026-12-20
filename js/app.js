@@ -323,10 +323,10 @@
         <div class="sparks">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 73) % 100}%;animation-delay:${(i * 0.27) % 4}s"></i>`).join('')}</div>
         <div class="sp-owl"><img src="assets/img/burung_hantu.svg" alt="Burung hantu pemandu" draggable="false"></div>
         <div class="sp-main">
-          <p class="sp-tag"><b>Zona Belajar Mandiri</b><span class="sp-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="sp-t2">Aplikasi Digital Pythagoras Interaktif<br>berbasis Navigasi Stasiun Rotasi</span></p>
-          <h1 class="sp-logo"><span class="sr-only">ZAPIN — Zona Belajar Mandiri, Aplikasi Digital Pythagoras Interaktif berbasis Navigasi Stasiun Rotasi</span><img class="logo-img zp-emblem" src="assets/img/zapin_lambang.svg" alt="ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"></h1>
-          <p class="sp-kur">Teorema Pythagoras · Kurikulum Merdeka · Fase D · Kelas 8 · Bab 2</p>
-          <p class="sp-sub">Zona Belajar Mandiri · Aplikasi Digital Pythagoras Interaktif · Navigasi Stasiun Rotasi</p>
+          <p class="sp-tag"><b>Zona Belajar Mandiri</b><span class="sp-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="sp-t2">Aplikasi Digital Pendidikan Pancasila Interaktif<br>berbasis Navigasi Stasiun Rotasi</span></p>
+          <h1 class="sp-logo"><span class="sr-only">ZAPIN — Zona Belajar Mandiri, Aplikasi Digital Pendidikan Pancasila Interaktif</span><img class="logo-img zp-emblem" src="assets/img/zapin_lambang.svg" alt="ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"></h1>
+          <p class="sp-kur">Pendidikan Pancasila · Kurikulum Merdeka · Fase A · Kelas 2 · Bab 3</p>
+          <p class="sp-sub">Zona Belajar Mandiri · Aplikasi Digital Pendidikan Pancasila Interaktif</p>
           <div class="speech" id="spSpeech">Selamat datang, Ananda! 👋</div>
 
           <div class="sp-btns">
@@ -347,7 +347,7 @@
       mount(root) {
         const owl = PP.$('.sp-owl img', root); let i = 0; const fr = ['owl_0', 'owl_1', 'owl_2', 'owl_1'];
         const t1 = setInterval(() => { /* burung hantu kini gambar vektor beranimasi (css) */ }, 60000);
-        const lines = ['Selamat datang, Ananda! 👋', 'Mari teroka rahasia Pythagoras! 📐', 'Siap berlayar menjelajah ilmu? ⛵', 'Jawab soal, kumpulkan bintang! ⭐', 'Sambil belajar, sambil bersenang hati! 💛'];
+        const lines = ['Selamat datang, Ananda! 👋', 'Mari kenali teman-temanmu! 🤝', 'Siap berlayar menjelajah ilmu? ⛵', 'Jawab soal, kumpulkan bintang! ⭐', 'Sambil belajar, sambil bersenang hati! 💛'];
         let k = 0; const sp = PP.$('#spSpeech', root);
         const t2 = setInterval(() => { k = (k + 1) % lines.length; sp.textContent = lines[k]; }, 3200);
         this._t = [t1, t2];
@@ -365,7 +365,7 @@
               <div class="pp-guide-pane active" id="gCara">
                 <div class="pp-gs"><span class="pp-gnum">1</span><div><b>Daftar Dulu</b><p>Klik <b>MULAI PETUALANGAN</b> → pilih <b>Siswa</b> → isi nama, kelas, sekolah, lalu pilih karakter favoritmu.</p></div></div>
                 <div class="pp-gs"><span class="pp-gnum">2</span><div><b>Buka Peta</b><p>Setelah masuk, buka menu <b>Peta</b>. Ada 6 pos misi yang sudah terbuka semua. Pilih pos manapun untuk mulai!</p></div></div>
-                <div class="pp-gs"><span class="pp-gnum">3</span><div><b>Pelajari Materi</b><p>Di setiap pos ada tab <b>Materi</b>. Baca penjelasan Teorema Pythagoras beserta gambar interaktifnya terlebih dahulu.</p></div></div>
+                <div class="pp-gs"><span class="pp-gnum">3</span><div><b>Pelajari Materi</b><p>Di setiap pos ada tab <b>Materi</b>. Baca penjelasan tentang hobi, ciri fisik, dan agama beserta gambarnya terlebih dahulu.</p></div></div>
                 <div class="pp-gs"><span class="pp-gnum">4</span><div><b>Jawab Tantangan</b><p>Klik tab <b>Tantangan</b> di pos. Jawab 3 pertanyaan. Butuh minimal 2 jawaban benar untuk mendapat bintang.</p></div></div>
                 <div class="pp-gs"><span class="pp-gnum">5</span><div><b>Main Game &amp; Kuis</b><p>Ada berbagai game seru (menu <b>Game</b>) dan kuis interaktif (menu <b>Kuis</b>). Kumpulkan bintang ⭐ dan XP!</p></div></div>
                 <div class="pp-gs"><span class="pp-gnum">6</span><div><b>Jelajah Dunia 2D</b><p>Buka menu <b>Jelajah</b>, pilih karakter, gerakkan dengan joystick. Temui warga bertanda <b>!</b>, jawab soal, kumpulkan koin 🪙.</p></div></div>
@@ -373,18 +373,18 @@
               <div class="pp-guide-pane" id="gPeta">
                 <div class="pp-ginfo">🗺️ 6 Pos Misi — Semua Terbuka:</div>
                 <div class="pp-poslist">
-                  ${(PP.POS || []).map(p => `<div class="pp-pos"><span class="pp-pnum">${p.id}</span><div><b>${PP.esc(p.name)}</b><p>${PP.esc(p.intro || 'Tantangan Teorema Pythagoras')}</p></div></div>`).join('')}
+                  ${(PP.POS || []).map(p => `<div class="pp-pos"><span class="pp-pnum">${p.id}</span><div><b>${PP.esc(p.name)}</b><p>${PP.esc(p.intro || 'Tantangan Aku dan Teman-Temanku')}</p></div></div>`).join('')}
                 </div>
                 <div class="pp-gtip">💡 Di setiap pos ada tab: <b>Materi</b>, <b>Tantangan</b>, <b>Game</b>, dan <b>Kuis</b>. Kerjakan semua untuk nilai maksimal!</div>
               </div>
               <div class="pp-guide-pane" id="gJelajah">
                 <div class="pp-ginfo">🌍 5 Dunia yang Bisa Dijelajahi:</div>
                 <div class="pp-worldlist">
-                  <div class="pp-world"><span class="pp-world-ic">🏘️</span><div><b>Desa Siku-siku</b><p>Soal tingkat Mudah. Cocok untuk pemanasan.</p></div></div>
-                  <div class="pp-world"><span class="pp-world-ic">🌲</span><div><b>Hutan Hipotenusa</b><p>Soal tingkat Sedang. Lebih menantang.</p></div></div>
-                  <div class="pp-world"><span class="pp-world-ic">🏙️</span><div><b>Kota Kuadrat</b><p>Soal tingkat Sulit. Butuh pemahaman penuh.</p></div></div>
+                  <div class="pp-world"><span class="pp-world-ic">🏘️</span><div><b>Desa Hobi</b><p>Soal tentang hobi. Cocok untuk pemanasan.</p></div></div>
+                  <div class="pp-world"><span class="pp-world-ic">🌲</span><div><b>Hutan Ciri Fisik</b><p>Soal tentang ciri fisik dan sikap yang baik.</p></div></div>
+                  <div class="pp-world"><span class="pp-world-ic">🏙️</span><div><b>Kota Beragam</b><p>Soal tentang agama dan simbolnya.</p></div></div>
                   <div class="pp-world"><span class="pp-world-ic">🌊</span><div><b>Penjelajah Laut</b><p>Jelajahi lautan dan selesaikan misi bawah air.</p></div></div>
-                  <div class="pp-world"><span class="pp-world-ic">🏝️</span><div><b>Nusantara</b><p>Budaya Indonesia + Pythagoras. Dunia bonus!</p></div></div>
+                  <div class="pp-world"><span class="pp-world-ic">🏝️</span><div><b>Nusantara</b><p>Budaya dan tempat ibadah Indonesia. Dunia bonus!</p></div></div>
                 </div>
                 <div class="pp-gtip">🕹️ <b>Kontrol:</b> Joystick / Tombol panah = jalan. Shift / LARI = lari cepat. E / Spasi / BICARA = bicara dengan warga.</div>
               </div>
@@ -613,7 +613,7 @@
       ['absen', 'Absen Kehadiran', 'Catat kehadiran siswa.', 'absen', 'c10'],
       ['tujuan', 'Tujuan Pembelajaran', 'Apa yang akan kamu kuasai.', 'tujuan', 'c1'],
       ['peta', 'Peta Petualangan', 'Enam pos misi menuju FINISH.', 'peta', 'c2'],
-      ['materi_hub', 'Materi Pembelajaran', 'Konsep, contoh, dan penerapan.', 'materi', 'c3'],
+      ['materi_hub', 'Materi Pembelajaran', 'Hobi, ciri fisik, dan simbol agama.', 'materi', 'c3'],
       ['buku', 'Buku Digital', 'Baca seperti buku asli.', 'buku_digital', 'c14'],
       ['ebook', 'E-Book Materi', 'Baca e-book materi interaktif.', 'buku_digital', 'c14'],
       ['video', 'Video Animasi', 'Tonton penjelasan bergerak.', 'video', 'c4'],
@@ -630,7 +630,7 @@
       ['pengaturan', 'Pengaturan Akun', 'Ubah nama, kata sandi, kode guru.', 'pengaturan', 'c19']
     ];
     // LKPD Proyek & Integrasi Platform disembunyikan dari menu utama (bukan dihapus): rute #lkpd tetap hidup dan dibuka lewat Presentasi Kelas.
-    const HIDDEN_CARDS = ['lkpd', 'integrasi'];
+    const HIDDEN_CARDS = ['lkpd', 'integrasi', 'buku', 'ebook', 'eksplorasi', 'video', 'scan_ar'];
     // Planning Pembelajaran khusus akun/karakter guru: siswa tidak melihat kartunya.
     const GURU_ONLY = ['planning'];
     const teacherNow = PP.isTeacher();
@@ -766,7 +766,7 @@
     if (p.kind === 'quick') {
       challenge = { label: 'Tantangan', title: 'Tantangan Pos ' + id, html: `<p class="small">Jawab 3 pertanyaan. Kamu perlu minimal 2 jawaban benar untuk menyelesaikan misi.</p><div id="qbox"><button class="btn green" data-act="quick-start">Mulai Tantangan</button></div>` };
     } else {
-      const names = { A: 'Susun Segitiga', B: 'Temukan Panjang Sisi', C: 'Misi Jembatan', D: 'Tantangan Akhir' };
+      const names = { A: 'Pasangkan Hobi', B: 'Kenali Teman Kita', C: 'Jembatan Persahabatan', D: 'Tantangan Akhir' };
       challenge = { label: 'Tantangan', title: `Tantangan Pos ${id}: Game ${p.game}`, html: `<div class="qz-intro"><p>Mainkan <b>${names[p.game]}</b> dan raih minimal 1 bintang (skor 50 atau lebih) untuk menyelesaikan misi.</p>
         <button class="btn xl green" data-go="game-${p.game}">Mainkan Game ${p.game}</button></div>` };
     }
@@ -877,8 +877,8 @@
           <h3 class="us-sec">📋 Format Soal</h3>
           <p class="small muted">Satu baris = satu soal. Pisahkan kolom dengan tanda <code>|</code> (pipa):</p>
           <pre class="us-pre">Soal|PilihanA|PilihanB|PilihanC|PilihanD|JawabanBenar|Pembahasan
-Jika a=3, b=4, berapa c?|5|6|7|8|A|c²=3²+4²=25, c=5
-Sisi miring segitiga 10, alas 6, tinggi?|8|7|6|9|A|8²+6²=100=10²</pre>
+Hobi yang dilakukan di luar ruangan adalah…|Bersepeda|Membaca|Menggambar|Menyusun puzzle|A|Bersepeda dilakukan di tempat terbuka
+Pura adalah tempat ibadah umat…|Hindu|Buddha|Islam|Katolik|A|Pura adalah tempat ibadah umat Hindu</pre>
           <p class="small muted">Kolom Pembahasan boleh kosong. Jawaban Benar diisi: A, B, C, atau D.</p>
         </div>
 
@@ -894,7 +894,7 @@ Sisi miring segitiga 10, alas 6, tinggi?|8|7|6|9|A|8²+6²=100=10²</pre>
 
         <div class="us-box">
           <h3 class="us-sec">✏️ Tempel Langsung (copy-paste)</h3>
-          <textarea id="usPaste" class="us-ta" rows="6" placeholder="Tempel soal di sini...&#10;Contoh:&#10;Jika a=6 dan b=8, berapa c?|10|11|12|13|A|c²=6²+8²=100, c=10"></textarea>
+          <textarea id="usPaste" class="us-ta" rows="6" placeholder="Tempel soal di sini...&#10;Contoh:&#10;Hobi yang dilakukan di luar ruangan adalah…|Bersepeda|Membaca|Menggambar|Menyusun puzzle|A|Bersepeda dilakukan di tempat terbuka"></textarea>
         </div>
 
         <div class="row center" style="gap:8px;margin-top:4px">

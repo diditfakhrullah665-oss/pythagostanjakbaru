@@ -9,7 +9,7 @@
      malam   langit biru tua, bulan, bintang berkedip, kunang-kunang
      pelangi langit permen warna-warni, pelangi besar, banyak kilau
    Isi tiap suasana: langit, matahari/bulan, awan melayang, tiga lapis bukit, bunga bergoyang,
-   simbol matematika (π √ ∑ △) yang melayang pelan, dan kilau bintang.
+   simbol riang (★ ♥ ♪ ✿) yang melayang pelan, dan kilau bintang.
    Suasana "otomatis" mengikuti jam di perangkat. Pilihan pengguna tersimpan di localStorage 'pp_theme'.
 
    API:
@@ -78,7 +78,7 @@
   [data-pp-theme=pagi] .sc-bird,[data-pp-theme=siang] .sc-bird{opacity:.75}
   [data-pp-theme=pelangi] .sc-bird{color:#7b4bd8;opacity:.8}
 
-  /* simbol matematika melayang */
+  /* simbol riang melayang */
   .sc-sym{font:900 clamp(1.6rem,5vmin,3.2rem) Nunito,system-ui,sans-serif;opacity:0;animation:scRise linear infinite;text-shadow:0 0 14px currentColor;will-change:transform,opacity}
 
   /* kilau 4 sudut */
@@ -124,7 +124,7 @@
     return `<svg viewBox="0 0 24 40" aria-hidden="true"><rect x="11" y="16" width="2.4" height="24" rx="1.2" fill="#2f8f4a"/><path d="M12 30 Q5 28 4 22 Q10 22 12 30Z" fill="#3fae5e"/>
       <g fill="${c}"><circle cx="12" cy="6" r="4.2"/><circle cx="18" cy="11" r="4.2"/><circle cx="6" cy="11" r="4.2"/><circle cx="15" cy="17" r="4.2"/><circle cx="9" cy="17" r="4.2"/></g><circle cx="12" cy="12" r="3.4" fill="#ffcf3a"/></svg>`;
   };
-  const SYM = ['π', '√', '∑', '△', '²', '≈', '∠', '½', '×', '+', 'c²', 'a²'];
+  const SYM = ['★', '♥', '♪', '✿', '☺', '☀', '✦', '❀'];
   const SYMC = ['#ffffff', '#ffe27a', '#ffb3d9', '#a9e4ff', '#c9b6ff', '#b9f5c5'];
 
   function build(root, lite) {

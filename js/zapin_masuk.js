@@ -8,7 +8,7 @@
   'use strict';
   const PP = window.PP; if (!PP || typeof PP.go !== 'function') return;
   const DURASI = 6000, BISA_LEWATI = 3000;
-  const PESAN = ['Menyiapkan layar songket…', 'Menyalakan lampu Lancang Kuning…', 'Menyusun segitiga siku-siku…', 'Membuka stasiun rotasi…', 'Siap berlayar!'];
+  const PESAN = ['Menyiapkan layar songket…', 'Menyalakan lampu Lancang Kuning…', 'Menenun kebersamaan teman-teman…', 'Membuka pos petualangan…', 'Siap berlayar!'];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const css = `
   #zpMasuk{position:fixed;inset:0;z-index:9700;display:flex;flex-direction:column;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#4A0A18;
@@ -58,9 +58,9 @@
     let nama = ''; try { nama = PP.nm ? PP.nm() : (PPStore.data.name || ''); } catch (e) { }
     const el = document.createElement('div'); el.id = 'zpMasuk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Lembar identitas ZAPIN');
     el.innerHTML = `<div class="zm-pita"></div>
-      <div class="zm-sheet"><div class="zm-logo"><img src="assets/img/zapin_lambang.svg" alt="Lambang ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zm-eq">a² + b² = c²</div></div>
+      <div class="zm-sheet"><div class="zm-logo"><img src="assets/img/zapin_lambang.svg" alt="Lambang ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zm-eq">Bhinneka Tunggal Ika</div></div>
       <div class="zm-txt"><p class="zm-hi">${nama ? 'Selamat datang, ' + esc(nama) + '!' : 'Selamat datang!'}</p><h2>ZAPIN</h2>
-      <p class="zm-full"><b>Z</b>ona Belajar Mandiri · <b>A</b>plikasi Digital <b>P</b>ythagoras <b>I</b>nteraktif berbasis <b>N</b>avigasi Stasiun Rotasi</p>
+      <p class="zm-full"><b>Z</b>ona Belajar Mandiri · <b>A</b>plikasi Digital <b>P</b>endidikan Pancasila <b>I</b>nteraktif</p>
       <div class="zm-grid">${D.MAKNA.map(m => `<div class="zm-c"><b>${m[0]} ${esc(m[1])}</b><p>${esc(m[2])}</p></div>`).join('')}</div>
       <div class="zm-pal">${D.WARNA.map(w => `<div class="zm-sw"><i style="background:${w[0]}"></i><span>${esc(w[1])}</span></div>`).join('')}</div></div></div>
       <div class="zm-load"><p class="zm-msg" aria-live="polite"></p><div class="zm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="zm-fill"></span><span class="zm-ship">${SHIP}</span></div>

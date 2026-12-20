@@ -1,5 +1,5 @@
 /* =========================================================
-   LAPORAN — Sertifikat Penjelajah Pythagoras (canvas 1754x1240, A4 landscape) dan Rapor Siswa.
+   LAPORAN — Sertifikat Anak Bhinneka (canvas 1754x1240, A4 landscape) dan Rapor Siswa.
    Tanpa pustaka luar. Unduh PNG, cetak/PDF (satu halaman), bagikan (Web Share).
    Tingkat: Perunggu / Perak / Emas menurut nilai akhir dan penyelesaian.
    Data pribadi: hanya nama dan kelas yang diisi siswa. Format Indonesia.
@@ -35,13 +35,13 @@
     if (corner) { const s = 200, m = 100; [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, fx, fy]) => { g.save(); g.translate(x, y); g.scale(fx, fy); g.drawImage(corner, 0, 0, s, s); g.restore(); }); }
     g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const F = "'Pixelify Sans','Trebuchet MS',system-ui,sans-serif";
     const fit = (t, max, size, font) => { let s = size; g.font = font(s); while (g.measureText(t).width > max && s > 20) { s -= 2; g.font = font(s); } return s; };
-    g.fillStyle = '#6b3d12'; g.font = `700 38px ${F}`; g.fillText('PETUALANGAN PYTHAGORAS', W / 2, 210);
-    g.fillStyle = '#3b2412'; fit('Sertifikat Penjelajah Pythagoras', 1250, 92, s => `700 ${s}px ${F}`); g.fillText('Sertifikat Penjelajah Pythagoras', W / 2, 310);
+    g.fillStyle = '#6b3d12'; g.font = `700 38px ${F}`; g.fillText('AKU DAN TEMAN-TEMANKU', W / 2, 210);
+    g.fillStyle = '#3b2412'; fit('Sertifikat Anak Bhinneka', 1250, 92, s => `700 ${s}px ${F}`); g.fillText('Sertifikat Anak Bhinneka', W / 2, 310);
     if (line) g.drawImage(line, W / 2 - 360, 330, 720, 42);
     g.fillStyle = '#5a3a1a'; g.font = `400 34px ${F}`; g.fillText('diberikan kepada', W / 2, 425);
     const nm = (d.name || 'Pemain').toString(); g.fillStyle = tier.col === '#7d8794' ? '#3a4452' : '#8a4a0a'; fit(nm, 900, 110, s => `700 ${s}px ${F}`); g.fillText(nm, W / 2, 545);
     g.fillStyle = '#3b2412'; g.font = `400 36px ${F}`; g.fillText([d.kelas ? 'Kelas ' + d.kelas : '', cert.sekolah || d.sekolah || ''].filter(Boolean).join(' · ') || 'Siswa SMP', W / 2, 610);
-    g.fillStyle = '#5a3a1a'; fit('atas keberhasilannya menyelesaikan petualangan belajar Teorema Pythagoras', 960, 30, s => `400 ${s}px ${F}`); g.fillText('atas keberhasilannya menyelesaikan petualangan belajar Teorema Pythagoras', W / 2, 675);
+    g.fillStyle = '#5a3a1a'; fit('atas keberhasilannya menyelesaikan petualangan belajar Aku dan Teman-Temanku', 960, 30, s => `400 ${s}px ${F}`); g.fillText('atas keberhasilannya menyelesaikan petualangan belajar Aku dan Teman-Temanku', W / 2, 675);
     // karakter pilihan (sprite diperbesar, tajam)
     const av = (PP.AV[d.avatar] || PP.AV.boy), im = await load(((/src="([^"]+)"/.exec(PP.img(av.idle)) || [])[1]) || '');
     if (im) { const h = 300, w = h * im.naturalWidth / im.naturalHeight; g.imageSmoothingEnabled = true; g.drawImage(im, 150, 430, w * .9, h * .9); g.imageSmoothingEnabled = false; }
@@ -75,19 +75,19 @@
   }
   /* ---------- rapor ---------- */
   function topics() {
-    const d = S().data, T = { miring: [0, 0], tegak: [0, 0], cek: [0, 0], app: [0, 0] }, map = k => k === 'miring' ? 'miring' : k === 'tegak' ? 'tegak' : k === 'cek' ? 'cek' : 'app';
-    const last = d.quiz && (d.quiz.last || d.quiz.best); if (last && last.ans) last.ans.forEach((a, i) => { if (a == null || !PP.QUIZ[i]) return; const t = T[map(PPHint.gen(PP.QUIZ[i]).kind)]; t[1]++; if (a === PP.QUIZ[i].a) t[0]++; });
+    const d = S().data, T = { hobi: [0, 0], fisik: [0, 0], agama: [0, 0] }, qk = i => i < 5 ? 'hobi' : i < 11 ? 'fisik' : 'agama';
+    const last = d.quiz && (d.quiz.last || d.quiz.best); if (last && last.ans) last.ans.forEach((a, i) => { if (a == null || !PP.QUIZ[i]) return; const t = T[qk(i)]; t[1]++; if (a === PP.QUIZ[i].a) t[0]++; });
     const by = (d.quizHints && d.quizHints.by) || {};
-    Object.keys(by).forEach(id => { const m = /^w\d+_(\d+)$/.exec(id); if (!m) return; const q = PP.QUIZ[+m[1]]; if (!q) return; const t = T[map(PPHint.gen(q).kind)], r = by[id]; t[1] += (r.w | 0) + (r.ok ? 1 : 0); t[0] += r.ok ? 1 : 0; });
+    Object.keys(by).forEach(id => { const m = /^w\d+_(\d+)$/.exec(id); if (!m) return; const q = PP.QUIZ[+m[1]]; if (!q) return; const t = T[qk(+m[1])], r = by[id]; t[1] += (r.w | 0) + (r.ok ? 1 : 0); t[0] += r.ok ? 1 : 0; });
     return T;
   }
-  const TN = { miring: ['Mencari sisi miring', 'ikon_topik_sisi_miring'], tegak: ['Mencari sisi tegak', 'ikon_topik_sisi_tegak'], cek: ['Jenis segitiga', 'ikon_topik_jenis_segitiga'], app: ['Penerapan', 'ikon_topik_penerapan'] };
+  const TN = { hobi: ['Hobi', ''], fisik: ['Ciri-ciri fisik', ''], agama: ['Agama dan simbolnya', ''] };
   function rapor(root) {
     const I = info(), d = I.d, T = topics(), by = (d.quizHints && d.quizHints.by) || {};
     const pct = k => T[k][1] ? Math.round(T[k][0] / T[k][1] * 100) : -1;
     const hard = Object.keys(by).map(id => ({ id, s: (by[id].w | 0) * 2 + (by[id].h | 0) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 3).map(x => { const m = /^w\d+_(\d+)$/.exec(x.id); return m && PP.QUIZ[+m[1]] ? String(PP.QUIZ[+m[1]].q).replace(/<[^>]+>/g, '') : null; }).filter(Boolean);
     const weak = Object.keys(T).filter(k => T[k][1] > 0).sort((a, b) => pct(a) - pct(b))[0];
-    const REC = { miring: 'Latih lagi mencari sisi miring: jumlahkan kuadrat dua sisi siku-siku, lalu akarkan.', tegak: 'Latih lagi mencari sisi tegak: kuadrat sisi miring dikurangi kuadrat sisi lain.', cek: 'Latih lagi memeriksa jenis segitiga: bandingkan c² dengan a² + b².', app: 'Latih soal cerita: gambar dulu segitiganya, tandai sisi miring, baru hitung.' };
+    const REC = { hobi: 'Baca lagi bagian A: apa itu hobi, hobi di rumah dan di sekolah, dan hobi yang aman.', fisik: 'Baca lagi bagian B: ciri-ciri fisik, suku dan keturunan, serta bersyukur dan saling menghargai.', agama: 'Baca lagi bagian C: enam agama, kitab suci, tempat ibadah, hari raya, dan salam.' };
     const sec = (I.L.cnt && I.L.cnt.sec) | 0, mins = Math.round(sec / 60);
     root.innerHTML = `<div class="lp-rapor" id="lpRap"><div class="lp-rh"><img class="px" src="${A}ikon/ikon_rapor.png" alt=""><div><h3 style="margin:0">Rapor Belajar · ${esc(d.name || 'Pemain')}</h3><small>${esc([d.kelas && 'Kelas ' + d.kelas, d.sekolah].filter(Boolean).join(' · '))} · ${fmtD()}</small></div></div>
       <div class="lp-stats"><div><b>${I.qz || '-'}</b><span>Kuis terbaik</span></div><div><b>${I.sc}</b><span>Nilai akhir</span></div><div><b>${I.pos}/6</b><span>Pos misi</span></div><div><b>${fmtN(I.stars)}</b><span>Bintang</span></div><div><b>${fmtN((d.quizHints && d.quizHints.total) | 0)}</b><span>Petunjuk</span></div><div><b>${mins}</b><span>Menit main</span></div></div>
@@ -123,7 +123,7 @@
           const name = 'sertifikat_' + String(I.d.name || 'siswa').replace(/[^\w]+/g, '_') + '.png';
           PP.$('#lpPng').onclick = () => { if (IN_VIEWER) return PP.ui.toast('Unduhan tidak tersedia di pratinjau.'); cv.toBlob(b => { dl(URL.createObjectURL(b), name); }, 'image/png'); };
           PP.$('#lpPr').onclick = () => printImg(cv.toDataURL('image/png'), 'Sertifikat');
-          PP.$('#lpSh').onclick = () => cv.toBlob(async b => { const f = new File([b], name, { type: 'image/png' }); try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: 'Sertifikat Penjelajah Pythagoras' }); else PP.ui.toast('Bagikan tidak didukung di perangkat ini. Pakai Unduh PNG.'); } catch (e) { } });
+          PP.$('#lpSh').onclick = () => cv.toBlob(async b => { const f = new File([b], name, { type: 'image/png' }); try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: 'Sertifikat Anak Bhinneka' }); else PP.ui.toast('Bagikan tidak didukung di perangkat ini. Pakai Unduh PNG.'); } catch (e) { } });
         };
         draw();
       }

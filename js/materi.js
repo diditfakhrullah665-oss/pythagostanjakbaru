@@ -286,7 +286,7 @@
      ===================================================== */
   PP.book = function (spec) {
     const pages = spec.pages;
-    const lab = p => p.lesson ? (TABLAB[p.lesson] || p.lesson.toUpperCase()) : p.label;
+    const lab = p => p.lesson ? ((PP.TABLAB && PP.TABLAB[p.lesson]) || TABLAB[p.lesson] || p.lesson.toUpperCase()) : p.label;
     const html = `<div class="wrap narrowish"><div class="book">
       <nav class="tabs" aria-label="Daftar halaman">${pages.map((p, i) => `<button class="tab" data-bk="${i}">${lab(p)}</button>`).join('')}</nav>
       <section class="panel book-card"><div class="bk-head"><h2 id="bkTitle"></h2></div><div class="bk-body" id="bkBody"></div>

@@ -1,7 +1,7 @@
 /* =========================================================
    JELAJAH DUNIA — Persiapan versi BARU (sederhana, dibagi 3 langkah, gaya panel game)
    Langkah 1  Kenalan Dulu   : nama · kelas · karakter (panel terpisah + pratinjau besar)
-   Langkah 2  Pilih Tantangan: materi (Pythagoras saja) · tingkat · contoh soal langsung
+   Langkah 2  Pilih Tantangan: materi (Bab 3 saja) · tingkat · contoh soal langsung
    Langkah 3  Siap Berangkat : ringkasan + tombol Mulai
    Soal HANYA teorema Pythagoras (js/pyth_soal.js): sisi alas/tegak/miring, rumus, soal cerita.
    Dipanggil oleh js/jsetup.js (PPJelajahWizard) — bila modul ini tidak ada, wizard lama tetap jalan.
@@ -24,12 +24,12 @@
     star: (n, c) => svg(Array.from({ length: n }, (_, i) => { const cx = n === 1 ? 28 : n === 2 ? 17 + i * 22 : 11 + i * 17, s = n === 1 ? 1.3 : n === 2 ? 1 : .8, cy = n === 3 && i === 1 ? 22 : n === 3 ? 30 : 28; return `<path transform="translate(${cx} ${cy}) scale(${s})" d="M0-16l4.700 9.600 10.600 1.500-7.700 7.400 1.800 10.500L0 7.400-9.400 13l1.800-10.500-7.700-7.400 10.600-1.500z" fill="${c}" ${S3} stroke-width="3.400"/>`; }).join(''))
   };
   const LV = [['all', 'Campur', IC.lvAll, 'semua tingkat'], ['Mudah', 'Mudah', IC.star(1, '#4cc46a'), 'pemanasan'], ['Sedang', 'Sedang', IC.star(2, '#ffb82e'), 'mulai menantang'], ['Sulit', 'Sulit', IC.star(3, '#ef4b55'), 'untuk jagoan']];
-  const MT = [['all', 'Semua Materi', IC.all, 'campur semuanya'], ['kenal', 'Kenali Sisi', IC.kenal, 'alas · tegak · miring'], ['rumus', 'Rumus', IC.rumus, 'a² + b² = c²'], ['cerita', 'Soal Cerita', IC.cerita, 'tangga, jalan, perahu']];
+  const MT = [['all', 'Semua Materi', IC.all, 'campur semuanya'], ['kenal', 'Hobi', '<span class="jb-emo" style="font-size:26px">🎨</span>', 'hobi di rumah dan sekolah'], ['rumus', 'Ciri Fisik', '<span class="jb-emo" style="font-size:26px">🤝</span>', 'rambut, kulit, suku'], ['cerita', 'Agama dan Sikap', '<span class="jb-emo" style="font-size:26px">🕌</span>', 'simbol dan saling hormat']];
   /* ---------- peta (dunia) yang bisa dipilih; angka = indeks dunia di js/explore.js ---------- */
   const MAPS = [
-    { w: 0, id: 'desa', n: 'Desa Siku-siku', s: 'Desa', d: 'Desa hijau dengan pohon sakura, jalan tanah, dan warga yang ramah. Cocok untuk memulai.', tg: ['🏡 Desa', '🌸 Sakura', '🐇 Kelinci'] },
-    { w: 1, id: 'hutan', n: 'Hutan Hipotenusa', s: 'Hutan', d: 'Hutan pinus dengan hewan liar, kolam, dan papan segitiga siku-siku di jalan setapak.', tg: ['🌲 Hutan', '🦁 Hewan', '📐 Segitiga'] },
-    { w: 2, id: 'kota', n: 'Kota Hipotenusa', s: 'Kota', d: 'Kota dengan rumah, jalan raya, lampu lalu lintas, dan kendaraan yang lalu-lalang.', tg: ['🏙️ Kota', '🚦 Jalan', '🚗 Mobil'] },
+    { w: 0, id: 'desa', n: 'Desa Hobi', s: 'Desa', d: 'Desa hijau dengan pohon sakura, jalan tanah, dan warga yang ramah. Cocok untuk memulai.', tg: ['🏡 Desa', '🌸 Sakura', '🐇 Kelinci'] },
+    { w: 1, id: 'hutan', n: 'Hutan Ciri Fisik', s: 'Hutan', d: 'Hutan pinus dengan hewan liar dan kolam. Setiap hewan punya ciri yang berbeda.', tg: ['🌲 Hutan', '🦁 Hewan', '🐇 Kelinci'] },
+    { w: 2, id: 'kota', n: 'Kota Beragam', s: 'Kota', d: 'Kota dengan rumah, jalan raya, lampu lalu lintas, dan kendaraan yang lalu-lalang.', tg: ['🏙️ Kota', '🚦 Jalan', '🚗 Mobil'] },
     { w: 3, id: 'laut', n: 'Penjelajah Laut', s: 'Laut', d: 'Pantai dan laut luas dengan penjaga pantai. Ada jalan menuju bawah laut.', tg: ['🏖️ Pantai', '🌊 Laut', '🐠 Bawah laut'] },
     { w: 5, id: 'nusantara', n: 'Nusantara', s: 'Nusantara', d: 'Kampung Nusantara dengan pohon buah, perahu, dan suasana budaya daerah.', tg: ['🏝️ Kampung', '⛵ Perahu', '🎎 Budaya'] }
   ].filter(m => m.w !== 5 || (window.PP && PP.NUSA));
@@ -64,7 +64,7 @@
     const rec = () => DB[bio.avatar] || DB[list[0]] || { name: '', idle: '' };
     const pic = (cls) => { const r = rec(); return `<img class="px ${cls || ''}" src="${PP.imgSrc(r.idle)}" alt="${esc(r.name)}" draggable="false">`; };
     const TITLE = ['', 'Kenalan Dulu', 'Pilih Tantangan', 'Pilih Peta', 'Siap Berangkat!'];
-    const HINT = ['', 'Datamu tersimpan di perangkat ini dan terisi otomatis lain kali.', 'Semua soal tentang Teorema Pythagoras — pilih yang kamu mau latih.', 'Pilih dunia tempat kamu menjelajah. Peta lain bisa dikunjungi lewat portal.', 'Cek lagi, lalu tekan Mulai!'];
+    const HINT = ['', 'Datamu tersimpan di perangkat ini dan terisi otomatis lain kali.', 'Semua soal tentang Bab 3 Aku dan Teman-Temanku. Pilih yang kamu mau latih.', 'Pilih dunia tempat kamu menjelajah. Peta lain bisa dikunjungi lewat portal.', 'Cek lagi, lalu tekan Mulai!'];
 
     host.classList.add('js-on', 'jb-host');
     const dots = () => `<ol class="jb-dots" aria-label="Langkah">${['Kenalan', 'Tantangan', 'Peta', 'Berangkat'].map((t, i) => `<li class="${step > i + 1 ? 'done' : step === i + 1 ? 'on' : ''}"><span>${step > i + 1 ? '✓' : i + 1}</span><em>${t}</em></li>`).join('<i class="jb-line"></i>')}</ol>`;

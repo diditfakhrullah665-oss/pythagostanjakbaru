@@ -9,9 +9,9 @@
   const LB = 'assets/img/zapin_lambang.svg';
   const MAKNA = [
     ['⛵', 'Kapal Lancang Kuning', 'Kapal kebanggaan Melayu Riau: perjalanan belajar mandiri. Cahaya kuning keemasan di belakangnya adalah ilmu yang menuntun arah.'],
-    ['📐', 'Layar segitiga siku-siku 3-4-5', 'Layar kapal adalah segitiga Pythagoras: 3 titik, 4 titik, 5 titik di sisinya, dan tanda siku di sudutnya. 3² + 4² = 5².'],
-    ['🧵', 'Tenun songket Melayu', 'Layar bermotif pucuk rebung dan benang pakan emas: identitas budaya yang menyatu dengan matematika.'],
-    ['🧭', 'Cincin 5 stasiun rotasi', 'Lima simpul bertanda titik (1 sampai 5) dengan panah searah jarum jam: navigasi dari stasiun ke stasiun belajar.']
+    ['🧵', 'Layar songket = kebersamaan', 'Layar kapal bercorak songket: benang yang berbeda warna ditenun menjadi satu kain yang indah, seperti kita yang berbeda tetapi tetap bersama.'],
+    ['🌱', 'Pucuk rebung = pertumbuhan', 'Motif pucuk rebung (tunas bambu muda) pada layar melambangkan pertumbuhan dan harapan: tumbuh menjadi anak yang saling menghargai.'],
+    ['🧭', 'Cincin lima simpul', 'Lima simpul melingkar dapat dimaknai sebagai lima sila Pancasila yang saling terhubung; panah searah jarum jam menuntun langkah belajar dari pos ke pos.']
   ];
   const WARNA = [['#FFC83D', 'Kuning Lancang Kuning'], ['#FFE27A', 'Emas Cahaya'], ['#9B1B30', 'Merah Songket'], ['#4A0A18', 'Maroon Tua'], ['#0A5C52', 'Hijau Zamrud Melayu']];
   PP._zidData = { MAKNA, WARNA };
@@ -53,11 +53,11 @@
     style(); close();
     const d = document.createElement('div'); d.className = 'zid'; d.id = 'zid'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Lembar identitas ZAPIN');
     d.innerHTML = `<div class="zid-box"><div class="zid-pita"></div><button class="zid-x" aria-label="Tutup">✕</button>
-      <div class="zid-body"><div class="zid-logo"><img src="${LB}" alt="Lambang ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zid-eq">a² + b² = c²</div></div>
-      <div class="zid-tx"><h2>ZAPIN</h2><p class="zid-full"><b>Z</b>ona Belajar Mandiri · <b>A</b>plikasi Digital <b>P</b>ythagoras <b>I</b>nteraktif berbasis <b>N</b>avigasi Stasiun Rotasi</p>
+      <div class="zid-body"><div class="zid-logo"><img src="${LB}" alt="Lambang ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zid-eq">Bhinneka Tunggal Ika</div></div>
+      <div class="zid-tx"><h2>ZAPIN</h2><p class="zid-full"><b>Z</b>ona Belajar Mandiri · <b>A</b>plikasi Digital <b>P</b>endidikan Pancasila <b>I</b>nteraktif</p>
       <div class="zid-grid">${MAKNA.map(m => `<div class="zid-c"><b>${m[0]} ${m[1]}</b><p>${m[2]}</p></div>`).join('')}</div>
       <div class="zid-pal">${WARNA.map(w => `<div class="zid-sw"><i style="background:${w[0]}"></i><span>${w[1]}<br>${w[0]}</span></div>`).join('')}</div></div></div>
-      <div class="zid-foot"><span class="zid-tri" aria-hidden="true"></span><span style="flex:1;font-size:.8rem;font-weight:800;min-width:160px">Motif songket pucuk rebung tersusun membentuk segitiga siku-siku. ZAPIN juga nama tarian tradisional Melayu.</span>
+      <div class="zid-foot"><span class="zid-tri" aria-hidden="true"></span><span style="flex:1;font-size:.8rem;font-weight:800;min-width:160px">Motif songket pucuk rebung melambangkan pertumbuhan dan kebersamaan. ZAPIN juga nama tarian tradisional Melayu.</span>
       <a class="btn gold" href="assets/img/lembar_identitas_zapin.png" target="_blank" rel="noopener" download="lembar_identitas_zapin.png">⬇ Unduh Lembar</a><button class="btn green" id="zidOk">Tutup</button></div><div class="zid-pita b"></div></div>`;
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('.zid-x') || e.target.id === 'zidOk') close(); });
     document.addEventListener('keydown', esc); document.body.appendChild(d);
