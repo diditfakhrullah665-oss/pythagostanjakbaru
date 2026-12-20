@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dunia ZAPIN</title>
+<link rel="stylesheet" href="css/style.css"><style>#title .tbox>:not(h1):not(.sub):not(.load){display:none!important}</style></head>
+<body data-mode="title">
+<canvas id="c"></canvas>
+<div id="hud" class="hidden">
+ <div class="chip" id="faseChip"><img id="faseIco" class="px" width="24" height="24"><span id="faseNm"></span></div>
+ <div class="chip" id="prog"><div id="progBar"><i></i></div><span id="progTx"></span></div>
+ <div class="chip" id="starChip"><img class="px" src="assets/ui_bintang.png" width="18" height="18"> <b id="starN">0</b></div>
+ <button class="chip" id="menuBtn">☰</button>
+</div>
+<div id="quest" class="hidden"></div>
+<div id="banner" class="hidden"></div>
+<div id="hint" class="hidden"></div>
+<button id="prompt" class="hidden"><kbd>F</kbd> ▸ Bicara</button>
+<div id="joy"><div id="knob"></div></div>
+<button id="act"><span>F</span><small>Bicara</small></button>
+<div id="toast" class="hidden"></div>
+
+<div id="dlg" class="hidden"><div id="dbox">
+ <canvas id="dport" width="64" height="100"></canvas>
+ <div id="dmain"><div id="dname"></div><div id="dtext"></div><div id="dchoices"></div></div>
+ <div id="dnext">▼</div></div></div>
+
+<div id="book" class="hidden"><div id="page">
+ <div id="bhead"><img id="bico" class="px" width="48" height="48"><div><div id="btitle"></div><div id="bsub"></div></div><button id="bclose" class="x">✕</button></div>
+ <div id="bcontent"></div>
+ <div id="bnav"><button class="pbtn" id="bprev">◀</button><div id="bdots"></div><button class="pbtn" id="bnext">▶</button></div>
+</div></div>
+
+<div id="menu" class="hidden"><div class="mpanel">
+ <div class="mtabs"><button data-t="misi" class="on">Misi</button><button data-t="set">Pengaturan</button><button data-t="help">Bantuan</button><button class="x" id="mclose">✕</button></div>
+ <div id="mbody"></div></div></div>
+
+<div id="title" class="screen"><div class="tbox">
+ <img class="px" src="assets/fase_inti.png" width="64" height="64">
+ <h1>Dunia ZAPIN</h1>
+ <p class="sub">Memuat desa…</p>
+ <div id="chars"></div>
+ <input id="pname" maxlength="14" placeholder="Tulis namamu" autocomplete="off">
+ <button class="pbtn big" id="startBtn">▶ Mulai Petualangan</button>
+ <button class="pbtn alt hidden" id="contBtn">Lanjutkan</button>
+ <p class="load" id="loadTx">Memuat aset…</p>
+</div></div>
+
+<div id="final" class="screen hidden"><div class="tbox cert">
+ <h2>🏆 Sertifikat Petualang Keberagaman</h2>
+ <p>Diberikan kepada</p><h1 id="cname"></h1>
+ <p>yang telah menyelesaikan petualangan <b>Bab 3: Aku dan Teman-Temanku</b></p>
+ <p class="big" id="cstars"></p>
+ <p>Berbeda-beda itu indah. Tetap bersama, saling menghormati, menghargai, dan mengasihi.</p>
+ <button class="pbtn big" id="fclose">Kembali bermain</button></div></div>
+
+<script src="js/manifest.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body></html>
