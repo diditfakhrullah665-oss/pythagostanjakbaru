@@ -1,0 +1,486 @@
+{
+  "fase": [
+    {
+      "id": "pendahuluan",
+      "warna": "#2f8fd8"
+    },
+    {
+      "id": "inti",
+      "warna": "#38b24a"
+    },
+    {
+      "id": "penutup",
+      "warna": "#f08a24"
+    }
+  ],
+  "npc": [
+    {
+      "id": "bu_sapa",
+      "nama": "Bu Sapa",
+      "fase": "pendahuluan",
+      "bagian": "Gerbang Kegiatan Pendahuluan",
+      "pemandu_fase": true,
+      "halaman_buku_bab3": "77-79",
+      "layar_tujuan": "pendahuluan/bu_sapa",
+      "warna_fase": "#2f8fd8",
+      "sprite_statis": "npc/1x/bu_sapa.png",
+      "animasi_diam": "npc/spritesheet/bu_sapa_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/bu_sapa_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/bu_sapa.png",
+      "tombol": "ikon_tombol/1x/bu_sapa.png",
+      "dialog": [
+        "Selamat datang di Bab 3: Aku dan Teman-Temanku!",
+        "Aku Bu Sapa. Yuk, mulai dari kegiatan pendahuluan. Pilih temanku untuk memulai!"
+      ]
+    },
+    {
+      "id": "pak_tuju",
+      "nama": "Pak Tuju",
+      "fase": "pendahuluan",
+      "bagian": "Tujuan Pembelajaran",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "78",
+      "layar_tujuan": "pendahuluan/pak_tuju",
+      "warna_fase": "#2f8fd8",
+      "sprite_statis": "npc/1x/pak_tuju.png",
+      "animasi_diam": "npc/spritesheet/pak_tuju_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/pak_tuju_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/pak_tuju.png",
+      "tombol": "ikon_tombol/1x/pak_tuju.png",
+      "dialog": [
+        "Hari ini kamu akan mengenal hobi, ciri fisik, serta agama dan simbolnya.",
+        "Mau lihat tujuan pembelajarannya?"
+      ]
+    },
+    {
+      "id": "kiki_kunci",
+      "nama": "Kiki Kunci",
+      "fase": "pendahuluan",
+      "bagian": "Kata Kunci",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "78",
+      "layar_tujuan": "pendahuluan/kiki_kunci",
+      "warna_fase": "#2f8fd8",
+      "sprite_statis": "npc/1x/kiki_kunci.png",
+      "animasi_diam": "npc/spritesheet/kiki_kunci_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/kiki_kunci_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/kiki_kunci.png",
+      "tombol": "ikon_tombol/1x/kiki_kunci.png",
+      "dialog": [
+        "Ada 5 kata kunci: Hobi, Fisik, Beragam, Agama dan kepercayaan, Simbol.",
+        "Yuk, kenalan dengan kata-katanya!"
+      ]
+    },
+    {
+      "id": "bu_profil",
+      "nama": "Bu Pancasila",
+      "fase": "pendahuluan",
+      "bagian": "Profil Pelajar Pancasila",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "78",
+      "layar_tujuan": "pendahuluan/bu_profil",
+      "warna_fase": "#2f8fd8",
+      "sprite_statis": "npc/1x/bu_profil.png",
+      "animasi_diam": "npc/spritesheet/bu_profil_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/bu_profil_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/bu_profil.png",
+      "tombol": "ikon_tombol/1x/bu_profil.png",
+      "dialog": [
+        "Belajar hari ini mendukung Profil Pelajar Pancasila:",
+        "beriman dan bertakwa, berkebinekaan global, mandiri, dan bernalar kritis."
+      ]
+    },
+    {
+      "id": "ceka_cek",
+      "nama": "Ceka Cek",
+      "fase": "pendahuluan",
+      "bagian": "Cek Awal (Pernyataan Ya/Tidak)",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "79",
+      "layar_tujuan": "pendahuluan/ceka_cek",
+      "warna_fase": "#2f8fd8",
+      "sprite_statis": "npc/1x/ceka_cek.png",
+      "animasi_diam": "npc/spritesheet/ceka_cek_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/ceka_cek_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/ceka_cek.png",
+      "tombol": "ikon_tombol/1x/ceka_cek.png",
+      "dialog": [
+        "Sebelum belajar, jawab 3 pernyataan ini dengan jujur ya!",
+        "Ya atau Tidak?"
+      ]
+    },
+    {
+      "id": "dina_gambar",
+      "nama": "Dina Gambar",
+      "fase": "pendahuluan",
+      "bagian": "Pengantar Gambar",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "77,79",
+      "layar_tujuan": "pendahuluan/dina_gambar",
+      "warna_fase": "#2f8fd8",
+      "sprite_statis": "npc/1x/dina_gambar.png",
+      "animasi_diam": "npc/spritesheet/dina_gambar_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/dina_gambar_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/dina_gambar.png",
+      "tombol": "ikon_tombol/1x/dina_gambar.png",
+      "dialog": [
+        "Lihat gambar ini! Hobi apa yang sedang mereka lakukan?",
+        "Apakah hobimu sama dengan mereka?"
+      ]
+    },
+    {
+      "id": "pak_cerdas",
+      "nama": "Pak Cerdas",
+      "fase": "inti",
+      "bagian": "Gerbang Kegiatan Inti",
+      "pemandu_fase": true,
+      "halaman_buku_bab3": "79-125",
+      "layar_tujuan": "inti/pak_cerdas",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/pak_cerdas.png",
+      "animasi_diam": "npc/spritesheet/pak_cerdas_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/pak_cerdas_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/pak_cerdas.png",
+      "tombol": "ikon_tombol/1x/pak_cerdas.png",
+      "dialog": [
+        "Aku Pak Cerdas, penjaga kegiatan inti.",
+        "Pilih temanku sesuai kegiatan yang ingin kamu lakukan!"
+      ]
+    },
+    {
+      "id": "pak_paham",
+      "nama": "Pak Paham",
+      "fase": "inti",
+      "bagian": "Mari, Memahami",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "79,85,91,99,105,110,115",
+      "layar_tujuan": "inti/pak_paham",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/pak_paham.png",
+      "animasi_diam": "npc/spritesheet/pak_paham_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/pak_paham_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/pak_paham.png",
+      "tombol": "ikon_tombol/1x/pak_paham.png",
+      "dialog": [
+        "Mari memahami! Hobi adalah kegiatan yang disukai dan sering dilakukan saat senggang.",
+        "Mau belajar materi lainnya?"
+      ]
+    },
+    {
+      "id": "kak_cerita",
+      "nama": "Kak Cerita",
+      "fase": "inti",
+      "bagian": "Mari, Bercerita",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "80,86,100,105,111,116",
+      "layar_tujuan": "inti/kak_cerita",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/kak_cerita.png",
+      "animasi_diam": "npc/spritesheet/kak_cerita_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/kak_cerita_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/kak_cerita.png",
+      "tombol": "ikon_tombol/1x/kak_cerita.png",
+      "dialog": [
+        "Ceritakan hobimu, ciri fisikmu, agamamu, atau simbol agamamu kepada teman-teman!"
+      ]
+    },
+    {
+      "id": "bu_baca",
+      "nama": "Bu Baca",
+      "fase": "inti",
+      "bagian": "Mari, Membaca",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "80,86,92,100,105,111",
+      "layar_tujuan": "inti/bu_baca",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/bu_baca.png",
+      "animasi_diam": "npc/spritesheet/bu_baca_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/bu_baca_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/bu_baca.png",
+      "tombol": "ikon_tombol/1x/bu_baca.png",
+      "dialog": [
+        "Bacalah bacaan Hobi Ujang, Hobi Bela, keluarga Mario, dan keluarga Rizal.",
+        "Lalu jawab pertanyaannya ya!"
+      ]
+    },
+    {
+      "id": "pak_amat",
+      "nama": "Pak Amat",
+      "fase": "inti",
+      "bagian": "Mari, Mengamati",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "85,99,119",
+      "layar_tujuan": "inti/pak_amat",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/pak_amat.png",
+      "animasi_diam": "npc/spritesheet/pak_amat_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/pak_amat_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/pak_amat.png",
+      "tombol": "ikon_tombol/1x/pak_amat.png",
+      "dialog": [
+        "Amati hobi, ciri fisik, dan simbol agama di sekitarmu.",
+        "Tuliskan hasilnya pada tabel!"
+      ]
+    },
+    {
+      "id": "mas_karya",
+      "nama": "Mas Karya",
+      "fase": "inti",
+      "bagian": "Mari, Melakukan / Mengerjakan",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "93,106,107,110,115",
+      "layar_tujuan": "inti/mas_karya",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/mas_karya.png",
+      "animasi_diam": "npc/spritesheet/mas_karya_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/mas_karya_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/mas_karya.png",
+      "tombol": "ikon_tombol/1x/mas_karya.png",
+      "dialog": [
+        "Ayo kerjakan kegiatannya! Tulis ciri fisikmu, agama keluargamu, atau susun kartu huruf nama agama."
+      ]
+    },
+    {
+      "id": "pasti_pasang",
+      "nama": "Pasti Pasang",
+      "fase": "inti",
+      "bagian": "Mari, Memasangkan",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "81,87,95,102,120",
+      "layar_tujuan": "inti/pasti_pasang",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/pasti_pasang.png",
+      "animasi_diam": "npc/spritesheet/pasti_pasang_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/pasti_pasang_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/pasti_pasang.png",
+      "tombol": "ikon_tombol/1x/pasti_pasang.png",
+      "dialog": [
+        "Pasangkan gambar di kiri dengan nama di kanan dengan menarik garis!",
+        "Kerjakan bersama kelompokmu."
+      ]
+    },
+    {
+      "id": "kak_nada",
+      "nama": "Kak Nada",
+      "fase": "inti",
+      "bagian": "Mari, Bernyanyi",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "88",
+      "layar_tujuan": "inti/kak_nada",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/kak_nada.png",
+      "animasi_diam": "npc/spritesheet/kak_nada_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/kak_nada_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/kak_nada.png",
+      "tombol": "ikon_tombol/1x/kak_nada.png",
+      "dialog": [
+        "Mari bernyanyi lagu \"Berbeda itu Indah\"!",
+        "Apa yang harus kita lakukan sesuai isi lagu?"
+      ]
+    },
+    {
+      "id": "mbak_puisi",
+      "nama": "Mbak Puisi",
+      "fase": "inti",
+      "bagian": "Mari, Berpuisi",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "94",
+      "layar_tujuan": "inti/mbak_puisi",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/mbak_puisi.png",
+      "animasi_diam": "npc/spritesheet/mbak_puisi_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/mbak_puisi_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/mbak_puisi.png",
+      "tombol": "ikon_tombol/1x/mbak_puisi.png",
+      "dialog": [
+        "Bacalah puisi \"Aku Bersyukur\" dengan suara yang merdu."
+      ]
+    },
+    {
+      "id": "pak_pantun",
+      "nama": "Pak Pantun",
+      "fase": "inti",
+      "bagian": "Mari, Berpantun",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "101,106",
+      "layar_tujuan": "inti/pak_pantun",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/pak_pantun.png",
+      "animasi_diam": "npc/spritesheet/pak_pantun_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/pak_pantun_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/pak_pantun.png",
+      "tombol": "ikon_tombol/1x/pak_pantun.png",
+      "dialog": [
+        "Cakep, cakep, cakep! Mari berpantun tentang perbedaan dan persahabatan!"
+      ]
+    },
+    {
+      "id": "kak_main",
+      "nama": "Kak Main",
+      "fase": "inti",
+      "bagian": "Mari, Bermain",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "82",
+      "layar_tujuan": "inti/kak_main",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/kak_main.png",
+      "animasi_diam": "npc/spritesheet/kak_main_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/kak_main_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/kak_main.png",
+      "tombol": "ikon_tombol/1x/kak_main.png",
+      "dialog": [
+        "Mari bermain \"Ini Hobiku Mana Hobimu\"!",
+        "Ikuti perintah gurumu ya."
+      ]
+    },
+    {
+      "id": "dik_simak",
+      "nama": "Dik Simak",
+      "fase": "inti",
+      "bagian": "Mari, Menyimak",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "112,123",
+      "layar_tujuan": "inti/dik_simak",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/dik_simak.png",
+      "animasi_diam": "npc/spritesheet/dik_simak_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/dik_simak_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/dik_simak.png",
+      "tombol": "ikon_tombol/1x/dik_simak.png",
+      "dialog": [
+        "Simak video atau cerita atlet Hendra Setiawan dan Moh. Ahsan.",
+        "Juga pertunjukan Barongsai di Manado!"
+      ]
+    },
+    {
+      "id": "tebak_teki",
+      "nama": "Tebak Teki",
+      "fase": "inti",
+      "bagian": "Mari, Menebak",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "124",
+      "layar_tujuan": "inti/tebak_teki",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/tebak_teki.png",
+      "animasi_diam": "npc/spritesheet/tebak_teki_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/tebak_teki_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/tebak_teki.png",
+      "tombol": "ikon_tombol/1x/tebak_teki.png",
+      "dialog": [
+        "Ayo bermain tebak-tebakan tentang hari raya, kitab suci, dan tempat ibadah!"
+      ]
+    },
+    {
+      "id": "prof_kaya",
+      "nama": "Prof Kaya",
+      "fase": "inti",
+      "bagian": "Mari, Memperkaya Ilmu",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "83,90,97,103,109,113,117,122,126",
+      "layar_tujuan": "inti/prof_kaya",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/prof_kaya.png",
+      "animasi_diam": "npc/spritesheet/prof_kaya_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/prof_kaya_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/prof_kaya.png",
+      "tombol": "ikon_tombol/1x/prof_kaya.png",
+      "dialog": [
+        "Ayo tambah ilmumu! Hobi harus aman, sesuai waktu dan tempat.",
+        "Perbedaan adalah anugerah."
+      ]
+    },
+    {
+      "id": "kak_tahu",
+      "nama": "Kak Tahu",
+      "fase": "inti",
+      "bagian": "Tahukah Kalian?",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "98",
+      "layar_tujuan": "inti/kak_tahu",
+      "warna_fase": "#38b24a",
+      "sprite_statis": "npc/1x/kak_tahu.png",
+      "animasi_diam": "npc/spritesheet/kak_tahu_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/kak_tahu_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/kak_tahu.png",
+      "tombol": "ikon_tombol/1x/kak_tahu.png",
+      "dialog": [
+        "Tahukah kalian? Dahulu rakyat Indonesia berbeda ciri fisik dan asal keturunan,",
+        "tetapi bersatu melawan penjajah hingga merdeka!"
+      ]
+    },
+    {
+      "id": "bu_tuntas",
+      "nama": "Bu Tuntas",
+      "fase": "penutup",
+      "bagian": "Gerbang Kegiatan Penutup",
+      "pemandu_fase": true,
+      "halaman_buku_bab3": "82-126",
+      "layar_tujuan": "penutup/bu_tuntas",
+      "warna_fase": "#f08a24",
+      "sprite_statis": "npc/1x/bu_tuntas.png",
+      "animasi_diam": "npc/spritesheet/bu_tuntas_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/bu_tuntas_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/bu_tuntas.png",
+      "tombol": "ikon_tombol/1x/bu_tuntas.png",
+      "dialog": [
+        "Hebat, kamu sudah sampai kegiatan penutup!",
+        "Pilih temanku untuk latihan, refleksi, dan mencari jawaban."
+      ]
+    },
+    {
+      "id": "kak_latih",
+      "nama": "Kak Latih",
+      "fase": "penutup",
+      "bagian": "Mari, Berlatih",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "82,88,89,96,97,102,103,108,112,116,121,124",
+      "layar_tujuan": "penutup/kak_latih",
+      "warna_fase": "#f08a24",
+      "sprite_statis": "npc/1x/kak_latih.png",
+      "animasi_diam": "npc/spritesheet/kak_latih_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/kak_latih_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/kak_latih.png",
+      "tombol": "ikon_tombol/1x/kak_latih.png",
+      "dialog": [
+        "Saatnya berlatih! Jawablah pertanyaan-pertanyaan berikut dengan teliti."
+      ]
+    },
+    {
+      "id": "bu_refleksi",
+      "nama": "Bu Refleksi",
+      "fase": "penutup",
+      "bagian": "Mari, Berefleksi",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "84,90,98,104,109,114,117,122,126",
+      "layar_tujuan": "penutup/bu_refleksi",
+      "warna_fase": "#f08a24",
+      "sprite_statis": "npc/1x/bu_refleksi.png",
+      "animasi_diam": "npc/spritesheet/bu_refleksi_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/bu_refleksi_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/bu_refleksi.png",
+      "tombol": "ikon_tombol/1x/bu_refleksi.png",
+      "dialog": [
+        "Bagaimana perasaanmu setelah belajar?",
+        "Senang, semangat, gembira, bingung, kecewa, atau sedih?"
+      ]
+    },
+    {
+      "id": "pak_jawab",
+      "nama": "Pak Jawab",
+      "fase": "penutup",
+      "bagian": "Mari, Mencari Jawaban",
+      "pemandu_fase": false,
+      "halaman_buku_bab3": "84,91,98,104,109,114,118,122,126",
+      "layar_tujuan": "penutup/pak_jawab",
+      "warna_fase": "#f08a24",
+      "sprite_statis": "npc/1x/pak_jawab.png",
+      "animasi_diam": "npc/spritesheet/pak_jawab_diam_4frames_32x50.png",
+      "animasi_bicara": "npc/spritesheet/pak_jawab_bicara_4frames_32x50.png",
+      "ikon": "ikon_bagian/1x/pak_jawab.png",
+      "tombol": "ikon_tombol/1x/pak_jawab.png",
+      "dialog": [
+        "Bingung dengan soal nomor 4? Ayo cari petunjuknya bersama-sama!"
+      ]
+    }
+  ]
+}
