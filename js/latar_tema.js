@@ -68,7 +68,7 @@
   /* teman berjalan: lembar sprite sisi kanan/kiri (tanpa dibalik/ditarik), kaki menapak jalan di bawah */
   const CH = ['ujang', 'bela', 'mario', 'rizal', 'marta', 'chen', 'made', 'fatia'];
   function walker(c, dir, bottom, dur, delay, sc) {
-    const w = 32 * sc, d = el('div', 'wk hide-s', `width:${w}px;height:${w}px;bottom:${bottom}%;${dir > 0 ? 'left' : 'right'}:${-w - 10}px;background-image:url(assets/pixel/jalan/${c}/jalan_${dir > 0 ? 'kanan' : 'kiri'}_4f_32x32.png);background-size:${w * 4}px ${w}px;--n:4;--end:-${w * 4}px;--ms:640ms;--tx:calc(${dir > 0 ? 1 : -1} * (100vw + ${w * 2 + 20}px));animation:tm-sprite 640ms steps(4) infinite,tm-walk ${dur}s linear infinite;animation-delay:0s,-${delay}s`);
+    const w = 32 * sc, d = el('div', 'wk hide-s', `width:${w}px;height:${w}px;bottom:${bottom}%;${dir > 0 ? 'left' : 'right'}:${-w - 10}px;background-image:url(assets/pixel/jalan/${c}/jalan_bawah_4f_32x32.png);background-size:${w * 4}px ${w}px;--n:4;--end:-${w * 4}px;--ms:640ms;--tx:calc(${dir > 0 ? 1 : -1} * (100vw + ${w * 2 + 20}px));animation:tm-sprite 640ms steps(4) infinite,tm-walk ${dur}s linear infinite;animation-delay:0s,-${delay}s`);
     return d;
   }
   function trees(L, ys, n, bottom, sc, tint) {
