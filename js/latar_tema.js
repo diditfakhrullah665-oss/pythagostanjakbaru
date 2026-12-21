@@ -15,40 +15,46 @@
     materi_hub: 'materi', materi: 'materi', peta: 'materi', jelajah: 'materi', stasiun_hub: 'materi', stasiun: 'materi',
     games: 'main', kuis: 'main', lomba: 'main', nilai: 'hasil', refleksi: 'hasil', desa_rekap: 'tenang'
   };
+  const auto = () => { const h = new Date().getHours(); return (h >= 18 || h < 5) ? 'malam' : 'desa'; };
   const SKY = {
     kelas: ['#6ec6ff', '#d6f1ff'], tenang: ['#7fd8c8', '#e4fbf3'], materi: ['#ffb27a', '#ffe9c2'],
-    main: ['#4b3fa8', '#c06ad8'], hasil: ['#ff7a59', '#ffd88a']
+    main: ['#4b3fa8', '#c06ad8'], hasil: ['#ff7a59', '#ffd88a'], desa: ['#59b8ff', '#e3f6ff'], malam: ['#0e1445', '#3b3a8c']
   };
   const css = `
-  #ppTema{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none}
+  #ppTema{position:fixed;inset:0;z-index:0;display:none}
+  .pptm{overflow:hidden;pointer-events:none}
+  .pptm{position:absolute;inset:0}#ppTema.pptm{position:fixed}
   body.tema-on #ppTema{display:block}
+  body.tema-on[data-screen=splash] .splash>.sp-bg,body.tema-on[data-screen=splash] .splash>.cloud,body.tema-on[data-screen=splash] .splash>.sp-deco:not(.d-char){display:none!important}
   body.tema-on #ppSceneApp{display:none!important}
   body.tema-on #app,body.tema-on .sp-bg{background:transparent!important}
   body.tema-on #app::before,body.tema-on #app::after,body.tema-on #game::before,body.tema-on #game::after{display:none!important}
   body.tema-on #game{z-index:1}
-  #ppTema .sk{position:absolute;inset:0;transition:background .6s}
-  #ppTema .gr{position:absolute;left:0;right:0;bottom:0;height:19%;background:linear-gradient(#5ec04a 0 6px,#49a63a 6px 12px,#3f8a37 12px);border-top:4px solid #2f6f2b}
-  #ppTema .gr::before{content:"";position:absolute;left:0;right:0;top:-14px;height:10px;background:repeating-linear-gradient(90deg,#5ec04a 0 6px,transparent 6px 14px);opacity:.9}
-  #ppTema .hl{position:absolute;bottom:17%;border-radius:50% 50% 0 0;opacity:.95}
-  #ppTema .cl{position:absolute;left:-220px;width:120px;height:36px;background:#fff;box-shadow:24px -14px 0 4px #fff,60px -8px 0 2px #fff,-18px 6px 0 -4px #fff,90px 4px 0 -6px #fff;border-radius:18px;opacity:.9;animation:tm-cloud linear infinite}
+  .pptm .sk{position:absolute;inset:0;transition:background .6s}
+  .pptm .gr{position:absolute;left:0;right:0;bottom:0;height:19%;background:linear-gradient(#5ec04a 0 6px,#49a63a 6px 12px,#3f8a37 12px);border-top:4px solid #2f6f2b}
+  .pptm .gr::before{content:"";position:absolute;left:0;right:0;top:-14px;height:10px;background:repeating-linear-gradient(90deg,#5ec04a 0 6px,transparent 6px 14px);opacity:.9}
+  .pptm .hl{position:absolute;bottom:17%;border-radius:50% 50% 0 0;opacity:.95}
+  .pptm .cl{position:absolute;left:-220px;width:120px;height:36px;background:#fff;box-shadow:24px -14px 0 4px #fff,60px -8px 0 2px #fff,-18px 6px 0 -4px #fff,90px 4px 0 -6px #fff;border-radius:18px;opacity:.9;animation:tm-cloud linear infinite}
   #ppTema.mala .cl{opacity:.25}
   @keyframes tm-cloud{to{transform:translateX(calc(100vw + 480px))}}
-  #ppTema .sp{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;animation:tm-sprite var(--ms) steps(var(--n)) infinite}
+  .pptm .sp{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;animation:tm-sprite var(--ms) steps(var(--n)) infinite}
   @keyframes tm-sprite{to{background-position-x:var(--end)}}
-  #ppTema img{position:absolute;image-rendering:pixelated}
-  #ppTema .bob{animation:tm-bob var(--d,3s) ease-in-out infinite alternate}
+  .pptm img{position:absolute;image-rendering:pixelated}
+  .pptm .bob{animation:tm-bob var(--d,3s) ease-in-out infinite alternate}
   @keyframes tm-bob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-14px) rotate(4deg)}}
-  #ppTema .fly{animation:tm-fly var(--d,16s) linear infinite}
+  .pptm .fly{animation:tm-fly var(--d,16s) linear infinite}
   @keyframes tm-fly{0%{transform:translate(0,0)}25%{transform:translate(18vw,-40px)}50%{transform:translate(34vw,10px)}75%{transform:translate(52vw,-50px)}100%{transform:translate(70vw,0)}}
-  #ppTema .sun{position:absolute;border-radius:50%;box-shadow:0 0 0 8px rgba(255,255,255,.18),0 0 60px 20px rgba(255,240,150,.5);animation:tm-sun 6s ease-in-out infinite alternate}
+  .pptm .sun{position:absolute;border-radius:50%;box-shadow:0 0 0 8px rgba(255,255,255,.18),0 0 60px 20px rgba(255,240,150,.5);animation:tm-sun 6s ease-in-out infinite alternate}
   @keyframes tm-sun{to{transform:scale(1.06)}}
-  #ppTema .st{position:absolute;width:4px;height:4px;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.7);animation:tm-tw 2.4s ease-in-out infinite alternate}
+  .pptm .st{position:absolute;width:4px;height:4px;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.7);animation:tm-tw 2.4s ease-in-out infinite alternate}
   @keyframes tm-tw{from{opacity:.15}to{opacity:1}}
-  #ppTema .fl{position:absolute;top:-20px;width:8px;height:6px;background:#ffc1dc;animation:tm-fall linear infinite}
+  .pptm .fl{position:absolute;top:-20px;width:8px;height:6px;background:#ffc1dc;animation:tm-fall linear infinite}
+  .pptm .ff{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6a0;box-shadow:0 0 8px 3px rgba(255,240,120,.8);animation:tm-ff ease-in-out infinite alternate}
+  @keyframes tm-ff{from{transform:translate(0,0);opacity:.2}to{transform:translate(30px,-26px);opacity:1}}
   @keyframes tm-fall{to{transform:translate(-120px,110vh) rotate(260deg)}}
-  #ppTema.paused *{animation-play-state:paused!important}
-  @media (prefers-reduced-motion:reduce){#ppTema *{animation:none!important}}
-  @media (max-width:640px){#ppTema .hide-s{display:none}}`;
+  body.tema-paused .pptm *{animation-play-state:paused!important}
+  @media (prefers-reduced-motion:reduce){  .pptm *{animation:none!important}}
+  @media (max-width:640px){.pptm .hide-s{display:none}}`;
   const st = D.createElement('style'); st.textContent = css; D.head.appendChild(st);
 
   let layer = null, cur = '';
@@ -60,19 +66,20 @@
   function trees(L, ys, n, bottom, sc, tint) {
     for (let i = 0; i < n; i++) { const x = (i + .3 + (i % 2) * .2) / n * 100; const t = spr('sw_pohon', 40, 44, 8, sc, 1300 + i * 90, `left:${x}%;bottom:${bottom}%;animation-delay:-${i * .37}s;${tint ? 'filter:' + tint[i % tint.length] : ''}`); L.appendChild(t); }
   }
-  function build(theme) {
-    layer.className = ''; layer.innerHTML = '';
+  function build(theme, T0) {
+    const layer = T0 || window.__tmLayer; layer.className = 'pptm'; layer.innerHTML = '';
     const [c1, c2] = SKY[theme];
     const sky = el('div', 'sk', `background:linear-gradient(${c1},${c2} 78%)`); layer.appendChild(sky);
-    if (theme === 'main') { for (let i = 0; i < 26; i++) layer.appendChild(el('i', 'st', `left:${(i * 37) % 100}%;top:${(i * 53) % 55}%;animation-delay:-${(i % 7) * .4}s`)); }
+    if (theme === 'main' || theme === 'malam') { for (let i = 0; i < 40; i++) layer.appendChild(el('i', 'st', `left:${(i * 37) % 100}%;top:${(i * 53) % 55}%;animation-delay:-${(i % 7) * .4}s`)); }
+    else if (theme === 'malam') layer.appendChild(el('div', 'sun', 'width:96px;height:96px;right:10%;top:10%;background:#fff7d6;box-shadow:0 0 0 8px rgba(255,255,255,.12),0 0 70px 24px rgba(255,247,200,.35)'));
     else layer.appendChild(el('div', 'sun', `width:90px;height:90px;right:9%;top:12%;background:${theme === 'hasil' ? '#ff6a3d' : theme === 'materi' ? '#ffd23f' : '#fff3a8'}`));
     for (let i = 0; i < 4; i++) layer.appendChild(el('div', 'cl', `top:${6 + i * 11}%;animation-duration:${60 + i * 25}s;animation-delay:-${i * 21}s;transform:scale(${.8 + i * .2})`));
-    const hill = { kelas: ['#7fcf6a', '#5fb85a'], tenang: ['#6ccfa0', '#4eb88a'], materi: ['#9bd45a', '#78bf4e'], main: ['#5a4aa0', '#3e3282'], hasil: ['#e89a4a', '#c97a3a'] }[theme];
+    const hill = { kelas: ['#7fcf6a', '#5fb85a'], tenang: ['#6ccfa0', '#4eb88a'], materi: ['#9bd45a', '#78bf4e'], main: ['#5a4aa0', '#3e3282'], desa: ['#8ddc6b', '#62c257'], malam: ['#2c2a78', '#1f1d5c'], hasil: ['#e89a4a', '#c97a3a'] }[theme];
     layer.appendChild(el('div', 'hl', `left:-10%;width:60%;height:30%;background:${hill[0]}`));
     layer.appendChild(el('div', 'hl', `left:38%;width:75%;height:24%;background:${hill[1]}`));
-    layer.appendChild(el('div', 'gr', theme === 'main' ? 'background:linear-gradient(#6a58c0 0 6px,#4e3fa0 6px 12px,#3a2f80 12px);border-top-color:#2a2166' : ''));
-    const tint = { kelas: null, tenang: ['hue-rotate(40deg)'], materi: ['none', 'hue-rotate(-60deg) saturate(1.3)', 'none'], main: ['hue-rotate(160deg) saturate(.8)'], hasil: ['hue-rotate(-50deg) saturate(1.2)', 'none'] }[theme];
-    trees(layer, 0, 9, 14, 2.6, tint);
+    layer.appendChild(el('div', 'gr', (theme === 'main' || theme === 'malam') ? 'background:linear-gradient(#6a58c0 0 6px,#4e3fa0 6px 12px,#3a2f80 12px);border-top-color:#2a2166' : ''));
+    const tint = { kelas: null, tenang: ['hue-rotate(40deg)'], materi: ['none', 'hue-rotate(-60deg) saturate(1.3)', 'none'], main: ['hue-rotate(160deg) saturate(.8)'], desa: ['none', 'hue-rotate(-70deg) saturate(1.3)', 'none', 'hue-rotate(-160deg) saturate(1.2)'], malam: ['brightness(.7)', 'hue-rotate(-70deg) brightness(.75)'], hasil: ['hue-rotate(-50deg) saturate(1.2)', 'none'] }[theme];
+    trees(layer, 0, (theme === 'desa' || theme === 'malam') ? 13 : 9, 14, 2.6, tint);
     const house = spr('sw_rumah', 48, 56, 8, 3, 1400, 'left:6%;bottom:15%;'); house.classList.add('hide-s'); layer.appendChild(house);
     if (theme !== 'main') { const h2 = spr('sw_rumah', 48, 56, 8, 2.4, 1500, 'right:5%;bottom:15%;animation-delay:-.4s'); h2.classList.add('hide-s'); layer.appendChild(h2); }
     /* tema khusus */
@@ -100,9 +107,27 @@
       layer.appendChild(gif(HB + 'piala.png', 70, 'left:3%;bottom:20%', 'bob hide-s')); layer.appendChild(gif(EF + 'bendera_merah_putih.gif', 70, 'right:3%;bottom:20%', 'hide-s'));
       layer.appendChild(gif(EF + 'koin_berputar.gif', 36, 'left:30%;top:30%', 'bob'));
     }
+    if (theme === 'desa' || theme === 'malam') {
+      const night = theme === 'malam';
+      layer.appendChild(spr('sw_rumah', 48, 56, 8, 2.2, 1450, 'left:26%;bottom:15.5%;animation-delay:-.2s', 'hide-s'));
+      layer.appendChild(spr('sw_rumah', 48, 56, 8, 2.6, 1350, 'right:24%;bottom:15.5%;animation-delay:-.6s', 'hide-s'));
+      const side = (i, j) => (i % 2 ? `right:${3 + (j % 4) * 5.5}%` : `left:${3 + (j % 4) * 5.5}%`);
+      ['buku', 'palet_lukis', 'bola', 'piala', 'musik', 'ukulele', 'sepeda', 'catur'].forEach((n, i) => layer.appendChild(gif(HB + n + '.png', 50, `${side(i, i >> 1)};top:${10 + (i >> 1) * 14}%;--d:${3 + (i % 4) * .6}s;animation-delay:-${i * .5}s`, 'bob hide-s')));
+      ['kitab_alquran', 'kitab_alkitab', 'kitab_tripitaka', 'kitab_weda', 'kitab_sishu_wujing'].forEach((n, i) => layer.appendChild(gif(AG + n + '.png', 38, `${side(i + 1, 2 + (i >> 1))};top:${26 + (i >> 1) * 15}%;--d:${3.4 + i * .3}s;animation-delay:-${i * .4}s`, 'bob hide-s')));
+      for (let i = 0; i < 6; i++) layer.appendChild(spr('sw_lampion', 40, 44, 8, 2, 1300, `left:${4 + i * 18}%;top:0;animation-delay:-${i * .25}s`, night ? '' : 'hide-s'));
+      layer.appendChild(spr('sw_api', 48, 48, 12, 4, 1900, 'left:10%;top:12%', night ? 'hide-s' : 'hide-s'));
+      if (night) { layer.appendChild(spr('sw_api', 48, 48, 12, 4, 2200, 'right:22%;top:20%;animation-delay:-.8s', 'hide-s')); for (let i = 0; i < 14; i++) layer.appendChild(el('i', 'ff', `left:${(i * 29 + 7) % 100}%;bottom:${16 + (i * 11) % 24}%;animation-delay:-${i * .6}s;animation-duration:${4 + (i % 4)}s`)); }
+      else for (let i = 0; i < 5; i++) layer.appendChild(el('div', 'fly', `position:absolute;left:${3 + i * 9}%;top:${48 + (i % 3) * 7}%;--d:${14 + i * 4}s;animation-delay:-${i * 3}s`, '<i style="display:block;width:10px;height:8px;background:' + ['#ff8a3d', '#b388ff', '#ff5c8a', '#ffd23f', '#5ec8ff'][i] + ';box-shadow:12px 0 0 ' + ['#ff8a3d', '#b388ff', '#ff5c8a', '#ffd23f', '#5ec8ff'][i] + ',6px 2px 0 #3b2a20"></i>'));
+      layer.appendChild(spr('sw_nada', 32, 32, 8, 2.4, 1600, 'left:4%;top:62%', 'hide-s')); layer.appendChild(spr('sw_hati', 16, 16, 3, 3, 800, 'right:5%;top:64%', 'hide-s'));
+      layer.appendChild(spr('sw_bola', 24, 32, 8, 2.6, 1100, 'right:17%;bottom:16%', 'hide-s'));
+      layer.appendChild(gif(EF + 'bendera_merah_putih.gif', 64, 'left:17%;bottom:19%', 'hide-s'));
+      /* rombongan teman berjalan di jalan desa */
+      ['ujang', 'bela', 'mario', 'rizal', 'marta', 'chen', 'made', 'fatia'].forEach((c, i) => { const w = gif('assets/pixel/karakter/' + c + '_jalan.gif', 58, `bottom:${.5 + (i % 3) * 1.6}%;left:-80px;animation:tm-walk ${34 + i * 7}s linear infinite;animation-delay:-${i * 5.5}s;--w:calc(100vw + 160px)`, 'hide-s'); if (i % 2) w.style.transform = 'scaleX(-1)'; layer.appendChild(w); });
+    }
     /* kelopak jatuh (semua tema, sedikit) */
     for (let i = 0; i < 9; i++) layer.appendChild(el('i', 'fl', `left:${(i * 13 + 8) % 100}%;animation-duration:${9 + (i % 5) * 2}s;animation-delay:-${i * 1.7}s;background:${theme === 'main' ? '#ffe066' : theme === 'hasil' ? '#fff3a8' : '#ffc1dc'}`));
     /* hewan/kupu di tanah */
+    if (theme === 'desa' || theme === 'malam') return;
     const wk = gif('assets/pixel/karakter/' + ['ujang', 'bela', 'mario', 'rizal', 'marta', 'chen', 'made', 'fatia'][(Math.random() * 8) | 0] + '_jalan.gif', 64, 'bottom:1.5%;left:-80px;animation:tm-walk 38s linear infinite;--w:calc(100vw + 160px)', 'hide-s');
     layer.appendChild(wk);
   }
@@ -114,14 +139,15 @@
     const game = D.getElementById('game'); (game && game.parentNode ? game.parentNode : D.body).insertBefore(layer, game || null);
   }
   function apply() {
-    const s = D.body.dataset.screen || ''; const t = THEME_OF[s];
+    const s = D.body.dataset.screen || ''; const t = s === 'splash' ? auto() : THEME_OF[s];
     if (!t || D.body.classList.contains('dn-on') || D.body.classList.contains('dsa-on')) { if (D.body.classList.contains('tema-on')) D.body.classList.remove('tema-on'); cur = ''; return; }
-    ensure(); if (cur !== t) { build(t); cur = t; } if (!D.body.classList.contains('tema-on')) D.body.classList.add('tema-on');
+    ensure(); window.__tmLayer = layer; if (cur !== t) { build(t); cur = t; layer.id = 'ppTema'; layer.classList.add('pptm'); } if (!D.body.classList.contains('tema-on')) D.body.classList.add('tema-on');
   }
   function start() {
     new MutationObserver(apply).observe(D.body, { attributes: true, attributeFilter: ['data-screen', 'class'] });
-    D.addEventListener('visibilitychange', () => { if (layer) layer.classList.toggle('paused', D.hidden); });
+    D.addEventListener('visibilitychange', () => { if (layer) D.body.classList.toggle('tema-paused', D.hidden); });
     apply();
   }
+  window.PPTema = { mount(el, theme) { build(theme || auto(), el); return el; }, auto };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })();

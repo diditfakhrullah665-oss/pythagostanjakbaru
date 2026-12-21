@@ -90,7 +90,7 @@
   </div>`;
   D.body.appendChild(ov);
   const $ = s => ov.querySelector(s);
-  if (window.PPScenery) { try { PPScenery.mount($('.pl-scene'), {}); } catch (e) { } }      // latar bergambar & beranimasi (suasana mengikuti jam)
+  if (window.PPTema) { try { PPTema.mount($('.pl-scene')); } catch (e) { } } else if (window.PPScenery) { try { PPScenery.mount($('.pl-scene'), {}); } catch (e) { } }      // latar bergambar & beranimasi (suasana mengikuti jam)
   const ship = $('.pl-ship'), tipEl = $('.pl-tip'), fill = $('.pl-fill'), bar = $('.pl-bar'), msg = $('.pl-msg'), pct = $('.pl-pct'), go = $('.pl-go'), skip = $('.pl-skip');
 
   /* pesan berganti-ganti (tanpa mengulang berturut-turut) */
@@ -122,17 +122,18 @@
   /* ---------- selesai → tombol Mulai ---------- */
   let entered = false;
   /* aplikasi dianggap siap bila semua skrip sudah jalan dan layar pertama sudah tergambar */
-  const appUp = () => D.readyState === 'complete' && !D.querySelector('#app > .loading') && !!D.querySelector('#app > *');
+  const appUp = () => D.readyState !== 'loading' && !D.querySelector('#app > .loading') && !!D.querySelector('#app > *');
   function whenApp(fn) {
     const t0 = Date.now();
-    (function chk() { if (appUp() || Date.now() - t0 > 25000) fn(); else setTimeout(chk, 80); })();
+    (function chk() { if (appUp() || Date.now() - t0 > 8000) fn(); else setTimeout(chk, 80); })();
   }
   let skipWait = false;
+  let forced = false;
   function enter() {
     if (entered) return;
-    if (!appUp()) {                      // jangan buka layar kosong: tunggu aplikasi selesai dimuat
+    if (!appUp() && !forced) {                      // jangan buka layar kosong: tunggu aplikasi selesai dimuat
       if (skipWait) return; skipWait = true; { clearInterval(msgTimer); say('Menyiapkan petualangan…'); }
-      whenApp(() => { skipWait = false; enter(); }); return;
+      whenApp(() => { skipWait = false; enter(); }); setTimeout(() => { forced = true; skipWait = false; enter(); }, 6000); return;
     }
     entered = true;
     clearInterval(msgTimer); finished = true; target = 100;

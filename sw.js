@@ -11,7 +11,7 @@
    - Pesan {type:'CACHE_ALL', urls:[...]} dari halaman = unduh semua aset untuk offline.
    Naikkan VERSION setiap kali kode/aset berubah agar cache lama diganti.
    ========================================================= */
-const VERSION = 'pp-v203';
+const VERSION = 'pp-v204';
 /* Gudang unduhan offline (gambar, suara, video, PDF, pustaka, huruf). TIDAK dihapus saat VERSION naik,
    jadi siswa tidak perlu mengunduh ulang setiap kali aplikasi diperbarui. */
 const MEDIA = 'pp-media';
@@ -93,6 +93,23 @@ self.addEventListener('fetch', e => {
      supaya index.html yang tersimpan tidak tertimpa dan keduanya tetap terbuka saat offline. */
   if (req.mode === 'navigate' && req.destination !== 'iframe' && /(^|\/)(index\.html)?$/.test(u.pathname)) {
     e.respondWith((async () => { try { const r = await fetch(req); const c = await caches.open(VERSION); c.put('index.html', r.clone()).catch(() => { }); return r; } catch (x) { const c = await caches.open(VERSION); return (await c.match('index.html')) || (await c.match('./')) || (await c.match('offline.html')); } })());
+    return;
+  }
+  /* Kode (JS/CSS/JSON/HTML): jaringan dulu (maks 5 dtk) lalu salinan tersimpan. Dengan begitu pembaruan langsung tampil
+     dan tidak pernah tercampur antara berkas lama dan baru (penyebab tombol macet). Offline tetap jalan dari salinan. */
+  if (/\.(js|css|json|html|webmanifest)$/i.test(u.pathname) && !req.headers.has('range')) {
+    e.respondWith((async () => {
+      const c = await caches.open(VERSION);
+      try {
+        const ac = new AbortController(), t = setTimeout(() => ac.abort(), 5000);
+        const r = await fetch(req, { signal: ac.signal, cache: 'no-cache' }); clearTimeout(t);
+        if (r.ok && r.status === 200) c.put(req.url, r.clone()).catch(() => { });
+        return r;
+      } catch (x) {
+        const hit = await c.match(req.url, OPT); if (hit) return hit;
+        return (req.mode === 'navigate' ? (await c.match('offline.html')) : null) || Response.error();
+      }
+    })());
     return;
   }
   e.respondWith((async () => {
