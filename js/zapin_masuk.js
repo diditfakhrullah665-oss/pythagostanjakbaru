@@ -8,7 +8,7 @@
   'use strict';
   const PP = window.PP; if (!PP || typeof PP.go !== 'function') return;
   const DURASI = 6000, BISA_LEWATI = 3000;
-  const PESAN = ['Menyiapkan layar songket…', 'Menyalakan lampu Lancang Kuning…', 'Menenun kebersamaan teman-teman…', 'Membuka pos petualangan…', 'Siap berlayar!'];
+  const PESAN = ['Menyiapkan desa teman-temanmu…', 'Memanggil para NPC penjaga…', 'Membuka pos hobi dan ciri fisik…', 'Menyusun lembaran agama dan kepercayaan…', 'Siap bertualang!'];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const css = `
   #zpMasuk{position:fixed;inset:0;z-index:9700;display:flex;flex-direction:column;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#4A0A18;
@@ -47,25 +47,42 @@
     #zpMasuk .zm-logo{height:100%}#zpMasuk .zm-txt{align-items:center;text-align:center}
     #zpMasuk h2{font-size:clamp(1.6rem,6.5vh,3rem)}#zpMasuk .zm-grid{text-align:left}
     #zpMasuk .zm-c p{display:none}#zpMasuk .zm-pal{display:none}#zpMasuk .zm-full{font-size:clamp(.66rem,1.7vh,.9rem)}}
+  #zpMasuk .zm-scene{position:absolute;inset:0;z-index:0}
+  #zpMasuk .zm-pita,#zpMasuk .zm-sheet,#zpMasuk .zm-load{position:relative;z-index:2}
+  #zpMasuk .zm-txt{background:rgba(255,250,235,.84);border:3px solid #e9c46a;border-radius:18px;padding:clamp(8px,1.6vh,16px) clamp(10px,1.6vw,20px);box-shadow:0 4px 0 rgba(74,10,24,.25)}
+  #zpMasuk .zm-c{display:flex;align-items:center;gap:10px}
+  #zpMasuk .zm-ic{width:clamp(30px,6.5vh,52px);height:clamp(30px,6.5vh,52px);object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));flex:none;animation:zmBob 1.8s ease-in-out infinite alternate}
+  #zpMasuk .zm-strip{display:flex;justify-content:space-between;gap:4px}
+  #zpMasuk .zm-strip img{width:clamp(22px,4.6vh,40px);height:clamp(22px,4.6vh,40px);object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));animation:zmBob 1.4s ease-in-out infinite alternate}
+  @keyframes zmBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7px) rotate(4deg)}}
+  #zpMasuk .zm-load{background:linear-gradient(rgba(255,244,200,0),rgba(255,244,200,.85) 40%)}
+  @media (prefers-reduced-motion:reduce){#zpMasuk .zm-ic,#zpMasuk .zm-strip img{animation:none}}
   @media (prefers-reduced-motion:reduce){#zpMasuk .zm-logo img,#zpMasuk .zm-fill{animation:none}}`;
   const SHIP = '<svg viewBox="0 0 64 46" aria-hidden="true"><path d="M30 3v26" stroke="#4A0A18" stroke-width="3" stroke-linecap="round"/><path d="M33 5l18 22H33z" fill="#9B1B30" stroke="#4A0A18" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 31h52l-7 11H14z" fill="#FFC83D" stroke="#4A0A18" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const HB = 'assets/pixel/hobi/', AG = 'assets/pixel/agama/';
+  const KARTU = [
+    ['assets/ikon/palet.svg', 'Hobiku, Hobimu', 'Melukis, bermusik, olahraga: setiap teman punya hobi sendiri, dan itu tidak apa-apa.'],
+    ['assets/ikon/teman.svg', 'Ciri Fisik Kita', 'Tinggi, warna kulit, bentuk rambut: kita berbeda-beda, tetapi sama berharganya.'],
+    ['assets/ikon/masjid.svg', 'Agama dan Kepercayaan', 'Mengenal kitab suci, tempat ibadah, dan hari raya teman-temanmu.'],
+    ['assets/ikon/hati.svg', 'Saling Menghormati', 'Berbeda-beda tetapi tetap satu. Ayo berteman dengan siapa saja!']];
+  const STRIP = ['buku', 'palet', 'bola', 'gitar', 'quran', 'alkitab', 'piala', 'bintang'].map(n => 'assets/ikon/' + n + '.svg');
   let aktif = false;
 
   function tampil(selesai) {
     aktif = true;
     if (!document.getElementById('zpMasukCss')) { const s = document.createElement('style'); s.id = 'zpMasukCss'; s.textContent = css; document.head.appendChild(s); }
-    const D = PP._zidData || { MAKNA: [], WARNA: [] };
-    let nama = ''; try { nama = PP.nm ? PP.nm() : (PPStore.data.name || ''); } catch (e) { }
+        let nama = ''; try { nama = PP.nm ? PP.nm() : (PPStore.data.name || ''); } catch (e) { }
     const el = document.createElement('div'); el.id = 'zpMasuk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Lembar identitas ZAPIN');
-    el.innerHTML = `<div class="zm-pita"></div>
+    el.innerHTML = `<div class="zm-scene"></div><div class="zm-pita"></div>
       <div class="zm-sheet"><div class="zm-logo"><img src="assets/img/zapin_lambang.svg" alt="Lambang ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zm-eq">Bhinneka Tunggal Ika</div></div>
       <div class="zm-txt"><p class="zm-hi">${nama ? 'Selamat datang, ' + esc(nama) + '!' : 'Selamat datang!'}</p><h2>ZAPIN</h2>
       <p class="zm-full"><b>Z</b>ona Belajar Mandiri · <b>A</b>plikasi Digital <b>P</b>endidikan Pancasila <b>I</b>nteraktif</p>
-      <div class="zm-grid">${D.MAKNA.map(m => `<div class="zm-c"><b>${m[0]} ${esc(m[1])}</b><p>${esc(m[2])}</p></div>`).join('')}</div>
-      <div class="zm-pal">${D.WARNA.map(w => `<div class="zm-sw"><i style="background:${w[0]}"></i><span>${esc(w[1])}</span></div>`).join('')}</div></div></div>
+      <div class="zm-grid">${KARTU.map(k => `<div class="zm-c"><img class="zm-ic" src="${k[0]}" alt="" draggable="false"><div><b>${esc(k[1])}</b><p>${esc(k[2])}</p></div></div>`).join('')}</div>
+      <div class="zm-strip" aria-hidden="true">${STRIP.map((u, i) => `<img src="${u}" alt="" draggable="false" style="animation-delay:-${(i * .27).toFixed(2)}s">`).join('')}</div></div></div>
       <div class="zm-load"><p class="zm-msg" aria-live="polite"></p><div class="zm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="zm-fill"></span><span class="zm-ship">${SHIP}</span></div>
       <button type="button" class="zm-go">▶ Mulai Petualangan</button></div><div class="zm-pita b"></div>`;
     document.body.appendChild(el);
+    if (window.PPTema) { try { PPTema.mount(el.querySelector('.zm-scene')); } catch (e) { } }
     requestAnimationFrame(() => el.classList.add('on'));
     const fill = el.querySelector('.zm-fill'), ship = el.querySelector('.zm-ship'), msg = el.querySelector('.zm-msg'), bar = el.querySelector('.zm-bar'), go = el.querySelector('.zm-go');
     const t0 = performance.now(); let fin = false, raf = 0;

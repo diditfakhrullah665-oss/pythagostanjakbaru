@@ -38,29 +38,35 @@
     nilai: ['Lihat bintang dan lencana yang sudah kamu kumpulkan!']
   };
   let tipI = 0;
+  /* Maskot dipasang SEKALI di <body> (bukan di dalam #app yang dirender ulang), balon bicara tetap tampil,
+     dan isinya hanya diganti saat pindah layar. Jadi tidak timbul-hilang lagi. */
   function mascot() {
     const sc = document.body.dataset.screen, app = document.getElementById('app');
-    const old = document.getElementById('npcFloat');
-    if (!app || !TIP[sc] || document.body.classList.contains('dsa-on')) { if (old) old.remove(); return; }
-    if (app.querySelector('.npc-gif')) { if (old) old.remove(); return; }
+    let d = document.getElementById('npcFloat');
+    const sembunyi = !app || !TIP[sc] || document.body.classList.contains('dsa-on') || document.body.classList.contains('dn-on') || app.querySelector('.npc-gif');
+    if (sembunyi) { if (d && !d.hidden) d.hidden = true; return; }
     const id = PER_LAYAR[sc] || 'bu_sapa';
-    if (old && old.dataset.sc === sc) return;
-    if (old) old.remove();
-    const tips = TIP[sc], d = document.createElement('div');
-    d.id = 'npcFloat'; d.dataset.sc = sc; d.className = 'npc-float hide-short';
-    d.innerHTML = `<div class="npc-say" role="status">${esc(tips[tipI++ % tips.length])}</div><img class="npc-gif" src="assets/pixel/npc/${id}_bicara.gif" alt="${esc(NAMA[id])}" width="64" height="100" decoding="async">`;
-    d.onclick = () => { const t = d.querySelector('.npc-say'); t.textContent = tips[tipI++ % tips.length]; t.classList.remove('off'); };
-    app.appendChild(d);
-    setTimeout(() => { const t = d.querySelector('.npc-say'); if (t) t.classList.add('off'); }, 7000);
+    if (!d) {
+      d = document.createElement('div'); d.id = 'npcFloat'; d.className = 'npc-float hide-short';
+      d.innerHTML = '<div class="npc-say" role="status"></div><img class="npc-gif" width="64" height="100" decoding="async" alt="">';
+      d.onclick = () => { const t = TIP[d.dataset.sc] || []; if (t.length) d.querySelector('.npc-say').textContent = t[tipI++ % t.length]; };
+      document.body.appendChild(d);
+    }
+    if (d.hidden) d.hidden = false;
+    if (d.dataset.sc !== sc) {
+      d.dataset.sc = sc; const tips = TIP[sc];
+      d.querySelector('.npc-say').textContent = tips[tipI++ % tips.length];
+      const im = d.querySelector('img'); im.src = 'assets/pixel/npc/' + id + '_bicara.gif'; im.alt = NAMA[id];
+    }
   }
-  new MutationObserver(() => { clearTimeout(mascot._t); mascot._t = setTimeout(mascot, 120); }).observe(document.body, { attributes: true, attributeFilter: ['data-screen', 'class'] });
+  new MutationObserver(() => { clearTimeout(mascot._t); mascot._t = setTimeout(mascot, 160); }).observe(document.body, { attributes: true, attributeFilter: ['data-screen', 'class'] });
   window.addEventListener('hashchange', () => setTimeout(mascot, 300));
   setTimeout(mascot, 600);
   const st2 = document.createElement('style');
-  st2.textContent = `.npc-float{position:fixed;left:calc(62px + env(safe-area-inset-left));bottom:84px;z-index:35;display:flex;align-items:flex-end;gap:6px;pointer-events:auto;cursor:pointer}
+  st2.textContent = `.npc-float{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:flex-end;gap:6px;pointer-events:auto;cursor:pointer}
   .npc-float .npc-gif{height:clamp(56px,13vh,92px)}
   .npc-say{max-width:190px;background:#fff8e1;color:#2b1a12;border:3px solid #2b1a12;border-radius:14px;padding:6px 10px;font:700 13px/1.25 inherit;box-shadow:0 3px 0 rgba(0,0,0,.25);margin-bottom:34px;order:2;transition:opacity .4s,transform .4s}
-  .npc-say.off{opacity:0;transform:scale(.8);pointer-events:none}
+  .npc-float[hidden]{display:none!important}
   @media (max-height:520px){.npc-float{display:none}}`;
   document.head.appendChild(st2);
 })();

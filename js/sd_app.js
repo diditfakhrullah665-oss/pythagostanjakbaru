@@ -256,18 +256,24 @@
     return PP.book({ pages: PP.MATERI_IDS.map(m => ({ lesson: m })), start: idx, last: { label: 'Ke Peta Petualangan', route: 'peta' } });
   };
 
+  const IK = 'assets/ikon/';
   const BAB = [
-    { l: 'A', t: 'Hobi', d: 'Apa itu hobi, hobi di rumah dan di sekolah, dan hobi yang aman.', e: '🎨', c: '#3b82f6', ids: ['a1', 'a2', 'a3'] },
-    { l: 'B', t: 'Berbeda Tetap Bersama', d: 'Ciri-ciri fisik, suku dan keturunan, serta bersyukur dan saling menghargai.', e: '🤝', c: '#10b981', ids: ['b1', 'b2', 'b3'] },
-    { l: 'C', t: 'Simbol Keberagaman Agama', d: 'Agama dan kepercayaan, kitab suci, tempat ibadah, hari raya, dan salam.', e: '🕌', c: '#8b5cf6', ids: ['c1', 'c2', 'c3', 'c4'] }
+    { l: 'A', t: 'Hobi', d: 'Apa itu hobi, hobi di rumah dan di sekolah, dan hobi yang aman.', i: 'palet', c1: '#4aa3ff', c2: '#1d4fd8', ids: ['a1', 'a2', 'a3'] },
+    { l: 'B', t: 'Berbeda Tetap Bersama', d: 'Ciri fisik, suku dan keturunan, serta bersyukur dan saling menghargai.', i: 'teman', c1: '#35d6a0', c2: '#0b8a63', ids: ['b1', 'b2', 'b3'] },
+    { l: 'C', t: 'Simbol Keberagaman Agama', d: 'Agama dan kepercayaan, kitab suci, tempat ibadah, hari raya, dan salam.', i: 'masjid', c1: '#b58bff', c2: '#6a2fd0', ids: ['c1', 'c2', 'c3', 'c4'] }
   ];
+  const IKON_ID = { a1: 'palet', a2: 'buku', a3: 'bola', b1: 'teman', b2: 'bintang', b3: 'hati', c1: 'masjid', c2: 'teman', c3: 'quran', c4: 'hati' };
   PP.screens.materi_hub = function () {
     const seen = id => !!(S && S.data && S.data.materiSeen && S.data.materiSeen[id]);
-    return { html: `<div class="wrap narrowish"><div class="panel fill pad">
-      <div class="sdm-hero"><span class="e">📚</span><div><b>Aku dan Teman-Temanku</b><span>Pendidikan Pancasila SD/MI Kelas II · Bab 3</span></div></div>
-      <div class="sdm-grid">${BAB.map(b => `<div class="sdm-bab" style="--c:${b.c}"><span class="ic">${b.e}</span><br><span class="l">Bagian ${b.l}</span><h3>${b.t}</h3><p>${b.d}</p>
-        <div class="btns">${b.ids.map(id => `<button type="button" data-go="materi-${id}">${seen(id) ? '✅ ' : ''}${PP.TABLAB[id]}</button>`).join('')}</div></div>`).join('')}</div>
-      <p class="sdm-by">Bahan: Buku Siswa Pendidikan Pancasila SD/MI Kelas II, Kemendikbudristek 2023. Made by Didit Fakhrullah</p></div></div>` };
+    const n = PP.MATERI_IDS.filter(seen).length;
+    return { html: `<div class="wrap mx-wrap"><div class="mx-page">
+      <header class="mx-hero"><img class="mx-hico" src="${IK}buku.svg" alt="" draggable="false"><div class="mx-ht"><b>Aku dan Teman-Temanku</b><span>Pendidikan Pancasila SD/MI Kelas II · Bab 3</span></div><div class="mx-prog" title="Materi yang sudah dibaca"><img src="${IK}bintang.svg" alt=""><b>${n}/${PP.MATERI_IDS.length}</b></div></header>
+      <div class="mx-grid">${BAB.map((b, k) => `<section class="mx-bab" style="--c1:${b.c1};--c2:${b.c2};--k:${k}">
+        <div class="mx-top"><span class="mx-tag">Bagian ${b.l}</span><span class="mx-medal"><img src="${IK}${b.i}.svg" alt="" draggable="false"></span></div>
+        <h3>${b.t}</h3><p>${b.d}</p>
+        <div class="mx-btns">${b.ids.map(id => `<button type="button" class="mx-chip${seen(id) ? ' done' : ''}" data-go="materi-${id}"><img src="${IK}${IKON_ID[id]}.svg" alt="" draggable="false"><span>${PP.TABLAB[id]}</span><i aria-hidden="true">${seen(id) ? '✓' : '▶'}</i></button>`).join('')}</div>
+      </section>`).join('')}</div>
+      <p class="mx-by">Bahan: Buku Siswa Pendidikan Pancasila SD/MI Kelas II, Kemendikbudristek 2023. Made by Didit Fakhrullah</p></div></div>` };
   };
 
   /* ---------------- PPGen: soal latihan otomatis dari bank soal Bab 3 ---------------- */

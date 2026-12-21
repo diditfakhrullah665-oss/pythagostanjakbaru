@@ -5,7 +5,7 @@
   'use strict';
   if (!window.PP || !PP.screens || typeof PP.screens.tujuan !== 'function') return;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const EM = ['🎨', '🤝', '🕌', '📖', '🌈']; /* emoji ikon tujuan (menggantikan ikon matematika lama) */
+  const EM = ['palet', 'teman', 'masjid', 'buku', 'hati'].map(n => '<img src="assets/ikon/' + n + '.svg" alt="" draggable="false" style="width:1em;height:1em;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))">'); /* emoji ikon tujuan (menggantikan ikon matematika lama) */
   const IC = ['tj_sisi', 'tj_bukti', 'tj_hitung', 'tj_bangun', 'tj_masalah']; /* nama berkas ikon (aset), dibiarkan */
   const DK = '#3a2012';
     const T = (x, y, t, o) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Pixelify Sans,Nunito,sans-serif" font-weight="700" font-size="' + ((o && o.s) || 15) + '" fill="' + ((o && o.c) || DK) + '"' + (o && o.st ? ' stroke="#fff" stroke-width="3" paint-order="stroke"' : '') + '>' + t + '</text>';
