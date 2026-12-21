@@ -135,7 +135,9 @@ function update(dt){
 }
 
 /* ---------- gambar ---------- */
-function resize(){dpr=Math.min(window.devicePixelRatio||1,3);const W=innerWidth,H=innerHeight;cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);S=Math.max(2,Math.round(Math.max(2,Math.floor(Math.min(W,H)/200))*dpr));VW=cv.width/S;VH=cv.height/S}
+function resize(){dpr=Math.min(window.devicePixelRatio||1,3);const W=innerWidth,H=innerHeight;cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);
+ /* skala: lebar dunia (30 tile) memenuhi layar bila bisa; min 2x agar HP tetap jelas; maks 3.6x agar laptop/TV tidak terlalu besar */
+ const css=clamp(Math.max(W/(WW*TS),H/360),2,3.6);S=css*dpr;VW=cv.width/S;VH=cv.height/S}
 function targetNpc(){if(track&&!SAVE.done[track])return npcs.find(n=>n.id===track);
  const order=['pendahuluan','inti','penutup'];
  for(const f of order){const list=npcs.filter(n=>n.fase===f&&!SAVE.done[n.id]);if(!list.length)continue;
@@ -143,7 +145,7 @@ function targetNpc(){if(track&&!SAVE.done[track])return npcs.find(n=>n.id===trac
   list.sort((a,b)=>Math.hypot(a.px-player.x,a.py-player.y)-Math.hypot(b.px-player.x,b.py-player.y));return list[0]}
  return null}
 function render(){
- ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#1b1426';ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#3f8a37';ctx.fillRect(0,0,cv.width,cv.height);
  camX=VW>=WW*TS?Math.round((WW*TS-VW)/2):Math.round(clamp(player.x-VW/2,0,WW*TS-VW));
  camY=VH>=WH*TS?Math.round((WH*TS-VH)/2):Math.round(clamp(player.y-VH/2-10,0,WH*TS-VH));
  ctx.setTransform(S,0,0,S,-camX*S,-camY*S);ctx.imageSmoothingEnabled=false;
@@ -327,6 +329,8 @@ function menuTab(t){
   mk('🔊 Suara',()=>!SAVE.mute,()=>SAVE.mute=!SAVE.mute);
   mk('🔓 Mode Bebas (buka semua gerbang & teleport)',()=>SAVE.bebas,()=>{SAVE.bebas=!SAVE.bebas;refreshGates(true);updateHUD()});
   const a=btn('pbtn alt','🧑 Ganti karakter');a.style.cssText='width:100%;margin:6px 0';a.onclick=()=>{const i=CHARS.findIndex(c=>c[0]===SAVE.char);SAVE.char=CHARS[(i+1)%CHARS.length][0];persist();toast('Karakter: '+CHARS.find(c=>c[0]===SAVE.char)[1]);menuTab('set')};m.append(a);
+  const kk=btn('pbtn alt','🧰 Menu kartu (tampilan lama)');kk.style.cssText='width:100%;margin:6px 0';kk.onclick=()=>{closeMenu();toHost({type:'go',route:'menu_klasik'})};m.append(kk);
+  const kx=btn('pbtn alt','🚪 Keluar dari aplikasi');kx.style.cssText='width:100%;margin:6px 0';kx.onclick=()=>{closeMenu();toHost({type:'keluar'})};m.append(kx);
   const r=btn('pbtn','🗑️ Mulai ulang dari awal');r.style.cssText='width:100%;margin:6px 0;background:#ff8a7a';r.onclick=()=>{if(!r.dataset.sure){r.dataset.sure=1;r.innerHTML='Yakin? Ketuk lagi untuk menghapus semua kemajuan';return}localStorage.removeItem(KEY);location.reload()};m.append(r)}
  else m.innerHTML='<div class="blk"><ul><li><b>Bergerak:</b> joystick di layar (HP) atau panah / WASD (komputer).</li><li><b>Bicara:</b> dekati NPC lalu tekan tombol <b>F ▸ Bicara</b> (atau Enter/Spasi).</li><li><b>Masuk fitur:</b> bicara dengan NPC, pilih <b>Ya, ke sana!</b>, lalu tekan tombol kembali untuk pulang ke desa.</li><li><b>Tiga zona:</b> Mulai (biru), Belajar dan Main (hijau), Hasil (oranye). Semua gerbang terbuka.</li><li><b>Panah berwarna</b> di dekat karakter menunjuk NPC tujuan berikutnya.</li><li>Kemajuan tersimpan otomatis di perangkat ini.</li></ul></div>'}
 $('#menuBtn').onclick=()=>{if(mode==='play'){sfx('click');openMenu()}};

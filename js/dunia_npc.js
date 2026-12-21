@@ -9,26 +9,19 @@
   'use strict';
   const PP = window.PP; if (!PP) return;
   const S = () => window.PPStore;
-  const ROUTES = ['pendahuluan', 'tujuan', 'absen', 'pengaturan', 'planning', 'papan', 'materi_hub', 'peta', 'jelajah', 'games', 'desa', 'petualangan', 'kuis', 'stasiun_hub', 'stasiun', 'scan_ar', 'presentasi', 'offline', 'nilai', 'refleksi', 'lomba', 'desa_rekap'];
+  const ROUTES = ['pendahuluan', 'tujuan', 'absen', 'pengaturan', 'planning', 'papan', 'materi_hub', 'peta', 'jelajah', 'games', 'desa', 'petualangan', 'kuis', 'stasiun_hub', 'stasiun', 'scan_ar', 'presentasi', 'offline', 'nilai', 'refleksi', 'lomba', 'desa_rekap', 'menu_klasik'];
   const GURU = ['planning', 'desa_rekap'];
   const teacher = () => { try { return !!PP.isTeacher(); } catch (e) { return false; } };
 
   if (PP.screens.menu && !PP.screens.menu_klasik) PP.screens.menu_klasik = PP.screens.menu;
 
   PP.screens.menu = function () {
-    let onMsg = null, ifr = null, fit = null;
+    let onMsg = null, ifr = null;
     return {
       html: `<div class="dn-wrap" id="dnWrap"><iframe class="dn-frame" title="Dunia ZAPIN" src="dunia/index.html" allow="autoplay"></iframe></div>`,
       mount(root) {
         ifr = root.querySelector('.dn-frame');
         document.body.classList.add('dn-on'); try { delete PP._dnBack; } catch (e) { } PP._dnBack = false; syncBack();
-        const place = () => {
-          const w = document.getElementById('dnWrap'); if (!w) return;
-          const h = document.getElementById('hud'), d = document.getElementById('dock');
-          const top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0, bot = d ? Math.max(0, innerHeight - d.getBoundingClientRect().top) : 0;
-          w.style.top = top + 'px'; w.style.bottom = bot + 'px';
-        };
-        fit = place; place(); addEventListener('resize', place); setTimeout(place, 300); setTimeout(place, 1200);
         const send = () => {
           try {
             const me = S().data;
@@ -40,6 +33,7 @@
           if (location.origin !== 'null' && e.origin !== location.origin) return;
           const m = e.data; if (!m || m.src !== 'dunia') return;
           if (m.type === 'ready') send();
+          else if (m.type === 'keluar') { try { const b = document.querySelector('[data-act="exit-game"]'); if (b) b.click(); } catch (x) { } }
           else if (m.type === 'go') {
             const r = String(m.route || '');
             if (ROUTES.indexOf(r) < 0 || !PP.screens[r]) { try { PP.ui.toast('Fitur belum tersedia.'); } catch (x) { } return; }
@@ -52,7 +46,6 @@
       },
       unmount() {
         if (onMsg) removeEventListener('message', onMsg);
-        if (fit) removeEventListener('resize', fit);
         document.body.classList.remove('dn-on');
         try { if (ifr) ifr.src = 'about:blank'; } catch (e) { }
       }
@@ -74,11 +67,11 @@
   new MutationObserver(() => { clearTimeout(syncBack._t); syncBack._t = setTimeout(syncBack, 80); }).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
 
   const st = document.createElement('style'); st.id = 'dn-css';
-  st.textContent = `.dn-wrap{position:fixed;left:0;right:0;top:56px;bottom:72px;z-index:20;background:#1b1426}
+  st.textContent = `.dn-wrap{position:fixed;inset:0;z-index:800;background:#3f8a37}
   .dn-frame{width:100%;height:100%;border:0;display:block}
   .dn-back{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:86px;z-index:60;min-height:44px;padding:0 16px;border-radius:14px;border:3px solid #2b1a12;background:#ffd23d;color:#2b1a12;font:800 15px/1 inherit;box-shadow:0 3px 0 #2b1a12;cursor:pointer}
   .dn-back:active{transform:translateY(2px);box-shadow:0 1px 0 #2b1a12}
-  body.dn-on #npcFloat,body.dn-on #calcDock{display:none!important}
+  body.dn-on #hud,body.dn-on #dock,body.dn-on #npcFloat,body.dn-on #calcDock,body.dn-on #jba-host,body.dn-on #audioBtn,body.dn-on #a11yRead,body.dn-on #wm,body.dn-on .x3-fw{display:none!important}
   @media (max-height:520px){.dn-back{bottom:70px;min-height:40px}}`;
   document.head.appendChild(st);
 })();
