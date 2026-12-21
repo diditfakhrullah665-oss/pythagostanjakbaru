@@ -51,9 +51,9 @@
   #zpMasuk .zm-pita,#zpMasuk .zm-sheet,#zpMasuk .zm-load{position:relative;z-index:2}
   #zpMasuk .zm-txt{background:rgba(255,250,235,.84);border:3px solid #e9c46a;border-radius:18px;padding:clamp(8px,1.6vh,16px) clamp(10px,1.6vw,20px);box-shadow:0 4px 0 rgba(74,10,24,.25)}
   #zpMasuk .zm-c{display:flex;align-items:center;gap:10px}
-  #zpMasuk .zm-ic{width:clamp(30px,6.5vh,52px);height:clamp(30px,6.5vh,52px);object-fit:contain;image-rendering:pixelated;flex:none;animation:zmBob 1.8s ease-in-out infinite alternate}
+  #zpMasuk .zm-ic{width:clamp(30px,6.5vh,52px);height:clamp(30px,6.5vh,52px);object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));flex:none;animation:zmBob 1.8s ease-in-out infinite alternate}
   #zpMasuk .zm-strip{display:flex;justify-content:space-between;gap:4px}
-  #zpMasuk .zm-strip img{width:clamp(22px,4.6vh,40px);height:clamp(22px,4.6vh,40px);object-fit:contain;image-rendering:pixelated;animation:zmBob 1.4s ease-in-out infinite alternate}
+  #zpMasuk .zm-strip img{width:clamp(22px,4.6vh,40px);height:clamp(22px,4.6vh,40px);object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));animation:zmBob 1.4s ease-in-out infinite alternate}
   @keyframes zmBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7px) rotate(4deg)}}
   #zpMasuk .zm-load{background:linear-gradient(rgba(255,244,200,0),rgba(255,244,200,.85) 40%)}
   @media (prefers-reduced-motion:reduce){#zpMasuk .zm-ic,#zpMasuk .zm-strip img{animation:none}}
@@ -61,12 +61,11 @@
   const SHIP = '<svg viewBox="0 0 64 46" aria-hidden="true"><path d="M30 3v26" stroke="#4A0A18" stroke-width="3" stroke-linecap="round"/><path d="M33 5l18 22H33z" fill="#9B1B30" stroke="#4A0A18" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 31h52l-7 11H14z" fill="#FFC83D" stroke="#4A0A18" stroke-width="3" stroke-linejoin="round"/></svg>';
   const HB = 'assets/pixel/hobi/', AG = 'assets/pixel/agama/';
   const KARTU = [
-    [HB + 'palet_lukis.png', 'Hobiku, Hobimu', 'Melukis, bermusik, olahraga: setiap teman punya hobi sendiri, dan itu tidak apa-apa.'],
-    ['assets/pixel/ekspresi/gembira.png', 'Ciri Fisik Kita', 'Tinggi, warna kulit, bentuk rambut: kita berbeda-beda, tetapi sama berharganya.'],
-    [AG + 'kitab_alquran.png', 'Agama dan Kepercayaan', 'Mengenal kitab suci, tempat ibadah, dan hari raya teman-temanmu.'],
-    ['assets/pixel/efek/hati_berdenyut.gif', 'Saling Menghormati', 'Berbeda-beda tetapi tetap satu. Ayo berteman dengan siapa saja!']];
-  const STRIP = ['bola', 'buku', 'musik', 'sepeda', 'ukulele', 'catur', 'piala', 'mikrofon'].map(n => HB + n + '.png')
-    .concat(['kitab_alquran', 'kitab_alkitab', 'kitab_tripitaka', 'kitab_weda', 'kitab_sishu_wujing'].map(n => AG + n + '.png'));
+    ['assets/ikon/palet.svg', 'Hobiku, Hobimu', 'Melukis, bermusik, olahraga: setiap teman punya hobi sendiri, dan itu tidak apa-apa.'],
+    ['assets/ikon/teman.svg', 'Ciri Fisik Kita', 'Tinggi, warna kulit, bentuk rambut: kita berbeda-beda, tetapi sama berharganya.'],
+    ['assets/ikon/masjid.svg', 'Agama dan Kepercayaan', 'Mengenal kitab suci, tempat ibadah, dan hari raya teman-temanmu.'],
+    ['assets/ikon/hati.svg', 'Saling Menghormati', 'Berbeda-beda tetapi tetap satu. Ayo berteman dengan siapa saja!']];
+  const STRIP = ['buku', 'palet', 'bola', 'gitar', 'quran', 'alkitab', 'piala', 'bintang'].map(n => 'assets/ikon/' + n + '.svg');
   let aktif = false;
 
   function tampil(selesai) {
