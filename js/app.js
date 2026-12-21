@@ -619,6 +619,9 @@
       ['video', 'Video Animasi', 'Tonton penjelasan bergerak.', 'video', 'c4'],
       ['eksplorasi', 'Eksplorasi Pythagoras', 'Ubah sisi, lihat luas persegi.', 'eksplorasi', 'c5'],
       ['games', 'Game dan Tantangan', 'Empat permainan seru.', 'games', 'c6'],
+      ['desa', 'Desa Teman-Temanku', 'Jelajahi desa, temui 10 teman.', 'm_desa', 'c4'],
+      ['petualangan', 'Petualangan Bab 3', 'Temui 25 tokoh dan buka lembaran buku.', 'm_petualangan', 'c5'],
+      ['desa_rekap', 'Rekap Desa Teman', 'Progres siswa di Desa Teman.', 'm_desa_rekap', 'c18'],
       ['kuis', 'Kuis Interaktif', '15 soal dengan pembahasan.', 'kuis', 'c7'],
       ['refleksi', 'Refleksi', 'Ceritakan apa yang kamu pelajari.', 'refleksi', 'c8'],
       ['nilai', 'Program Penilaian', 'Skor, bintang, dan laporan.', 'nilai', 'c9'],
@@ -632,7 +635,7 @@
     // LKPD Proyek & Integrasi Platform disembunyikan dari menu utama (bukan dihapus): rute #lkpd tetap hidup dan dibuka lewat Presentasi Kelas.
     const HIDDEN_CARDS = ['lkpd', 'integrasi', 'buku', 'ebook', 'eksplorasi', 'video', 'scan_ar'];
     // Planning Pembelajaran khusus akun/karakter guru: siswa tidak melihat kartunya.
-    const GURU_ONLY = ['planning'];
+    const GURU_ONLY = ['planning', 'desa_rekap'];
     const teacherNow = PP.isTeacher();
     const visibleCards = cards.filter(c => HIDDEN_CARDS.indexOf(c[0]) < 0 && (teacherNow || GURU_ONLY.indexOf(c[0]) < 0));
     const next = S.nextMission(), n = S.doneCount();

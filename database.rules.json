@@ -551,6 +551,38 @@
               ".write": "$room.matches(/^[A-Z0-9]{3,10}$/) && $kelas.matches(/^[7-9][A-J]$/)",
               ".validate": "newData.hasChildren() || newData.val() === null"
             }
+          },
+          "desa": {
+            "players": {
+              "$pid": {
+                ".write": "$room.matches(/^[A-Z0-9]{3,10}$/) && $pid.matches(/^p[a-z0-9]{6,24}$/)",
+                ".validate": "newData.hasChildren(['name', 'updated'])",
+                "name": {
+                  ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+                },
+                "kelas": {
+                  ".validate": "newData.isString() && newData.val().length <= 20"
+                },
+                "selesai": {
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
+                },
+                "koin": {
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+                },
+                "benar": {
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+                },
+                "total": {
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+                },
+                "updated": {
+                  ".validate": "newData.isNumber()"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            }
           }
         }
       },

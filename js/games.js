@@ -21,7 +21,9 @@
       { go: 'game-A', k: 'A', icon: '🎨', name: 'Pasangkan Hobi',        sub: 'Game A', c1: '#22c55e', c2: '#15803d', d: 'Pasangkan gambar dengan nama hobi.' },
       { go: 'game-B', k: 'B', icon: '🤝', name: 'Kenali Teman Kita',     sub: 'Game B', c1: '#38bdf8', c2: '#0369a1', d: 'Kenali ciri fisik dan sikap yang baik.' },
       { go: 'game-C', k: 'C', icon: '🌉', name: 'Jembatan Persahabatan', sub: 'Game C', c1: '#fbbf24', c2: '#c2410c', d: 'Pilih sikap saling menghormati.' },
-      { go: 'game-D', k: 'D', icon: '⚡', name: 'Tantangan Akhir',       sub: 'Game D', c1: '#f87171', c2: '#b91c1c', d: '10 soal campuran, tiga nyawa.' }
+      { go: 'game-D', k: 'D', icon: '⚡', name: 'Tantangan Akhir',       sub: 'Game D', c1: '#f87171', c2: '#b91c1c', d: '10 soal campuran, tiga nyawa.' },
+      { go: 'desa', icon: '🏡', name: 'Desa Teman-Temanku', sub: 'Petualangan', c1: '#4ade80', c2: '#15803d', d: 'Jelajahi desa dan temui 10 teman.' },
+      { go: 'petualangan', icon: '🧭', name: 'Petualangan Bab 3', sub: 'Petualangan', c1: '#60a5fa', c2: '#1d4ed8', d: 'Temui 25 tokoh dan buka buku.' }
     ];
     const gd = (S.data && S.data.games) || {}, md = (S.data && S.data.miniGames) || {};
     const info = m => {
