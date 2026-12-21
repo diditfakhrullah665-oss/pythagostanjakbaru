@@ -16,7 +16,7 @@
   if (PP.screens.menu && !PP.screens.menu_klasik) PP.screens.menu_klasik = PP.screens.menu;
 
   PP.screens.menu = function () {
-    let onMsg = null, ifr = null;
+    let onMsg = null, ifr = null, keyFwd = null;
     return {
       html: `<div class="dn-wrap" id="dnWrap"><iframe class="dn-frame" title="Dunia ZAPIN" src="dunia/index.html" allow="autoplay"></iframe></div>`,
       mount(root) {
@@ -42,9 +42,23 @@
           }
         };
         addEventListener('message', onMsg);
-        ifr.addEventListener('load', () => { setTimeout(send, 80); setTimeout(send, 700); });
+        const focusIt = () => { try { ifr.focus(); ifr.contentWindow.focus(); } catch (x) { } };
+        ifr.addEventListener('load', () => { setTimeout(send, 80); setTimeout(send, 700); focusIt(); setTimeout(focusIt, 300); });
+        /* tombol keyboard dari halaman induk diteruskan ke game (tanpa perlu klik layar) */
+        const KEYS = /^(arrow(up|down|left|right)| |enter|escape|[wasdf])$/i;
+        keyFwd = e => {
+          if (!ifr || !document.body.classList.contains('dn-on') || e.metaKey || e.ctrlKey || e.altKey) return;
+          if (document.activeElement === ifr) return;            // iframe sudah fokus sendiri
+          if (/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
+          if (!KEYS.test(e.key)) return;
+          e.preventDefault();
+          try { ifr.contentWindow.postMessage({ src: 'pp', type: 'key', down: e.type === 'keydown', key: e.key }, location.origin === 'null' ? '*' : location.origin); } catch (x) { }
+        };
+        addEventListener('keydown', keyFwd, true); addEventListener('keyup', keyFwd, true);
+        focusIt(); setTimeout(focusIt, 600); setTimeout(focusIt, 1500);
       },
       unmount() {
+        if (keyFwd) { removeEventListener('keydown', keyFwd, true); removeEventListener('keyup', keyFwd, true); keyFwd = null; }
         if (onMsg) removeEventListener('message', onMsg);
         document.body.classList.remove('dn-on');
         try { if (ifr) ifr.src = 'about:blank'; } catch (e) { }

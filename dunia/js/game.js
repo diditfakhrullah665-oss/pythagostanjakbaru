@@ -7,7 +7,7 @@ let SAVE={};try{SAVE=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 SAVE.done=SAVE.done||{};SAVE.ans=SAVE.ans||{};SAVE.stars=SAVE.stars||0;
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}try{if(window.parent!==window)parent.postMessage({src:'dunia',type:'progress',selesai:Object.keys(SAVE.done||{}).length,total:NPCS.length},location.origin==='null'?'*':location.origin)}catch(e){}};
 const IDENT={got:false,guru:false,res:null};
-window.addEventListener('message',e=>{const d=e.data;if(!d||d.src!=='pp'||d.type!=='identity')return;if(location.origin!=='null'&&e.origin!==location.origin)return;
+window.addEventListener('message',e=>{const d=e.data;if(d&&d.src==='pp'&&d.type==='key'&&(location.origin==='null'||e.origin===location.origin)){window.dispatchEvent(new KeyboardEvent(d.down?'keydown':'keyup',{key:String(d.key||'')}));return}if(!d||d.src!=='pp'||d.type!=='identity')return;if(location.origin!=='null'&&e.origin!==location.origin)return;
  try{if(d.nama)SAVE.name=String(d.nama).slice(0,14);if(d.char&&CHARS.some(c=>c[0]===d.char))SAVE.char=d.char;IDENT.guru=!!d.guru;IDENT.got=true;if(IDENT.res)IDENT.res()}catch(x){}});
 function toHost(m){try{if(window.parent!==window){m.src='dunia';parent.postMessage(m,location.origin==='null'?'*':location.origin);return true}}catch(e){}return false}
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -42,11 +42,13 @@ const doneCount=f=>subs(f).filter(n=>SAVE.done[n.id]).length;
 
 /* ---------- dunia ---------- */
 function tile(k,x,y){g.drawImage(IMG[k],x*TS,y*TS)}
-function pathRect(x0,y0,x1,y1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)tile('t_jalan',x,y)}
+const PATH=new Uint8Array(WW*WH);
+function pathRect(x0,y0,x1,y1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){tile('t_jalan',x,y);if(x>=0&&x<WW&&y>=0&&y<WH)PATH[y*WW+x]=1}}
 function addCol(x,y,w,h,extra){const c=Object.assign({x,y,w,h,on:true},extra||{});colliders.push(c);return c}
-function addTree(px,py){objs.push({y:py+38,draw:c=>c.drawImage(IMG.t_pohon,px,py)});addCol(px+11,py+30,10,7)}
+function addTree(px,py){objs.push({y:py+38,draw:(window.DEKOR&&DEKOR.treeDraw)?DEKOR.treeDraw(px,py):(c=>c.drawImage(IMG.t_pohon,px,py))});addCol(px+11,py+30,10,7)}
 function addBuilding(k,tx,base){const im=IMG[k],w=im.width,h=im.height,x=tx*TS,y=base*TS-h;objs.push({y:base*TS,draw:c=>c.drawImage(im,x,y)});addCol(x+2,y+h-16,w-4,14)}
 function buildWorld(){
+ if(window.DEKOR)DEKOR.init(IMG);
  const r=mulberry(11);
  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){const q=r();tile(q<.43?'t_rumput_1':q<.86?'t_rumput_2':'t_rumput_3',x,y)}
  pathRect(14,3,15,95);
@@ -92,6 +94,7 @@ function buildWorld(){
  /* NPC */
  NPCS.forEach(n=>{const o=Object.assign({},n,{px:n.x*TS+8,py:n.y*TS+12,off:Math.random()*4});npcs.push(o);objs.push({y:o.py,draw:c=>drawNpc(c,o)});addCol(o.px-7,o.py-5,14,6)});
  objs.push({y:TROPHY.y,draw:c=>{c.drawImage(IMG.hobi_piala,0,0,32,32,TROPHY.x-32,TROPHY.y-62,64,64)}});addCol(TROPHY.x-10,TROPHY.y-6,20,8);
+ if(window.DEKOR){try{DEKOR.build({g,TS,WW,WH,objs,addCol,IMG,mulberry,NPCS,ponds,colliders,PATH,T:()=>T,blocked})}catch(e){console.warn('dekor',e)}}
 }
 function drawPonds(f){ponds.forEach(p=>{for(let y=p[1];y<=p[3];y++)for(let x=p[0];x<=p[2];x++)g.drawImage(IMG.t_air,f*16,0,16,16,x*TS,y*TS,16,16);g.strokeStyle='#244a7a';g.lineWidth=2;g.strokeRect(p[0]*TS+1,p[1]*TS+1,(p[2]-p[0]+1)*TS-2,(p[3]-p[1]+1)*TS-2)})}
 let pondF=0;
@@ -157,11 +160,12 @@ function render(){
  const tg=mode==='play'?targetNpc():null;
  if(tg){const dx=tg.px-player.x,dy=tg.py-player.y,d=Math.hypot(dx,dy);if(d>56){const a=Math.atan2(dy,dx),r=30+Math.sin(T/200)*2,ax=player.x+Math.cos(a)*r,ay=player.y-12+Math.sin(a)*r;
   ctx.save();ctx.translate(ax,ay);ctx.rotate(a);ctx.fillStyle=FASE[tg.fase].warna;ctx.strokeStyle='#2a1c2e';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-4,-5);ctx.lineTo(-2,0);ctx.lineTo(-4,5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}}
+ if(window.DEKOR&&DEKOR.fx)DEKOR.fx(ctx,camX,camY,VW,VH,T);
  /* efek */
  for(let i=fx.length-1;i>=0;i--){const e=fx[i],age=T-e.t0;if(age<0)continue;if(age>520){fx.splice(i,1);continue}ctx.drawImage(IMG.fx_kilau,Math.min(3,Math.floor(age/130))*16,0,16,16,e.x-8,e.y-8-age/40,16,16)}
  /* sentuhan malam lembut di tepi */
 }
-function frame(ts){const dt=Math.min(.05,(ts-(frame.l||ts))/1000);frame.l=ts;T=ts;if(mode==='play')update(dt);if(mode!=='title')render();requestAnimationFrame(frame)}
+function frame(ts){const dt=Math.min(.05,(ts-(frame.l||ts))/1000);frame.l=ts;T=ts;if(mode==='play')update(dt);if(window.DEKOR&&DEKOR.update&&mode!=='title')DEKOR.update(dt,T,player);if(mode!=='title')render();requestAnimationFrame(frame)}
 
 /* ---------- HUD ---------- */
 function banner(t,col){const b=$('#banner');b.textContent=t;b.style.background=col;b.classList.remove('hidden');b.style.animation='none';void b.offsetWidth;b.style.animation='';clearTimeout(banner.t);banner.t=setTimeout(()=>b.classList.add('hidden'),2300)}
@@ -377,7 +381,7 @@ $('#prompt').addEventListener('click',interact);
 document.addEventListener('touchmove',e=>{if(mode==='play'||mode==='title')e.preventDefault()},{passive:false});
 
 /* ---------- mulai ---------- */
-(async()=>{resize();addEventListener('resize',resize);toHost({type:'ready'});await loadAssets();
+(async()=>{resize();addEventListener('resize',resize);try{window.focus()}catch(e){}toHost({type:'ready'});await loadAssets();
  await new Promise(r=>{IDENT.res=r;setTimeout(r,IDENT.got?0:1200)});
  if(!IDENT.guru){for(let i=NPCS.length-1;i>=0;i--)if(NPCS[i].guru)NPCS.splice(i,1)}
  SAVE.char=SAVE.char||'ujang';SAVE.name=SAVE.name||'Teman';
