@@ -190,15 +190,16 @@ function startDialog(n){
  $('#dlg').classList.remove('hidden');const nm=$('#dname');nm.textContent=n.nama;nm.style.background=FASE[n.fase].warna;
  $('#dchoices').innerHTML='';$('#dnext').classList.add('hidden');talking=true;typeLine();dportLoop()}
 function typeLine(){clearInterval(D.iv);D.ch=0;D.typing=true;talking=true;$('#dchoices').innerHTML='';$('#dnext').classList.add('hidden');
- const line=D.lines[D.i];D.iv=setInterval(()=>{D.ch++;$('#dtext').textContent=line.slice(0,D.ch);if(D.ch%3===0)sfx('blip');if(D.ch>=line.length)endType()},24)}
+ const line=D.lines[D.i];if(window.SUARA){SUARA.aktif=!SAVE.mute;SUARA.bicara(D.n.id,line,{})}
+ D.iv=setInterval(()=>{D.ch++;$('#dtext').textContent=line.slice(0,D.ch);if(!window.SUARA&&D.ch%3===0)sfx('blip');if(D.ch>=line.length)endType()},window.SUARA&&SUARA.bisaBicara()?58:34)}
 function endType(){clearInterval(D.iv);D.typing=false;talking=false;$('#dtext').textContent=D.lines[D.i];
  if(D.i<D.lines.length-1)$('#dnext').classList.remove('hidden');
  else{const c=$('#dchoices');c.innerHTML='';const b1=btn('pbtn','✅ Ya, ke sana!'),b2=btn('pbtn alt','Nanti dulu');
-  b1.onclick=e=>{e.stopPropagation();const nn=closeDialog();if(nn)goFeature(nn)};b2.onclick=e=>{e.stopPropagation();closeDialog()};c.append(b1,b2)}}
+  b1.onclick=e=>{e.stopPropagation();const nn=closeDialog();if(!nn)return;if(window.TUTOR){setMode('tutor');TUTOR.buka(nn,ok=>{setMode('play');if(ok)goFeature(nn)})}else goFeature(nn)};b2.onclick=e=>{e.stopPropagation();closeDialog()};c.append(b1,b2)}}
 function goFeature(n){SAVE.done[n.id]=1;SAVE.stars=Object.keys(SAVE.done).length;SAVE.pos=[Math.round(player.x),Math.round(player.y)];persist();sfx('ding');updateHUD();
  if(!toHost({type:'go',route:n.route,nama:n.nama}))toast('Fitur: <b>'+esc(n.nama)+'</b> (buka lewat aplikasi ZAPIN)')}
 function advance(){if(!D)return;if(D.typing){D.ch=D.lines[D.i].length;endType()}else if(D.i<D.lines.length-1){D.i++;typeLine()}}
-function closeDialog(){if(D){clearInterval(D.iv)}const n=D&&D.n;D=null;talking=false;talkNpc=null;$('#dlg').classList.add('hidden');setMode('play');return n}
+function closeDialog(){if(window.SUARA)SUARA.henti();if(D){clearInterval(D.iv)}const n=D&&D.n;D=null;talking=false;talkNpc=null;$('#dlg').classList.add('hidden');setMode('play');return n}
 $('#dbox').addEventListener('click',advance);
 function interact(){
  if(mode==='dialog'){advance();return}
