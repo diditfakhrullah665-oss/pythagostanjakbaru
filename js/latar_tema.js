@@ -25,6 +25,8 @@
   .pptm{overflow:hidden;pointer-events:none}
   .pptm{position:absolute;inset:0}#ppTema.pptm{position:fixed}
   body.tema-on #ppTema{display:block}
+  body.tema-on[data-screen=splash] .splash .d-char{bottom:2.5%!important;height:clamp(90px,19vh,170px)!important;z-index:2}
+  body.tema-on[data-screen=splash] .splash .d-teacher{left:13%!important}body.tema-on[data-screen=splash] .splash .d-player{right:13%!important}
   body.tema-on[data-screen=splash] .splash>.sp-bg,body.tema-on[data-screen=splash] .splash>.cloud,body.tema-on[data-screen=splash] .splash>.sp-deco:not(.d-char){display:none!important}
   body.tema-on #ppSceneApp{display:none!important}
   body.tema-on #app,body.tema-on .sp-bg{background:transparent!important}
@@ -63,6 +65,12 @@
   const spr = (sheet, fw, fh, n, sc, ms, pos, extra) => el('div', 'sp ' + (extra || ''), `background-image:url(${DN}${sheet}.png);width:${fw * sc}px;height:${fh * sc}px;background-size:${fw * n * sc}px ${fh * sc}px;--n:${n};--end:-${fw * n * sc}px;--ms:${ms}ms;${pos}`);
   const gif = (src, w, pos, cls) => { const i = el('img', cls || '', `width:${w}px;${pos}`); i.src = src; i.alt = ''; return i; };
 
+  /* teman berjalan: lembar sprite sisi kanan/kiri (tanpa dibalik/ditarik), kaki menapak jalan di bawah */
+  const CH = ['ujang', 'bela', 'mario', 'rizal', 'marta', 'chen', 'made', 'fatia'];
+  function walker(c, dir, bottom, dur, delay, sc) {
+    const w = 32 * sc, d = el('div', 'wk hide-s', `width:${w}px;height:${w}px;bottom:${bottom}%;${dir > 0 ? 'left' : 'right'}:${-w - 10}px;background-image:url(assets/pixel/jalan/${c}/jalan_${dir > 0 ? 'kanan' : 'kiri'}_4f_32x32.png);background-size:${w * 4}px ${w}px;--n:4;--end:-${w * 4}px;--ms:640ms;--tx:calc(${dir > 0 ? 1 : -1} * (100vw + ${w * 2 + 20}px));animation:tm-sprite 640ms steps(4) infinite,tm-walk ${dur}s linear infinite;animation-delay:0s,-${delay}s`);
+    return d;
+  }
   function trees(L, ys, n, bottom, sc, tint) {
     for (let i = 0; i < n; i++) { const x = (i + .3 + (i % 2) * .2) / n * 100; const t = spr('sw_pohon', 40, 44, 8, sc, 1300 + i * 90, `left:${x}%;bottom:${bottom}%;animation-delay:-${i * .37}s;${tint ? 'filter:' + tint[i % tint.length] : ''}`); L.appendChild(t); }
   }
@@ -122,16 +130,15 @@
       layer.appendChild(spr('sw_bola', 24, 32, 8, 2.6, 1100, 'right:17%;bottom:16%', 'hide-s'));
       layer.appendChild(gif(EF + 'bendera_merah_putih.gif', 64, 'left:17%;bottom:19%', 'hide-s'));
       /* rombongan teman berjalan di jalan desa */
-      ['ujang', 'bela', 'mario', 'rizal', 'marta', 'chen', 'made', 'fatia'].forEach((c, i) => { const w = gif('assets/pixel/karakter/' + c + '_jalan.gif', 58, `bottom:${.5 + (i % 3) * 1.6}%;left:-80px;animation:tm-walk ${34 + i * 7}s linear infinite;animation-delay:-${i * 5.5}s;--w:calc(100vw + 160px)`, 'hide-s'); if (i % 2) w.style.transform = 'scaleX(-1)'; layer.appendChild(w); });
+      CH.forEach((c, i) => layer.appendChild(walker(c, i % 2 ? -1 : 1, 1 + (i % 3) * 2.2, 36 + i * 6, i * 7, 2.6)));
     }
     /* kelopak jatuh (semua tema, sedikit) */
     for (let i = 0; i < 9; i++) layer.appendChild(el('i', 'fl', `left:${(i * 13 + 8) % 100}%;animation-duration:${9 + (i % 5) * 2}s;animation-delay:-${i * 1.7}s;background:${theme === 'main' ? '#ffe066' : theme === 'hasil' ? '#fff3a8' : '#ffc1dc'}`));
     /* hewan/kupu di tanah */
     if (theme === 'desa' || theme === 'malam') return;
-    const wk = gif('assets/pixel/karakter/' + ['ujang', 'bela', 'mario', 'rizal', 'marta', 'chen', 'made', 'fatia'][(Math.random() * 8) | 0] + '_jalan.gif', 64, 'bottom:1.5%;left:-80px;animation:tm-walk 38s linear infinite;--w:calc(100vw + 160px)', 'hide-s');
-    layer.appendChild(wk);
+    layer.appendChild(walker(CH[(Math.random() * 8) | 0], 1, 1.5, 38, 0, 2.2));
   }
-  const kf = D.createElement('style'); kf.textContent = '@keyframes tm-walk{to{transform:translateX(var(--w))}}'; D.head.appendChild(kf);
+  const kf = D.createElement('style'); kf.textContent = '@keyframes tm-walk{to{transform:translateX(var(--tx))}}.pptm .wk{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}'; D.head.appendChild(kf);
 
   function ensure() {
     if (layer) return;
