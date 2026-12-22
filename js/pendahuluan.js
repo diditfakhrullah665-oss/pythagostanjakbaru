@@ -282,15 +282,23 @@
     <g class="fp-fr">${A.char({ sex: 'f', pose: 'wave' }).replace('<svg ', '<svg x="360" y="130" width="128" height="166" ')}</g>
     <text x="320" y="330" text-anchor="middle" font-size="30">🤝</text></svg>`;
 
+  const VID = { 1: { v: 'assets/video/bab3/apersepsi1_hobi.mp4', p: 'assets/video/bab3/apersepsi1_hobi.jpg' }, 2: { v: 'assets/video/bab3/apersepsi2_beda_bersama.mp4', p: 'assets/video/bab3/apersepsi2_beda_bersama.jpg' } };
   function aps(root, n) {
     const Q = n === 1 ? Q1 : Q2, D = n === 1 ? D1 : D2, key = 'aps' + n;
-    root.innerHTML = frame(key, `<div class="pd-ap n${n}"><div class="pd-vis">${n === 1 ? sceneHobi() : sceneTeman()}</div>
+    root.innerHTML = frame(key, `<div class="pd-ap n${n}"><div class="pd-vis pd-vv"><video id="apVid" playsinline preload="auto" poster="${VID[n].p}" src="${VID[n].v}"></video><button type="button" class="pd-vplay" id="apPlay" aria-label="Putar video">▶</button><button type="button" class="pd-vfs" id="apFs" aria-label="Layar penuh">⛶</button></div>
       <div class="pd-side"><div class="pd-guide" aria-hidden="true"><span class="pd-g boy">${A.char({ sex: 'm', pose: 'explain', talk: true })}</span></div>${bubble('Didit', 'apSay')}</div>
       <div class="pd-q"><div class="pd-qtag">Apersepsi ${n}</div><p id="apQ">${esc(Q)}</p>${n === 2 ? `<div class="pd-ch" id="apCh"><button class="pd-cho" data-c="A"><b>A</b>Mengajaknya bermain bersama.</button><button class="pd-cho" data-c="B"><b>B</b>Bermain dengan teman yang sama saja.</button></div>` : ''}<div class="pd-resp" id="apResp" hidden></div>${audioBar()}</div></div>`);
     const guide = $('.pd-guide'), say = $('#apSay');
     const speak = () => { typeInto(say, D, 20); talkFor(guide, D); Tts.say(D); };
-    cur.off.push(() => Tts.stop()); later(speak, 400); wireAudio(() => Tts.say(D));
-    const vis = $('.pd-vis'); const replay = () => { vis.classList.remove('play'); void vis.offsetWidth; vis.classList.add('play'); }; later(replay, 150);
+    cur.off.push(() => Tts.stop()); wireAudio(() => Tts.say(D));
+    const vid = $('#apVid'), pbtn = $('#apPlay'), vis = $('.pd-vis');
+    const upd = () => { pbtn.hidden = !vid.paused; };
+    cur.off.push(() => { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (e) { } });
+    vid.onplay = upd; vid.onpause = upd; vid.onended = () => { upd(); speak(); };
+    pbtn.onclick = () => { try { Duck.reset(); } catch (e) { } Tts.stop(); vid.play().catch(() => { vid.muted = true; vid.play().catch(() => { }); }); };
+    vid.onclick = () => { vid.paused ? vid.play().catch(() => { }) : vid.pause(); };
+    $('#apFs').onclick = () => { const f = vis.requestFullscreen || vis.webkitRequestFullscreen; if (f) f.call(vis); };
+    later(() => { vid.play().catch(() => { upd(); }); }, 500);
     const ans = (txt) => { const r = $('#apResp'); r.hidden = false; r.innerHTML = txt; sfx('star'); };
     const saved = P().jawab[key]; 
     if (n === 2) {
