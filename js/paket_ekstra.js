@@ -64,12 +64,10 @@
       unmount() { document.body.classList.remove('ek-on'); try { if (v) { v.pause(); v.removeAttribute('src'); v.load(); } } catch (x) { } }
     };
   };
-  /* Opening layar penuh saat tombol MULAI PETUALANGAN diklik, lalu lanjut ke alur semula (pilih peran -> dunia) */
+  /* Opening layar penuh: diputar SETELAH login (nama, sekolah, karakter), untuk guru maupun siswa, lalu masuk ke dunia NPC */
   (function () {
-    const st = PP.acts && PP.acts.start; if (!st) return;
     const SRC = 'assets/video/bab3/opening_sinkron.mp4';
-    PP.acts.start = function () {
-      const self = this, args = arguments;
+    function play(after) {
       if (document.getElementById('opSync')) return;
       let fin = false;
       const box = document.createElement('div'); box.id = 'opSync'; box.className = 'op-sync';
@@ -80,12 +78,23 @@
         if (fin) return; fin = true;
         try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { }
         try { if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (e) { }
-        box.remove(); st.apply(self, args);
+        box.remove(); after();
       };
       try { const f = box.requestFullscreen || box.webkitRequestFullscreen; if (f) { const r = f.call(box); if (r && r.catch) r.catch(() => { }); } } catch (e) { }
       v.onended = done; v.onerror = done; box.querySelector('.op-skip').onclick = done;
       v.src = SRC;
       v.play().catch(() => { v.muted = true; v.play().catch(done); });
+    }
+    window.PPOpening = { play };
+    const go0 = PP.go;
+    PP.go = function (route) {
+      const r = String(route || '');
+      if (/^profil(-guru)?$/.test(r) && PP.registered && !PP.registered()) PP.ctx.openingDue = true;      // sedang login/daftar
+      if (r === 'menu' && PP.ctx.openingDue) {
+        PP.ctx.openingDue = false; const args = arguments, self = this;
+        play(() => go0.apply(self, args)); return;
+      }
+      return go0.apply(this, arguments);
     };
   })();
 })();

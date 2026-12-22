@@ -289,8 +289,11 @@
       /^assets\/audio\/sfx\//.test(p) || p === 'assets/audio/bgm/bgm_main_theme.mp3' ||
       /^assets\/video\/tutor\/.+\.webm$/.test(p) ||
       /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|zapin_lambang\.|motif_songket_siku\.svg|bg_village\.svg)/.test(p);
-    const A = all.filter(a => isA(a[0]));
-    const rest = all.filter(a => !isA(a[0]));
+    const cn0 = navigator.connection || {};
+    const lambat = !!cn0.saveData || /^(slow-2g|2g|3g)$/.test(cn0.effectiveType || '');
+    const pasti = p => /^assets\/(opening|video\/bab3)\//.test(p);      // video opening & apersepsi harus siap sebelum masuk
+    const A = lambat ? all.filter(a => isA(a[0]) || pasti(a[0])) : all;      // koneksi baik: muat SELURUH aset sekarang
+    const rest = lambat ? all.filter(a => !(isA(a[0]) || pasti(a[0]))) : [];
     const rank = p => /^assets\/audio\//.test(p) ? 0 : /^assets\/video\//.test(p) ? 1 : /^assets\/img\//.test(p) ? 2 : 3;
     tierB = rest.slice().sort((x, y) => rank(x[0]) - rank(y[0]));
 

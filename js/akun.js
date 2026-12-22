@@ -196,7 +196,7 @@
   const whoOf = d => ({ name: nameOf(d), kelas: kelasOf(d), role: roleOf(d), school: d.sekolah || '' });
   /* ---------- layar masuk ---------- */
   const css = document.createElement('style');
-  css.textContent = '.akun .ak-ask{background:#fff3c4;border:3px solid #e0a23a;border-radius:14px;padding:10px;margin:8px 0;text-align:center}.akun .ak-net{margin-top:8px;font-size:.85rem;opacity:.85;text-align:center}.akun .ak-ok{color:#1c7a34;font-weight:800}.akun .ak-off{color:#9a5a10;font-weight:800}.pp-akdel{border:3px solid #d5442f !important}';
+  css.textContent = '.akun .ak-ask{background:#fff3c4;border:3px solid #e0a23a;border-radius:14px;padding:10px;margin:8px 0;text-align:center}.akun .ak-net{margin-top:8px;font-size:.85rem;opacity:.85;text-align:center}.akun .ak-ok{color:#1c7a34;font-weight:800}.akun .ak-off{color:#9a5a10;font-weight:800}.pp-akdel{border:3px solid #d5442f !important}.akun .ak-juri{background:#e8f6ff;border:3px dashed #2a9dc0;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:.88rem;color:#17475c}.akun .ak-juri ul{margin:4px 0 4px 18px;padding:0}.akun .ak-juri li{margin:2px 0}.akun .ak-juri small{opacity:.8}';
   document.head.appendChild(css);
   function loginScreen(role) {
     const guru = role === 'guru';
@@ -204,6 +204,7 @@
       html: `<div class="wrap narrow"><div class="panel fill pad scrollbox reg akun">
         <h2 class="h-title">Masuk Akun ${guru ? 'Guru' : 'Penjelajah'}</h2>
         ${PP.guide('Isi nama dan sekolah. Huruf besar atau kecil bebas. Kalau kamu sudah pernah terdaftar, akun lamamu langsung dipakai, tanpa memilih karakter lagi.')}
+        <div class="ak-juri"><b>🔑 Panduan Juri &amp; Pengunjung</b><ul><li>Nama dan sekolah <b>bebas</b> diisi. PIN dan kode ruang boleh <b>dikosongkan</b>, tetap bisa masuk.</li><li>PIN akun: kosongkan, atau isi angka bebas (4–8 angka) agar datamu terkunci.</li><li>Kode Ruang Kelas: kosongkan (server umum <b>UMUM</b>) atau isi <b>230297</b>.</li><li>${guru ? 'PIN Guru, Kode Guru, dan Panel Guru: <b>230297</b>.' : 'Mau mencoba fitur guru? Kode akses guru: <b>230297</b>.'}</li></ul><small>Kode hanya dipakai untuk data online. Belajar tanpa kode tetap lancar.</small></div>
         <form id="akForm" autocomplete="off" novalidate>
           <label class="fld"><span>${guru ? 'Nama guru' : 'Nama lengkap'} <b class="req">*</b></span><input id="akNama" maxlength="40" placeholder="Tulis namamu" required></label>
           ${guru ? '' : '<label class="fld"><span>Kelas <b class="req">*</b></span><input id="akKelas" maxlength="12" placeholder="Contoh: 8A atau VIII A" required></label>'}
