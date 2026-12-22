@@ -30,3 +30,6 @@ body.ek-on #hud, body.ek-on #dock, body.ek-on #npcFloat, body.ek-on #calcDock, b
 .va-after { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: rgba(15,8,25,.86); color: #fff; text-align: center; padding: 20px; }
 .va-after[hidden] { display: none; }
 .va-after h2 { margin: 0; color: #ffd23f; font-size: clamp(20px, 5vw, 34px); }
+.op-sync { position: fixed; inset: 0; z-index: 99999; background: #000; }
+.op-sync video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.op-skip { position: absolute; right: 14px; bottom: 14px; height: auto; width: auto; border: 3px solid #2a1c2e; background: #ffd23f; color: #2a1c2e; font: bold 15px 'Trebuchet MS', sans-serif; border-radius: 10px; padding: 6px 14px; box-shadow: 0 3px 0 #2a1c2e; cursor: pointer; opacity: .9; z-index: 2; }

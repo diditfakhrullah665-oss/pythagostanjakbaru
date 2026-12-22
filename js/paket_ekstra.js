@@ -64,4 +64,28 @@
       unmount() { document.body.classList.remove('ek-on'); try { if (v) { v.pause(); v.removeAttribute('src'); v.load(); } } catch (x) { } }
     };
   };
+  /* Opening layar penuh saat tombol MULAI PETUALANGAN diklik, lalu lanjut ke alur semula (pilih peran -> dunia) */
+  (function () {
+    const st = PP.acts && PP.acts.start; if (!st) return;
+    const SRC = 'assets/video/bab3/opening_sinkron.mp4';
+    PP.acts.start = function () {
+      const self = this, args = arguments;
+      if (document.getElementById('opSync')) return;
+      let fin = false;
+      const box = document.createElement('div'); box.id = 'opSync'; box.className = 'op-sync';
+      box.innerHTML = '<video playsinline preload="auto" poster="assets/video/bab3/opening_sinkron.jpg"></video><button type="button" class="op-skip">Lewati ▶▶</button>';
+      document.body.appendChild(box);
+      const v = box.querySelector('video');
+      const done = () => {
+        if (fin) return; fin = true;
+        try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { }
+        try { if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (e) { }
+        box.remove(); st.apply(self, args);
+      };
+      try { const f = box.requestFullscreen || box.webkitRequestFullscreen; if (f) { const r = f.call(box); if (r && r.catch) r.catch(() => { }); } } catch (e) { }
+      v.onended = done; v.onerror = done; box.querySelector('.op-skip').onclick = done;
+      v.src = SRC;
+      v.play().catch(() => { v.muted = true; v.play().catch(done); });
+    };
+  })();
 })();
