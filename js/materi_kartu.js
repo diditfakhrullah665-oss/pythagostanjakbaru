@@ -57,7 +57,7 @@
           f.innerHTML = `<button type="button" class="btn green mkc-go">${last ? 'Lihat hasilnya' : 'Soal berikutnya'} ▶</button>`;
           f.querySelector('button').onclick = () => { if (last) fin(); else { i++; render(); } };
         } else {
-          salah = true; bt.classList.add('no'); bt.disabled = true; sfx('wrong');
+          salah = true; bt.classList.add('no'); bt.disabled = true; sfx('wrong'); try { if (window.PPK2 && !q._r) PPK2.salah(location.hash.replace('#', '').toUpperCase() + ': ' + String(q.p).replace(/<[^>]+>/g, '').slice(0, 80)); q._r = 1; } catch (x) { }
           g.innerHTML = av(gk, { mood: 'sedih' }); b.innerHTML = `<b>Belum tepat.</b> ${q.hint || 'Coba pilih yang lain ya!'}`; b.classList.remove('good');
           setTimeout(() => bt.classList.remove('no'), 600);
         }
@@ -68,7 +68,8 @@
       el.innerHTML = `<div class="mkc-win"><div class="mkc-wc">${av(gk, { aksi: 'sorak', mood: 'girang' })}</div><div class="mkc-wt"><h3>${bt === 3 ? 'Luar biasa!' : bt === 2 ? 'Hebat!' : 'Ayo semangat!'}</h3>
         <div class="mkc-big">${[1, 2, 3].map(n => `<i class="${n <= bt ? 'on' : ''}" style="--i:${n}">★</i>`).join('')}</div>
         <p>Kamu menjawab benar pada percobaan pertama: <b>${benar} dari ${qs.length}</b> soal.</p><button type="button" class="btn mkc-again">↻ Main lagi</button></div></div>`;
-      confetti(el); sfx('correct'); el.querySelector('.mkc-again').onclick = () => { i = 0; benar = 0; render(); };
+      confetti(el); sfx('correct'); el.querySelector('.mkc-again').onclick = () => { i = 0; benar = 0; qs.forEach(z => { z._r = 0; }); render(); };
+      try { window.PPK2 && PPK2.kuis(location.hash.replace('#', ''), benar, qs.length); } catch (x) { }
       o.done && o.done(benar, qs.length);
     };
     render();
