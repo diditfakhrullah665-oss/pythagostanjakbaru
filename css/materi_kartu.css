@@ -1,0 +1,153 @@
+/* MATERI KARTU (Bab 3) — kartu beranimasi, karakter anak, soal pilihan. Dimuat setelah kartu_bersih.css */
+.mkc-wrap { max-width: 1180px !important; padding: 5px 10px !important; }
+.mkc { --tinta: #2b1608; --c1: #4aa3ff; --c2: #1d4fd8; height: 100%; min-height: 0; display: flex; flex-direction: column; gap: clamp(4px, 1vh, 8px); font-family: Nunito, sans-serif; color: var(--tinta); }
+body[data-screen="materi"] #npcFloat { display: none !important; }
+
+/* tab materi (10 ubin) */
+.mkc-tabs { flex: none; display: flex; gap: clamp(3px, .6vw, 6px); }
+.mkc-tab { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; height: clamp(34px, 6.4vh, 46px); padding: 0 2px; cursor: pointer; color: #fff; font: 900 clamp(.62rem, 1.7vh, .82rem) Nunito, sans-serif;
+  border: 3px solid var(--tinta); border-radius: 12px; background: linear-gradient(var(--c1), var(--c2)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 4px 0 var(--tinta); text-shadow: 0 1px 0 rgba(0,0,0,.45); transition: transform .15s; opacity: .82; }
+.mkc-tab .mkc-ic { height: clamp(18px, 4vh, 28px); width: auto; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.mkc-tab.on { opacity: 1; transform: translateY(-3px) scale(1.06); box-shadow: inset 0 0 0 2px #fff, 0 7px 0 var(--tinta), 0 0 0 3px #ffd34d; z-index: 1; }
+.mkc-tab.seen::after { content: "✓"; position: absolute; top: -7px; right: -5px; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; background: #22a447; color: #fff; font-size: .62rem; border: 2px solid var(--tinta); }
+.mkc-tab:hover { opacity: 1; }
+
+/* kartu utama */
+.mkc-card { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 4px solid var(--tinta); border-radius: 20px; overflow: hidden; position: relative;
+  background: radial-gradient(circle at 90% 0, rgba(255,255,255,.7), transparent 50%), repeating-linear-gradient(45deg, rgba(0,0,0,.025) 0 12px, transparent 12px 24px), linear-gradient(#fffdf2, #fdeebb);
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.7), 0 6px 0 var(--tinta), 0 14px 22px rgba(0,0,0,.3); animation: mkcPop .5s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes mkcPop { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+.mkc-hd { flex: none; display: flex; align-items: center; gap: 10px; padding: clamp(4px, 1vh, 8px) 14px; background: linear-gradient(100deg, var(--c1), var(--c2)); border-bottom: 4px solid var(--tinta); position: relative; overflow: hidden; }
+.mkc-hd::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.4) 50%, transparent 60%); transform: translateX(-120%); animation: mkcShine 6s ease-in-out infinite; pointer-events: none; }
+@keyframes mkcShine { 0%, 60% { transform: translateX(-120%); } 90%, 100% { transform: translateX(120%); } }
+.mkc-badge { flex: none; display: flex; align-items: center; gap: 4px; padding: 2px 10px 2px 4px; background: var(--tinta); border-radius: 999px; color: #ffe38a; font: 400 clamp(.8rem, 2.2vh, 1rem) 'Luckiest Guy', 'Pixelify Sans', sans-serif; }
+.mkc-badge .mkc-ic { height: clamp(22px, 4.6vh, 32px); width: auto; animation: mkcFloat 2.4s ease-in-out infinite; }
+.mkc-hd h2 { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; font: 900 clamp(1rem, 3.1vh, 1.6rem)/1.05 'Luckiest Guy', 'Pixelify Sans', Nunito, sans-serif; color: #fff; -webkit-text-stroke: 1.3px var(--tinta); paint-order: stroke fill; text-shadow: 0 3px 0 var(--tinta); letter-spacing: .4px; }
+.mkc-hd h2 small { font: 900 clamp(.58rem, 1.55vh, .74rem) Nunito, sans-serif; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 1px 2px rgba(0,0,0,.6); opacity: .95; }
+.mkc-step { flex: none; background: #fff6d6; border: 3px solid var(--tinta); border-radius: 10px; padding: 1px 9px; font: 900 clamp(.6rem, 1.6vh, .78rem) Nunito, sans-serif; }
+.mkc-body { flex: 1; min-height: 0; position: relative; padding: clamp(5px, 1.2vh, 10px) clamp(8px, 1.6vw, 16px); overflow: hidden; }
+.mkc-body.mkc-in > .mkc-sl { animation: mkcSlide .45s cubic-bezier(.2,1.1,.4,1) both; }
+@keyframes mkcSlide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+.mkc-ft { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: clamp(4px, 1vh, 8px) 12px clamp(6px, 1.2vh, 10px); background: rgba(255,255,255,.55); border-top: 3px dashed rgba(43,22,8,.3); }
+.mkc-ft .btn { font-size: clamp(.78rem, 2.1vh, 1rem); padding: clamp(5px, 1vh, 9px) clamp(10px, 2vw, 20px); }
+.mkc-dots { display: flex; gap: 6px; } .mkc-dots i { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2.5px solid var(--tinta); transition: .25s; } .mkc-dots i.past { background: #ffd34d; } .mkc-dots i.on { background: var(--c1); transform: scale(1.35); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tinta); }
+
+/* slide info: gambar kiri, teks kanan */
+.mkc-sl { height: 100%; min-height: 0; }
+.mkc-sl > .mkc-vs { min-height: 0; } .mkc-sl > .mkc-tx { min-height: 0; }
+.mkc-sl:not(:has(.mkc-q, .mkc-free, .mkc-ex, .mkc-rk, .mkc-win)) { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(8px, 1.6vw, 18px); align-items: center; }
+.mkc-vs { height: 100%; display: flex; align-items: stretch; justify-content: center; }
+.mkc-vs > * { flex: 1; min-width: 0; }
+.mkc-tx { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+
+/* karakter & adegan */
+.mkc-sc { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(0px, 1vw, 14px); height: 100%; min-height: 60px; padding-bottom: 4px; }
+.mkc-gr { position: absolute; left: 2%; right: 2%; bottom: 0; height: 16%; border-radius: 50%/100% 100% 0 0; background: radial-gradient(ellipse at 50% 0, #8fe07a, #4fae45 70%); border: 3px solid rgba(43,22,8,.25); border-bottom: 0; }
+.mkc-pp { position: relative; z-index: 1; height: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; animation: mkcBob 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); min-width: 0; }
+.mkc-pp svg.pav { height: calc(100% - clamp(16px, 3.4vh, 24px)); width: auto; aspect-ratio: 120 / 176; max-width: 100%; filter: drop-shadow(0 4px 3px rgba(0,0,0,.22)); overflow: visible; }
+.mkc-pp > i { font: 900 clamp(.58rem, 1.6vh, .78rem) Nunito, sans-serif; font-style: normal; background: #fff; border: 2px solid var(--tinta); border-radius: 999px; padding: 0 8px; margin-top: 2px; white-space: nowrap; box-shadow: 0 2px 0 var(--tinta); }
+.mkc-sc.one .mkc-pp { height: 100%; } .mkc-sc.five .mkc-pp, .mkc-sc.four .mkc-pp { max-width: 20%; }
+.mkc-fl { position: absolute; z-index: 3; top: 4%; right: -10%; height: 26%; width: auto; animation: mkcFloat 2s ease-in-out infinite; filter: drop-shadow(0 3px 2px rgba(0,0,0,.3)); } .mkc-fl2 { right: auto; left: -10%; animation-delay: -1s; }
+@keyframes mkcBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes mkcFloat { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+.pav-eyes { animation: avBlink 4.2s infinite; } .pav-head { animation: avNod 3.4s ease-in-out infinite; }
+@keyframes avBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes avNod { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.pav-armR.pav-lambai { animation: avWave .85s ease-in-out infinite alternate; } @keyframes avWave { from { transform: rotate(-120deg); } to { transform: rotate(-165deg); } }
+.pav-armR.pav-sorak { animation: avCheerR .5s ease-in-out infinite alternate; } .pav-armL.pav-sorak2 { animation: avCheerL .5s ease-in-out infinite alternate; }
+@keyframes avCheerR { from { transform: rotate(-150deg); } to { transform: rotate(-178deg); } } @keyframes avCheerL { from { transform: rotate(150deg); } to { transform: rotate(178deg); } }
+svg.pav.pav-sorak { animation: avJump .6s ease-in-out infinite; } @keyframes avJump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.pav-tear { animation: avTear 1.4s ease-in infinite; } @keyframes avTear { from { transform: translateY(0); opacity: 1; } to { transform: translateY(10px); opacity: 0; } }
+.mkc-ic { height: clamp(26px, 6vh, 44px); width: auto; display: block; }
+
+/* poin-poin */
+.mkc-pts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(5px, 1.2vh, 10px); }
+.mkc-pts li { display: flex; align-items: center; gap: 10px; padding: clamp(5px, 1vh, 9px) 12px 5px 6px; background: #fff; border: 3px solid var(--tinta); border-radius: 16px; box-shadow: 0 4px 0 var(--tinta); animation: mkcIn .5s cubic-bezier(.2,1.2,.4,1) both; animation-delay: calc(.15s + var(--i) * .18s); }
+@keyframes mkcIn { from { opacity: 0; transform: translateX(34px) scale(.94); } to { opacity: 1; transform: none; } }
+.mkc-pi { flex: none; width: clamp(38px, 8.5vh, 58px); height: clamp(38px, 8.5vh, 58px); display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--c1) 160%); border: 3px solid var(--tinta); box-shadow: inset 0 0 0 2px #fff; animation: mkcFloat 3s ease-in-out infinite; }
+.mkc-pi .mkc-ic { height: 74%; }
+.mkc-pt { font: 800 clamp(.74rem, 2.25vh, 1.05rem)/1.3 Nunito, sans-serif; }
+mark { padding: 0 6px; border-radius: 8px; color: var(--tinta); font-weight: 900; } mark.k1 { background: #ffd34d; } mark.k2 { background: #8de8c1; } mark.k3 { background: #ffb3d1; }
+.mkc-story { background: #fff9e6; border: 3px solid var(--tinta); border-radius: 16px; padding: clamp(8px, 1.6vh, 14px) clamp(10px, 1.8vw, 18px); box-shadow: 0 5px 0 var(--tinta); position: relative; animation: mkcIn .6s both; }
+.mkc-story h4 { position: absolute; top: -13px; left: 14px; margin: 0; background: var(--c2); color: #fff; padding: 1px 14px; border-radius: 8px; border: 3px solid var(--tinta); font: 400 clamp(.78rem, 2vh, 1rem) 'Luckiest Guy', 'Pixelify Sans', sans-serif; letter-spacing: .5px; transform: rotate(-2deg); }
+.mkc-story p { margin: 4px 0 0; font: 700 clamp(.8rem, 2.5vh, 1.18rem)/1.45 Nunito, sans-serif; }
+.mkc-buku { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 10px; border: 3px dashed var(--tinta); border-radius: 12px; background: #e9f5ff; font: 800 clamp(.66rem, 1.8vh, .84rem)/1.3 Nunito, sans-serif; } .mkc-buku .mkc-ic { height: 28px; flex: none; }
+
+/* zona dalam/luar, pohon keluarga, 6 agama, wajah */
+.mkc-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 100%; }
+.mkc-zone { display: flex; flex-direction: column; border: 3px solid var(--tinta); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 0 var(--tinta); background: #fff; }
+.mkc-zh { display: flex; align-items: center; gap: 8px; padding: 4px 8px; color: #fff; font: 400 clamp(.74rem, 2vh, 1rem) 'Luckiest Guy', 'Pixelify Sans', sans-serif; text-shadow: 0 2px 0 var(--tinta); } .z1 .mkc-zh { background: linear-gradient(#ff9a5c, #e0591a); } .z2 .mkc-zh { background: linear-gradient(#5ed17a, #1f8a3a); }
+.mkc-zi { height: clamp(26px, 6vh, 40px); }
+.mkc-zl { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 4px 8px; } .mkc-zl span { display: flex; align-items: center; gap: 8px; animation: mkcIn .5s both; } .mkc-zl span:nth-child(2) { animation-delay: .15s; } .mkc-zl span:nth-child(3) { animation-delay: .3s; }
+.mkc-zl .mkc-ic { height: clamp(24px, 6vh, 40px); animation: mkcFloat 2.6s ease-in-out infinite; } .mkc-zl em { font: 900 clamp(.66rem, 1.9vh, .9rem) Nunito, sans-serif; font-style: normal; }
+.mkc-item { height: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; } .mkc-item .mkc-big-ic { height: clamp(60px, 16vh, 120px); animation: mkcFloat 2.2s ease-in-out infinite; } .mkc-item b { font: 400 clamp(1rem, 3vh, 1.6rem) 'Luckiest Guy', sans-serif; color: #fff; -webkit-text-stroke: 1.2px var(--tinta); paint-order: stroke fill; text-shadow: 0 3px 0 var(--tinta); }
+.mkc-ag6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(5px, 1vh, 9px); height: 100%; align-content: center; }
+.mkc-agt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: clamp(3px, .8vh, 8px) 2px; background: #fff; border: 3px solid var(--tinta); border-radius: 14px; box-shadow: 0 4px 0 var(--tinta); animation: mkcIn .5s both; animation-delay: calc(var(--i) * .1s); } .mkc-agt .mkc-ic { height: clamp(30px, 9vh, 58px); animation: mkcFloat 3s ease-in-out infinite; animation-delay: calc(var(--i) * -.4s); } .mkc-agt b { font: 900 clamp(.62rem, 1.7vh, .82rem) Nunito, sans-serif; }
+.mkc-tree { height: 100%; display: flex; flex-direction: column; justify-content: space-around; align-items: center; } .mkc-tr { flex: 1; min-height: 0; display: flex; gap: clamp(14px, 4vw, 50px); align-items: flex-end; } .mkc-tr > div { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; } .mkc-tr svg.pav { height: calc(100% - 20px); width: auto; aspect-ratio: 120/176; } .mkc-tr i { font: 900 .72rem Nunito, sans-serif; font-style: normal; background: #fff; border: 2px solid var(--tinta); border-radius: 999px; padding: 0 8px; }
+.mkc-arr { font: 900 clamp(.7rem, 1.9vh, .9rem) Nunito, sans-serif; color: var(--c2); animation: mkcBob 1.4s ease-in-out infinite; }
+.mkc-heads { display: flex; flex-wrap: wrap; gap: clamp(6px, 1.2vw, 14px); justify-content: center; align-items: flex-end; } .mkc-heads figure { margin: 0; text-align: center; animation: mkcIn .5s both; } .mkc-heads figure:nth-child(2) { animation-delay: .12s; } .mkc-heads figure:nth-child(3) { animation-delay: .24s; } .mkc-heads figure:nth-child(4) { animation-delay: .36s; }
+.mkc-heads svg.pav-h, .mkc-oh svg.pav-h { height: clamp(48px, 15vh, 110px); width: auto; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
+.mkc-heads figcaption { font: 900 clamp(.64rem, 1.8vh, .85rem) Nunito, sans-serif; background: #fff; border: 2px solid var(--tinta); border-radius: 999px; padding: 0 8px; margin-top: 2px; }
+.mkc-heights { display: flex; gap: clamp(10px, 3vw, 40px); align-items: flex-end; justify-content: center; height: clamp(120px, 34vh, 230px); border-bottom: 4px solid #6b3f16; padding: 0 20px; } .mkc-heights figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; } .mkc-heights svg.pav { height: calc(100% - 22px); width: auto; aspect-ratio: 120/176; } .mkc-heights figcaption { font: 900 .78rem Nunito, sans-serif; background: #fff; border: 2px solid var(--tinta); border-radius: 999px; padding: 0 8px; }
+.mkc-fig svg.pav { height: clamp(70px, 19vh, 130px); width: auto; aspect-ratio: 120/176; }
+.mkc-two { display: flex; gap: 4px; } .mkc-two .mkc-ic { height: clamp(26px, 6vh, 44px); }
+.mkc-num { font: 400 clamp(1.6rem, 6vh, 3rem) 'Luckiest Guy', sans-serif; color: var(--c2); -webkit-text-stroke: 1.5px var(--tinta); paint-order: stroke fill; text-shadow: 0 3px 0 var(--tinta); }
+
+/* jelajah */
+.mkc-ex { height: 100%; display: flex; flex-direction: column; gap: clamp(4px, 1vh, 8px); } .mkc-intro { margin: 0; flex: none; font: 800 clamp(.74rem, 2.1vh, 1rem)/1.35 Nunito, sans-serif; background: #fff; border: 3px solid var(--tinta); border-radius: 14px; padding: 4px 12px; box-shadow: 0 3px 0 var(--tinta); }
+.mkc-chips { flex: none; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } .mkc-chip { display: flex; align-items: center; gap: 5px; padding: 2px 12px 2px 6px; cursor: pointer; font: 900 clamp(.68rem, 1.9vh, .88rem) Nunito, sans-serif; color: var(--tinta); background: #fff; border: 3px solid var(--tinta); border-radius: 12px; box-shadow: 0 4px 0 var(--tinta); transition: transform .15s; } .mkc-chip .mkc-ic { height: clamp(22px, 5vh, 34px); } .mkc-chip.on { background: linear-gradient(var(--c1), var(--c2)); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.5); transform: translateY(-3px); box-shadow: 0 7px 0 var(--tinta); } .mkc-chip:hover { transform: translateY(-2px); }
+.mkc-panel { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.55); border: 3px dashed rgba(43,22,8,.3); border-radius: 16px; padding: 4px 8px; overflow: hidden; } .mkc-pn { width: 100%; animation: mkcSlide .35s both; }
+.mkc-ag { width: 100%; display: flex; flex-direction: column; gap: clamp(5px, 1.2vh, 10px); } .mkc-agh { display: flex; align-items: center; gap: 10px; } .mkc-agi { height: clamp(40px, 11vh, 76px); animation: mkcFloat 2.6s ease-in-out infinite; } .mkc-agh small, .mkc-trio small { display: block; font: 800 clamp(.58rem, 1.5vh, .72rem) Nunito, sans-serif; opacity: .75; text-transform: uppercase; letter-spacing: .6px; } .mkc-agh b { font: 400 clamp(1.2rem, 4vh, 2rem) 'Luckiest Guy', sans-serif; color: var(--c2); }
+.mkc-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(5px, 1vw, 10px); } .mkc-trio > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: clamp(4px, 1vh, 8px) 4px; text-align: center; background: #fff; border: 3px solid var(--tinta); border-radius: 14px; box-shadow: 0 4px 0 var(--tinta); animation: mkcIn .5s both; } .mkc-trio > div:nth-child(2) { animation-delay: .15s; } .mkc-trio > div:nth-child(3) { animation-delay: .3s; } .mkc-trio .mkc-ic { height: clamp(32px, 9vh, 56px); animation: mkcFloat 2.8s ease-in-out infinite; } .mkc-trio b { font: 900 clamp(.7rem, 1.9vh, .92rem)/1.15 Nunito, sans-serif; }
+.mkc-salam { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 22px); width: 100%; height: clamp(120px, 36vh, 240px); } .mkc-sp { height: 100%; } .mkc-sp svg.pav { height: 100%; width: auto; aspect-ratio: 120/176; } .mkc-sb { position: relative; max-width: 58%; background: #fff; border: 4px solid var(--tinta); border-radius: 24px; padding: clamp(8px, 2vh, 16px) clamp(12px, 2vw, 24px); box-shadow: 0 6px 0 var(--tinta); z-index: 1; animation: mkcIn .5s both; } .mkc-sb::before { content: ""; position: absolute; left: -16px; top: 50%; border: 10px solid transparent; border-right: 14px solid var(--tinta); transform: translateY(-50%); } .mkc-sb small { display: block; font: 800 .7rem Nunito, sans-serif; text-transform: uppercase; letter-spacing: .6px; opacity: .7; } .mkc-sb b { font: 400 clamp(1rem, 3.6vh, 1.9rem)/1.15 'Luckiest Guy', 'Pixelify Sans', sans-serif; color: var(--c2); }
+.mkc-sbg { position: absolute; right: 2%; bottom: 0; height: 60%; opacity: .22; }
+
+/* soal pilihan */
+.mkc-q, .mkc-free { height: 100%; display: flex; flex-direction: column; gap: clamp(3px, .9vh, 8px); position: relative; }
+.mkc-qh { flex: none; display: flex; align-items: center; justify-content: space-between; } .mkc-qn { background: var(--tinta); color: #ffe38a; border-radius: 999px; padding: 0 12px; font: 900 clamp(.6rem, 1.6vh, .78rem) Nunito, sans-serif; } .mkc-stars { display: flex; gap: 2px; } .mkc-stars i { font-style: normal; font-size: clamp(.9rem, 2.4vh, 1.3rem); color: #d0c9b5; text-shadow: 0 1px 0 var(--tinta); transition: .3s; } .mkc-stars i.on { color: #ffc21f; transform: scale(1.25) rotate(360deg); }
+.mkc-qm { flex: none; display: flex; align-items: flex-end; gap: 8px; }
+.mkc-guide { flex: none; height: clamp(54px, 13vh, 100px); } .mkc-guide svg.pav { height: 100%; width: auto; aspect-ratio: 120/176; }
+.mkc-bub { position: relative; flex: 1; background: #fff; border: 3px solid var(--tinta); border-radius: 18px; padding: clamp(4px, 1vh, 9px) 14px; font: 800 clamp(.78rem, 2.4vh, 1.15rem)/1.3 Nunito, sans-serif; box-shadow: 0 4px 0 var(--tinta); animation: mkcIn .4s both; } .mkc-bub::before { content: ""; position: absolute; left: -14px; bottom: 14px; border: 8px solid transparent; border-right: 12px solid var(--tinta); } .mkc-bub.good { background: #e6ffe8; border-color: #15803d; }
+.mkc-qv { flex: 1 1 0; min-height: 0; display: flex; align-items: stretch; justify-content: center; } .mkc-qv > * { flex: 1; min-width: 0; }
+.mkc-opts { flex: none; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(5px, 1.2vh, 10px); }
+.mkc-qv:empty { display: none; }
+.mkc-q:not(:has(.mkc-qv)) .mkc-opts, .mkc-free .mkc-opts { flex: 1; min-height: 0; }
+.mkc-op { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: clamp(70px, 17vh, 140px); padding: clamp(4px, 1vh, 8px) 6px; cursor: pointer; color: var(--tinta); font-family: Nunito, sans-serif;
+  background: linear-gradient(#ffffff, #f4e6bd); border: 3px solid var(--tinta); border-radius: 16px; box-shadow: inset 0 0 0 2px #fff, 0 5px 0 var(--tinta); transition: transform .15s, box-shadow .15s, background .15s; }
+.mkc-op:hover:not(:disabled) { transform: translateY(-4px) rotate(-1deg); background: linear-gradient(#fff9d6, #ffe38a); box-shadow: inset 0 0 0 2px #fff, 0 9px 0 var(--tinta); }
+.mkc-op:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 0 0 2px #fff, 0 1px 0 var(--tinta); }
+.mkc-oh { display: flex; align-items: center; justify-content: center; } .mkc-oh .mkc-ic { height: clamp(32px, 9vh, 64px); } .mkc-ot { font: 900 clamp(.66rem, 1.9vh, .92rem)/1.2 Nunito, sans-serif; text-align: center; }
+.mkc-op:not(:has(.mkc-ot)) .mkc-oh .mkc-ic { height: clamp(40px, 11vh, 76px); }
+.mkc-ck { position: absolute; top: -9px; right: -7px; width: 24px; height: 24px; border-radius: 50%; display: none; place-items: center; font-size: .9rem; color: #fff; border: 3px solid var(--tinta); }
+.mkc-op.ok { background: linear-gradient(#e6ffe8, #9be7a8); border-color: #15803d; box-shadow: inset 0 0 0 2px #fff, 0 5px 0 #15803d; animation: mkcYes .6s; } .mkc-op.ok .mkc-ck { display: grid; background: #22a447; } .mkc-op.ok .mkc-ck::before { content: "✓"; }
+.mkc-op.no { background: linear-gradient(#ffe5e5, #f5a3a3); border-color: #b91c1c; animation: mkcNo .45s; } .mkc-op.no .mkc-ck { display: grid; background: #dc2626; } .mkc-op.no .mkc-ck::before { content: "✕"; }
+.mkc-op:disabled:not(.ok):not(.no) { opacity: .5; cursor: default; }
+@keyframes mkcYes { 0% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-2deg); } 100% { transform: scale(1); } } @keyframes mkcNo { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+.mkc-fb { flex: none; min-height: clamp(22px, 4.5vh, 40px); display: flex; justify-content: center; align-items: center; } .mkc-go { animation: mkcPulse 1s ease-in-out infinite; } @keyframes mkcPulse { 50% { transform: scale(1.07); } }
+.mkc-conf { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; } .mkc-conf i { position: absolute; top: -14px; width: 9px; height: 14px; border-radius: 2px; animation: mkcFall 1.8s ease-in forwards; } @keyframes mkcFall { to { transform: translate(var(--x), 110vh) rotate(calc(var(--r) + 540deg)); opacity: .9; } }
+.mkc-win { height: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 36px); } .mkc-wc { height: 100%; max-height: 260px; } .mkc-wc svg.pav { height: 100%; width: auto; aspect-ratio: 120/176; } .mkc-wt { text-align: center; } .mkc-wt h3 { margin: 0; font: 400 clamp(1.4rem, 5.5vh, 2.6rem) 'Luckiest Guy', 'Pixelify Sans', sans-serif; color: #ffd34d; -webkit-text-stroke: 2px var(--tinta); paint-order: stroke fill; text-shadow: 0 4px 0 var(--tinta); } .mkc-wt p { margin: 4px 0 8px; font: 800 clamp(.76rem, 2.1vh, 1rem) Nunito, sans-serif; }
+.mkc-big { display: flex; justify-content: center; gap: 6px; } .mkc-big i { font-style: normal; font-size: clamp(2rem, 8vh, 3.6rem); color: #d0c9b5; text-shadow: 0 3px 0 var(--tinta); } .mkc-big i.on { color: #ffc21f; animation: mkcStar .7s cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(var(--i) * .25s); } @keyframes mkcStar { from { transform: scale(0) rotate(-180deg); } to { transform: none; } }
+
+/* rakit teman */
+.mkc-rk { height: 100%; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(8px, 1.6vw, 16px); align-items: stretch; } .mkc-rv { display: flex; flex-direction: column; gap: 6px; min-height: 0; } .mkc-rv .mkc-sc { flex: 1; } .mkc-rv .mkc-bub { flex: none; font-size: clamp(.7rem, 1.9vh, .92rem); }
+.mkc-rg { display: flex; flex-direction: column; justify-content: space-evenly; gap: 2px; min-height: 0; } .mkc-rrow { display: flex; flex-direction: column; gap: 1px; } .mkc-rrow > b { font: 900 clamp(.62rem, 1.7vh, .8rem) Nunito, sans-serif; } .mkc-rrow > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.mkc-sel { display: flex; align-items: center; gap: 4px; cursor: pointer; padding: 1px 10px; font: 900 clamp(.62rem, 1.75vh, .82rem) Nunito, sans-serif; color: var(--tinta); background: #fff; border: 2.5px solid var(--tinta); border-radius: 10px; box-shadow: 0 3px 0 var(--tinta); transition: transform .12s; } .mkc-sel i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--tinta); } .mkc-sel.on { background: linear-gradient(var(--c1), var(--c2)); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.5); transform: translateY(-2px); box-shadow: 0 5px 0 var(--tinta); } .mkc-sel:hover { transform: translateY(-2px); }
+
+/* potret / layar sempit */
+@media (max-aspect-ratio: 1/1) {
+  .mkc-sl:not(:has(.mkc-q, .mkc-free, .mkc-ex, .mkc-rk, .mkc-win)) { grid-template-columns: 1fr; grid-template-rows: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .mkc-tab b { display: none; } .mkc-tab .mkc-ic { height: clamp(20px, 3.8vh, 28px); }
+  .mkc-opts { grid-template-columns: repeat(min(var(--n, 3), 3), minmax(0, 1fr)); } .mkc-op { min-height: clamp(56px, 11vh, 100px); }
+  .mkc-rk { grid-template-columns: 1fr; grid-template-rows: minmax(0, .8fr) minmax(0, 1.2fr); } .mkc-win { flex-direction: column; } .mkc-step { display: none; }
+  .mkc-trio { grid-template-columns: repeat(3, 1fr); } .mkc-sb { max-width: 66%; }
+  .mkc-body { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .mkc-sl { min-height: 100%; height: auto; }
+  .mkc-sl:not(:has(.mkc-q, .mkc-free, .mkc-ex, .mkc-rk, .mkc-win)) { grid-template-rows: auto auto; }
+  .mkc-opts { grid-template-columns: repeat(min(var(--n, 3), 4), minmax(0, 1fr)); }
+  .mkc-qv { flex: none; min-height: clamp(110px, 16vh, 150px); }
+  .mkc-q, .mkc-free { min-height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .mkc *, .mkc-card { animation: none !important; } }
+.mkc-op { min-height: clamp(58px, 12.5vh, 118px); }
+.mkc-guide { height: clamp(46px, 10.5vh, 84px); }
+.mkc-qv { min-height: clamp(64px, 14vh, 150px); }
