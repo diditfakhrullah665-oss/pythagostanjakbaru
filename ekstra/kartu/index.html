@@ -1,0 +1,9 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kartu Materi</title>
+<link rel="stylesheet" href="kartu-materi.css"></head><body style="margin:0">
+<script src="orang.js"></script><script src="adegan.js"></script><script src="data-kartu.js"></script><script src="kartu-materi.js"></script>
+<script>
+var RUTE={beranda:'menu',buku:'materi_hub',game:'games',kuis:'kuis'};
+KartuMateri.mulai({data:window.DATA_KARTU,judul:'Kartu Materi',subjudul:'Aku dan Teman-Temanku',
+ hub:[['beranda','🏠','Desa'],['buku','📖','Materi'],['game','🎮','Game'],['kuis','❓','Kuis']],
+ navigasi:function(k){parent.postMessage({src:'ekstra',type:'go',route:RUTE[k]||'menu'},'*')}});
+</script></body></html>

@@ -31,7 +31,7 @@
   ];
 
   /* ---------- tampilan ---------- */
-  const css = `
+  let css = `
   #ppLoad{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
     background:#7ec8f0 url(assets/img/bg_village.svg) center bottom/cover no-repeat;font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);transition:opacity .5s ease}
@@ -75,11 +75,102 @@
   @media (max-height:480px),(max-width:560px){.pl-hal{width:64px}.pl-tag{font-size:.7rem}}
   @media (max-height:480px){.pl-tip{display:none}.pl-track{margin-top:26px}.pl-ship{width:46px;top:-26px}.pl-pct{display:none}.pl-box{gap:7px}.pl-msg{font-size:.95rem}.pl-go{padding:9px 24px}}
   @media (prefers-reduced-motion:reduce){.pl-ship i,.pl-logo,.pl-fill,.pl-fill::after,.pl-go{animation:none}#ppLoad{transition:none}}`;
+
+  const css2 = `
+  #ppLoad{background:#1b0b2e}
+  #ppLoad::after{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 45%,rgba(14,4,24,.55) 100%)}
+  .pl-scene{overflow:hidden}
+  .pl-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .pl-svg .tw{animation:plTw 3.4s ease-in-out infinite}
+  @keyframes plTw{0%,100%{opacity:.25}50%{opacity:1}}
+  .pl-svg .rays{transform-origin:1250px 585px;animation:plRay 90s linear infinite}
+  @keyframes plRay{to{transform:rotate(360deg)}}
+  .pl-svg .cl1{animation:plDrift 70s linear infinite alternate}.pl-svg .cl2{animation:plDrift 95s linear infinite alternate-reverse}
+  @keyframes plDrift{from{transform:translateX(-70px)}to{transform:translateX(90px)}}
+  .pl-svg .w1{animation:plWave 9s ease-in-out infinite alternate}.pl-svg .w2{animation:plWave 6.5s ease-in-out infinite alternate-reverse}.pl-svg .w3{animation:plWave 5s ease-in-out infinite alternate}
+  @keyframes plWave{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
+  .pl-svg .boat{animation:plBoat 7s ease-in-out infinite alternate;transform-origin:1180px 640px}
+  @keyframes plBoat{from{transform:translate(-26px,2px) rotate(-.7deg)}to{transform:translate(22px,-3px) rotate(.8deg)}}
+  .pl-svg .glint rect{animation:plGl 2.6s ease-in-out infinite alternate}
+  .pl-svg .glint rect:nth-child(2n){animation-duration:3.3s;animation-delay:-1s}.pl-svg .glint rect:nth-child(3n){animation-duration:4s;animation-delay:-2s}
+  @keyframes plGl{from{opacity:.25;transform:scaleX(.55)}to{opacity:.95;transform:scaleX(1.1)}}
+  .pl-spark{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .pl-spark i{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffc93c 55%,rgba(255,201,60,0) 72%);opacity:0;animation:plUp linear infinite}
+  @keyframes plUp{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-105vh) translateX(var(--dx));opacity:0}}
+  .pl-band{height:14px;opacity:.9}
+  .pl-hal{display:none}
+  .pl-box{width:min(88vw,520px);gap:9px;padding:clamp(10px,2.2vh,20px) clamp(14px,3vw,26px) clamp(10px,2vh,18px);border-radius:24px;background:linear-gradient(160deg,rgba(40,10,40,.52),rgba(20,6,30,.62));border:1.5px solid rgba(255,214,110,.42);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+  .pl-logo{width:min(46vw,210px,21vh * .917)}
+  .pl-tag b{font-size:clamp(1.05rem,3.4vh,1.5rem);letter-spacing:.8px;-webkit-text-stroke:0;text-shadow:0 2px 10px rgba(255,190,50,.45)}
+  .pl-jawi{font-size:clamp(.95rem,2.6vh,1.25rem)}
+  .pl-t2{font-size:clamp(.66rem,1.6vh,.84rem);opacity:.9;letter-spacing:.3px}
+  .pl-bar{height:12px;padding:2px;border-radius:99px;background:rgba(10,3,16,.6);border:1.5px solid rgba(255,214,110,.55);box-shadow:inset 0 1px 3px rgba(0,0,0,.6),0 0 14px rgba(255,190,50,.25)}
+  .pl-fill{border-radius:99px;box-shadow:0 0 12px rgba(255,200,60,.7)}
+  .pl-track{margin-top:30px}
+  .pl-msg{background:none;padding:0;font-size:clamp(.8rem,1.9vw,.95rem);font-weight:700;letter-spacing:.3px;color:#fff1c6;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  .pl-tip{background:none;color:rgba(255,243,196,.78);font-weight:600;font-size:.72rem;padding:0 6px}
+  .pl-pct{margin:-4px 0 0;font-size:.74rem;letter-spacing:1.5px;color:#ffd96b}
+  .pl-go{margin-top:2px;padding:8px 26px;border:2px solid #fff3b0;border-radius:99px;font:900 clamp(.86rem,2.1vw,1rem) Nunito,system-ui,sans-serif;letter-spacing:.6px;color:#3a0a16;
+    background:linear-gradient(#ffe98a,#ffc42e 55%,#f0a000);box-shadow:0 4px 0 #8a5200,0 0 22px rgba(255,200,60,.55);animation:plPulse2 1.8s ease-in-out infinite}
+  .pl-go:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5200}
+  @keyframes plPulse2{0%,100%{box-shadow:0 4px 0 #8a5200,0 0 14px rgba(255,200,60,.35)}50%{box-shadow:0 4px 0 #8a5200,0 0 30px rgba(255,200,60,.8)}}
+  @media (max-height:480px){.pl-logo{width:min(30vw,120px)}.pl-box{padding:8px 16px;gap:5px}.pl-go{padding:6px 20px}}
+  @media (prefers-reduced-motion:reduce){.pl-svg *,.pl-spark i{animation:none!important}}`;
+  css += css2;
   const st = D.createElement('style'); st.id = 'pp-load-css'; st.textContent = css; D.head.appendChild(st);
 
+
+  /* ---------- latar baru: senja di Sungai Siak, Lancang Kuning berlayar (vektor, sinematik) ---------- */
+  function sceneSVG() {
+    let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    let stars = ''; for (let i = 0; i < 70; i++) { const y = r() * 360; stars += `<circle class="tw" cx="${(r() * 1600) | 0}" cy="${y | 0}" r="${(0.6 + r() * 1.5).toFixed(1)}" fill="#fff6dc" style="animation-delay:${(r() * 3.4).toFixed(2)}s"/>`; }
+    let rays = ''; for (let i = 0; i < 28; i++) rays += `<path d="M1250 585 L${(1250 - 30).toFixed(0)} -900 L${(1250 + 30).toFixed(0)} -900Z" transform="rotate(${i * 360 / 28} 1250 585)"/>`;
+    let glint = ''; for (let i = 0; i < 16; i++) { const w = 220 - i * 11; glint += `<rect x="${1250 - w / 2}" y="${618 + i * 15}" width="${w}" height="4" rx="2" fill="#ffe08a" style="transform-origin:1250px ${620 + i * 15}px"/>`; }
+    const wave = (y, a, f) => { let d = `M-120 ${y}`; for (let x = -120; x <= 1720; x += f) d += ` q${f / 4} ${-a} ${f / 2} 0 t${f / 2} 0`; return d + ` V920 H-120Z`; };
+    return `<svg class="pl-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="plSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a2c"/><stop offset=".34" stop-color="#4a1346"/><stop offset=".56" stop-color="#b53a45"/><stop offset=".7" stop-color="#f08a3c"/><stop offset=".78" stop-color="#ffd27a"/></linearGradient>
+      <radialGradient id="plSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="plGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/><stop offset=".5" stop-color="#ff9a4a" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a3a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="plWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a3c"/><stop offset=".18" stop-color="#8f2e4a"/><stop offset=".6" stop-color="#3a1240"/><stop offset="1" stop-color="#170a28"/></linearGradient>
+      <linearGradient id="plCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc58a" stop-opacity=".75"/><stop offset="1" stop-color="#e0507a" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#plSky)"/>
+    ${stars}
+    <g class="rays" fill="#ffe3a0" opacity=".07">${rays}</g>
+    <circle cx="1250" cy="585" r="430" fill="url(#plGlow)"/>
+    <circle cx="1250" cy="585" r="96" fill="url(#plSun)"/>
+    <g class="cl1"><ellipse cx="300" cy="300" rx="260" ry="22" fill="url(#plCloud)"/><ellipse cx="460" cy="334" rx="190" ry="14" fill="url(#plCloud)"/></g>
+    <g class="cl2"><ellipse cx="1260" cy="250" rx="300" ry="24" fill="url(#plCloud)"/><ellipse cx="1120" cy="290" rx="200" ry="14" fill="url(#plCloud)"/></g>
+    <path d="M-10 610 L0 566 Q120 520 240 560 T470 548 T700 590 V630 H-10Z" fill="#5a1a46" opacity=".85"/>
+    <path d="M900 620 Q1060 540 1210 575 T1460 552 T1610 580 V640 H900Z" fill="#4a1440" opacity=".9"/>
+    <g fill="#240a26">
+      <path d="M110 612 h4 v-22 h-4z M168 612 h4 v-22 h-4z M226 612 h4 v-22 h-4z M105 590 h130 l-16 -22 h-98z M132 568 q35 -34 70 0z"/>
+      <path d="M1330 618 h4 v-22 h-4z M1388 618 h4 v-22 h-4z M1446 618 h4 v-22 h-4z M1322 596 h140 l-18 -24 h-104z M1352 572 q35 -36 70 0z"/>
+      <path d="M520 600 q22 -58 44 0z M541 556 v-22 M541 534 q0 -10 6 -14 q-8 -2 -12 4z" />
+    </g>
+    <rect x="0" y="606" width="1600" height="300" fill="url(#plWater)"/>
+    <g class="glint">${glint}</g>
+    <g transform="translate(-935 0)"><g class="boat">
+      <g fill="#150616" stroke="#ffd27a" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M980 648 Q1010 664 1100 666 L1280 666 Q1360 662 1392 640 Q1368 650 1346 646 L1318 618 L1306 646 L1010 646 L996 616 L990 640 Q984 646 980 648Z"/>
+        <path d="M1150 646 V556 M1230 646 V570" stroke="#150616" stroke-width="5" fill="none"/>
+        <path d="M1154 560 Q1214 588 1154 640Z M1234 574 Q1288 600 1234 640Z" fill="#a3193a" stroke="#ffd27a"/>
+        <path d="M1150 556 l22 -10 l-22 -2z" fill="#ffd23f" stroke="none"/>
+      </g>
+      <path d="M996 612 q-6 -16 10 -24 M1318 614 q6 -16 -10 -24" stroke="#ffd27a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M1020 654 H1300" stroke="#ffd27a" stroke-width="2" opacity=".7"/>
+      <ellipse cx="1180" cy="692" rx="200" ry="8" fill="#ffd27a" opacity=".13"/>
+    </g></g>
+    <path class="w1" d="${wave(668, 9, 160)}" fill="#3a1240" opacity=".55"/>
+    <path class="w2" d="${wave(720, 12, 190)}" fill="#2a0e38" opacity=".7"/>
+    <path class="w3" d="${wave(790, 14, 220)}" fill="#190a2a" opacity=".85"/>
+  </svg>`;
+  }
+  function sparkHTML() { let h = '<div class="pl-spark" aria-hidden="true">'; for (let i = 0; i < 18; i++) { const l = (Math.random() * 100).toFixed(1), d = (7 + Math.random() * 8).toFixed(1), de = (-Math.random() * 14).toFixed(1), dx = ((Math.random() - .5) * 120).toFixed(0), z = (3 + Math.random() * 5).toFixed(1); h += `<i style="left:${l}%;animation-duration:${d}s;animation-delay:${de}s;--dx:${dx}px;width:${z}px;height:${z}px"></i>`; } return h + '</div>'; }
   const ov = D.createElement('div');
   ov.id = 'ppLoad'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Memuat aplikasi');
-  ov.innerHTML = `<div class="pl-scene"></div><div class="pl-band t"></div><div class="pl-band b"></div><img class="pl-hal a" src="assets/img/motif_songket_siku.svg" alt="" aria-hidden="true"><img class="pl-hal c" src="assets/img/motif_songket_siku.svg" alt="" aria-hidden="true"><div class="pl-box">
+  ov.innerHTML = `<div class="pl-scene">${sceneSVG()}${sparkHTML()}</div><div class="pl-band t"></div><div class="pl-band b"></div><div class="pl-box">
     <img class="pl-logo" src="assets/img/zapin_lambang.svg" alt="ZAPIN — Zona Belajar Mandiri Pancasila" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'">
     <p class="pl-tag"><b>Zona Belajar Mandiri</b><span class="pl-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="pl-t2">Aplikasi Digital Pendidikan Pancasila<br>Interaktif</span></p>
     <div class="pl-track"><div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-fill"></span></div><span class="pl-ship" aria-hidden="true"><i><svg viewBox="0 0 64 46" aria-hidden="true"><g stroke="#10181c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3V28" fill="none"/><path d="M19 6V27H49Z" fill="#a3193a"/><path d="M17 3Q24 0 30 3Q24 6 17 6Z" fill="#e63950" stroke-width="2.2"/><path d="M5 28Q3 21 8 17Q8 25 15 28H52Q57 26 59 19Q63 30 53 37Q47 41 40 41H21Q10 41 5 28Z" fill="#ffd23f"/><path d="M13 31H55" fill="none" stroke="#a3193a" stroke-width="3.4"/></g><path d="M27 21l4-4 4 4-4 4z" fill="#ffd23f"/><path d="M36 22l3-3 3 3-3 3z" fill="#ffd23f"/><circle cx="9" cy="24" r="3.2" fill="#fff6c0" stroke="#10181c" stroke-width="1.8"/></svg></i></span></div>
@@ -90,7 +181,7 @@
   </div>`;
   D.body.appendChild(ov);
   const $ = s => ov.querySelector(s);
-  if (window.PPTema) { try { PPTema.mount($('.pl-scene')); } catch (e) { } } else if (window.PPScenery) { try { PPScenery.mount($('.pl-scene'), {}); } catch (e) { } }      // latar bergambar & beranimasi (suasana mengikuti jam)
+  /* latar sudah digambar sendiri (sceneSVG) */      // latar bergambar & beranimasi (suasana mengikuti jam)
   const ship = $('.pl-ship'), tipEl = $('.pl-tip'), fill = $('.pl-fill'), bar = $('.pl-bar'), msg = $('.pl-msg'), pct = $('.pl-pct'), go = $('.pl-go'), skip = $('.pl-skip');
 
   /* pesan berganti-ganti (tanpa mengulang berturut-turut) */
@@ -138,6 +229,7 @@
     entered = true;
     clearInterval(msgTimer); finished = true; target = 100;
     try { window.PPAudio && PPAudio.unlock && PPAudio.unlock(); } catch (e) { }   // ketukan ini membuka kunci suara
+    try { const el = D.documentElement; if (!D.fullscreenElement && el.requestFullscreen && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches)) el.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { }
     ov.classList.add('pl-out');
     window.PPLoadActive = false;
     try { D.dispatchEvent(new Event('pp-ready')); } catch (e) { }
