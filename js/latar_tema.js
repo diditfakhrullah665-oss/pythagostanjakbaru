@@ -11,14 +11,14 @@
   if (window.PP_LATAR_OFF) return;
   const D = document, DN = 'dunia/assets/', EF = 'assets/pixel/efek/', HB = 'assets/pixel/hobi/', AG = 'assets/pixel/agama/';
   const THEME_OF = {
-    pendahuluan: 'kelas', absen: 'kelas', tujuan: 'kelas', planning: 'kelas', papan: 'kelas', presentasi: 'kelas', pengaturan: 'tenang', offline: 'tenang', scan_ar: 'tenang',
-    materi_hub: 'materi', materi: 'materi', peta: 'materi', jelajah: 'materi', stasiun_hub: 'materi', stasiun: 'materi',
+    pendahuluan: 'buku', absen: 'buku', tujuan: 'buku', planning: 'buku', papan: 'buku', presentasi: 'buku', pengaturan: 'tenang', offline: 'tenang', scan_ar: 'tenang',
+    materi_hub: 'buku', materi: 'buku', peta: 'buku', jelajah: 'buku', stasiun_hub: 'buku', stasiun: 'buku',
     games: 'main', kuis: 'main', lomba: 'main', nilai: 'hasil', refleksi: 'hasil', desa_rekap: 'tenang'
   };
   const auto = () => { const h = new Date().getHours(); return (h >= 18 || h < 5) ? 'malam' : 'desa'; };
   const SKY = {
     kelas: ['#6ec6ff', '#d6f1ff'], tenang: ['#7fd8c8', '#e4fbf3'], materi: ['#ffb27a', '#ffe9c2'],
-    main: ['#4b3fa8', '#c06ad8'], hasil: ['#ff7a59', '#ffd88a'], desa: ['#59b8ff', '#e3f6ff'], malam: ['#0e1445', '#3b3a8c']
+    buku: ['#7fcfd6', '#e6f6ef'], main: ['#4b3fa8', '#c06ad8'], hasil: ['#ff7a59', '#ffd88a'], desa: ['#59b8ff', '#e3f6ff'], malam: ['#0e1445', '#3b3a8c']
   };
   const css = `
   #ppTemaBg{position:fixed;inset:0;z-index:0;display:none}
@@ -54,6 +54,13 @@
   .pptm .ff{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6a0;box-shadow:0 0 8px 3px rgba(255,240,120,.8);animation:tm-ff ease-in-out infinite alternate}
   @keyframes tm-ff{from{transform:translate(0,0);opacity:.2}to{transform:translate(30px,-26px);opacity:1}}
   @keyframes tm-fall{to{transform:translate(-120px,110vh) rotate(260deg)}}
+  .pptm .bk-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .pptm .bk-svg .bk-sw{animation:bk-sw 26s ease-in-out infinite alternate}.pptm .bk-svg .bk-sw.s1{animation-duration:32s}.pptm .bk-svg .bk-sw.s2{animation-duration:38s}.pptm .bk-svg .bk-sw.s3{animation-duration:44s}
+  @keyframes bk-sw{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+  .pptm .bk-svg .bk-cl1{animation:bk-cl 70s linear infinite alternate}.pptm .bk-svg .bk-cl2{animation:bk-cl 95s linear infinite alternate-reverse}
+  @keyframes bk-cl{from{transform:translateX(-90px)}to{transform:translateX(110px)}}
+  .pptm .bk-svg .bk-lf{transform-origin:50% 100%;animation:bk-lf 6s ease-in-out infinite alternate}
+  @keyframes bk-lf{from{transform:skewX(-.8deg)}to{transform:skewX(.8deg)}}
   body.tema-paused .pptm *{animation-play-state:paused!important}
   @media (prefers-reduced-motion:reduce){  .pptm *{animation:none!important}}
   @media (max-width:640px){.pptm .hide-s{display:none}}`;
@@ -76,6 +83,13 @@
   }
   function build(theme, T0) {
     const layer = T0 || window.__tmLayer; layer.className = 'pptm'; layer.innerHTML = '';
+    if (theme === 'buku' && window.PPBuku) {
+      layer.innerHTML = window.PPBuku.svg();
+      CH.forEach((c, i) => layer.appendChild(walker(c, i % 2 ? -1 : 1, 1 + (i % 3) * 2.2, 36 + i * 6, i * 7, 2.6)));
+      const cols = ['#ff9db0', '#ffd23f', '#9be0c8', '#b9a6ff', '#ffb27a'];
+      for (let i = 0; i < 9; i++) layer.appendChild(el('i', 'fl', `left:${(i * 13 + 8) % 100}%;animation-duration:${10 + (i % 5) * 2}s;animation-delay:-${i * 1.7}s;background:${cols[i % 5]}`));
+      return;
+    }
     const [c1, c2] = SKY[theme];
     const sky = el('div', 'sk', `background:linear-gradient(${c1},${c2} 78%)`); layer.appendChild(sky);
     if (theme === 'main' || theme === 'malam') { for (let i = 0; i < 40; i++) layer.appendChild(el('i', 'st', `left:${(i * 37) % 100}%;top:${(i * 53) % 55}%;animation-delay:-${(i % 7) * .4}s`)); }
@@ -141,7 +155,7 @@
     const game = D.getElementById('game'); (game && game.parentNode ? game.parentNode : D.body).insertBefore(layer, game || null);
   }
   function apply() {
-    const s = D.body.dataset.screen || ''; const t = s === 'splash' ? auto() : THEME_OF[s];
+    const s = D.body.dataset.screen || ''; const t = s === 'splash' ? (window.PPBuku ? 'buku' : auto()) : THEME_OF[s];
     if (!t || D.body.classList.contains('dn-on') || D.body.classList.contains('dsa-on')) { if (D.body.classList.contains('tema-on')) D.body.classList.remove('tema-on'); cur = ''; return; }
     ensure(); window.__tmLayer = layer; if (cur !== t) { build(t); cur = t; layer.id = 'ppTemaBg'; layer.classList.add('pptm'); } if (!D.body.classList.contains('tema-on')) D.body.classList.add('tema-on');
   }
