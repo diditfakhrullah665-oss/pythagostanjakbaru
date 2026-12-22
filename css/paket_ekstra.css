@@ -1,0 +1,14 @@
+body.ek-on #hud, body.ek-on #dock, body.ek-on #npcFloat, body.ek-on #calcDock, body.ek-on #wm, body.ek-on .x3-fw { display: none !important; }
+.ek-wrap { position: fixed; inset: 0; z-index: 700; padding: 0 !important; margin: 0 !important; max-width: none !important; background: #fff4d6; }
+.ek-frame { width: 100%; height: 100%; border: 0; display: block; }
+.ek-op { position: fixed; inset: 0; z-index: 700; background: #0f0819; font-family: 'Trebuchet MS', Verdana, sans-serif; }
+.ek-op video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0f0819; }
+.ek-start { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; background: rgba(15,8,25,.88); color: #fff; text-align: center; padding: 20px; }
+.ek-start[hidden], .ek-skip[hidden] { display: none; }
+.ek-start h1 { margin: 0; color: #ffd23f; text-shadow: 3px 3px 0 #2a1c2e; font-size: clamp(22px, 5vw, 38px); }
+.ek-btn, .ek-skip { border: 4px solid #2a1c2e; background: #ffd23f; color: #2a1c2e; font: bold 20px 'Trebuchet MS', sans-serif; border-radius: 12px; padding: 10px 22px; box-shadow: 0 5px 0 #2a1c2e; cursor: pointer; }
+.ek-btn.alt { background: #fff4d6; } .ek-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #2a1c2e; }
+.ek-skip { position: absolute; right: 12px; top: 12px; font-size: 15px; padding: 6px 14px; opacity: .9; }
+.mx-extra { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 8px 0 2px; }
+.mx-extra button { border: 3px solid #2a1c2e; background: linear-gradient(#ffe27a, #f5b915); color: #2a1c2e; font: 800 clamp(12px, 2.4vh, 17px) 'Trebuchet MS', sans-serif; border-radius: 14px; padding: 7px 16px; box-shadow: 0 4px 0 #2a1c2e; cursor: pointer; }
+.mx-extra button:active { transform: translateY(3px); box-shadow: 0 1px 0 #2a1c2e; }

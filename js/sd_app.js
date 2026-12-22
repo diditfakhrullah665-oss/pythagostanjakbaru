@@ -273,6 +273,7 @@
         <h3>${b.t}</h3><p>${b.d}</p>
         <div class="mx-btns">${b.ids.map(id => `<button type="button" class="mx-chip${seen(id) ? ' done' : ''}" data-go="materi-${id}"><img src="${IK}${IKON_ID[id]}.svg" alt="" draggable="false"><span>${PP.TABLAB[id]}</span><i aria-hidden="true">${seen(id) ? '✓' : '▶'}</i></button>`).join('')}</div>
       </section>`).join('')}</div>
+      <div class="mx-extra"><button type="button" data-go="opening">🎬 Opening</button><button type="button" data-go="cerita">📚 Cerita Pilihan</button><button type="button" data-go="kartu_adegan">🃏 Kartu Adegan</button></div>
       <p class="mx-by">Bahan: Buku Siswa Pendidikan Pancasila SD/MI Kelas II, Kemendikbudristek 2023. Made by Didit Fakhrullah</p></div></div>` };
   };
 

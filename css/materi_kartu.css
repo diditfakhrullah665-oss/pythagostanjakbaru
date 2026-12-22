@@ -16,7 +16,7 @@ body[data-screen="materi"] #npcFloat { display: none !important; }
 .mkc-card { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 4px solid var(--tinta); border-radius: 20px; overflow: hidden; position: relative;
   background: radial-gradient(circle at 90% 0, rgba(255,255,255,.7), transparent 50%), repeating-linear-gradient(45deg, rgba(0,0,0,.025) 0 12px, transparent 12px 24px), linear-gradient(#fffdf2, #fdeebb);
   box-shadow: inset 0 0 0 3px rgba(255,255,255,.7), 0 6px 0 var(--tinta), 0 14px 22px rgba(0,0,0,.3); animation: mkcPop .5s cubic-bezier(.2,1.3,.4,1) both; }
-@keyframes mkcPop { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes mkcPop { from { opacity: .75; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
 .mkc-hd { flex: none; display: flex; align-items: center; gap: 10px; padding: clamp(4px, 1vh, 8px) 14px; background: linear-gradient(100deg, var(--c1), var(--c2)); border-bottom: 4px solid var(--tinta); position: relative; overflow: hidden; }
 .mkc-hd::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.4) 50%, transparent 60%); transform: translateX(-120%); animation: mkcShine 6s ease-in-out infinite; pointer-events: none; }
 @keyframes mkcShine { 0%, 60% { transform: translateX(-120%); } 90%, 100% { transform: translateX(120%); } }
@@ -27,7 +27,7 @@ body[data-screen="materi"] #npcFloat { display: none !important; }
 .mkc-step { flex: none; background: #fff6d6; border: 3px solid var(--tinta); border-radius: 10px; padding: 1px 9px; font: 900 clamp(.6rem, 1.6vh, .78rem) Nunito, sans-serif; }
 .mkc-body { flex: 1; min-height: 0; position: relative; padding: clamp(5px, 1.2vh, 10px) clamp(8px, 1.6vw, 16px); overflow: hidden; }
 .mkc-body.mkc-in > .mkc-sl { animation: mkcSlide .45s cubic-bezier(.2,1.1,.4,1) both; }
-@keyframes mkcSlide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes mkcSlide { from { opacity: .75; transform: translateX(30px); } to { opacity: 1; transform: none; } }
 .mkc-ft { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: clamp(4px, 1vh, 8px) 12px clamp(6px, 1.2vh, 10px); background: rgba(255,255,255,.55); border-top: 3px dashed rgba(43,22,8,.3); }
 .mkc-ft .btn { font-size: clamp(.78rem, 2.1vh, 1rem); padding: clamp(5px, 1vh, 9px) clamp(10px, 2vw, 20px); }
 .mkc-dots { display: flex; gap: 6px; } .mkc-dots i { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2.5px solid var(--tinta); transition: .25s; } .mkc-dots i.past { background: #ffd34d; } .mkc-dots i.on { background: var(--c1); transform: scale(1.35); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tinta); }
@@ -63,7 +63,7 @@ svg.pav.pav-sorak { animation: avJump .6s ease-in-out infinite; } @keyframes avJ
 /* poin-poin */
 .mkc-pts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(5px, 1.2vh, 10px); }
 .mkc-pts li { display: flex; align-items: center; gap: 10px; padding: clamp(5px, 1vh, 9px) 12px 5px 6px; background: #fff; border: 3px solid var(--tinta); border-radius: 16px; box-shadow: 0 4px 0 var(--tinta); animation: mkcIn .5s cubic-bezier(.2,1.2,.4,1) both; animation-delay: calc(.15s + var(--i) * .18s); }
-@keyframes mkcIn { from { opacity: 0; transform: translateX(34px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes mkcIn { from { opacity: .75; transform: translateX(34px) scale(.94); } to { opacity: 1; transform: none; } }
 .mkc-pi { flex: none; width: clamp(38px, 8.5vh, 58px); height: clamp(38px, 8.5vh, 58px); display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--c1) 160%); border: 3px solid var(--tinta); box-shadow: inset 0 0 0 2px #fff; animation: mkcFloat 3s ease-in-out infinite; }
 .mkc-pi .mkc-ic { height: 74%; }
 .mkc-pt { font: 800 clamp(.74rem, 2.25vh, 1.05rem)/1.3 Nunito, sans-serif; }
