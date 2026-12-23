@@ -73,6 +73,9 @@
     rows.forEach((p, i) => { p.rank = i + 1; });
     return rows;
   };
+  /* hapus satu pemain / semua pemain di ruangan (khusus guru, dikunci di layar Papan) */
+  N.remove = async function (id) { if (!N.configured() || !st.room || !id) throw new Error('config'); await req('DELETE', path('/players/' + encodeURIComponent(id))); return true; };
+  N.removeAll = async function () { if (!N.configured() || !st.room) throw new Error('config'); await req('DELETE', path('/players')); return true; };
   const retry = () => { if (st.queue && N.active()) N.sync(); };
   window.addEventListener('online', retry);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) retry(); });

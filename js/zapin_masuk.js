@@ -56,16 +56,27 @@
   #zpMasuk .zm-strip img{width:clamp(22px,4.6vh,40px);height:clamp(22px,4.6vh,40px);object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));animation:zmBob 1.4s ease-in-out infinite alternate}
   @keyframes zmBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7px) rotate(4deg)}}
   #zpMasuk .zm-load{background:linear-gradient(rgba(255,244,200,0),rgba(255,244,200,.85) 40%)}
-  @media (prefers-reduced-motion:reduce){#zpMasuk .zm-ic,#zpMasuk .zm-strip img{animation:none}}
+  #zpMasuk .zm-pl{--s:clamp(42px,9.6vh,70px);flex:none;width:var(--s);height:var(--s);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;
+    background:radial-gradient(circle at 32% 26%,#fff 0,var(--c1) 38%,var(--c2) 100%);border:3px solid #fff;box-shadow:0 0 0 2px rgba(74,10,24,.55),0 5px 8px rgba(74,10,24,.35),inset 0 -5px 8px rgba(0,0,0,.14);animation:zmBob 2s ease-in-out infinite alternate}
+  #zpMasuk .zm-pl::after{content:"";position:absolute;left:16%;top:10%;width:38%;height:22%;border-radius:50%;background:rgba(255,255,255,.65);transform:rotate(-25deg);filter:blur(1px)}
+  #zpMasuk .zm-pl img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));position:relative;z-index:1}
+  #zpMasuk .zm-pl.sm{--s:clamp(30px,6.4vh,50px)}
+  @media (prefers-reduced-motion:reduce){#zpMasuk .zm-pl,#zpMasuk .zm-ic,#zpMasuk .zm-strip img{animation:none}}
   @media (prefers-reduced-motion:reduce){#zpMasuk .zm-logo img,#zpMasuk .zm-fill{animation:none}}`;
   const SHIP = '<svg viewBox="0 0 64 46" aria-hidden="true"><path d="M30 3v26" stroke="#4A0A18" stroke-width="3" stroke-linecap="round"/><path d="M33 5l18 22H33z" fill="#9B1B30" stroke="#4A0A18" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 31h52l-7 11H14z" fill="#FFC83D" stroke="#4A0A18" stroke-width="3" stroke-linejoin="round"/></svg>';
   const HB = 'assets/pixel/hobi/', AG = 'assets/pixel/agama/';
   const KARTU = [
-    ['assets/ikon/palet.svg', 'Hobiku, Hobimu', 'Melukis, bermusik, olahraga: setiap teman punya hobi sendiri, dan itu tidak apa-apa.'],
-    ['assets/ikon/teman.svg', 'Ciri Fisik Kita', 'Tinggi, warna kulit, bentuk rambut: kita berbeda-beda, tetapi sama berharganya.'],
-    ['assets/ikon/masjid.svg', 'Agama dan Kepercayaan', 'Mengenal kitab suci, tempat ibadah, dan hari raya teman-temanmu.'],
-    ['assets/ikon/hati.svg', 'Saling Menghormati', 'Berbeda-beda tetapi tetap satu. Ayo berteman dengan siapa saja!']];
-  const STRIP = ['buku', 'palet', 'bola', 'gitar', 'quran', 'alkitab', 'piala', 'bintang'].map(n => 'assets/ikon/' + n + '.svg');
+    ['assets/hobi/gambar.svg', 'Hobiku, Hobimu', 'Melukis, bermusik, olahraga: setiap teman punya hobi sendiri, dan itu tidak apa-apa.', '#ffd6e0,#ff8fab'],
+    ['@kid', 'Ciri Fisik Kita', 'Tinggi, warna kulit, bentuk rambut: kita berbeda-beda, tetapi sama berharganya.', '#d9f0ff,#6cc3f5'],
+    ['assets/ikon/masjid.svg', 'Agama dan Kepercayaan', 'Mengenal kitab suci, tempat ibadah, dan hari raya teman-temanmu.', '#d8f5d0,#7fd36b'],
+    ['assets/ikon/hati.svg', 'Saling Menghormati', 'Berbeda-beda tetapi tetap satu. Ayo berteman dengan siapa saja!', '#ffe3c2,#ffae52']];
+  const STRIP = [['assets/hobi/baca.svg', '#ffe9a8,#ffc83d'], ['@a', '#ffd6e0,#ff8fab'], ['assets/hobi/bola.svg', '#d8f5d0,#7fd36b'], ['assets/hobi/musik.svg', '#e5dcff,#a78bfa'], ['@b', '#d9f0ff,#6cc3f5'], ['assets/hobi/menari.svg', '#ffe3c2,#ffae52'], ['assets/ikon/piala.svg', '#fff0a0,#f5c518'], ['assets/hobi/layang.svg', '#d9f0ff,#6cc3f5']];
+  function kid(k) {
+    const sp = { '@kid': { kulit: 'kuning', rambut: 'lurus' }, '@a': { kulit: 'sawo', rambut: 'ikal' }, '@b': { kulit: 'terang', rambut: 'kuncir' } }[k] || {};
+    try { const h = window.PPOrangImg && PPOrangImg.head(sp); const m = h && /src="([^"]+)"/.exec(h); if (m) return m[1]; } catch (e) { }
+    return 'assets/ikon/teman.svg';
+  }
+  const pic = (u, g) => { const c = g.split(','); return `<span class="zm-pl" style="--c1:${c[0]};--c2:${c[1]}"><img src="${u[0] === '@' ? kid(u) : u}" alt="" draggable="false"></span>`; };
   let aktif = false;
 
   function tampil(selesai) {
@@ -77,8 +88,8 @@
       <div class="zm-sheet"><div class="zm-logo"><img src="assets/img/zapin_lambang.svg" alt="Lambang ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zm-eq">Bhinneka Tunggal Ika</div></div>
       <div class="zm-txt"><p class="zm-hi">${nama ? 'Selamat datang, ' + esc(nama) + '!' : 'Selamat datang!'}</p><h2>ZAPIN</h2>
       <p class="zm-full"><b>Z</b>ona Belajar Mandiri · <b>A</b>plikasi Digital <b>P</b>endidikan Pancasila <b>I</b>nteraktif</p>
-      <div class="zm-grid">${KARTU.map(k => `<div class="zm-c"><img class="zm-ic" src="${k[0]}" alt="" draggable="false"><div><b>${esc(k[1])}</b><p>${esc(k[2])}</p></div></div>`).join('')}</div>
-      <div class="zm-strip" aria-hidden="true">${STRIP.map((u, i) => `<img src="${u}" alt="" draggable="false" style="animation-delay:-${(i * .27).toFixed(2)}s">`).join('')}</div></div></div>
+      <div class="zm-grid">${KARTU.map(k => `<div class="zm-c">${pic(k[0], k[3])}<div><b>${esc(k[1])}</b><p>${esc(k[2])}</p></div></div>`).join('')}</div>
+      <div class="zm-strip" aria-hidden="true">${STRIP.map((u, i) => pic(u[0], u[1]).replace('class="zm-pl"', 'class="zm-pl sm" style="animation-delay:-' + (i * .27).toFixed(2) + 's;--c1:' + u[1].split(',')[0] + ';--c2:' + u[1].split(',')[1] + '"').replace(/ style="--c1[^"]*"/, '')).join('')}</div></div></div>
       <div class="zm-load"><p class="zm-msg" aria-live="polite"></p><div class="zm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="zm-fill"></span><span class="zm-ship">${SHIP}</span></div>
       <button type="button" class="zm-go">▶ Mulai Petualangan</button></div><div class="zm-pita b"></div>`;
     document.body.appendChild(el);

@@ -52,6 +52,10 @@
       if (o.mata === 'besar') return `<ellipse cx="${cx}" cy="42" rx="6.2" ry="6.6" fill="#fff" stroke="#00000022"/><circle cx="${cx}" cy="42.6" r="4.4" fill="${ec}"/><circle cx="${cx}" cy="42.8" r="2.3" fill="#111"/><circle cx="${cx + 1.6}" cy="40.6" r="1.4" fill="#fff"/><circle cx="${cx - 1.6}" cy="44.2" r=".7" fill="#fff"/>` + (o.cewek ? `<path d="M${cx - 6.6} 40.6Q${cx} 34.6 ${cx + 6.6} 40.6" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/><path d="M${cx + (mir ? 6.6 : -6.6)} 40.6l${mir ? 2.4 : -2.4} -1.6" stroke="#1b1b1b" stroke-width="1.4" stroke-linecap="round"/>` : '');
       return `<ellipse cx="${cx}" cy="42" rx="5" ry="4.8" fill="#fff" stroke="#00000018"/><circle cx="${cx}" cy="42.4" r="3.5" fill="${ec}"/><circle cx="${cx}" cy="42.5" r="1.8" fill="#111"/><circle cx="${cx + 1.2}" cy="41.1" r="1.1" fill="#fff"/>`;
     };
+    const top = o.mata === 'sipit' ? 40 : o.mata === 'besar' ? 36.4 : 37.4;
+    const lid = cx => { const d = cx < 60 ? -1 : 1, ox = cx + d * 5.6; return `<circle cx="${cx}" cy="42.5" r="3.6" fill="url(#${u}i)" opacity="${o.mata === 'sipit' ? 0 : 1}"/><path d="M${cx - 6} ${top + 3.2}Q${cx} ${top - 1.4} ${cx + 6} ${top + 3.2}" fill="none" stroke="#24150c" stroke-width="1.6" stroke-linecap="round"/>${o.cewek ? `<path d="M${ox} ${top + 3}l${d * 2.4} -1.9M${ox - d * 1.6} ${top + 1.2}l${d * 2} -2.2" stroke="#24150c" stroke-width="1" stroke-linecap="round"/>` : ''}`; };
+    const nose2 = `<ellipse cx="60" cy="55.2" rx="3.6" ry="1.1" fill="#000" opacity=".1"/>`;
+    const lip = `<ellipse cx="62" cy="62.8" rx="3" ry=".8" fill="#fff" opacity=".28"/>`;
     const nose = o.hidung === 'pesek' ? `<ellipse cx="60" cy="52.6" rx="4.6" ry="2.7" fill="${sk[1]}" opacity=".6"/><circle cx="58" cy="53" r=".9" fill="#5a2e1a" opacity=".7"/><circle cx="62" cy="53" r=".9" fill="#5a2e1a" opacity=".7"/>`
       : o.hidung === 'bulat' ? `<circle cx="60" cy="51.6" r="3.8" fill="${sk[1]}" opacity=".55"/><ellipse cx="59" cy="50.4" rx="1.3" ry="1" fill="#fff" opacity=".45"/>`
         : `<path d="M60 43.5L57.2 53.5Q60 56 62.8 53.5" fill="none" stroke="${sk[1]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 45L59 50" stroke="#fff" stroke-width="1.4" opacity=".4" stroke-linecap="round"/>`;
@@ -72,19 +76,23 @@
     const shoes = `<ellipse cx="49" cy="162" rx="11" ry="5.4" fill="#2b2118"/><ellipse cx="71" cy="162" rx="11" ry="5.4" fill="#2b2118"/><ellipse cx="46" cy="160" rx="4" ry="1.6" fill="#fff" opacity=".25"/>`;
     const armR = `<g class="pav-armR${o.aksi === 'lambai' ? ' pav-lambai' : o.aksi === 'sorak' ? ' pav-sorak' : ''}" style="transform-origin:80px 76px"><rect x="78" y="70" width="11" height="40" rx="5.5" fill="${baju}"/><circle cx="83.5" cy="112" r="6.2" fill="url(#${u}k)"/></g>`;
     const armL = `<g class="pav-armL${o.aksi === 'sorak' ? ' pav-sorak2' : ''}" style="transform-origin:40px 76px"><rect x="31" y="70" width="11" height="40" rx="5.5" fill="${baju}"/><circle cx="36.5" cy="112" r="6.2" fill="url(#${u}k)"/></g>`;
-    const torso = `<path d="M37 76Q37 68 46 68H74Q83 68 83 76V118H37Z" fill="url(#${u}b)"/><path d="M52 68Q60 76 68 68" fill="none" stroke="#00000028" stroke-width="2"/><rect x="37" y="110" width="46" height="5" fill="#00000026"/>`;
+    const torso = `<path d="M37 76Q37 68 46 68H74Q83 68 83 76V118H37Z" fill="url(#${u}b)"/><path d="M52 68Q60 76 68 68" fill="none" stroke="#00000028" stroke-width="2"/><rect x="37" y="110" width="46" height="5" fill="#00000026"/><path d="M40 72Q42 70 47 70L47 112H40Z" fill="#fff" opacity=".18"/><path d="M46 68Q60 80 74 68L72 66Q60 74 48 66Z" fill="#fff" opacity=".85"/>`;
     const hijab = o.jilbab ? `<path d="M33 46C28 6 92 6 87 46C90 62 82 72 72 76H48C38 72 30 62 33 46Z" fill="${o.jilbab}"/><path d="M34 80Q60 98 86 80L90 100H30Z" fill="${o.jilbab}"/>` : '';
     const faceRx = o.jilbab ? 20 : 23;
     const head = `<g class="pav-head" style="transform-origin:60px 70px">
       ${hairBack.join('')}${hijab}
-      <rect x="53" y="58" width="14" height="16" fill="${sk[1]}"/>
-      ${o.jilbab ? '' : `<circle cx="37.5" cy="43" r="5.2" fill="url(#${u}k)"/><circle cx="82.5" cy="43" r="5.2" fill="url(#${u}k)"/>`}
-      <ellipse cx="60" cy="41" rx="${faceRx}" ry="25" fill="url(#${u}k)"/>
-      ${showHair ? hairFront.join('') : `<path d="M37 40C36 18 84 18 83 40C78 30 70 26 60 26C50 26 42 30 37 40Z" fill="${o.jilbab}"/><path d="M37 40C36 18 84 18 83 40" fill="none" stroke="#00000018" stroke-width="1.5"/>`}
-      <circle cx="45.5" cy="53" r="4.2" fill="#f4727d" opacity=".32"/><circle cx="74.5" cy="53" r="4.2" fill="#f4727d" opacity=".32"/>
-      ${brow}<g class="pav-eyes" style="transform-origin:60px 42px">${eye(49)}${eye(71)}</g>${nose}${mouth}
+      <rect x="53" y="58" width="14" height="16" fill="${sk[1]}"/><rect x="53" y="58" width="14" height="8" fill="#000" opacity=".16"/>
+      ${o.jilbab ? '' : `<circle cx="37.5" cy="43" r="5.2" fill="url(#${u}k)"/><circle cx="82.5" cy="43" r="5.2" fill="url(#${u}k)"/><ellipse cx="38" cy="43.6" rx="2" ry="3" fill="${sk[1]}" opacity=".55"/><ellipse cx="82" cy="43.6" rx="2" ry="3" fill="${sk[1]}" opacity=".55"/>`}
+      <ellipse cx="60" cy="41" rx="${faceRx}" ry="25" fill="url(#${u}f)"/><path d="M${60 - faceRx + 1.5} 50Q60 76 ${60 + faceRx - 1.5} 50Q60 66 ${60 - faceRx + 1.5} 50Z" fill="${sk[1]}" opacity=".28"/><ellipse cx="60" cy="31" rx="${faceRx - 2}" ry="5.5" fill="#000" opacity=".1"/><ellipse cx="51" cy="33" rx="8" ry="4" fill="#fff" opacity=".16" transform="rotate(-18 51 33)"/>
+      ${showHair ? hairFront.join('') + `<ellipse cx="52" cy="21.5" rx="13" ry="3" fill="#fff" opacity=".22" filter="url(#${u}bl)" transform="rotate(-12 52 21.5)"/>${o.rambut === 'keriting' || o.rambut === 'ikal' ? '' : `<path d="M38 46C37 36 40 30 45 26" fill="none" stroke="${hc[1]}" stroke-width="1" opacity=".35"/>`}` : `<path d="M37 40C36 18 84 18 83 40C78 30 70 26 60 26C50 26 42 30 37 40Z" fill="${o.jilbab}"/><path d="M37 40C36 18 84 18 83 40" fill="none" stroke="#00000018" stroke-width="1.5"/>`}
+      <circle cx="45" cy="54" r="6" fill="url(#${u}c)"/><circle cx="75" cy="54" r="6" fill="url(#${u}c)"/>
+      ${brow}<g class="pav-eyes" style="transform-origin:60px 42px">${eye(49)}${eye(71)}${lid(49)}${lid(71)}</g>${nose}${nose2}${mouth}${M === 'sedih' || M === 'marah' || M === 'kaget' ? '' : lip}
     </g>`;
-    const defs = `<defs><linearGradient id="${u}k" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient>
+    const defs = `<defs><radialGradient id="${u}f" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="${mix(sk[0], .4)}"/><stop offset=".45" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></radialGradient>
+      <radialGradient id="${u}c"><stop offset="0" stop-color="#ff6f86" stop-opacity=".5"/><stop offset="1" stop-color="#ff6f86" stop-opacity="0"/></radialGradient>
+      <radialGradient id="${u}i" cx=".5" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+      <filter id="${u}bl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>
+      <linearGradient id="${u}k" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient>
       <linearGradient id="${u}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hc[0]}"/><stop offset="1" stop-color="${hc[1]}"/></linearGradient>
       <linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(baju, .22)}"/><stop offset="1" stop-color="${mix(baju, -.2)}"/></linearGradient></defs>`;
     if (opt.head) return `<svg class="pav pav-h" viewBox="20 4 80 76" role="img" aria-label="${opt.alt || 'Wajah anak'}" xmlns="http://www.w3.org/2000/svg">${defs}${head}</svg>`;

@@ -1,0 +1,17 @@
+/* Panggung 3D untuk kepala karakter (pilihan ciri fisik) */
+.mkc-oh:has(svg.pav-h), .mkc-heads figure:has(svg.pav-h) { --t1: #fff7d6; --t2: #ffd27a; --t3: #e39a2a; --h: clamp(48px, 15vh, 110px); position: relative; width: 100%; perspective: 520px; padding: calc(var(--h) * .2) 0 calc(var(--h) * .24); isolation: isolate; }
+.mkc-opts .mkc-op:nth-child(4n+2) .mkc-oh, .mkc-heads figure:nth-child(4n+2) { --t1: #e6f7ff; --t2: #8fd3f6; --t3: #3b9ad0; }
+.mkc-opts .mkc-op:nth-child(4n+3) .mkc-oh, .mkc-heads figure:nth-child(4n+3) { --t1: #ffe9f0; --t2: #ff9fbd; --t3: #d9507b; }
+.mkc-opts .mkc-op:nth-child(4n) .mkc-oh, .mkc-heads figure:nth-child(4n) { --t1: #eaffe3; --t2: #9ee08a; --t3: #4ea63a; }
+.mkc-oh:has(svg.pav-h)::before, .mkc-heads figure:has(svg.pav-h)::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 47%; width: calc(var(--h) * 1.34); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fff 0, var(--t1) 34%, var(--t2) 70%, var(--t3) 100%); box-shadow: inset 0 -6px 10px rgba(0,0,0,.18), inset 0 4px 6px rgba(255,255,255,.9), 0 0 0 3px #fff, 0 0 0 5px rgba(74,40,10,.5), 0 6px 12px rgba(60,30,8,.3); }
+.mkc-oh:has(svg.pav-h)::after, .mkc-heads figure:has(svg.pav-h)::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 68%; height: 9px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.4), rgba(0,0,0,0) 70%); animation: av3Sh 3.2s ease-in-out infinite; }
+.mkc-oh svg.pav-h, .mkc-heads svg.pav-h { transform-style: preserve-3d; animation: av3Float 3.2s ease-in-out infinite; filter: drop-shadow(0 5px 3px rgba(0,0,0,.3)) drop-shadow(0 0 1px rgba(0,0,0,.5)) !important; margin: 0 auto; display: block; }
+.mkc-opts .mkc-op:nth-child(2) svg.pav-h { animation-delay: -.5s; } .mkc-opts .mkc-op:nth-child(3) svg.pav-h { animation-delay: -1s; } .mkc-opts .mkc-op:nth-child(4) svg.pav-h { animation-delay: -1.5s; }
+@keyframes av3Float { 0%, 100% { transform: translateY(0) rotateY(-14deg) rotateX(3deg); } 50% { transform: translateY(-6px) rotateY(14deg) rotateX(-3deg); } }
+@keyframes av3Sh { 0%, 100% { transform: translateX(-50%) scale(1); opacity: .9; } 50% { transform: translateX(-50%) scale(.72); opacity: .55; } }
+.mkc-op:hover:not(:disabled) svg.pav-h { animation-duration: 1.4s; }
+.mkc-op.ok svg.pav-h { animation: av3Win .9s ease-in-out infinite; } @keyframes av3Win { 0%, 100% { transform: translateY(0) scale(1) rotateY(0); } 50% { transform: translateY(-9px) scale(1.12) rotateY(360deg); } }
+/* tokoh penuh: sedikit kilau lantai */
+.mkc-pp svg.pav, .mkc-fig svg.pav, .mkc-guide svg.pav { filter: drop-shadow(0 6px 4px rgba(0,0,0,.28)) drop-shadow(0 0 1px rgba(0,0,0,.45)); }
+@media (prefers-reduced-motion: reduce) { .mkc-oh svg.pav-h, .mkc-heads svg.pav-h, .mkc-oh::after { animation: none !important; } }
