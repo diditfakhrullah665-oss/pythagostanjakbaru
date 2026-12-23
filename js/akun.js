@@ -198,32 +198,72 @@
   const css = document.createElement('style');
   css.textContent = '.akun .ak-ask{background:#fff3c4;border:3px solid #e0a23a;border-radius:14px;padding:10px;margin:8px 0;text-align:center}.akun .ak-net{margin-top:8px;font-size:.85rem;opacity:.85;text-align:center}.akun .ak-ok{color:#1c7a34;font-weight:800}.akun .ak-off{color:#9a5a10;font-weight:800}.pp-akdel{border:3px solid #d5442f !important}.akun .ak-juri{background:#e8f6ff;border:3px dashed #2a9dc0;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:.88rem;color:#17475c}.akun .ak-juri ul{margin:4px 0 4px 18px;padding:0}.akun .ak-juri li{margin:2px 0}.akun .ak-juri small{opacity:.8}';
   document.head.appendChild(css);
+  { const c2 = document.createElement('style'); c2.id = 'ak2-css'; c2.textContent = `
+  .akun .ak2-head{text-align:center;margin:0 0 6px}.akun .ak2-head .h-title{margin:0}.akun .ak2-head p{margin:2px 0 0;font-weight:700;color:#7a4a1f;font-size:clamp(.78rem,1.9vh,.95rem)}
+  .akun .ak2-juri{margin:6px auto 8px;padding:5px 12px;max-width:560px;font-size:clamp(.74rem,1.8vh,.88rem);background:#eaf7ff;border:2px dashed #3aa6c8;border-radius:12px;color:#17475c}
+  .akun .ak2-juri summary{cursor:pointer;font-weight:800;list-style:none}.akun .ak2-juri summary::-webkit-details-marker{display:none}.akun .ak2-juri p{margin:4px 0 0}
+  .akun .ak2-grid{display:grid;grid-template-columns:minmax(190px,.9fr) 1.3fr;gap:clamp(8px,2vw,18px);align-items:start}
+  .akun .ak2-pick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:18px;border:3px solid #e0a23a;background:linear-gradient(#fff9e6,#ffe9b0);box-shadow:inset 0 2px 0 #fff,0 3px 0 rgba(120,70,20,.25)}
+  .akun .ak2-stage{position:relative;width:100%;height:clamp(84px,19vh,150px);display:flex;align-items:flex-end;justify-content:center;border-radius:14px;background:radial-gradient(circle at 50% 70%,#fff 0,#cdeeff 42%,#8fd0f0 100%);overflow:hidden}
+  .akun .ak2-pl{position:absolute;bottom:4px;left:50%;width:56%;height:12px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.3),transparent 70%)}
+  .akun .ak2-big{position:relative;z-index:2;height:88%;display:flex;align-items:flex-end;animation:ak2Bob 2.6s ease-in-out infinite}
+  .akun .ak2-big img{height:100%;width:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2))}.akun .ak2-big.pop{animation:ak2Pop .5s cubic-bezier(.2,1.5,.4,1),ak2Bob 2.6s .5s ease-in-out infinite}
+  .akun .ak2-q{font:900 clamp(2rem,8vh,3.4rem) Nunito,system-ui,sans-serif;color:#5aa7c9;align-self:center;animation:ak2Bob 2s ease-in-out infinite}
+  .akun .ak2-sp{position:absolute;color:#ffd23d;font-style:normal;font-size:14px;animation:ak2Tw 2s ease-in-out infinite;z-index:1}.akun .s1{left:14%;top:16%}.akun .s2{right:14%;top:26%;animation-delay:.7s}.akun .s3{left:22%;top:52%;animation-delay:1.3s;color:#ff8fab}
+  .akun .ak2-nm{font:900 clamp(.85rem,2.2vh,1.05rem) Nunito,system-ui,sans-serif;color:#7a2a12}
+  .akun .ak2-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+  .akun .ak2-chip{width:clamp(34px,7.6vh,46px);height:clamp(34px,7.6vh,46px);padding:2px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 25%,#fff,#bfe3f5);box-shadow:0 0 0 2px #6a9db8,0 3px 0 rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transition:transform .15s}
+  .akun .ak2-chip img{height:112%;width:auto;image-rendering:pixelated;margin-bottom:-4px}.akun .ak2-chip:hover{transform:translateY(-2px) scale(1.08)}
+  .akun .ak2-chip.on{box-shadow:0 0 0 3px #ff8a1f,0 0 10px 2px rgba(255,160,40,.8);transform:scale(1.12);background:radial-gradient(circle at 35% 25%,#fffbe0,#ffd36e)}
+  .akun .ak2-fields .fld{margin:0 0 7px}.akun .ak2-fields .fld>span{font-size:clamp(.8rem,2vh,.95rem)}.akun .ak2-fields input{padding:clamp(6px,1.4vh,10px) 12px}
+  .akun .ak2-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.akun .ak2-two:has(label:only-child){grid-template-columns:1fr}.akun .ak2-fields small{font-weight:600;opacity:.7;margin-left:4px}
+  .akun .ak2-go{min-width:130px;font-size:1.05rem}
+  @keyframes ak2Bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes ak2Pop{0%{transform:scale(.4) translateY(10px)}100%{transform:none}}@keyframes ak2Tw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+  @media (max-width:640px){.akun .ak2-grid{grid-template-columns:1fr}.akun .ak2-stage{height:clamp(80px,16vh,120px)}}
+  @media (prefers-reduced-motion:reduce){.akun .ak2-big,.akun .ak2-sp,.akun .ak2-q{animation:none!important}}`; document.head.appendChild(c2); }
+  function stopTutor() { try { window.PPTutor && PPTutor.stop(); } catch (e) { } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } try { window.PPA11y && PPA11y.stop && PPA11y.stop(); } catch (e) { } }
   function loginScreen(role) {
     const guru = role === 'guru';
     return {
       html: `<div class="wrap narrow"><div class="panel fill pad scrollbox reg akun">
-        <h2 class="h-title">Masuk Akun ${guru ? 'Guru' : 'Penjelajah'}</h2>
-        ${PP.guide('Isi nama dan sekolah. Huruf besar atau kecil bebas. Kalau kamu sudah pernah terdaftar, akun lamamu langsung dipakai, tanpa memilih karakter lagi.')}
-        <div class="ak-juri"><b>🔑 Panduan Juri &amp; Pengunjung</b><ul><li>Nama dan sekolah <b>bebas</b> diisi. PIN dan kode ruang boleh <b>dikosongkan</b>, tetap bisa masuk.</li><li>PIN akun: kosongkan, atau isi angka bebas (4–8 angka) agar datamu terkunci.</li><li>Kode Ruang Kelas: kosongkan (server umum <b>UMUM</b>) atau isi <b>230297</b>.</li><li>${guru ? 'PIN Guru, Kode Guru, dan Panel Guru: <b>230297</b>.' : 'Mau mencoba fitur guru? Kode akses guru: <b>230297</b>.'}</li></ul><small>Kode hanya dipakai untuk data online. Belajar tanpa kode tetap lancar.</small></div>
+        <div class="ak2-head"><h2 class="h-title">Masuk ${guru ? 'Guru' : 'Penjelajah'}</h2><p>Isi nama &amp; sekolah, pilih karakter, lalu masuk.</p></div>
+        <details class="ak-juri ak2-juri"><summary>🔑 Panduan juri &amp; pengunjung</summary>
+          <p>PIN dan kode ruang boleh <b>dikosongkan</b>, tetap bisa masuk.</p>
+          <p>Kode ruang kelas, Kode Guru, dan Panel Guru: <b>230297</b>.</p></details>
         <form id="akForm" autocomplete="off" novalidate>
+         <div class="ak2-grid">
+          <div class="ak2-pick" id="akPick">
+            <div class="ak2-stage"><i class="ak2-sp s1">✦</i><i class="ak2-sp s2">✦</i><i class="ak2-sp s3">★</i><div class="ak2-big" id="akBig"><span class="ak2-q">?</span></div><div class="ak2-pl"></div></div>
+            <div class="ak2-nm" id="akNm">Pilih karakter</div>
+            <div class="ak2-chips" role="radiogroup" aria-label="Pilih karakter">${(guru ? PP.GURU_ORDER : PP.AVORDER).map(k => { const av = (guru ? PP.AV_GURU : PP.AV)[k]; return `<button type="button" class="ak2-chip" data-k="${k}" role="radio" aria-checked="false" aria-label="${esc(av.name)}" title="${esc(av.name)}">${PP.img(av.idle)}</button>`; }).join('')}</div>
+          </div>
+          <div class="ak2-fields">
           <label class="fld"><span>${guru ? 'Nama guru' : 'Nama lengkap'} <b class="req">*</b></span><input id="akNama" maxlength="40" placeholder="Tulis namamu" required></label>
-          ${guru ? '' : '<label class="fld"><span>Kelas <b class="req">*</b></span><input id="akKelas" maxlength="12" placeholder="Contoh: 8A atau VIII A" required></label>'}
-          <label class="fld"><span>Nama sekolah <b class="req">*</b></span><input id="akSek" maxlength="60" placeholder="Contoh: SMP Negeri 1 Pekanbaru" required></label>
-          <label class="fld"><span>PIN akun (4–8 angka) <small>— kosongkan kalau tidak pakai PIN</small></span><input id="akPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Opsional. Akun baru: buat PIN agar datamu terkunci"></label>
-          ${window.PPNet && PPNet.configured() ? `<label class="fld"><span>Kode Ruang Kelas <small>— dari gurumu, kosongkan untuk server umum</small></span><input id="akRoom" maxlength="10" value="${esc(PPNet.room() !== PPNet.defaultRoom() && PPNet.room() || PPNet.fromUrl())}" placeholder="Contoh: KELAS8A" autocapitalize="characters" spellcheck="false"></label>` : ''}
+          ${guru ? '' : '<label class="fld"><span>Kelas <b class="req">*</b></span><input id="akKelas" maxlength="12" placeholder="Contoh: 2A" required></label>'}
+          <label class="fld"><span>Nama sekolah <b class="req">*</b></span><input id="akSek" maxlength="60" placeholder="Contoh: SD Negeri 1 Pekanbaru" required></label>
+          <div class="ak2-two">
+          <label class="fld"><span>PIN <small>opsional</small></span><input id="akPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4–8 angka"></label>
+          ${window.PPNet && PPNet.configured() ? `<label class="fld"><span>Kode ruang <small>opsional</small></span><input id="akRoom" maxlength="10" value="${esc(PPNet.room() !== PPNet.defaultRoom() && PPNet.room() || PPNet.fromUrl())}" placeholder="Kosong = umum" autocapitalize="characters" spellcheck="false"></label>` : ''}
+          </div></div></div>
           <p class="err" id="akErr" hidden></p><div class="ak-ask" id="akAsk" hidden></div>
-          <div class="row center"><button class="btn green" type="submit" id="akGo">Masuk</button><button class="btn" type="button" data-go="splash">Kembali</button></div>
+          <div class="row center"><button class="btn green ak2-go" type="submit" id="akGo">Masuk ▶</button><button class="btn" type="button" data-go="splash">Kembali</button></div>
           <p class="ak-net" id="akNet"></p>
         </form></div></div>`,
       mount(root) {
         const $ = s => root.querySelector(s), err = m => { const e = $('#akErr'); e.textContent = m; e.hidden = !m; };
         $('#akNet').innerHTML = online() ? '<span class="ak-ok">☁ Terhubung ke server. Akunmu tersimpan aman di sana.</span>' : '<span class="ak-off">📴 Server belum aktif. Akun disimpan di perangkat ini.</span>';
+        let pilih = '';   // karakter yang dipilih di formulir ini
+        const AVS = guru ? PP.AV_GURU : PP.AV, big = $('#akBig'), nmEl = $('#akNm');
+        const setAv = k => { pilih = k; root.querySelectorAll('.ak2-chip').forEach(c => { const on = c.dataset.k === k; c.classList.toggle('on', on); c.setAttribute('aria-checked', on); });
+          big.innerHTML = PP.img(AVS[k].idle); big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); nmEl.textContent = AVS[k].name; try { PPAudio.sfx('tick'); } catch (e) { } };
+        root.querySelectorAll('.ak2-chip').forEach(c => c.addEventListener('click', () => setAv(c.dataset.k)));
+        { const cur = S.data.avatar; if (cur && AVS[cur]) { setAv(cur); } }
         const rm = $('#akRoom'); if (rm) rm.addEventListener('input', e => { e.target.value = PPNet.normRoom(e.target.value); });
         const pakaiRuang = () => { if (rm) PPNet.setRoom(PPNet.normRoom(rm.value) || PPNet.defaultRoom()); try { window.PPServer && PPServer.join(); } catch (x) { } };   // dipakai setelah masuk / sebelum mendaftar
         const next = () => { const n = PP.ctx.afterProfile; PP.ctx.afterProfile = null; PP.go(n || 'menu'); };
         const enter = async (r, key, sk, who) => {
           const pin = $('#akPin').value.trim(), res = await adopt(r, key, sk, pin);
-          if (res === true) { PP.ui.toast('Selamat datang kembali, ' + PP.nm() + '!'); S.data._akun.l = Date.now(); pakaiRuang(); logEvent('masuk', whoOf(S.data)); rosterPut(true); next(); }
+          if (res === true) { if (pilih && AVS[pilih]) { S.data.avatar = pilih; try { S.save(); } catch (x) { } } PP.ui.toast('Selamat datang kembali, ' + PP.nm() + '!'); S.data._akun.l = Date.now(); pakaiRuang(); logEvent('masuk', whoOf(S.data)); rosterPut(true); next(); }
           else if (res === 'pin') { err('Akun ini dilindungi PIN. Isi PIN-nya dulu.'); $('#akPin').focus(); }
           else if (res === 'salah') { logEvent('pin_salah', who || {}); err('PIN salah, atau data akun dipalsukan. Coba lagi.'); $('#akPin').select(); }
           else err('Data akun rusak. Daftar baru saja.');
@@ -232,11 +272,11 @@
           e.preventDefault(); const nm = $('#akNama').value.trim(), sk0 = $('#akSek').value.trim(), kl = guru ? '' : ($('#akKelas').value.trim());
           if (!nm) { err('Nama belum diisi.'); $('#akNama').focus(); return; } if (!guru && !kl) { err('Kelas belum diisi.'); $('#akKelas').focus(); return; } if (!sk0) { err('Nama sekolah belum diisi.'); $('#akSek').focus(); return; }
           if (rm && rm.value && !PPNet.validRoom(PPNet.normRoom(rm.value))) { err('Kode ruangan harus 3–10 huruf atau angka.'); rm.focus(); return; }
-          err(''); $('#akAsk').hidden = true; const go = $('#akGo'); go.disabled = true; go.textContent = 'Memeriksa…';
+          err(''); $('#akAsk').hidden = true; const go = $('#akGo'); go.disabled = true; go.textContent = 'Memeriksa…'; stopTutor();
           let res; try { res = await find(role, nm, sk0, kl); } catch (x) { res = null; }
-          go.disabled = false; go.textContent = 'Masuk'; if (!res) { err('Gagal memeriksa akun. Coba lagi.'); return; }
+          go.disabled = false; go.textContent = 'Masuk ▶'; if (!res) { err('Gagal memeriksa akun. Coba lagi.'); return; }
           const pin0 = $('#akPin').value.trim();
-          const register = () => { if (pin0 && !validPin(pin0)) { err('PIN harus 4 sampai 8 angka.'); $('#akPin').focus(); return; } PP.ctx.akunStage = { role, name: nm, school: sk0, kelas: kl, pin: pin0 }; pakaiRuang(); PP.go(guru ? 'profil-guru' : 'profil'); };
+          const register = () => { if (pin0 && !validPin(pin0)) { err('PIN harus 4 sampai 8 angka.'); $('#akPin').focus(); return; } PP.ctx.akunStage = { role, name: nm, school: sk0, kelas: kl, pin: pin0, av: pilih }; pakaiRuang(); PP.go(guru ? 'profil-guru' : 'profil'); };
           if (res.exact) {
             if (MODE() === 'tolak' && !res.rec.e && !res.local) {        // akun sudah ada & bukan dari perangkat ini → pendaftaran ganda ditolak
               logEvent('ditolak', { name: nm, kelas: kl, role, school: sk0 }); err('Akun dengan nama' + (guru ? '' : ' dan kelas') + ' ini sudah ada, jadi pendaftaran ganda ditolak. Kalau itu akunmu, masuk dari perangkat yang dulu dipakai, atau minta guru menghapus akun lama.'); return;
@@ -261,7 +301,15 @@
         if (!st || st.role !== role) return loginScreen(role);
         S.data.name = st.name; S.data.sekolah = st.school; if (role === 'guru') S.data.guruNama = st.name; else if (st.kelas) S.data.kelas = st.kelas;       // isi otomatis di formulir pendaftaran
       }
-      return o.apply(this, arguments);
+      const av0 = PP.ctx.akunStage && PP.ctx.akunStage.av; if (PP.ctx.akunStage) PP.ctx.akunStage.av = '';
+      const r = o.apply(this, arguments);
+      if (av0 && r && typeof r === 'object') { const om = r.mount; r.mount = function (root) {
+        const out = om ? om.apply(this, arguments) : undefined;
+        setTimeout(() => { try { const rad = root.querySelector('input[name=' + (role === 'guru' ? 'avG' : 'av') + '][value="' + av0 + '"]'); if (!rad) return;
+          rad.checked = true; rad.dispatchEvent(new Event('change', { bubbles: true }));
+          const f = root.querySelector(role === 'guru' ? '#pfGForm' : '#pfForm'); if (f && f.requestSubmit) f.requestSubmit(); } catch (e) { } }, 80);
+        return out; }; }
+      return r;
     };
   }
   wrapProfile('profil', 'siswa'); wrapProfile('profil-guru', 'guru');
