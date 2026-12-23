@@ -39,3 +39,7 @@
 /* selama bermain: potongan rapat dan rapi */
 .pz-board { gap: 3px !important; background: #7a3b22 !important; }
 .pz-pc { border-radius: 6px !important; }
+
+.pz-refimg { position: relative; }
+.pz-refimg.peek > svg { filter: blur(9px) saturate(.4); }
+.pz-q { position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #5b2a20; background: #ffd23f; color: #5b2a20; font: 900 1.5rem 'Trebuchet MS', sans-serif; box-shadow: 0 3px 0 #5b2a20; cursor: pointer; animation: pzTw 1.4s ease-in-out infinite; }
