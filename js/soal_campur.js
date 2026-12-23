@@ -82,6 +82,7 @@
       <div class="pz-board${solved ? ' done' : ''}" style="--r:${rows};--c:${cols}" role="group" aria-label="Papan puzzle"></div></div>`;
     const board = host.querySelector('.pz-board'); let sel = -1, drag = null, done = !!solved;
     const draw = () => {
+      if (done) { board.classList.add('done'); board.innerHTML = `<div class="pz-whole">${svg}<i class="pz-ok">✔ Benar!</i><b class="pz-sp s1">✦</b><b class="pz-sp s2">★</b><b class="pz-sp s3">✦</b></div>`; return; }
       board.innerHTML = order.map((p, pos) => { const r = Math.floor(p / cols), c = p % cols;
         return `<button type="button" class="pz-pc ${p === pos ? 'ok' : ''} ${sel === pos ? 'sel' : ''}" data-pos="${pos}" ${done ? 'disabled' : ''} aria-label="Potongan ${pos + 1}"><span class="pz-in" style="width:${cols * 100}%;height:${rows * 100}%;left:${-c * 100}%;top:${-r * 100}%">${svg}</span></button>`; }).join('');
     };
