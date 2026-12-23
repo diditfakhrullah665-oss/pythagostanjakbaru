@@ -25,6 +25,7 @@
     const hcol = `url(#${u}h)`;
     const circ = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hcol}"/>`;
     let showHair = !o.jilbab;
+    if (o.jilbab) o.rambut = 'jilbab';
     switch (o.rambut) {
       case 'ikal':
         hairBack.push([[34, 50, 9], [86, 50, 9], [32, 62, 8], [88, 62, 8]].filter(() => o.cewek).map(a => circ(...a)).join(''));
@@ -43,7 +44,7 @@
         hairFront.push(`<path d="M36 40C34 14 86 14 84 40C80 28 72 22 60 22C48 22 40 28 36 40Z" fill="${hcol}"/><circle cx="31" cy="38" r="2.6" fill="#ef4444"/><circle cx="89" cy="38" r="2.6" fill="#ef4444"/>`);
         break;
       default: /* lurus: cewek = panjang, cowok = pendek rapi */
-        if (o.cewek) hairBack.push(`<path d="M34 38C30 10 90 10 86 38L89 94H31Z" fill="${hcol}"/>`);
+        if (o.cewek && !o.jilbab) hairBack.push(`<path d="M34 38C30 10 90 10 86 38L89 94H31Z" fill="${hcol}"/>`);
         hairFront.push(`<path d="M35 46C31 10 89 10 85 46C82 32 73 23 60 22C47 23 38 32 35 46Z" fill="${hcol}"/><path d="M40 30C48 22 66 20 80 30" fill="none" stroke="#fff" stroke-width="2" opacity=".25" stroke-linecap="round"/>`);
     }
     const eye = cx => {
@@ -71,20 +72,20 @@
         : `<path d="M43 ${browY + 1}Q49 ${browY - 2.5} 55 ${browY + .5}M65 ${browY + .5}Q71 ${browY - 2.5} 77 ${browY + 1}" fill="none" stroke="${hc[1]}" stroke-width="2.2" stroke-linecap="round"/>`;
     const baju = o.baju, cel = o.celana;
     const legs = o.rok
-      ? `<rect x="44" y="132" width="11" height="28" rx="5" fill="url(#${u}k)"/><rect x="65" y="132" width="11" height="28" rx="5" fill="url(#${u}k)"/><path d="M38 108H82L92 142H28Z" fill="${o.rok}"/><path d="M38 108H82L84 114H36Z" fill="#fff" opacity=".18"/>`
+      ? `<rect x="44" y="132" width="11" height="28" rx="5" fill="url(#${u}k)"/><rect x="65" y="132" width="11" height="28" rx="5" fill="url(#${u}k)"/><path d="M38 108H82L93 160H27Z" fill="${o.rok}"/><path d="M38 108H82L84 114H36Z" fill="#fff" opacity=".18"/>`
       : `<rect x="43" y="112" width="13" height="48" rx="6" fill="${cel}"/><rect x="64" y="112" width="13" height="48" rx="6" fill="${cel}"/><path d="M60 114V132" stroke="#00000030" stroke-width="2"/>`;
     const shoes = `<ellipse cx="49" cy="162" rx="11" ry="5.4" fill="#2b2118"/><ellipse cx="71" cy="162" rx="11" ry="5.4" fill="#2b2118"/><ellipse cx="46" cy="160" rx="4" ry="1.6" fill="#fff" opacity=".25"/>`;
     const armR = `<g class="pav-armR${o.aksi === 'lambai' ? ' pav-lambai' : o.aksi === 'sorak' ? ' pav-sorak' : ''}" style="transform-origin:80px 76px"><rect x="78" y="70" width="11" height="40" rx="5.5" fill="${baju}"/><circle cx="83.5" cy="112" r="6.2" fill="url(#${u}k)"/></g>`;
     const armL = `<g class="pav-armL${o.aksi === 'sorak' ? ' pav-sorak2' : ''}" style="transform-origin:40px 76px"><rect x="31" y="70" width="11" height="40" rx="5.5" fill="${baju}"/><circle cx="36.5" cy="112" r="6.2" fill="url(#${u}k)"/></g>`;
     const torso = `<path d="M37 76Q37 68 46 68H74Q83 68 83 76V118H37Z" fill="url(#${u}b)"/><path d="M52 68Q60 76 68 68" fill="none" stroke="#00000028" stroke-width="2"/><rect x="37" y="110" width="46" height="5" fill="#00000026"/><path d="M40 72Q42 70 47 70L47 112H40Z" fill="#fff" opacity=".18"/><path d="M46 68Q60 80 74 68L72 66Q60 74 48 66Z" fill="#fff" opacity=".85"/>`;
-    const hijab = o.jilbab ? `<path d="M33 46C28 6 92 6 87 46C90 62 82 72 72 76H48C38 72 30 62 33 46Z" fill="${o.jilbab}"/><path d="M34 80Q60 98 86 80L90 100H30Z" fill="${o.jilbab}"/>` : '';
+    const hijab = o.jilbab ? `<path d="M33 46C28 6 92 6 87 46C90 62 82 72 72 76H48C38 72 30 62 33 46Z" fill="${o.jilbab}"/><path d="M31 80Q60 98 89 80L97 124Q60 134 23 124Z" fill="${o.jilbab}"/><path d="M40 90Q60 104 80 90" fill="none" stroke="#00000018" stroke-width="1.4"/><path d="M60 98V126" stroke="#00000014" stroke-width="1.2"/><path d="M33 84Q30 104 28 122" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>` : '';
     const faceRx = o.jilbab ? 20 : 23;
     const head = `<g class="pav-head" style="transform-origin:60px 70px">
       ${hairBack.join('')}${hijab}
-      <rect x="53" y="58" width="14" height="16" fill="${sk[1]}"/><rect x="53" y="58" width="14" height="8" fill="#000" opacity=".16"/>
+      <rect x="53" y="58" width="14" height="16" fill="${o.jilbab || sk[1]}"/><rect x="53" y="58" width="14" height="8" fill="#000" opacity="${o.jilbab ? 0 : .16}"/>
       ${o.jilbab ? '' : `<circle cx="37.5" cy="43" r="5.2" fill="url(#${u}k)"/><circle cx="82.5" cy="43" r="5.2" fill="url(#${u}k)"/><ellipse cx="38" cy="43.6" rx="2" ry="3" fill="${sk[1]}" opacity=".55"/><ellipse cx="82" cy="43.6" rx="2" ry="3" fill="${sk[1]}" opacity=".55"/>`}
       <ellipse cx="60" cy="41" rx="${faceRx}" ry="25" fill="url(#${u}f)"/><path d="M${60 - faceRx + 1.5} 50Q60 76 ${60 + faceRx - 1.5} 50Q60 66 ${60 - faceRx + 1.5} 50Z" fill="${sk[1]}" opacity=".28"/><ellipse cx="60" cy="31" rx="${faceRx - 2}" ry="5.5" fill="#000" opacity=".1"/><ellipse cx="51" cy="33" rx="8" ry="4" fill="#fff" opacity=".16" transform="rotate(-18 51 33)"/>
-      ${showHair ? hairFront.join('') + `<ellipse cx="52" cy="21.5" rx="13" ry="3" fill="#fff" opacity=".22" filter="url(#${u}bl)" transform="rotate(-12 52 21.5)"/>${o.rambut === 'keriting' || o.rambut === 'ikal' ? '' : `<path d="M38 46C37 36 40 30 45 26" fill="none" stroke="${hc[1]}" stroke-width="1" opacity=".35"/>`}` : `<path d="M37 40C36 18 84 18 83 40C78 30 70 26 60 26C50 26 42 30 37 40Z" fill="${o.jilbab}"/><path d="M37 40C36 18 84 18 83 40" fill="none" stroke="#00000018" stroke-width="1.5"/>`}
+      ${o.jilbab ? `<path d="M36 60Q60 86 84 60L88 80H32Z" fill="${o.jilbab}"/><path d="M37 61Q60 80 83 61" fill="none" stroke="#00000020" stroke-width="1.6"/>` : ''}${showHair ? hairFront.join('') + `<ellipse cx="52" cy="21.5" rx="13" ry="3" fill="#fff" opacity=".22" filter="url(#${u}bl)" transform="rotate(-12 52 21.5)"/>${o.rambut === 'keriting' || o.rambut === 'ikal' ? '' : `<path d="M38 46C37 36 40 30 45 26" fill="none" stroke="${hc[1]}" stroke-width="1" opacity=".35"/>`}` : `<path d="M37 40C36 18 84 18 83 40C78 30 70 26 60 26C50 26 42 30 37 40Z" fill="${o.jilbab}"/><path d="M37 40C36 18 84 18 83 40" fill="none" stroke="#00000018" stroke-width="1.5"/>`}
       <circle cx="45" cy="54" r="6" fill="url(#${u}c)"/><circle cx="75" cy="54" r="6" fill="url(#${u}c)"/>
       ${brow}<g class="pav-eyes" style="transform-origin:60px 42px">${eye(49)}${eye(71)}${lid(49)}${lid(71)}</g>${nose}${nose2}${mouth}${M === 'sedih' || M === 'marah' || M === 'kaget' ? '' : lip}
     </g>`;
