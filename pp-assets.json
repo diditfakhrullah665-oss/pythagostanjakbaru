@@ -1,5 +1,5 @@
 {
- "v": 169,
+ "v": 171,
  "core": [
   "./",
   "index.html",
@@ -281,7 +281,8 @@
   "js/orang.js",
   "js/orang_gambar.js",
   "css/avatar3d.css",
-  "css/papan_kelola.css"
+  "css/papan_kelola.css",
+  "js/puzzle_bab_app.js"
  ],
  "assets": [
   [
@@ -5479,6 +5480,22 @@
   [
    "assets/hobi/sepeda.svg",
    1223
+  ],
+  [
+   "puzzle-bab/puzzle-bab.css",
+   36078
+  ],
+  [
+   "puzzle-bab/puzzle-bab.js",
+   51736
+  ],
+  [
+   "puzzle-bab/data-puzzle.js",
+   12279
+  ],
+  [
+   "puzzle-bab/adegan.js",
+   35719
   ]
  ],
  "bgm": [
