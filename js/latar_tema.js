@@ -13,7 +13,7 @@
   const THEME_OF = {
     pendahuluan: 'buku', absen: 'buku', tujuan: 'buku', planning: 'buku', papan: 'buku', presentasi: 'buku', pengaturan: 'tenang', offline: 'tenang', scan_ar: 'tenang',
     materi_hub: 'buku', materi: 'buku', peta: 'buku', jelajah: 'buku', stasiun_hub: 'buku', stasiun: 'buku',
-    games: 'main', kuis: 'main', lomba: 'main', nilai: 'hasil', refleksi: 'hasil', desa_rekap: 'tenang'
+    games: 'buku', kuis: 'buku', lomba: 'buku', game: 'buku', 'game-A': 'buku', 'game-B': 'buku', 'game-C': 'buku', 'game-D': 'buku', nilai: 'hasil', refleksi: 'hasil', desa_rekap: 'tenang'
   };
   const auto = () => { const h = new Date().getHours(); return (h >= 18 || h < 5) ? 'malam' : 'desa'; };
   const SKY = {
