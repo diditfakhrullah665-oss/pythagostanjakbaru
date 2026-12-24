@@ -273,8 +273,8 @@
   }
   function startBackground() {
     const cn = navigator.connection || {};
-    if (cn.saveData || /^(slow-2g|2g|3g)$/.test(cn.effectiveType || '') || !tierB.length) return;
-    const go2 = () => runQueue(tierB, 2, () => { });
+    if (cn.saveData || /^(slow-2g|2g)$/.test(cn.effectiveType || '') || !tierB.length) return;
+    const go2 = () => runQueue(tierB, 3, () => { });
     if (window.requestIdleCallback) requestIdleCallback(go2, { timeout: 4000 }); else setTimeout(go2, 1500);
   }
 
@@ -291,15 +291,19 @@
       /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|zapin_lambang\.|motif_songket_siku\.svg|bg_village\.svg)/.test(p);
     const cn0 = navigator.connection || {};
     const lambat = !!cn0.saveData || /^(slow-2g|2g|3g)$/.test(cn0.effectiveType || '');
-    const pasti = p => /^assets\/(opening|video\/bab3)\//.test(p);      // video opening & apersepsi harus siap sebelum masuk
-    const A = lambat ? all.filter(a => isA(a[0]) || pasti(a[0])) : all;      // koneksi baik: muat SELURUH aset sekarang
-    const rest = lambat ? all.filter(a => !(isA(a[0]) || pasti(a[0]))) : [];
+    const pasti = p => /^assets\/video\/bab3\//.test(p) && !/animasi_hobi/.test(p);      // video opening & apersepsi harus siap sebelum masuk
+    /* berat & jarang dipakai di awal: dimuat DI LATAR setelah aplikasi terbuka (tidak membuat pengguna menunggu) */
+    const berat = p => /^assets\/(ar\/|opening\/opening_[hv]\.|video\/petualangan-mengenal|video\/panduan_planning|video\/bab3\/animasi_hobi)/.test(p);
+    const A = lambat ? all.filter(a => isA(a[0]) || pasti(a[0])) : all.filter(a => !berat(a[0]) || pasti(a[0]));
+    const rest = lambat ? all.filter(a => !(isA(a[0]) || pasti(a[0]))) : all.filter(a => berat(a[0]) && !pasti(a[0]));
+    /* urutan: berkas kecil dulu (cepat terlihat maju), video besar berjalan paralel */
+    A.sort((x, y) => (x[1] || 0) - (y[1] || 0));
     const rank = p => /^assets\/audio\//.test(p) ? 0 : /^assets\/video\//.test(p) ? 1 : /^assets\/img\//.test(p) ? 2 : 3;
     tierB = rest.slice().sort((x, y) => rank(x[0]) - rank(y[0]));
 
     const total = A.reduce((s, a) => s + (a[1] || 0), 0) || 1;
     let got = 0;
-    await runQueue(A, 4, n => { got += n; target = Math.min(99, got / total * 100); });
+    await runQueue(A, 8, n => { got += n; target = Math.min(99, got / total * 100); });
     const wait = MINMS - (Date.now() - t0); if (wait > 0) await new Promise(ok => setTimeout(ok, wait));
     if (!appUp()) { { clearInterval(msgTimer); say('Menyiapkan petualangan…'); } target = 99; }
     whenApp(ready);

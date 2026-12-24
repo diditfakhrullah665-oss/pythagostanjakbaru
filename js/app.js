@@ -95,8 +95,8 @@
   PP.nm = () => S.data.name || 'Petualang';
   PP.walk = function (img, frames, ms) {            // animasi jalan sederhana; return fungsi stop
     let i = 0;
-    const t = setInterval(() => { i = (i + 1) % frames.length; img.src = `assets/img/${frames[i]}.png`; }, ms || 140);
-    return () => { clearInterval(t); img.src = `assets/img/${PP.me().idle}.png`; };
+    const t = setInterval(() => { i = (i + 1) % frames.length; img.src = PP.imgSrc(frames[i]); }, ms || 140);
+    return () => { clearInterval(t); img.src = PP.imgSrc(PP.me().idle); };
   };
   PP.guide = (text, who) => {
     const owl = who === 'owl';

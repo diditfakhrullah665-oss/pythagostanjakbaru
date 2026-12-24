@@ -49,6 +49,7 @@
     if (o.tie && !back) { c.beginPath(); c.moveTo(0, -51); c.lineTo(-4, -44); c.lineTo(0, -30); c.lineTo(4, -44); c.closePath(); F(o.tie); K(1.8); }
     if (o.collar && !back) { c.beginPath(); c.moveTo(-8, -52); c.lineTo(0, -44); c.lineTo(8, -52); c.strokeStyle = o.collar; c.lineWidth = 3; c.stroke(); }
     if (o.sash) { rr(c, -14.5, -33, 29, 6, 2); F(o.sash); K(2); }
+    if (o.deckBody) o.deckBody(c, back ? 'b' : front ? 'f' : 's', F, K);
     if (o.bag && (front || back)) { if (back) { rr(c, -11, -50, 22, 26, 6); F(o.bag); K(); } else { c.beginPath(); c.moveTo(-9, -52); c.lineTo(-9, -36); c.moveTo(9, -52); c.lineTo(9, -36); c.lineWidth = 3; c.strokeStyle = o.bag; c.stroke(); } }
     if (st.mid) st.mid(c);
     // ---- lengan
@@ -121,6 +122,7 @@
       else { c.beginPath(); c.arc((side ? 1 : 0) + ex, hy + 5, 4.4, .15 * Math.PI, .85 * Math.PI); c.lineWidth = 2; c.strokeStyle = OL; c.stroke(); }
       if (o.glass) { c.lineWidth = 1.8; c.strokeStyle = OL; c.beginPath(); c.arc(-sp + ex, hy + 1, 5.2, 0, 7); c.moveTo(sp + ex + 5.2, hy + 1); c.arc(sp + ex, hy + 1, 5.2, 0, 7); c.moveTo(-sp + ex + 5.2, hy + 1); c.lineTo(sp + ex - 5.2, hy + 1); c.stroke(); }
     }
+    if (o.deckHead) o.deckHead(c, back ? 'b' : front ? 'f' : 's', hy, 0, F, K);
     if (st.front) st.front(c);
     c.restore();
   }
@@ -168,6 +170,7 @@
     rr(c, -10, -52, 20, 29, 8); F(o.top); K();
     if (o.stripes) { c.save(); rr(c, -10, -52, 20, 29, 8); c.clip(); c.fillStyle = o.stripes; for (let yy = -48; yy < -24; yy += 9) c.fillRect(-12, yy, 24, 4); c.restore(); rr(c, -10, -52, 20, 29, 8); K(); }
     if (o.sash) { rr(c, -10.5, -34, 21, 6, 2); F(o.sash); K(2); }
+    if (o.deckBody) o.deckBody(c, 's', F, K);
     if (o.tie) { c.beginPath(); c.moveTo(8, -50); c.lineTo(4, -43); c.lineTo(8, -30); c.lineTo(11, -43); c.closePath(); F(o.tie); K(1.6); }
     // --- lapisan dekat (kaki dan lengan di depan badan)
     c.restore();
@@ -204,6 +207,7 @@
     if (st.bicara) { const m = Math.sin(t * 16) > 0 ? 3 : 1; c.beginPath(); c.ellipse(ex + 3, HY + 10, 2.8, m, 0, 0, 7); F('#7a2e22'); K(1.5); }
     else { c.beginPath(); c.arc(ex + 2.5, HY + 7.5, 3.6, .2 * Math.PI, .85 * Math.PI); c.lineWidth = 2; c.strokeStyle = OL; c.stroke(); }
     if (o.glass) { c.lineWidth = 1.8; c.strokeStyle = OL; c.beginPath(); c.arc(ex + .5, HY + 1.5, 5.4, 0, 7); c.moveTo(ex - 5, HY + 1.5); c.lineTo(hx - 5, HY + 2); c.stroke(); }
+    if (o.deckHead) o.deckHead(c, 's', HY, hx, F, K);
     c.restore(); c.restore();
     if (st.front) st.front(c);
     c.restore();

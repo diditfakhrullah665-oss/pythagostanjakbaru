@@ -126,7 +126,7 @@
       const { box, info } = ctx, me = PP.me(), SC = shuffle(PP.SCENES_C), N = SC.length;
       let i = 0, built = 0, pts = 0, correct = 0, wrong = 0; const per = 100 / N;
       const planks = () => Array.from({ length: N }, (_, k) => `<i class="${k < built ? 'on' : ''}"></i>`).join('');
-      const hero = () => `<div class="sdg-bridge" aria-label="Jembatan: ${built} dari ${N} papan terpasang"><div class="sdg-planks">${planks()}</div><img class="sdg-hero" style="left:${(built / N * 86).toFixed(1)}%" src="assets/img/${me.idle}.png" alt=""></div>`;
+      const hero = () => `<div class="sdg-bridge" aria-label="Jembatan: ${built} dari ${N} papan terpasang"><div class="sdg-planks">${planks()}</div><img class="sdg-hero" style="left:${(built / N * 86).toFixed(1)}%" src="${PP.imgSrc(me.idle)}" alt=""></div>`;
       const next = () => {
         if (i >= N) return finishGame(ctx, { score: Math.round(pts), correct, wrong }, () => gameC(ctx, back));
         const sc = SC[i++]; info.textContent = `Rintangan ${i}/${N}`;

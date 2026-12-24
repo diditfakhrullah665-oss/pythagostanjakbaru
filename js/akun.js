@@ -211,6 +211,7 @@
   .akun .ak2-q{font:900 clamp(2rem,8vh,3.4rem) Nunito,system-ui,sans-serif;color:#5aa7c9;align-self:center;animation:ak2Bob 2s ease-in-out infinite}
   .akun .ak2-sp{position:absolute;color:#ffd23d;font-style:normal;font-size:14px;animation:ak2Tw 2s ease-in-out infinite;z-index:1}.akun .s1{left:14%;top:16%}.akun .s2{right:14%;top:26%;animation-delay:.7s}.akun .s3{left:22%;top:52%;animation-delay:1.3s;color:#ff8fab}
   .akun .ak2-nm{font:900 clamp(.85rem,2.2vh,1.05rem) Nunito,system-ui,sans-serif;color:#7a2a12}
+  .akun .ak2-pickbtn{margin-top:6px;font-weight:900}
   .akun .ak2-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
   .akun .ak2-chip{width:clamp(34px,7.6vh,46px);height:clamp(34px,7.6vh,46px);padding:2px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 25%,#fff,#bfe3f5);box-shadow:0 0 0 2px #6a9db8,0 3px 0 rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transition:transform .15s}
   .akun .ak2-chip img{height:112%;width:auto;image-rendering:pixelated;margin-bottom:-4px}.akun .ak2-chip:hover{transform:translateY(-2px) scale(1.08)}
@@ -235,7 +236,7 @@
           <div class="ak2-pick" id="akPick">
             <div class="ak2-stage"><i class="ak2-sp s1">✦</i><i class="ak2-sp s2">✦</i><i class="ak2-sp s3">★</i><div class="ak2-big" id="akBig"><span class="ak2-q">?</span></div><div class="ak2-pl"></div></div>
             <div class="ak2-nm" id="akNm">Pilih karakter</div>
-            <div class="ak2-chips" role="radiogroup" aria-label="Pilih karakter">${(guru ? PP.GURU_ORDER : PP.AVORDER).map(k => { const av = (guru ? PP.AV_GURU : PP.AV)[k]; return `<button type="button" class="ak2-chip" data-k="${k}" role="radio" aria-checked="false" aria-label="${esc(av.name)}" title="${esc(av.name)}">${PP.img(av.idle)}</button>`; }).join('')}</div>
+            <button type="button" class="btn ak2-pickbtn" id="akPickBtn">🎭 Pilih Karakter</button>
           </div>
           <div class="ak2-fields">
           <label class="fld"><span>${guru ? 'Nama guru' : 'Nama lengkap'} <b class="req">*</b></span><input id="akNama" maxlength="40" placeholder="Tulis namamu" required></label>
@@ -254,10 +255,10 @@
         $('#akNet').innerHTML = online() ? '<span class="ak-ok">☁ Terhubung ke server. Akunmu tersimpan aman di sana.</span>' : '<span class="ak-off">📴 Server belum aktif. Akun disimpan di perangkat ini.</span>';
         let pilih = '';   // karakter yang dipilih di formulir ini
         const AVS = guru ? PP.AV_GURU : PP.AV, big = $('#akBig'), nmEl = $('#akNm');
-        const setAv = k => { pilih = k; root.querySelectorAll('.ak2-chip').forEach(c => { const on = c.dataset.k === k; c.classList.toggle('on', on); c.setAttribute('aria-checked', on); });
-          big.innerHTML = PP.img(AVS[k].idle); big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); nmEl.textContent = AVS[k].name; try { PPAudio.sfx('tick'); } catch (e) { } };
-        root.querySelectorAll('.ak2-chip').forEach(c => c.addEventListener('click', () => setAv(c.dataset.k)));
-        { const cur = S.data.avatar; if (cur && AVS[cur]) { setAv(cur); } }
+        const setAv = k => { pilih = k;           big.innerHTML = PP.img(AVS[k].idle); $('#akPickBtn').textContent = '🎭 Ganti Karakter'; big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); nmEl.textContent = AVS[k].name; try { PPAudio.sfx('tick'); } catch (e) { } };
+        const bukaPilih = async () => { if (!window.PPOXPick) return; const r = await PPOXPick.open({ guru, key: pilih || '', nama: $('#akNama').value }); if (!r) return; if (r.nama) { $('#akNama').value = r.nama; } setAv(r.key); };
+        $('#akPickBtn').addEventListener('click', bukaPilih); big.style.cursor = 'pointer'; big.addEventListener('click', bukaPilih);
+        { const cur = S.data.avatar; if (cur && AVS[cur] && !(/^(ox_|oxg_)/.test(cur) === false && false)) { setAv(cur); } }
         const rm = $('#akRoom'); if (rm) rm.addEventListener('input', e => { e.target.value = PPNet.normRoom(e.target.value); });
         const pakaiRuang = () => { if (rm) PPNet.setRoom(PPNet.normRoom(rm.value) || PPNet.defaultRoom()); try { window.PPServer && PPServer.join(); } catch (x) { } };   // dipakai setelah masuk / sebelum mendaftar
         const next = () => { const n = PP.ctx.afterProfile; PP.ctx.afterProfile = null; PP.go(n || 'menu'); };

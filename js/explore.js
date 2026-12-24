@@ -82,7 +82,7 @@
   const IM = {};
   function load(name) {
     if (IM[name]) return IM[name];
-    const p = IM[name] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'assets/img/' + name + '.png'; });
+    const p = IM[name] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = (/^oxg?_/.test(name) && PP.imgSrc) ? PP.imgSrc(name) : 'assets/img/' + name + '.png'; });
     return p;
   }
   const ALL = ['new/tree_a', 'new/tree_b', 'new/tree_pink', 'new/tree_orange', 'new/tree_m', 'new/pine', 'new/bush_b', 'new/cottage', 'new/m_barn', 'new/market', 'new/well', 'new/mosque', 'new/windmill', 'new/sign', 'new/lamp', 'new/flowers', 'new/m_coin', 'school', 'castle', 'portal', 'crown', 'sparkles', 'rock_a', 'owl_0', 'owl_1', 'owl_2', 'boy_5', 'boy_6', 'girl_3', 'hijab_2',
@@ -203,7 +203,7 @@
         <button class="x-b nosfx" id="xWorld" aria-label="Ganti dunia">${PP.ico('map')}</button>
         <button class="x-b nosfx" id="xMisBtn" aria-label="Misi">${PP.ico('task')}</button>
         <button class="x-b nosfx x-on" id="xOn" aria-label="Pemain online">${PP.ico('chat')}<b class="x-cnt" id="xOnN">1</b></button>
-        <button class="x-b nosfx" id="xWard" aria-label="Lemari gaya"><span class="x-av"><img id="xWardImg" src="assets/img/${PP.me().idle}.png" alt=""></span></button>
+        <button class="x-b nosfx" id="xWard" aria-label="Lemari gaya"><span class="x-av"><img id="xWardImg" src="${PP.imgSrc(PP.me().idle)}" alt=""></span></button>
       </div>
       <div class="x-say" id="xSay" hidden></div>
       <button class="x-hint nosfx" id="xHint" hidden></button>
@@ -406,7 +406,7 @@
               ${guruAvs.length ? `<p class="small muted" style="margin:8px 0 0">👩‍🏫 Karakter Guru</p><div class="x-ward">${guruAvs.map(k => `<button class="x-it ${S.data.avatar === k ? 'on' : ''}" data-av="${k}">${PP.img(PP.AV_GURU[k].idle)}<span>${PP.AV_GURU[k].name}</span></button>`).join('')}</div>` : ''}
               <p class="small muted" style="margin:8px 0 0">✨ Aksesori</p><div class="x-ward">${ITEMS.map(it => { const own = ex.owned[it.id], on = ex.equip[it.id]; return `<button class="x-it ${on ? 'on' : ''}" data-it="${it.id}">${PP.img(it.img)}<span>${it.name}</span><em>${own ? (on ? 'Dipakai' : 'Pakai') : it.price + ' koin'}</em></button>`; }).join('')}</div>
               <div class="row center"><button class="btn green" data-close>Selesai</button></div>`);
-            PP.$$('[data-av]').forEach(b => b.onclick = () => { S.data.avatar = b.dataset.av; S.save(); A.sfx('tick'); $('xWardImg').src = `assets/img/${PP.me().idle}.png`; draw(); });
+            PP.$$('[data-av]').forEach(b => b.onclick = () => { S.data.avatar = b.dataset.av; S.save(); A.sfx('tick'); $('xWardImg').src = PP.imgSrc(PP.me().idle); draw(); });
             PP.$$('[data-it]').forEach(b => b.onclick = () => {
               const it = ITEMS.find(x => x.id === b.dataset.it);
               if (!ex.owned[it.id]) { if (ex.coins < it.price) { PP.ui.toast('Koin belum cukup.', 'x'); A.sfx('wrong'); return; } ex.coins -= it.price; ex.owned[it.id] = 1; ex.equip[it.id] = 1; A.sfx('star'); hud(); }

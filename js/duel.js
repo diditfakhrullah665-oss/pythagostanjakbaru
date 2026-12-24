@@ -62,7 +62,7 @@
     const el = document.createElement('div'); el.id = 'duel'; if (!o.peaceful) el.classList.add('hostile'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Duel sihir');
     el.innerHTML = `<div class="ar"><i class="sun"></i><i class="cl" style="top:12%;animation-delay:-8s"></i><i class="cl" style="top:24%;animation-delay:-26s;transform:scale(.7)"></i><i class="hl"></i><div class="gr"></div>
       <img class="dc" style="left:3%" src="assets/img/d3/bush_1.png" alt=""><img class="dc" style="right:2%;height:8vmin" src="assets/img/d3/flower_1.png" alt=""><img class="dc" style="left:42%;bottom:24%;height:6vmin" src="assets/img/d3/flower_3.png" alt="">
-      <div class="u me"><div class="nm">${PP.nm()}</div><div class="hp"><i id="dh1"></i></div><div class="mv"><i class="sh"></i><div class="fig"><img src="assets/img/${me.idle}.png" alt=""></div></div></div>
+      <div class="u me"><div class="nm">${PP.nm()}</div><div class="hp"><i id="dh1"></i></div><div class="mv"><i class="sh"></i><div class="fig"><img src="${PP.imgSrc(me.idle)}" alt=""></div></div></div>
       <div class="u en"><div class="nm">${E[0]}</div><div class="hp"><i id="dh2"></i></div><div class="mv"><i class="sh"></i><div class="fig"><canvas class="ei" id="ec"></canvas></div></div></div></div>
       <div class="dock"><div class="msg" id="dm"></div><div id="dp"></div></div>`;
     document.body.appendChild(el);

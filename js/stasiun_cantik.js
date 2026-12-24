@@ -79,7 +79,7 @@
       <div class="stx-ban"><span class="ic">🧭</span><div><h2>Stasiun Pembelajaran</h2><p>Pilih stasiun yang sedang kamu kerjakan. Ikuti urutan yang menyala untuk kelompokmu.</p></div></div>
       <div class="stx-path"><span class="stx-n">1</span><span class="stx-l"><i></i></span><span class="stx-n">2</span><span class="stx-l"><i></i></span><span class="stx-n">3</span></div>
       <div class="stx-grid">${ST.map(card).join('')}</div>
-      <div class="stx-bot"><div class="stx-mas"><img src="assets/img/${esc(me.idle)}.png" alt=""><div class="stx-say" id="stxSay" aria-live="polite"><span>${MSG[0]}</span></div></div>
+      <div class="stx-bot"><div class="stx-mas"><img src="${PP.imgSrc(me.idle)}" alt=""><div class="stx-say" id="stxSay" aria-live="polite"><span>${MSG[0]}</span></div></div>
         <button type="button" class="stx-cta" data-go="${guru ? 'rotasi' : 'stasiun'}">${guru ? 'Buka Station Rotation' : 'Stasiun Saya'} <b>➜</b></button></div>
     </div></div>`;
     let t = 0, i = 0, un = null, alive = true;
