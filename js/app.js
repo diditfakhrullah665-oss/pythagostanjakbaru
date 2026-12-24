@@ -694,41 +694,45 @@
   function lockSvg() { return '<svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="8" fill="#5e3716"/><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="#5e3716" stroke-width="2"/><rect x="5" y="8" width="2" height="3" fill="#f7b92b"/></svg>'; }
 
   PP.screens.peta = function () {
-    const done = S.doneCount(), next = S.nextMission(), allDone = done === 6;
-    const me = PP.me();
-    const all = NODES.concat([FIN]);
-    const pl = trail(all.map(n => [n.l[0], n.l[1] - 3]), false), pp = trail(all.map(n => [n.p[0], n.p[1] - 3]), true);
-    const hero = `<span class="hero" id="hero">${PP.img(me.idle, '', 'Posisi pemain')}</span>`;
-    const vars = n => `--lx:${n.l[0]};--ly:${n.l[1]};--lw:${n.l[2]};--px:${n.p[0]};--py:${n.p[1]};--pw:${n.p[2]};z-index:${Math.round(n.l[1])}`;
-    const DEC = [['tree', 3, 46, 11, 3, 24, 9], ['pine', 14, 42, 10, 94, 14, 7], ['tree', 30, 44, 11, 95, 40, 8], ['bush', 44, 90, 5, 4, 60, 5], ['pine', 60, 46, 11, 94, 66, 7], ['tree', 70, 44, 10, 4, 88, 8], ['bush', 94, 52, 5, 95, 88, 5], ['flower', 14, 94, 4, 6, 72, 4], ['flower', 58, 94, 4, 90, 94, 4], ['flower', 88, 95, 4, 10, 38, 4], ['rock', 76, 94, 4, 92, 50, 4]];
-    const decor = DEC.map(d => `<span class="md" style="--lx:${d[1]};--ly:${d[2]};--lh:${d[3]};--px:${d[4]};--py:${d[5]};--ph:${d[6]}">${d[0] === 'tree' ? PP.deco.tree(d[1] % 2 ? '#62c24a' : '#ff9cc2', d[1] % 2 ? '#3f9a3a' : '#e0709c') : PP.deco[d[0]]()}</span>`).join('');
-    let h = `<div class="wrap wide">
-      <div class="map-top panel pad-s"><div class="mt-l"><b>Peta Petualangan</b><div class="bar"><i style="width:${done / 6 * 100}%"></i></div></div>
-        <span class="pill">${done}/6</span><span class="pill">${PP.img('star_gold', 'pi')} ${S.totalStars()}</span>
-        <button class="btn green sm" data-act="continue">${allDone ? 'Menuju FINISH' : done === 0 ? 'Mulai' : 'Lanjutkan'}</button></div>
-      <div class="map-frame"><div class="map" id="map">
-        ${decor}<svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="pl bed" d="${pl}"/><path class="pp bed" d="${pp}"/><path class="pl" d="${pl}"/><path class="pp" d="${pp}"/></svg>`;
-    NODES.forEach((n, i) => {
-      const id = i + 1, p = PP.POS[i], dn = S.missionDone(id), lk = !S.missionUnlocked(id), st = dn ? S.data.missions[id].stars : 0;
-      h += `<button class="node ${dn ? 'done' : ''} ${lk ? 'locked' : ''} ${next === id ? 'current' : ''}" data-act="pos-open" data-id="${id}" style="${vars(n)}" aria-label="Pos ${id}: ${p.name}${lk ? ' (terkunci)' : ''}">
-        <span class="node-spr ${n.spr.length > 1 && !(PP.nodeArt && PP.nodeArt[id]) ? 'multi' : ''}">${nodeSpr(n, id)}${next === id ? hero : ''}</span>
-        <span class="node-tag"><b>${id}</b>${lk ? lockSvg() : ''}<em>${p.name}</em></span>
-        <span class="node-stars">${dn ? PP.stars(st) : ''}</span></button>`;
-    });
-    h += `<button class="node fin ${allDone ? 'current' : 'locked'}" data-act="finish-open" style="${vars(FIN)}" aria-label="FINISH${allDone ? '' : ' (terkunci)'}">
-        <span class="node-spr">${nodeSpr(FIN, 'fin')}${allDone ? hero : ''}</span><span class="node-tag"><b>★</b>${allDone ? '' : lockSvg()}<em>FINISH</em></span></button>
-      </div></div></div>`;
+    const done = S.doneCount(), allDone = done === 6;
+    let p3d = null, disposed = false;
     return {
-      html: h,
+      html: `<div class="wrap wide">
+        <div class="map-top panel pad-s"><div class="mt-l"><b>Peta Petualangan 3D</b><div class="bar"><i style="width:${done / 6 * 100}%"></i></div></div>
+          <span class="pill">${done}/6</span><span class="pill">${PP.img('star_gold', 'pi')} ${S.totalStars()}</span>
+          <button class="btn green sm" data-act="continue">${allDone ? 'Menuju FINISH' : done === 0 ? 'Mulai' : 'Lanjutkan'}</button>
+          <button class="btn sm" id="p3dHelpBtn">Cara Main</button>
+        </div>
+        <div class="panel pad-s" style="margin-bottom:10px">
+          <div id="p3dMount"></div>
+          <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">
+            ${PP.POS.map((p,i)=>`<button class="btn sm" data-act="pos-open" data-id="${i+1}">Pos ${i+1}: ${p.name}</button>`).join('')}
+          </div>
+        </div>
+      </div>`,
       mount(root) {
-        const hi = PP.$('#hero img', root);
-        if (hi) {
-          this._stop = PP.walk(hi, me.walk, 160);
-          this._t = setTimeout(() => { this._stop && this._stop(); this._stop = null; const hd = PP.$('#hero', root); hd && hd.classList.add('idle'); }, 1200);
-          PP.$('#hero', root).classList.add('arrive');
+        const mount = root.querySelector('#p3dMount');
+        const help = root.querySelector('#p3dHelpBtn');
+        if (help) help.onclick = () => PP.ui.modal(`<h3>Cara Main Peta 3D</h3><p class="modal-text">Gunakan <b>W/A/S/D</b> atau tombol panah untuk bergerak. Dekati bangunan lalu tekan <b>Enter</b> atau klik tombol yang muncul. Di dalam rumah, dekati portal keluar lalu tekan Enter untuk kembali.</p><div class="row end"><button class="btn green" data-close>Oke</button></div>`);
+        if (window.Peta3D && mount) {
+          Promise.resolve(window.Peta3D.mount(mount, {
+            glbUrl: 'assets/3d/Peta_ZAPIN.glb',
+            onEnterPos: (id) => {
+              const el = { dataset: { id: String(id) } };
+              if (PP.acts && PP.acts['pos-open']) PP.acts['pos-open'](el);
+            }
+          })).then(instance => {
+            if (disposed) instance && instance.destroy && instance.destroy();
+            else p3d = instance;
+          }).catch(err => {
+            console.error(err);
+            mount.innerHTML = '<div class="panel pad">Gagal memuat peta 3D. Cek koneksi internet dan file assets/3d/Peta_ZAPIN.glb.</div>';
+          });
+        } else if (mount) {
+          mount.innerHTML = '<div class="panel pad">Peta 3D belum siap (script Peta3D tidak ditemukan).</div>';
         }
       },
-      unmount() { this._stop && this._stop(); clearTimeout(this._t); }
+      unmount() { disposed = true; if (p3d && typeof p3d.destroy === 'function') p3d.destroy(); }
     };
   };
 

@@ -1,0 +1,326 @@
+﻿/* Peta 3D ZAPIN — memakai Three.js dan GLB yang diekspor dari Blender. */
+(function () {
+  'use strict';
+
+  const POS_MAP = [
+    { id: 1, names: ['Peta_Gerbang'], fallback: [-13, 0, -12] },
+    { id: 2, names: ['Peta_Bangunan_Sekolah'], fallback: [-5, 0, -1] },
+    { id: 3, names: ['Peta_Pojok_Baca'], fallback: [-13, 0, -9] },
+    { id: 4, names: ['Peta_Pojok_Kreasi'], fallback: [13, 0, -9] },
+    { id: 5, names: ['Peta_Panggung'], fallback: [0, 0, 10] },
+    { id: 6, names: ['Peta_Rumah_G'], fallback: [13, 0, -4] }
+  ];
+
+  const ROOMS = [
+    { title: 'Planning Pembelajaran', door: 'Door_Peta_Rumah_C_Hinge', spawn: 'Interior_Rumah_Planning_Pembelajaran_Spawn', exit: 'Interior_Rumah_Planning_Pembelajaran_ExitPortal' },
+    { title: 'Kegiatan Pendahuluan', door: 'Door_Peta_Rumah_D_Hinge', spawn: 'Interior_Rumah_Kegiatan_Pendahuluan_Spawn', exit: 'Interior_Rumah_Kegiatan_Pendahuluan_ExitPortal' },
+    { title: 'Kegiatan Inti', door: 'Door_Peta_Rumah_B_Hinge', spawn: 'Interior_Rumah_Kegiatan_Inti_Spawn', exit: 'Interior_Rumah_Kegiatan_Inti_ExitPortal' },
+    { title: 'Kegiatan Penutup', door: 'Door_Peta_Rumah_A_Hinge', spawn: 'Interior_Rumah_Kegiatan_Penutup_Spawn', exit: 'Interior_Rumah_Kegiatan_Penutup_ExitPortal' },
+    { title: 'Rumah Game Jelajah Dunia', door: 'Door_Peta_Rumah_F_Hinge', spawn: 'Interior_Rumah_Game_Jelajah_Dunia_Spawn', exit: 'Interior_Rumah_Game_Jelajah_Dunia_ExitPortal' }
+  ];
+
+  function ensureStyle() {
+    if (document.getElementById('p3d-style')) return;
+    const style = document.createElement('style');
+    style.id = 'p3d-style';
+    style.textContent = `
+      .p3d-wrap{position:relative;width:100%;height:min(72vh,760px);min-height:420px;border-radius:18px;overflow:hidden;background:#9ed8ff;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+      .p3d-wrap canvas{display:block;width:100%;height:100%}
+      .p3d-hud{position:absolute;inset:0;pointer-events:none;font-family:inherit}
+      .p3d-hud-top{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+      .p3d-title,.p3d-help{background:rgba(255,255,255,.9);padding:8px 12px;border-radius:12px;color:#5a3a12;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+      .p3d-title{font-weight:800}.p3d-help{font-size:13px;max-width:520px}
+      .p3d-hud-bottom{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px;align-items:end;justify-content:space-between}
+      .p3d-near{background:rgba(0,0,0,.62);color:#fff;padding:10px 12px;border-radius:12px;font-size:14px;max-width:70%}
+      .p3d-actions{display:flex;gap:8px;pointer-events:auto}.p3d-actions .btn{pointer-events:auto}
+      .p3d-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#bfe9ff,#dff6ff);color:#4a3212;font-weight:700;font-size:18px}
+      .p3d-touch{position:absolute;right:12px;bottom:72px;display:none;gap:6px;pointer-events:auto}
+      .p3d-touch button{width:52px;height:52px;border-radius:14px;border:0;background:rgba(255,255,255,.9);font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.15);touch-action:none}
+      .p3d-touch-row{display:flex;gap:6px;justify-content:center}
+      @media(max-width:800px){.p3d-touch{display:flex;flex-direction:column;align-items:center}.p3d-help{display:none}.p3d-wrap{height:min(68vh,640px);min-height:360px}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  async function loadThree() {
+    const [THREE, controls, gltf] = await Promise.all([
+      import('https://unpkg.com/three@0.160.0/build/three.module.js'),
+      import('https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js'),
+      import('https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js')
+    ]);
+    return { THREE, OrbitControls: controls.OrbitControls, GLTFLoader: gltf.GLTFLoader };
+  }
+
+  function findObject(root, name) {
+    return root.getObjectByName(name) || null;
+  }
+
+  function worldPosition(object, THREE) {
+    return object ? object.getWorldPosition(new THREE.Vector3()) : null;
+  }
+
+  window.Peta3D = {
+    async mount(container, options) {
+      options = options || {};
+      ensureStyle();
+      container.innerHTML = '<div class="p3d-wrap"><div class="p3d-loading" id="p3dLoading">Memuat dunia 3D...</div></div>';
+      const wrap = container.querySelector('.p3d-wrap');
+      const loading = container.querySelector('#p3dLoading');
+      let THREE, OrbitControls, GLTFLoader;
+      try {
+        const libs = await loadThree();
+        THREE = libs.THREE; OrbitControls = libs.OrbitControls; GLTFLoader = libs.GLTFLoader;
+      } catch (error) {
+        loading.textContent = 'Three.js gagal dimuat. Periksa koneksi internet.';
+        console.error(error);
+        return { destroy() {} };
+      }
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      wrap.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x9ed8ff);
+      const camera = new THREE.PerspectiveCamera(50, wrap.clientWidth / wrap.clientHeight, 0.1, 700);
+      camera.position.set(0, 8, 12);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.enablePan = false;
+      controls.maxPolarAngle = Math.PI * 0.49;
+      controls.target.set(0, 0, 0);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x7aa85a, 1.15));
+      const sun = new THREE.DirectionalLight(0xfff2d8, 1.25);
+      sun.position.set(10, 20, 10);
+      scene.add(sun);
+
+      const state = {
+        player: null, root: null, mixer: null, keys: Object.create(null), touch: Object.create(null),
+        positions: [], doors: [], exitPos: null, room: null, roomReturn: null, roomSpawn: null, roomMoved: false,
+        near: null, disposed: false, raf: 0, clock: new THREE.Clock()
+      };
+
+      const hud = document.createElement('div');
+      hud.className = 'p3d-hud';
+      hud.innerHTML = `
+        <div class="p3d-hud-top"><div class="p3d-title">Peta Petualangan 3D</div><div class="p3d-help">W/A/S/D atau tombol panah untuk bergerak. Dekati bangunan lalu tekan Enter.</div></div>
+        <div class="p3d-hud-bottom"><div id="p3dNear" class="p3d-near">Jelajahi peta...</div><div class="p3d-actions">
+          <button class="btn green sm" id="p3dEnter" style="display:none">Masuk</button><button class="btn sm" id="p3dReset">Reset Kamera</button></div></div>
+        <div class="p3d-touch"><button data-m="up">▲</button><div class="p3d-touch-row"><button data-m="left">◀</button><button data-m="down">▼</button><button data-m="right">▶</button></div></div>`;
+      wrap.appendChild(hud);
+      const nearLabel = hud.querySelector('#p3dNear');
+      const enterButton = hud.querySelector('#p3dEnter');
+
+      function focusCamera(smooth) {
+        if (!state.player) return;
+        const p = state.player.getWorldPosition(new THREE.Vector3());
+        const offset = state.room ? new THREE.Vector3(0, 2.2, 3.4) : new THREE.Vector3(0, 7.5, 10);
+        camera.position.copy(p).add(offset);
+        controls.target.copy(p).add(new THREE.Vector3(0, state.room ? 0.8 : 1, 0));
+        controls.update();
+      }
+
+      function setNear(target) {
+        if ((target && state.near && target.kind === state.near.kind && target.id === state.near.id) || (!target && !state.near)) return;
+        state.near = target;
+        if (!target) {
+          nearLabel.textContent = state.room ? `Di dalam: ${state.room.title}. Cari portal keluar.` : 'Jelajahi peta; dekati pos atau pintu rumah.';
+          enterButton.style.display = 'none';
+          return;
+        }
+        nearLabel.textContent = target.kind === 'room'
+          ? `Pintu ${target.title}. Tekan Enter untuk masuk.`
+          : target.kind === 'exit'
+            ? 'Portal keluar. Tekan Enter untuk kembali ke peta.'
+            : `${target.label}. Tekan Enter untuk membuka misi.`;
+        enterButton.textContent = target.kind === 'room' ? 'Masuk Rumah' : target.kind === 'exit' ? 'Kembali ke Peta' : 'Buka Misi';
+        enterButton.style.display = 'inline-block';
+      }
+
+      function enterRoom(room) {
+        const spawn = findObject(state.root, room.spawn);
+        if (!spawn) {
+          nearLabel.textContent = `Interior ${room.title} tidak ditemukan di model.`;
+          return;
+        }
+        state.roomReturn = state.player.position.clone();
+        state.room = room;
+        state.roomSpawn = worldPosition(spawn, THREE);
+        state.player.position.copy(state.roomSpawn);
+        state.roomMoved = false;
+        state.exitPos = worldPosition(findObject(state.root, room.exit), THREE);
+        setNear(null);
+        focusCamera(false);
+      }
+
+      function leaveRoom() {
+        if (!state.room || !state.roomReturn) return;
+        state.player.position.copy(state.roomReturn);
+        state.room = null;
+        state.exitPos = null;
+        state.roomReturn = null;
+        state.roomSpawn = null;
+        state.roomMoved = false;
+        setNear(null);
+        focusCamera(false);
+      }
+
+      function activateNear() {
+        if (!state.near) return;
+        const target = state.near;
+        if (target.kind === 'room') enterRoom(target.room);
+        else if (target.kind === 'exit') leaveRoom();
+        else if (target.kind === 'pos' && options.onEnterPos) options.onEnterPos(target.id);
+      }
+      enterButton.addEventListener('click', activateNear);
+      hud.querySelector('#p3dReset').addEventListener('click', () => focusCamera(false));
+      hud.querySelectorAll('[data-m]').forEach(button => {
+        const direction = button.dataset.m;
+        const release = event => { if (event) event.preventDefault(); state.touch[direction] = false; };
+        button.addEventListener('pointerdown', event => { event.preventDefault(); state.touch[direction] = true; });
+        button.addEventListener('pointerup', release);
+        button.addEventListener('pointerleave', release);
+        button.addEventListener('pointercancel', release);
+      });
+
+      function onKeyDown(event) {
+        const key = event.key.toLowerCase();
+        if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)) state.keys[key] = true;
+        if ((key === 'enter' || key === 'e') && !event.repeat) activateNear();
+      }
+      function onKeyUp(event) { state.keys[event.key.toLowerCase()] = false; }
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
+
+      function collectHotspots(root) {
+        state.positions = POS_MAP.map(item => {
+          const object = item.names.map(name => findObject(root, name)).find(Boolean);
+          return { kind: 'pos', id: item.id, label: `Pos ${item.id}`, pos: worldPosition(object, THREE) || new THREE.Vector3(...item.fallback) };
+        });
+        state.doors = ROOMS.map((room, index) => {
+          const object = findObject(root, room.door);
+          return object ? { kind: 'room', id: `room-${index}`, title: room.title, room, pos: worldPosition(object, THREE) } : null;
+        }).filter(Boolean);
+      }
+
+      function nearestTarget(position) {
+        if (state.room) {
+          if (!state.exitPos || !state.roomMoved) return null;
+          const distance = position.distanceTo(state.exitPos);
+          return distance < 1.8 ? { kind: 'exit', id: 'exit', pos: state.exitPos } : null;
+        }
+        let nearest = null, distance = 1e9;
+        for (const door of state.doors) {
+          const d = position.distanceTo(door.pos);
+          if (d < 2.4 && d < distance) { nearest = door; distance = d; }
+        }
+        if (nearest) return nearest;
+        for (const point of state.positions) {
+          const d = position.distanceTo(point.pos);
+          if (d < 3.2 && d < distance) { nearest = point; distance = d; }
+        }
+        return nearest;
+      }
+
+      const loader = new GLTFLoader();
+      loader.load(options.glbUrl || 'assets/3d/Peta_ZAPIN.glb', gltf => {
+        if (state.disposed) return;
+        state.root = gltf.scene;
+        scene.add(state.root);
+        state.player = findObject(state.root, 'Bocil_Rig') || findObject(state.root, 'Bocil_Character_Mesh') || findObject(state.root, 'Bocil_Character') || null;
+        if (!state.player) {
+          state.player = new THREE.Object3D();
+          state.root.add(state.player);
+          nearLabel.textContent = 'Model Bocil tidak ditemukan; karakter sementara digunakan.';
+        }
+        collectHotspots(state.root);
+        if (gltf.animations && gltf.animations.length) {
+          state.mixer = new THREE.AnimationMixer(state.root);
+          gltf.animations.forEach(clip => {
+            // Play character idle and world idle loops; don't start Bocil's walk/run/book actions.
+            if (clip.name === 'Idle' || /^Anim_(NPC|Hewan|Ikan|Burung|Peta)_/.test(clip.name)) {
+              state.mixer.clipAction(clip).play();
+            }
+          });
+        }
+        state.root.updateMatrixWorld(true);
+        focusCamera(false);
+        loading.style.display = 'none';
+      }, progress => {
+        loading.textContent = progress.total
+          ? `Memuat dunia 3D... ${Math.round(progress.loaded / progress.total * 100)}%`
+          : `Memuat dunia 3D... ${(progress.loaded / 1024 / 1024).toFixed(1)} MB`;
+      }, error => {
+        console.error(error);
+        loading.textContent = 'Gagal memuat GLB. Pastikan assets/3d/Peta_ZAPIN.glb tersedia.';
+      });
+
+      function move(dt) {
+        if (!state.player) return;
+        const step = 3.2 * dt;
+        let forward = 0, side = 0;
+        if (state.keys.w || state.keys.arrowup || state.touch.up) forward += step;
+        if (state.keys.s || state.keys.arrowdown || state.touch.down) forward -= step;
+        if (state.keys.a || state.keys.arrowleft || state.touch.left) side -= step;
+        if (state.keys.d || state.keys.arrowright || state.touch.right) side += step;
+        if (forward || side) {
+          const direction = new THREE.Vector3();
+          camera.getWorldDirection(direction); direction.y = 0; direction.normalize();
+          const right = new THREE.Vector3().crossVectors(direction, new THREE.Vector3(0, 1, 0)).negate().normalize();
+          const delta = direction.multiplyScalar(forward).add(right.multiplyScalar(side));
+          if (delta.lengthSq()) {
+            delta.normalize().multiplyScalar(step);
+            state.player.position.add(delta);
+            state.player.rotation.y = Math.atan2(delta.x, delta.z);
+            if (state.room && state.roomSpawn) state.roomMoved = state.roomMoved || state.player.getWorldPosition(new THREE.Vector3()).distanceTo(state.roomSpawn) > 1.1;
+          }
+        }
+        const playerPosition = state.player.getWorldPosition(new THREE.Vector3());
+        if (state.room && state.roomMoved && state.exitPos && playerPosition.distanceTo(state.exitPos) < 1.8) {
+          setNear({ kind: 'exit', id: 'exit', pos: state.exitPos });
+        } else {
+          setNear(nearestTarget(playerPosition));
+        }
+        const offset = state.room ? new THREE.Vector3(0, 2.2, 3.4) : new THREE.Vector3(0, 7.5, 10);
+        const desired = playerPosition.clone().add(offset);
+        camera.position.lerp(desired, 0.08);
+        controls.target.lerp(playerPosition.clone().add(new THREE.Vector3(0, state.room ? 0.8 : 1, 0)), 0.12);
+        controls.update();
+      }
+
+      function resize() {
+        const width = wrap.clientWidth, height = wrap.clientHeight;
+        if (!width || !height) return;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height);
+      }
+      window.addEventListener('resize', resize);
+
+      function tick() {
+        if (state.disposed) return;
+        state.raf = requestAnimationFrame(tick);
+        const delta = Math.min(state.clock.getDelta(), 0.05);
+        if (state.mixer) state.mixer.update(delta);
+        move(delta);
+        renderer.render(scene, camera);
+      }
+      tick();
+
+      return {
+        destroy() {
+          if (state.disposed) return;
+          state.disposed = true;
+          cancelAnimationFrame(state.raf);
+          window.removeEventListener('resize', resize);
+          window.removeEventListener('keydown', onKeyDown);
+          window.removeEventListener('keyup', onKeyUp);
+          renderer.dispose();
+          wrap.innerHTML = '';
+        }
+      };
+    }
+  };
+})();
