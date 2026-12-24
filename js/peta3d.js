@@ -97,15 +97,17 @@
       scene.add(sun);
 
       const state = {
-        player: null, root: null, mixer: null, keys: Object.create(null), touch: Object.create(null),
-        positions: [], doors: [], exitPos: null, room: null, roomReturn: null, roomSpawn: null, roomMoved: false,
-        near: null, disposed: false, raf: 0, clock: new THREE.Clock()
+        player: null, root: null, mixer: null, characterActions: Object.create(null), activeCharacterAction: null,
+        keys: Object.create(null), touch: Object.create(null), entityColliders: [], obstacleMeshes: [],
+        raycaster: new THREE.Raycaster(), positions: [], doors: [], exitPos: null, room: null,
+        roomReturn: null, roomSpawn: null, roomMoved: false, near: null, disposed: false,
+        raf: 0, clock: new THREE.Clock()
       };
 
       const hud = document.createElement('div');
       hud.className = 'p3d-hud';
       hud.innerHTML = `
-        <div class="p3d-hud-top"><div class="p3d-title">Peta Petualangan 3D</div><div class="p3d-help">W/A/S/D atau tombol panah untuk bergerak. Dekati bangunan lalu tekan Enter.</div></div>
+        <div class="p3d-hud-top"><div class="p3d-title">Jelajah Dunia 3D</div><div class="p3d-help">W/A/S/D atau tombol panah untuk bergerak, tahan Shift untuk berlari. Dekati bangunan lalu tekan Enter.</div></div>
         <div class="p3d-hud-bottom"><div id="p3dNear" class="p3d-near">Jelajahi peta...</div><div class="p3d-actions">
           <button class="btn green sm" id="p3dEnter" style="display:none">Masuk</button><button class="btn sm" id="p3dReset">Reset Kamera</button></div></div>
         <div class="p3d-touch"><button data-m="up">▲</button><div class="p3d-touch-row"><button data-m="left">◀</button><button data-m="down">▼</button><button data-m="right">▶</button></div></div>`;
@@ -137,6 +139,15 @@
             : `${target.label}. Tekan Enter untuk membuka misi.`;
         enterButton.textContent = target.kind === 'room' ? 'Masuk Rumah' : target.kind === 'exit' ? 'Kembali ke Peta' : 'Buka Misi';
         enterButton.style.display = 'inline-block';
+      }
+
+      function playCharacterAction(name) {
+        const next = state.characterActions[name] || state.characterActions.Idle;
+        if (!next || state.activeCharacterAction === name) return;
+        const current = state.characterActions[state.activeCharacterAction];
+        if (current && current !== next) current.fadeOut(0.14);
+        next.reset().fadeIn(0.14).play();
+        state.activeCharacterAction = name;
       }
 
       function enterRoom(room) {
@@ -187,7 +198,7 @@
 
       function onKeyDown(event) {
         const key = event.key.toLowerCase();
-        if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)) state.keys[key] = true;
+        if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(key)) state.keys[key] = true;
         if ((key === 'enter' || key === 'e') && !event.repeat) activateNear();
       }
       function onKeyUp(event) { state.keys[event.key.toLowerCase()] = false; }
@@ -203,6 +214,49 @@
           const object = findObject(root, room.door);
           return object ? { kind: 'room', id: `room-${index}`, title: room.title, room, pos: worldPosition(object, THREE) } : null;
         }).filter(Boolean);
+      }
+
+      function collectColliders(root) {
+        state.entityColliders = [];
+        state.obstacleMeshes = [];
+        const staticObstacle = /^(Peta_(Gerbang|Bangunan_Sekolah|Rumah_|Pojok_|Pagar|Kolam|Panggung|Kebun|Pohon|Tumbuhan|Properti|Ikon|Papan)|Door_Peta_|Interior_)/;
+        root.traverse(object => {
+          if (object.isObject3D && object.name.endsWith('_Jalan') && (object.name.startsWith('NPC_') || object.name.startsWith('Hewan_'))) {
+            let radius = object.name.startsWith('NPC_') ? 0.34 : /Sapi/.test(object.name) ? 0.48 : /Domba/.test(object.name) ? 0.40 : /Ayam/.test(object.name) ? 0.24 : 0.34;
+            const scale = object.getWorldScale(new THREE.Vector3());
+            radius *= Math.max(scale.x, scale.z);
+            state.entityColliders.push({ object, radius });
+          }
+          if (!object.isMesh || !staticObstacle.test(object.name) || /_(Floor|Rug|Bubble|BubbleTxt|Title|Txt|BG)$/.test(object.name)) return;
+          for (let parent = object; parent; parent = parent.parent) if (parent === state.player) return;
+          state.obstacleMeshes.push(object);
+        });
+      }
+
+      function isBlockedByWorld(delta) {
+        if (!delta.lengthSq()) return false;
+        const current = state.player.getWorldPosition(new THREE.Vector3());
+        const candidate = current.clone().add(delta);
+        const playerRadius = 0.30;
+        for (const collider of state.entityColliders) {
+          const other = collider.object.getWorldPosition(new THREE.Vector3());
+          const before = Math.hypot(current.x - other.x, current.z - other.z);
+          const after = Math.hypot(candidate.x - other.x, candidate.z - other.z);
+          const minGap = playerRadius + collider.radius;
+          // If already overlapping, allow movement that separates the characters.
+          if (after < minGap && after < before - 0.001) return true;
+        }
+        const distance = delta.length();
+        const direction = delta.clone().normalize();
+        for (const height of [0.35, 0.85, 1.35]) {
+          const origin = current.clone().add(new THREE.Vector3(0, height, 0));
+          state.raycaster.set(origin, direction);
+          state.raycaster.near = 0.015;
+          state.raycaster.far = distance + playerRadius;
+          const hit = state.raycaster.intersectObjects(state.obstacleMeshes, false)[0];
+          if (hit && hit.distance < distance + playerRadius) return true;
+        }
+        return false;
       }
 
       function nearestTarget(position) {
@@ -239,13 +293,17 @@
         if (gltf.animations && gltf.animations.length) {
           state.mixer = new THREE.AnimationMixer(state.root);
           gltf.animations.forEach(clip => {
-            // Play character idle and world idle loops; don't start Bocil's walk/run/book actions.
-            if (clip.name === 'Idle' || /^Anim_(NPC|Hewan|Ikan|Burung|Peta)_/.test(clip.name)) {
+            if (['Idle', 'Walk', 'Run'].includes(clip.name)) {
+              state.characterActions[clip.name] = state.mixer.clipAction(clip);
+            } else if (/^Anim_(NPC|Hewan|Ikan|Burung|Peta)_/.test(clip.name)) {
+              // Keep NPC, animal, fish, bird, and tree idle loops running in the world.
               state.mixer.clipAction(clip).play();
             }
           });
+          playCharacterAction('Idle');
         }
         state.root.updateMatrixWorld(true);
+        collectColliders(state.root);
         focusCamera(false);
         loading.style.display = 'none';
       }, progress => {
@@ -259,24 +317,36 @@
 
       function move(dt) {
         if (!state.player) return;
-        const step = 3.2 * dt;
+        const running = !!state.keys.shift;
+        const step = (running ? 5.4 : 3.2) * dt;
         let forward = 0, side = 0;
         if (state.keys.w || state.keys.arrowup || state.touch.up) forward += step;
         if (state.keys.s || state.keys.arrowdown || state.touch.down) forward -= step;
         if (state.keys.a || state.keys.arrowleft || state.touch.left) side -= step;
         if (state.keys.d || state.keys.arrowright || state.touch.right) side += step;
-        if (forward || side) {
+        const requestedMove = !!(forward || side);
+        playCharacterAction(requestedMove ? (running ? 'Run' : 'Walk') : 'Idle');
+        if (requestedMove) {
           const direction = new THREE.Vector3();
           camera.getWorldDirection(direction); direction.y = 0; direction.normalize();
           const right = new THREE.Vector3().crossVectors(direction, new THREE.Vector3(0, 1, 0)).negate().normalize();
           const delta = direction.multiplyScalar(forward).add(right.multiplyScalar(side));
           if (delta.lengthSq()) {
             delta.normalize().multiplyScalar(step);
-            state.player.position.add(delta);
-            state.player.rotation.y = Math.atan2(delta.x, delta.z);
+            const moves = [delta, new THREE.Vector3(delta.x, 0, 0), new THREE.Vector3(0, 0, delta.z)];
+            let applied = null;
+            for (const candidate of moves) {
+              if (candidate.lengthSq() > 1e-8 && !isBlockedByWorld(candidate)) {
+                state.player.position.add(candidate);
+                applied = candidate;
+                if (candidate === delta) break; // unobstructed; no need to test slide directions
+              }
+            }
+            if (applied) state.player.rotation.y = Math.atan2(applied.x, applied.z);
             if (state.room && state.roomSpawn) state.roomMoved = state.roomMoved || state.player.getWorldPosition(new THREE.Vector3()).distanceTo(state.roomSpawn) > 1.1;
           }
         }
+        if (state.root) state.root.updateMatrixWorld(true);
         const playerPosition = state.player.getWorldPosition(new THREE.Vector3());
         if (state.room && state.roomMoved && state.exitPos && playerPosition.distanceTo(state.exitPos) < 1.8) {
           setNear({ kind: 'exit', id: 'exit', pos: state.exitPos });
