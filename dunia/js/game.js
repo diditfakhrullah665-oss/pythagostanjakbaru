@@ -126,9 +126,36 @@ function buildOutdoor(){
  objs.push({y:TROPHY.y,draw:c=>{c.drawImage(IMG.hobi_piala,0,0,32,32,TROPHY.x-32,TROPHY.y-62,64,64)}});addCol(TROPHY.x-10,TROPHY.y-6,20,8);
  /* warga desa yang berjalan-jalan */
  [[6,12.7],[27,13],[13,19.5],[21,20.5],[17,26],[8,22.5]].forEach(([tx,ty],i)=>{const o=makeActor('amb'+i,tx*TS,ty*TS,AMBK[i%AMBK.length]);o.R=[48,10];o.amb=true;npcs.push(o);objs.push({get y(){return o.py},draw:c=>drawNpc(c,o)})});
+ /* hewan peliharaan desa: kucing dan kelinci (sedikit) */
+ SC.fauna=[];
+ [['cat','#e8943a',9,15.4],['cat','#8d8d96',24,15.8],['rab','#f4f0ea',5,21],['rab','#b98a5a',27,22.5],['rab','#f4f0ea',21,12.2]].forEach(([k,col,tx,ty],i)=>{
+  const o={px:tx*TS,py:ty*TS,hx:tx*TS,hy:ty*TS,dir:i%2?'left':'right',moving:false,wt:Math.random()*3,tx:null,ty:null,R:k==='cat'?[40,14]:[34,16],amb:true,sp:k==='cat'?14:22,kind:k,col,ph:Math.random()*6};
+  SC.fauna.push(o);objs.push({get y(){return o.py},draw:c=>drawAnimal(c,o)})});
  npcs.forEach(o=>o.dist=null);
  SCN.luar=s;
 }
+function drawAnimal(c,o){
+ const x=Math.round(o.px),y=Math.round(o.py),fl=o.dir==='left'?-1:1,mv=o.moving,ph=T/110+o.ph;
+ c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x,y,5,2,0,0,7);c.fill();
+ c.save();c.translate(x,y);c.scale(fl,1);c.lineJoin='round';
+ if(o.kind==='cat'){
+  const bob=mv?Math.sin(ph*1.6)*.6:0,tail=Math.sin(T/260+o.ph)*2.5;
+  c.strokeStyle=o.col;c.lineWidth=1.8;c.lineCap='round';c.beginPath();c.moveTo(-5,-5+bob);c.quadraticCurveTo(-9,-8+tail,-8,-11+tail);c.stroke();
+  c.fillStyle=o.col;c.beginPath();c.ellipse(0,-4.5+bob,6,3.3,0,0,7);c.fill();
+  c.fillStyle='#2a1c2e';const lg=mv?Math.sin(ph*1.6)*1.4:0;c.fillRect(-4+lg,-2,1.6,2.2);c.fillRect(2-lg,-2,1.6,2.2);c.fillRect(-1-lg,-2,1.5,2.2);c.fillRect(4+lg,-2,1.5,2.2);
+  c.fillStyle=o.col;c.beginPath();c.arc(5.5,-7+bob,3,0,7);c.fill();c.beginPath();c.moveTo(3.4,-9);c.lineTo(3.6,-12.2);c.lineTo(5.6,-9.6);c.fill();c.beginPath();c.moveTo(5.8,-9.6);c.lineTo(7.8,-12.2);c.lineTo(8.3,-8.8);c.fill();
+  c.fillStyle='#2a1c2e';c.fillRect(6,-7.8+bob,1,1.4);c.fillRect(7.8,-7.8+bob,1,1.4);c.fillStyle='#ff8fa8';c.fillRect(8.4,-6+bob,1,.9);
+ }else{
+  const hop=mv?Math.abs(Math.sin(ph))*3.2:0,idle=!mv&&Math.sin(T/700+o.ph)>.8?1:0;
+  c.translate(0,-hop);
+  c.fillStyle=o.col;c.beginPath();c.ellipse(0,-4,4.6,3.4,0,0,7);c.fill();
+  c.fillStyle='#fff';c.beginPath();c.arc(-4.6,-4.4,1.7,0,7);c.fill();
+  c.fillStyle=o.col;c.beginPath();c.arc(4,-6.5,2.7,0,7);c.fill();
+  c.beginPath();c.ellipse(3.2,-11.4-idle,1,3.4,-.15,0,7);c.fill();c.beginPath();c.ellipse(5.4,-11.2,1,3.2,.2,0,7);c.fill();
+  c.fillStyle='#ffb3c4';c.beginPath();c.ellipse(3.2,-11.4-idle,.45,2.4,-.15,0,7);c.fill();
+  c.fillStyle='#2a1c2e';c.fillRect(4.9,-7.2,1,1.1);c.fillStyle='#ff8fa8';c.fillRect(6.4,-6,.9,.8);
+ }
+ c.restore()}
 function makeActor(id,x,y,key){
  let opts=null;if(PPX&&PPO){const k=key.indexOf('_')>0?key.split('_'):null;if(k){const g_=k[1];const kk=(PPX.reg.info['ox_'+k[0]+'_'+g_]?'ox_':'oxg_')+k[0]+'_'+g_;opts=PPX.opts(kk)}}
  return {id,px:x,py:y,hx:x,hy:y,dir:'down',moving:false,off:Math.random()*4,wt:Math.random()*2,tx:null,ty:null,opts,R:[20,9],nama:''}}
@@ -205,7 +232,7 @@ function wander(o,dt){
  if(o.tx==null){o.moving=false;o.wt-=dt;if(o.wt>0)return;o.tx=o.hx+(Math.random()*2-1)*o.R[0];o.ty=o.hy+(Math.random()*2-1)*o.R[1];if(o.amb){o.ty=clamp(o.ty,12*TS+4,13*TS+10)==o.ty?o.ty:o.ty}}
  const dx=o.tx-o.px,dy=o.ty-o.py,d=Math.hypot(dx,dy);
  if(d<1.5){o.tx=null;o.wt=1.2+Math.random()*3.5;o.moving=false;return}
- const sp=o.amb?18:13,nx=o.px+dx/d*sp*dt,ny=o.py+dy/d*sp*dt;
+ const sp=o.sp||(o.amb?18:13),nx=o.px+dx/d*sp*dt,ny=o.py+dy/d*sp*dt;
  if(!blockedAt(nx,ny)&&Math.hypot(nx-player.x,(ny-player.y)*1.4)>10){o.px=nx;o.py=ny;o.moving=true;o.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down')}
  else{o.tx=null;o.wt=.4+Math.random();o.moving=false}
 }
@@ -216,7 +243,7 @@ function update(dt){
  player.moving=m>.2;
  if(player.moving){player.dir=Math.abs(vx)>Math.abs(vy)?(vx<0?'left':'right'):(vy<0?'up':'down');const sp=62;moveAxis(vx*sp*dt,0);moveAxis(0,vy*sp*dt);player.anim+=dt*8}
  else player.anim=0;
- npcs.forEach(o=>wander(o,dt));
+ npcs.forEach(o=>wander(o,dt)); if(SC.fauna)SC.fauna.forEach(o=>wander(o,dt));
  let best=null,bd=30;npcs.forEach(n=>{if(n.amb)return;const d=Math.hypot(player.x-n.px,(player.y-n.py)*1.2);if(d<bd){bd=d;best=n}});
  near=best;nearTrophy=false;nearDoor=null;nearExit=false;
  if(!SC.indoor){
