@@ -107,3 +107,63 @@ window.DATA_PUZZLE = {
     agama: ['ISLAM','HINDU','BUDDHA','KRISTEN','KATOLIK','MASJID','GEREJA','PURA','VIHARA','DOA']
   }
 };
+
+/* =====================================================================
+   TAMBAHAN: karakter berpakaian adat dan busana ibadah
+   id karakter ada di orang.js (adat_*, ag_*), adegan ada di adegan.js
+   ===================================================================== */
+(function (D) {
+  'use strict';
+  const J = D.jigsaw, H = D.hubung;
+  J.suku.push({ k: 'adat8', n: 'Pakaian adat berbagai suku' }, { k: 'adat_jawa', n: 'Pakaian adat Jawa' }, { k: 'adat_minang', n: 'Pakaian adat Minangkabau' }, { k: 'adat_papua', n: 'Pakaian adat Papua' }, { k: 'adat_batak', n: 'Pakaian adat Batak' }, { k: 'adat_dayak', n: 'Pakaian adat Dayak' });
+  J.budaya.push({ k: 'adat8', n: 'Indonesia kaya budaya' }, { k: 'adat_bali', n: 'Pakaian adat Bali' }, { k: 'adat_sunda', n: 'Pakaian adat Sunda' }, { k: 'adat_bugis', n: 'Pakaian adat Bugis' });
+  J.agama.push({ k: 'rumahibadah', n: 'Rumah ibadah di Indonesia' }, { k: 'adat_agama', n: 'Berbeda agama, tetap bersaudara' }, { k: 'islam_p', n: 'Beribadah agama Islam' });
+  /* hapus set lama yang memasangkan nama teman dengan agama */
+  H.agama = H.agama.filter(s => s.j !== 'Agama teman-teman');
+  H.suku.push(
+    { j: 'Pakaian adat dan daerahnya', n: 4, p: [
+      [{ c: 'adat_jawa', t: 'Blangkon' }, { e: '📍', t: 'Jawa Tengah' }], [{ c: 'adat_bali', t: 'Gelungan bunga' }, { e: '📍', t: 'Bali' }],
+      [{ c: 'adat_minang', t: 'Tikuluak tanduak' }, { e: '📍', t: 'Sumatra Barat' }], [{ c: 'adat_batak', t: 'Ulos' }, { e: '📍', t: 'Sumatra Utara' }],
+      [{ c: 'adat_papua', t: 'Mahkota bulu' }, { e: '📍', t: 'Papua' }], [{ c: 'adat_dayak', t: 'Bulu enggang' }, { e: '📍', t: 'Kalimantan' }],
+      [{ c: 'adat_bugis', t: 'Songkok' }, { e: '📍', t: 'Sulawesi Selatan' }], [{ c: 'adat_sunda', t: 'Kebaya Sunda' }, { e: '📍', t: 'Jawa Barat' }]] },
+    { j: 'Siapa memakai ini?', n: 4, p: [
+      [{ e: '🪶', t: 'Mahkota bulu warna-warni' }, { c: 'adat_papua', t: 'Yosef' }], [{ e: '🧣', t: 'Kain ulos' }, { c: 'adat_batak', t: 'Bonar' }],
+      [{ e: '🌼', t: 'Hiasan bunga kamboja' }, { c: 'adat_bali', t: 'Ketut' }], [{ e: '🎩', t: 'Blangkon batik' }, { c: 'adat_jawa', t: 'Joko' }],
+      [{ e: '🐂', t: 'Penutup kepala bertanduk' }, { c: 'adat_minang', t: 'Upik' }], [{ e: '🧢', t: 'Songkok hitam' }, { c: 'adat_bugis', t: 'Daeng' }]] });
+  H.budaya.push({ j: 'Pakaian adat Nusantara', n: 4, p: [
+      [{ c: 'adat_sunda', t: 'Ayu' }, { e: '👘', t: 'Kebaya' }], [{ c: 'adat_batak', t: 'Bonar' }, { e: '🧣', t: 'Ulos' }],
+      [{ c: 'adat_dayak', t: 'Dayo' }, { e: '🪶', t: 'Bulu enggang' }], [{ c: 'adat_jawa', t: 'Joko' }, { e: '🎩', t: 'Blangkon' }],
+      [{ c: 'adat_minang', t: 'Upik' }, { e: '🐂', t: 'Tanduk kerbau' }]] });
+  H.agama.push(
+    { j: 'Teman dan rumah ibadahnya', n: 4, p: [
+      [{ c: 'ag_islam_l', t: 'Rizal (Islam)' }, { e: '🕌', t: 'Masjid' }], [{ c: 'ag_kristen', t: 'Daniel (Kristen)' }, { e: '⛪', t: 'Gereja' }],
+      [{ c: 'ag_hindu', t: 'Made (Hindu)' }, { e: '🛕', t: 'Pura' }], [{ c: 'ag_buddha', t: 'Jaya (Buddha)' }, { e: '🪷', t: 'Vihara' }],
+      [{ c: 'ag_konghucu', t: 'Mei (Khonghucu)' }, { e: '🏮', t: 'Klenteng' }], [{ c: 'ag_katolik', t: 'Maria (Katolik)' }, { e: '⛪', t: 'Gereja Katolik' }]] },
+    { j: 'Busana ibadah', n: 4, p: [
+      [{ c: 'ag_islam_p', t: 'Mukena' }, { e: '🕌', t: 'Ke masjid' }], [{ c: 'ag_islam_l', t: 'Peci dan sarung' }, { e: '🕌', t: 'Salat' }],
+      [{ c: 'ag_hindu', t: 'Udeng dan kamen' }, { e: '🌺', t: 'Sembahyang di pura' }], [{ c: 'ag_buddha', t: 'Jubah' }, { e: '🪷', t: 'Berdoa di vihara' }],
+      [{ c: 'ag_katolik', t: 'Kerudung putih' }, { e: '🙏', t: 'Berdoa rosario' }]] });
+
+  /* ---- layar "Kenalan": galeri karakter ---- */
+  D.kenalan = {
+    suku: [
+      { id: 'adat_jawa', k: 'adat_jawa', n: 'Joko', judul: 'Suku Jawa', asal: 'Jawa Tengah dan Jawa Timur', baju: ['Blangkon di kepala', 'Beskap (jas adat)', 'Kain batik'], fakta: 'Batik dibuat dengan lilin malam. Batik sudah diakui UNESCO sebagai warisan budaya Indonesia.' },
+      { id: 'adat_sunda', k: 'adat_sunda', n: 'Ayu', judul: 'Suku Sunda', asal: 'Jawa Barat', baju: ['Kebaya', 'Kain batik', 'Sanggul berhias bunga melati'], fakta: 'Angklung, alat musik dari bambu, berasal dari tanah Sunda.' },
+      { id: 'adat_bali', k: 'adat_bali', n: 'Ketut', judul: 'Suku Bali', asal: 'Pulau Bali', baju: ['Hiasan kepala emas', 'Bunga kamboja', 'Kamen (kain) dan selendang'], fakta: 'Pakaian adat Bali dipakai saat upacara di pura dan saat menari.' },
+      { id: 'adat_minang', k: 'adat_minang', n: 'Upik', judul: 'Suku Minangkabau', asal: 'Sumatra Barat', baju: ['Tikuluak tanduak (penutup kepala bertanduk)', 'Baju kurung', 'Kain songket'], fakta: 'Atap Rumah Gadang melengkung seperti tanduk kerbau.' },
+      { id: 'adat_batak', k: 'adat_batak', n: 'Bonar', judul: 'Suku Batak', asal: 'Sumatra Utara', baju: ['Ulos disampirkan di bahu', 'Ikat kepala merah', 'Kain tenun'], fakta: 'Ulos adalah kain tenun. Ulos sering diberikan sebagai tanda kasih sayang.' },
+      { id: 'adat_papua', k: 'adat_papua', n: 'Yosef', judul: 'Suku di Papua', asal: 'Papua', baju: ['Mahkota bulu burung', 'Kalung manik-manik', 'Rok rumbai dari serat'], fakta: 'Hiasan kepala dari bulu burung dipakai pada pesta adat.' },
+      { id: 'adat_dayak', k: 'adat_dayak', n: 'Dayo', judul: 'Suku Dayak', asal: 'Kalimantan', baju: ['Mahkota bulu burung enggang', 'Rompi bermotif manik-manik', 'Kain bermotif'], fakta: 'Burung enggang sangat dihormati oleh banyak orang Dayak.' },
+      { id: 'adat_bugis', k: 'adat_bugis', n: 'Daeng', judul: 'Suku Bugis', asal: 'Sulawesi Selatan', baju: ['Songkok hitam', 'Jas tutup', 'Sarung sutra kotak-kotak'], fakta: 'Perahu pinisi buatan Sulawesi Selatan terkenal sampai ke luar negeri.' }
+    ],
+    agama: [
+      { id: 'ag_islam_l', k: 'islam', n: 'Rizal', judul: 'Agama Islam', asal: 'Rumah ibadah: masjid', baju: ['Peci', 'Baju koko', 'Sarung'], fakta: 'Kitab sucinya Al-Qur\'an. Umat Islam salat, dan merayakan Idulfitri.' },
+      { id: 'ag_islam_p', k: 'islam_p', n: 'Aisyah', judul: 'Agama Islam', asal: 'Rumah ibadah: masjid', baju: ['Hijab', 'Mukena putih untuk salat'], fakta: 'Mukena dipakai saat salat. Setelah salat, mukena dilipat rapi.' },
+      { id: 'ag_kristen', k: 'kristen', n: 'Daniel', judul: 'Agama Kristen', asal: 'Rumah ibadah: gereja', baju: ['Baju rapi ke gereja', 'Kalung salib'], fakta: 'Kitab sucinya Alkitab. Umat Kristen merayakan Natal dan Paskah.' },
+      { id: 'ag_katolik', k: 'katolik', n: 'Maria', judul: 'Agama Katolik', asal: 'Rumah ibadah: gereja', baju: ['Kerudung putih', 'Kalung rosario'], fakta: 'Kitab sucinya Alkitab. Umat Katolik berdoa dengan rosario.' },
+      { id: 'ag_hindu', k: 'hindu', n: 'Made', judul: 'Agama Hindu', asal: 'Rumah ibadah: pura', baju: ['Udeng putih', 'Kamen kotak hitam putih', 'Selendang kuning'], fakta: 'Kitab sucinya Weda. Umat Hindu merayakan Nyepi dan Galungan.' },
+      { id: 'ag_buddha', k: 'buddha', n: 'Jaya', judul: 'Agama Buddha', asal: 'Rumah ibadah: vihara', baju: ['Jubah oranye (biksu dan samanera)', 'Kalung tasbih (mala)'], fakta: 'Kitab sucinya Tripitaka. Umat Buddha merayakan Waisak.' },
+      { id: 'ag_konghucu', k: 'khonghucu', n: 'Mei', judul: 'Agama Khonghucu', asal: 'Rumah ibadah: klenteng', baju: ['Baju merah bermotif emas', 'Rambut dikuncir dua'], fakta: 'Umat Khonghucu merayakan Tahun Baru Imlek. Warna merah melambangkan kebahagiaan.' }
+    ]
+  };
+})(window.DATA_PUZZLE);

@@ -1,43 +1,33 @@
 /* =========================================================
-   PUZZLE SERU (rute #puzzle_bab) — 6 puzzle bergambar (Susun Gambar, Susun Huruf, Pasang Kartu,
-   Hubungkan, Setuju/Tidak, Cari Kata). Paket mandiri di folder /puzzle-bab/.
-   Aman: file dimuat HANYA saat layar dibuka; memakai PPOrang milik aplikasi; adegan memakai PPAdeganPZ
-   (tidak menimpa PPAdegan milik Kartu Materi); tidak mengubah layar lain.
+   PUZZLE SERU (rute #puzzle_bab) — 6 puzzle bergambar + Kenalan + Rapor nilai.
+   Paket mandiri di folder /puzzle-bab/, dipasang dalam iframe supaya CSS dan nama global-nya
+   (PPOrang, PPAdegan, dll) tidak bentrok dengan aplikasi. Tombol hub memberi pesan 'go' ke aplikasi.
    ========================================================= */
 (function () {
   'use strict';
   if (!window.PP || !PP.screens) return;
-  const BASE = 'puzzle-bab/';
-  let memuat = null;
-  const muatCss = () => new Promise(res => {
-    if (document.getElementById('pzbCss')) return res();
-    const l = document.createElement('link'); l.id = 'pzbCss'; l.rel = 'stylesheet'; l.href = BASE + 'puzzle-bab.css';
-    l.onload = l.onerror = () => res(); document.head.appendChild(l);
-  });
-  const muatJs = f => new Promise((res, rej) => {
-    const s = document.createElement('script'); s.src = BASE + f; s.onload = res; s.onerror = () => rej(new Error('gagal ' + f)); document.head.appendChild(s);
-  });
-  function muat() {
-    if (window.PuzzleBab && window.DATA_PUZZLE) return Promise.resolve();
-    if (!memuat) memuat = muatCss().then(() => muatJs('adegan.js')).then(() => muatJs('data-puzzle.js')).then(() => muatJs('puzzle-bab.js')).catch(e => { memuat = null; throw e; });
-    return memuat;
-  }
   PP.screens.puzzle_bab = function () {
-    let hidup = true, jalan = false;
+    let onMsg = null;
     return {
-      html: '<div class="wrap"><div class="panel fill pad" style="display:flex;align-items:center;justify-content:center"><b>Menyiapkan puzzle…</b></div></div>',
-      mount() {
-        muat().then(() => {
-          if (!hidup || !window.PuzzleBab) return;
-          jalan = true;
-          PuzzleBab.mulai({
-            judul: 'Puzzle Seru', subjudul: 'Aku dan Teman-Temanku', maskot: 'bela', kunciPenyimpanan: 'pp_puzzle_bintang',
-            hub: [['menu', '🏠', 'Menu'], ['materi_hub', '📖', 'Materi'], ['games', '🎮', 'Game'], ['kuis', '📝', 'Kuis']],
-            navigasi: kode => { try { PuzzleBab.tutup(); } catch (e) { } jalan = false; PP.go(kode || 'menu'); }
-          });
-        }).catch(() => { if (hidup) PP.ui && PP.ui.toast && PP.ui.toast('Puzzle belum bisa dimuat. Periksa koneksi lalu coba lagi.'); });
+      html: '<div class="pzb-wrap"><iframe class="pzb-frame" title="Puzzle Seru" src="puzzle-bab/index.html" allow="autoplay"></iframe></div>',
+      mount(root) {
+        document.body.classList.add('pzb-on');
+        const ifr = root.querySelector('.pzb-frame');
+        onMsg = e => {
+          if (!ifr || e.source !== ifr.contentWindow) return;
+          if (location.origin !== 'null' && e.origin !== location.origin) return;
+          const m = e.data; if (!m || m.src !== 'puzzle' || m.type !== 'go') return;
+          const r = String(m.kode || 'menu'); PP.go(PP.screens[r] ? r : 'menu');
+        };
+        addEventListener('message', onMsg);
       },
-      unmount() { hidup = false; if (jalan) { try { PuzzleBab.tutup(); } catch (e) { } jalan = false; } }
+      unmount() {
+        if (onMsg) removeEventListener('message', onMsg); onMsg = null;
+        document.body.classList.remove('pzb-on');
+      }
     };
   };
+  const st = document.createElement('style'); st.id = 'pzb-css';
+  st.textContent = '.pzb-wrap{position:fixed;inset:0;z-index:800;background:#1b1426}.pzb-frame{width:100%;height:100%;border:0;display:block}body.pzb-on #hud,body.pzb-on #dock,body.pzb-on #npcFloat,body.pzb-on #calcDock,body.pzb-on #jba-host,body.pzb-on #audioBtn,body.pzb-on #a11yRead,body.pzb-on .x3-fw{display:none!important}';
+  document.head.appendChild(st);
 })();

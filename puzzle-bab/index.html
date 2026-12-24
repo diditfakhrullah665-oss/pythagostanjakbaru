@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Puzzle Seru</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="puzzle-bab.css">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1b1426}</style></head>
+<body>
+<script src="orang.js"></script>
+<script src="adegan.js"></script>
+<script src="ikon.js"></script>
+<script src="rekap.js"></script>
+<script src="data-puzzle.js"></script>
+<script src="puzzle-bab.js"></script>
+<script>
+/* Dipasang dalam bingkai (iframe) dari aplikasi ZAPIN supaya gaya dan nama global tidak bentrok. */
+(function () {
+  var P = null; try { P = window.parent !== window ? window.parent : null; } catch (e) { }
+  function me() { try { return P.PPStore.data || {}; } catch (e) { return {}; } }
+  function guru() { try { return !!P.PP.isTeacher(); } catch (e) { return false; } }
+  function kirim(m) { try { m.src = 'puzzle'; P.postMessage(m, location.origin); } catch (e) { } }
+  PuzzleBab.mulai({
+    judul: 'Puzzle Seru', subjudul: 'Aku dan Teman-Temanku', maskot: 'bela', kunciPenyimpanan: 'pp_puzzle_bintang',
+    hub: [['menu', '🏠', 'Menu'], ['materi_hub', '📖', 'Materi'], ['games', '🎮', 'Game'], ['kuis', '📝', 'Kuis']],
+    navigasi: function (kode) { kirim({ type: 'go', kode: kode || 'menu' }); },
+    pengguna: function () { var d = me(), n = d.name || 'Siswa', k = d.kelas || ''; return { id: (n + '|' + k).toLowerCase(), nama: n, kelas: k }; },
+    guru: guru()
+  });
+})();
+</script></body></html>
