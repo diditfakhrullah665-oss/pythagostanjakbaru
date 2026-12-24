@@ -38,7 +38,69 @@
   function feather(c, a, len, w, col, col2) { c.save(); c.rotate(a); c.beginPath(); c.ellipse(0, -len / 2, w, len / 2, 0, 0, 7); fl(c, col); ol(c, 1.6); if (col2) { c.beginPath(); c.ellipse(0, -len * .62, w * .55, len * .22, 0, 0, 7); fl(c, col2); } c.restore(); }
   function frangipani(c, x, y, r) { for (let i = 0; i < 5; i++) { c.save(); c.translate(x, y); c.rotate(i * 1.2566); c.beginPath(); c.ellipse(0, -r * .8, r * .55, r * .9, 0, 0, 7); fl(c, '#fffdf2'); ol(c, 1); c.restore(); } dot(c, x, y, r * .35, '#ffc400'); }
   const head = (c, g, f) => { c.save(); c.translate(g.hx, g.hy); f(c, g.v === 's' ? 1 : 0, g.v); c.restore(); };
+
+  /* ---------- SERAGAM SEKOLAH per hari (ubah warna di sini) ---------- */
+  const SR = {
+    senin:  { nama: 'Senin',  ket: 'Putih Merah',      atas: '#ffffff', bawah: '#c62828', kerah: '#ffffff', dasi: '#c62828', hc: '#ffffff', pola: 'kemeja', warna: '#c62828' },
+    selasa: { nama: 'Selasa', ket: 'Batik Biru',       atas: '#2c5aa8', bawah: '#1b2a5e', kerah: '#1b3f86', dasi: null,      hc: '#1b3f86', pola: 'batik',  warna: '#2c5aa8', motif: '#f3dfa8' },
+    rabu:   { nama: 'Rabu',   ket: 'Pramuka',          atas: '#c9a263', bawah: '#6b4a2a', kerah: '#a8803f', dasi: null,      hc: '#8a5a2b', pola: 'pramuka', warna: '#a8803f' },
+    kamis:  { nama: 'Kamis',  ket: 'Hijau Sekolah',    atas: '#3fa34d', bawah: '#1b2a5e', kerah: '#ffffff', dasi: '#f2c230', hc: '#2f8a3d', pola: 'kemeja', warna: '#3fa34d' },
+    jumat:  { nama: 'Jumat',  ket: 'Olahraga',         atas: '#f6c21c', bawah: '#2a4aa0', kerah: '#2a4aa0', dasi: null,      hc: '#f6c21c', pola: 'olahraga', warna: '#f6c21c' }
+  };
+  const HARI = ['senin', 'selasa', 'rabu', 'kamis', 'jumat'];
+  const lencana = (c, x, y, k, col) => { c.beginPath(); c.moveTo(x - 3.4 * k, y - 3.6 * k); c.lineTo(x + 3.4 * k, y - 3.6 * k); c.lineTo(x + 3.4 * k, y + 1 * k); c.quadraticCurveTo(x, y + 5.4 * k, x - 3.4 * k, y + 1 * k); c.closePath(); fl(c, col); ol(c, 1.2); c.fillStyle = '#ffd54f'; c.beginPath(); c.arc(x, y - .8 * k, 1.3 * k, 0, 7); c.fill(); };
+  const SERAGAM = {
+    badan(c, g) {
+      const o = g.o, p = SR[o.sr] || SR.senin, v = g.v, w = g.w, side = v === 's', front = v === 'd', girl = !!o.cew, hij = o.hs === 'hijab';
+      // pola badan
+      c.save(); rr(c, -w, -52, w * 2, 31, 8); c.clip();
+      if (p.pola === 'batik') {
+        c.strokeStyle = p.motif; c.fillStyle = p.motif; c.lineWidth = 1.1; c.globalAlpha = .9;
+        for (let r = 0; r < 5; r++) for (let q = -2; q < 4; q++) { const x = q * 9 + (r % 2 ? 4.5 : 0) - (side ? 2 : 0), y = -49 + r * 7; c.beginPath(); c.arc(x, y, 2.6, 0, 7); c.stroke(); c.beginPath(); c.arc(x, y, .9, 0, 7); c.fill(); c.beginPath(); c.moveTo(x + 4.5, y - 3); c.quadraticCurveTo(x + 6.5, y, x + 4.5, y + 3); c.stroke(); }
+        c.globalAlpha = 1;
+      } else if (p.pola === 'olahraga') {
+        c.fillStyle = p.bawah; c.fillRect(-w, -52, 4, 31); c.fillRect(w - 4, -52, 4, 31); c.fillStyle = '#fff'; c.fillRect(-w + 4, -52, 1.6, 31); c.fillRect(w - 5.6, -52, 1.6, 31);
+      } else if (p.pola === 'pramuka') {
+        c.fillStyle = 'rgba(80,50,10,.18)'; c.fillRect(-w, -33, w * 2, 12);
+      }
+      c.restore(); rr(c, -w, -52, w * 2, 31, 8); ol(c, 2.4);
+      // rok / celana
+      if (girl && (hij || o.rokPanjang)) { const P = kainPoly(g); poly(c, P); fl(c, p.bawah); c.save(); poly(c, P); c.clip(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1.4; for (let i = -16; i <= 16; i += 4) { c.beginPath(); c.moveTo(i * .75, -30); c.lineTo(i * 1.2 + (g.sw || 0) * .3, -4); c.stroke(); } c.restore(); poly(c, P); ol(c, 2.2); }
+      else if (girl && front) { c.save(); c.beginPath(); c.moveTo(-14, -30); c.lineTo(14, -30); c.lineTo(19, -9); c.lineTo(-19, -9); c.closePath(); c.clip(); c.strokeStyle = 'rgba(0,0,0,.22)'; c.lineWidth = 1.3; for (let i = -5; i <= 5; i++) { c.beginPath(); c.moveTo(i * 2.6, -30); c.lineTo(i * 3.6, -9); c.stroke(); } c.restore(); }
+      if (!girl || hij) { /* sabuk */ }
+      if (!(girl && (hij || o.rokPanjang))) belt(c, g, p.pola === 'pramuka' ? '#4a2d12' : '#2a1a10', '#e0b030');
+      else { rr(c, -w - .5, -33, w * 2 + 1, 4.4, 2); fl(c, p.pola === 'pramuka' ? '#4a2d12' : p.bawah); ol(c, 1.6); }
+      // kerah
+      if (v !== 'b') {
+        if (p.pola === 'kemeja' || p.pola === 'pramuka') {
+          const k = p.kerah; if (front) { c.beginPath(); c.moveTo(0, -46); c.lineTo(-8.5, -52); c.lineTo(-6, -43.5); c.closePath(); fl(c, k); ol(c, 1.6); c.beginPath(); c.moveTo(0, -46); c.lineTo(8.5, -52); c.lineTo(6, -43.5); c.closePath(); fl(c, k); ol(c, 1.6); }
+          else { c.beginPath(); c.moveTo(w - 9, -52); c.lineTo(w - 1, -52); c.lineTo(w - 4, -44); c.closePath(); fl(c, k); ol(c, 1.6); }
+        }
+        if (p.pola === 'batik') { if (front) { c.beginPath(); c.moveTo(-6, -52); c.lineTo(0, -45); c.lineTo(6, -52); c.lineWidth = 3.4; c.strokeStyle = p.kerah; c.stroke(); c.lineWidth = 1; c.strokeStyle = OL; c.stroke(); } else { c.beginPath(); c.arc(w - 2, -51, 3, 0, 7); fl(c, p.kerah); ol(c, 1.4); } }
+        if (p.pola === 'olahraga') { if (front) { c.beginPath(); c.arc(0, -52, 7, .1, Math.PI - .1); c.lineWidth = 3.6; c.strokeStyle = p.bawah; c.stroke(); c.lineWidth = 1; c.strokeStyle = OL; c.stroke(); } else { c.beginPath(); c.arc(w - 4, -51, 3, 0, 7); fl(c, p.bawah); ol(c, 1.2); } }
+        // dasi / kacu
+        if (p.dasi && front) { c.beginPath(); c.moveTo(-2.4, -46); c.lineTo(2.4, -46); c.lineTo(3.8, -30); c.lineTo(0, -26.5); c.lineTo(-3.8, -30); c.closePath(); fl(c, p.dasi); ol(c, 1.5); c.beginPath(); c.moveTo(-2.8, -48); c.lineTo(2.8, -48); c.lineTo(1.6, -45); c.lineTo(-1.6, -45); c.closePath(); fl(c, p.dasi); ol(c, 1.3); }
+        if (p.dasi && side) { c.beginPath(); c.moveTo(w - 4, -46); c.lineTo(w - 0, -44); c.lineTo(w - 1, -30); c.lineTo(w - 5, -29); c.closePath(); fl(c, p.dasi); ol(c, 1.4); }
+        if (p.pola === 'pramuka') { if (front) { c.beginPath(); c.moveTo(-7.5, -51); c.lineTo(7.5, -51); c.lineTo(0, -36); c.closePath(); fl(c, '#c62828'); c.save(); c.clip(); c.fillStyle = '#fff'; c.fillRect(-9, -52, 9, 18); c.restore(); c.beginPath(); c.moveTo(-7.5, -51); c.lineTo(7.5, -51); c.lineTo(0, -36); c.closePath(); ol(c, 1.5); dot(c, 0, -46.5, 1.7, '#e0b030', 1); } else { c.beginPath(); c.moveTo(w - 8, -51); c.lineTo(w, -50); c.lineTo(w - 4, -38); c.closePath(); fl(c, '#c62828'); ol(c, 1.4); } }
+        // kancing / saku / lencana
+        if (front) {
+          if (p.pola !== 'olahraga') { c.beginPath(); c.moveTo(0, -44); c.lineTo(0, -33); c.lineWidth = 1; c.strokeStyle = 'rgba(0,0,0,.35)'; c.stroke(); kancing(c, g, [-41, -37], '#f5f5f5'); }
+          if (p.pola === 'pramuka') { for (const x of [-10.5, 3.5]) { rr(c, x, -43, 7.5, 8, 1.4); fl(c, '#b88f4e'); ol(c, 1.2); c.beginPath(); c.moveTo(x, -41); c.lineTo(x + 7.5, -41); c.lineWidth = 1; c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke(); } lencana(c, -6.7, -39, .8, '#2e7d32'); }
+          else if (p.pola === 'olahraga') { c.beginPath(); c.arc(-6.5, -42, 3.6, 0, 7); fl(c, '#fff'); ol(c, 1.2); c.fillStyle = p.bawah; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 1.1 : 2.6; c.lineTo(-6.5 + Math.cos(a) * r, -42 + Math.sin(a) * r); } c.closePath(); c.fill(); c.font = 'bold 5px sans-serif'; c.textAlign = 'center'; c.fillStyle = p.bawah; c.fillText('SD', 6.5, -37); }
+          else { lencana(c, 7.5, -42, 1, p.pola === 'batik' ? '#c62828' : '#e53935'); rr(c, -10.5, -36, 6, 4, 1); fl(c, '#fff'); ol(c, 1); }
+        }
+        if (o.kalung && front) { c.beginPath(); c.moveTo(-5.5, -52); c.quadraticCurveTo(0, -42, 5.5, -52); c.lineWidth = 1.2; c.strokeStyle = '#e0b030'; c.stroke(); c.fillStyle = '#e0b030'; c.fillRect(-.7, -44.6, 1.4, 5); c.fillRect(-2, -43.2, 4, 1.3); }
+      }
+    },
+    kepala(c, g) {
+      const o = g.o, p = SR[o.sr] || SR.senin;
+      if (o.hs === 'hijab' || g.v === 'b') return;
+      if (p.pola === 'pramuka') head(c, g, (c, sd, v) => { c.beginPath(); c.ellipse(sd ? -2 : 0, -10.5, sd ? 17 : 17.5, 8.4, sd ? -.08 : 0, Math.PI, 0); c.lineTo(sd ? 14 : 17.5, -9); c.quadraticCurveTo(0, -5, sd ? -17 : -17.5, -9); c.closePath(); fl(c, '#8a5a2b'); ol(c, 2); c.beginPath(); c.arc(sd ? 6 : 0, -14, 2.3, 0, 7); fl(c, '#e0b030'); ol(c, 1); });
+      else if (p.pola === 'olahraga' && !o.cew) head(c, g, (c, sd, v) => { c.beginPath(); c.moveTo(-16.4, -6); c.quadraticCurveTo(0, -12, 16.4, -6); c.lineTo(16.4, -3); c.quadraticCurveTo(0, -9, -16.4, -3); c.closePath(); fl(c, '#fff'); ol(c, 1.4); });
+    }
+  };
   const KOS = {
+    seragam: null,
     jawa: {
       badan(c, g) { kain(c, g, '#7a4a1e', '#e9c46a', 'batik'); jak(c, g, '#1f2d5a', 22); kancing(c, g, [-47, -42, -37], GOLD); belt(c, g, '#5a3416', GOLD); if (g.v === 'b') { c.beginPath(); c.moveTo(0, -40); c.lineTo(0, -22); c.lineWidth = 3; c.strokeStyle = '#3a2010'; c.stroke(); } },
       kepala(c, g) { head(c, g, (c, sd, v) => { c.beginPath(); c.moveTo(-16, -5); c.quadraticCurveTo(-15, -26, 0, -26); c.quadraticCurveTo(15, -26, 16, -5); c.lineTo(16, -1); c.lineTo(-16, -1); c.closePath(); fl(c, '#6b3f1d'); ol(c, 2); c.fillStyle = '#e9c46a'; for (let i = -2; i <= 2; i++) { poly(c, [[i * 5, -16], [i * 5 + 2.5, -13], [i * 5, -10], [i * 5 - 2.5, -13]]); c.fill(); } c.fillStyle = '#3a2010'; c.fillRect(-16, -5, 32, 4); if (v !== 'd') dot(c, sd ? -16 : 0, -7, 4.5, '#5a3416', 2); }); }
@@ -118,6 +180,34 @@
       kepala(c, g) { head(c, g, (c, sd) => { c.beginPath(); c.moveTo(-14, -4); c.lineTo(-13, -16); c.quadraticCurveTo(0, -21, 13, -16); c.lineTo(14, -4); c.closePath(); fl(c, '#1b1b1b'); ol(c, 2); c.fillStyle = GOLD; c.fillRect(-14, -8, 28, 4); for (let i = -2; i <= 2; i++) { poly(c, [[i * 5, -17], [i * 5 + 2, -14], [i * 5, -11], [i * 5 - 2, -14]]); fl(c, GOLD); } }); }
     }
   });
+
+  /* ---------- variasi wajah: o.mata ('bulat'|'besar'|'lonjong'|'senyum'), o.iris, o.bulu (bulu mata), o.alis, o.bintik, o.pipi ---------- */
+  function eye1(c, o, x, y, k, side) {
+    const m = o.mata || 'bulat', r = side ? 1 : 1;
+    if (m === 'besar') {
+      c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x, y, 3.5, 4, 0, 0, 7); c.fill(); c.lineWidth = 1.2; c.strokeStyle = OL; c.stroke();
+      c.fillStyle = o.iris || '#3b2416'; c.beginPath(); c.ellipse(x, y + .4, 2.5, 3, 0, 0, 7); c.fill();
+      c.fillStyle = '#0b0b10'; c.beginPath(); c.arc(x, y + .6, 1.3, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(x + 1, y - 1, 1, 0, 7); c.arc(x - 1, y + 1.6, .5, 0, 7); c.fill();
+    } else if (m === 'lonjong') {
+      c.save(); c.translate(x, y + .4); c.rotate(k * .12); c.fillStyle = OL; c.beginPath(); c.ellipse(0, 0, 2.9, 1.9, 0, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(.8, -.6, .8, 0, 7); c.fill(); c.restore();
+    } else if (m === 'senyum') {
+      c.beginPath(); c.arc(x, y + 1.6, 2.7, Math.PI * 1.1, Math.PI * 1.9); c.lineWidth = 2; c.strokeStyle = OL; c.stroke();
+    } else {
+      c.fillStyle = OL; c.beginPath(); c.arc(x, y, 2.3, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x + .7, y - 1, .8, 0, 7); c.fill();
+    }
+    if (o.bulu) { c.lineWidth = 1.2; c.strokeStyle = OL; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(x + k * (2.8 + i * .2), y - 1.6 + i * 1.3); c.lineTo(x + k * (5 + i * .3), y - 3 + i * 1.6); c.stroke(); } }
+    if (o.alis) { c.lineWidth = 1.8; c.strokeStyle = o.alis; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 3, y - 5.4 + k * .4); c.quadraticCurveTo(x, y - 7.6, x + 3, y - 5.4 - k * .4); c.stroke(); }
+  }
+  function eyes(c, o, x1, x2, y, side) {
+    if (x2 == null) { eye1(c, o, x1, y, 1, true); return; }
+    eye1(c, o, x1, y, -1, side); eye1(c, o, x2, y, 1, side);
+  }
+  function blush(c, o, x1, x2, y) {
+    c.fillStyle = o.pipi || 'rgba(255,110,110,.35)'; c.beginPath(); c.arc(x1, y, 3.4, 0, 7); if (x2 != null) c.arc(x2, y, 3.4, 0, 7); c.fill();
+    if (o.bintik) { c.fillStyle = 'rgba(120,60,20,.55)'; for (const [dx, dy] of [[-2, -1.6], [0, .4], [2, -1.2]]) { c.beginPath(); c.arc(x1 + dx, y + dy - 1.8, .75, 0, 7); if (x2 != null) c.arc(x2 + dx, y + dy - 1.8, .75, 0, 7); c.fill(); } }
+  }
+  KOS.seragam = SERAGAM;
   const hasKos = (o, f) => o.kos && KOS[o.kos] && KOS[o.kos][f];
   function drawFB(c, x, y, s, o, t, st) {
     st = st || {}; const walk = !!st.jalan, arah = st.arah || 'kanan';
@@ -156,7 +246,7 @@
     if (o.collar && !back) { c.beginPath(); c.moveTo(-8, -52); c.lineTo(0, -44); c.lineTo(8, -52); c.strokeStyle = o.collar; c.lineWidth = 3; c.stroke(); }
     if (o.sash) { rr(c, -14.5, -33, 29, 6, 2); F(o.sash); K(2); }
     if (o.bag && (front || back)) { if (back) { rr(c, -11, -50, 22, 26, 6); F(o.bag); K(); } else { c.beginPath(); c.moveTo(-9, -52); c.lineTo(-9, -36); c.moveTo(9, -52); c.lineTo(9, -36); c.lineWidth = 3; c.strokeStyle = o.bag; c.stroke(); } }
-    if (hasKos(o, 'badan')) KOS[o.kos].badan(c, { v: front ? 'd' : back ? 'b' : 's', w: 14, hx: 0, hy: hy, sw: 0 });
+    if (hasKos(o, 'badan')) KOS[o.kos].badan(c, { v: front ? 'd' : back ? 'b' : 's', w: 14, hx: 0, hy: hy, sw: 0, o: o });
     if (st.mid) st.mid(c);
     // ---- lengan
     for (const k of [-1, 1]) {
@@ -210,13 +300,11 @@
     if (o.helm) { c.beginPath(); c.arc(0, hy - 2, 19.5, Math.PI, 0); c.lineTo(19.5, hy - 1); c.lineTo(-19.5, hy - 1); c.closePath(); F(o.helm); K(); c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(-3, hy - 21, 6, 20); c.beginPath(); c.moveTo(-17, hy + 2); c.lineTo(-14, hy + 14); c.moveTo(17, hy + 2); c.lineTo(14, hy + 14); c.lineWidth = 1.8; c.strokeStyle = OL; c.stroke(); }
     if (o.bow && hs !== 'braids') { c.beginPath(); c.arc(side ? -15 : -12, hy - 10, 4.5, 0, 7); F(o.bow); K(1.8); }
     if (o.flower) { c.fillStyle = '#ffd23d'; c.beginPath(); c.arc(side ? -12 : 12, hy - 11, 4.2, 0, 7); c.fill(); c.fillStyle = '#ff7043'; c.beginPath(); c.arc(side ? -12 : 12, hy - 11, 1.8, 0, 7); c.fill(); c.lineWidth = 1.6; c.strokeStyle = OL; c.beginPath(); c.arc(side ? -12 : 12, hy - 11, 4.2, 0, 7); c.stroke(); }
-    if (hasKos(o, 'kepala')) KOS[o.kos].kepala(c, { v: front ? 'd' : back ? 'b' : 's', w: 14, hx: 0, hy: hy });
+    if (hasKos(o, 'kepala')) KOS[o.kos].kepala(c, { v: front ? 'd' : back ? 'b' : 's', w: 14, hx: 0, hy: hy, o: o });
     // ---- wajah
     if (!back) {
       const ex = side ? 2 : 0, sp = side ? 5.5 : 6;
-      c.fillStyle = OL; c.beginPath(); c.arc(-sp + ex, hy + 1, 2.3, 0, 7); c.arc(sp + ex, hy + 1, 2.3, 0, 7); c.fill();
-      c.fillStyle = '#fff'; c.beginPath(); c.arc(-sp + .7 + ex, hy, .8, 0, 7); c.arc(sp + .7 + ex, hy, .8, 0, 7); c.fill();
-      c.fillStyle = 'rgba(255,110,110,.35)'; c.beginPath(); c.arc(-9.5 + ex, hy + 6, 3.4, 0, 7); c.arc(9.5 + ex, hy + 6, 3.4, 0, 7); c.fill();
+      eyes(c, o, -sp + ex, sp + ex, hy + 1, side); blush(c, o, -9.5 + ex, 9.5 + ex, hy + 6);
       const nb = typeof st.bicara === 'number';
       const talk = nb ? (st.bicara > .04 ? .9 + st.bicara * 4.6 : 0) : (st.bicara ? (Math.sin(t * 16) > 0 ? 3.2 : 1) : 0);
       if (talk) { c.beginPath(); c.ellipse(1 * (side ? 1 : 0) + ex, hy + 7, nb ? 2.4 + st.bicara * 1.6 : 3.2, talk, 0, 0, 7); F('#7a2e22'); K(1.6); }
@@ -271,7 +359,7 @@
     if (o.stripes) { c.save(); rr(c, -10, -52, 20, 29, 8); c.clip(); c.fillStyle = o.stripes; for (let yy = -48; yy < -24; yy += 9) c.fillRect(-12, yy, 24, 4); c.restore(); rr(c, -10, -52, 20, 29, 8); K(); }
     if (o.sash) { rr(c, -10.5, -34, 21, 6, 2); F(o.sash); K(2); }
     if (o.tie) { c.beginPath(); c.moveTo(8, -50); c.lineTo(4, -43); c.lineTo(8, -30); c.lineTo(11, -43); c.closePath(); F(o.tie); K(1.6); }
-    if (hasKos(o, 'badan')) KOS[o.kos].badan(c, { v: 's', w: 10, hx: 2, hy: -66, sw: swing });
+    if (hasKos(o, 'badan')) KOS[o.kos].badan(c, { v: 's', w: 10, hx: 2, hy: -66, sw: swing, o: o });
     // --- lapisan dekat (kaki dan lengan di depan badan)
     c.restore();
     drawLeg(0, false);
@@ -301,10 +389,9 @@
     if (o.helm) { c.beginPath(); c.ellipse(hx, HY - 2, 19.5, 18.5, 0, Math.PI, 2 * Math.PI); c.lineTo(hx + 19.5, HY + 1); c.lineTo(hx - 19.5, HY + 1); c.closePath(); F(o.helm); K(); c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(hx - 3, HY - 21, 6, 20); c.beginPath(); c.moveTo(hx + 4, HY + 1); c.lineTo(hx + 9, HY + 14); c.lineWidth = 1.8; c.strokeStyle = OL; c.stroke(); }
     if (o.bow && hs !== 'braids') { c.beginPath(); c.arc(hx - 9, HY - 14, 4.5, 0, 7); F(o.bow); K(1.8); }
     if (o.flower) { c.fillStyle = '#ffd23d'; c.beginPath(); c.arc(hx - 5, HY - 14, 4.2, 0, 7); c.fill(); c.fillStyle = '#ff7043'; c.beginPath(); c.arc(hx - 5, HY - 14, 1.8, 0, 7); c.fill(); c.lineWidth = 1.6; c.strokeStyle = OL; c.beginPath(); c.arc(hx - 5, HY - 14, 4.2, 0, 7); c.stroke(); }
-    if (hasKos(o, 'kepala')) KOS[o.kos].kepala(c, { v: 's', w: 10, hx: hx, hy: HY });
+    if (hasKos(o, 'kepala')) KOS[o.kos].kepala(c, { v: 's', w: 10, hx: hx, hy: HY, o: o });
     // wajah
-    const ex = hx + 7.5; c.fillStyle = OL; c.beginPath(); c.arc(ex, HY + 1.5, 2.4, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(ex + .8, HY + .6, .85, 0, 7); c.fill();
-    c.fillStyle = 'rgba(255,110,110,.38)'; c.beginPath(); c.arc(ex - 2, HY + 8, 3.2, 0, 7); c.fill();
+    const ex = hx + 7.5; eyes(c, o, ex, null, HY + 1.5, true); blush(c, o, ex - 2, null, HY + 8);
     if (st.bicara) { const m = Math.sin(t * 16) > 0 ? 3 : 1; c.beginPath(); c.ellipse(ex + 3, HY + 10, 2.8, m, 0, 0, 7); F('#7a2e22'); K(1.5); }
     else { c.beginPath(); c.arc(ex + 2.5, HY + 7.5, 3.6, .2 * Math.PI, .85 * Math.PI); c.lineWidth = 2; c.strokeStyle = OL; c.stroke(); }
     if (o.glass) { c.lineWidth = 1.8; c.strokeStyle = OL; c.beginPath(); c.arc(ex + .5, HY + 1.5, 5.4, 0, 7); c.moveTo(ex - 5, HY + 1.5); c.lineTo(hx - 5, HY + 2); c.stroke(); }
@@ -354,5 +441,33 @@
     ag_buddha:   { nama: 'Jaya',   o: { skin: '#e8b98d', hs: 'bald', kos: 'jubah', top: '#f28a00', bottom: '#f28a00', sarung: '#f28a00', shoe: '#7a4a1e' } },
     ag_konghucu: { nama: 'Mei',    o: { skin: '#f1c9a0', hair: '#1b1b1b', hs: 'short', kos: 'konghucu', top: '#c62828', bottom: '#c62828', skirt: true } }
   };
-  root.PPOrang = { draw, CHARS, IDS: Object.keys(CHARS) };
+
+  /* =====================================================================
+     SISWA BERSERAGAM: 10 siswa (kulit, wajah, rambut, agama beda), seragam sesuai hari.
+     PPOrang.hari = 'senin'|'selasa'|'rabu'|'kamis'|'jumat' -> semua CHARS 'sr_*' otomatis ganti seragam.
+     PPOrang.siswa('aisyah','rabu') -> opsi pakaian untuk hari tertentu.
+     ===================================================================== */
+  const SISWA = [
+    { id: 'aisyah', nama: 'Aisyah', agama: 'Islam', cew: 1, skin: '#d9a066', hair: '#1b1b1b', hs: 'hijab', mata: 'besar', iris: '#3b2416', bulu: 1, bag: '#d6336c', alis: '#2a1a12', pipi: 'rgba(255,110,130,.4)' },
+    { id: 'rizal', nama: 'Rizal', agama: 'Islam', skin: '#c98d5a', hair: '#1b1b1b', hs: 'short', mata: 'bulat', glass: true, bag: '#1565c0', alis: '#1b1b1b' },
+    { id: 'maria', nama: 'Maria', agama: 'Katolik', cew: 1, skin: '#e8b98d', hair: '#6b3a1c', hs: 'braids', bow: '#e8710a', mata: 'besar', iris: '#2e6b4a', bulu: 1, bintik: 1, kalung: 1, bag: '#e8710a' },
+    { id: 'daniel', nama: 'Daniel', agama: 'Kristen', skin: '#8a5a3a', hair: '#1b1208', hs: 'curly', mata: 'lonjong', kalung: 1, bag: '#7b1fa2', alis: '#1b1208' },
+    { id: 'made', nama: 'Made', agama: 'Hindu', skin: '#d9a066', hair: '#2a1a12', hs: 'short', mata: 'senyum', bag: '#00838f', alis: '#2a1a12' },
+    { id: 'mei', nama: 'Mei', agama: 'Konghucu', cew: 1, skin: '#f3d2b3', hair: '#1b1b1b', hs: 'ponytail', bow: '#e53935', mata: 'lonjong', bulu: 1, pipi: 'rgba(255,120,120,.45)', bag: '#c62828' },
+    { id: 'jaya', nama: 'Jaya', agama: 'Buddha', skin: '#f0c8a0', hair: '#2a1a12', hs: 'short', mata: 'lonjong', glass: true, bag: '#2e7d32', alis: '#2a1a12' },
+    { id: 'yosef', nama: 'Yosef', agama: 'Kristen', skin: '#6b4328', hair: '#120b06', hs: 'curly', mata: 'besar', iris: '#2a1608', bag: '#d32f2f', alis: '#120b06', kalung: 1 },
+    { id: 'nur', nama: 'Nur', agama: 'Islam', cew: 1, skin: '#8a5a3a', hair: '#1b1208', hs: 'hijab', mata: 'senyum', glass: true, bag: '#43a047', pipi: 'rgba(255,100,110,.35)' },
+    { id: 'sinta', nama: 'Sinta', agama: 'Hindu', cew: 1, skin: '#e0a877', hair: '#2a1a12', hs: 'bun', flower: true, mata: 'besar', iris: '#3b2416', bulu: 1, bag: '#8e24aa', bintik: 1 }
+  ];
+  const cacheSr = {};
+  function siswa(id, hari) {
+    hari = hari || PPOrang.hari || 'senin'; const k = id + '|' + hari; if (cacheSr[k]) return cacheSr[k];
+    const d = SISWA.find(x => x.id === id), p = SR[hari] || SR.senin, o = {};
+    Object.keys(d).forEach(q => { if (['id', 'nama', 'agama'].indexOf(q) < 0) o[q] = d[q]; });
+    Object.assign(o, { top: p.atas, bottom: p.bawah, kos: 'seragam', sr: hari, hc: p.hc, shoe: p.pola === 'olahraga' ? '#f5f5f5' : (p.pola === 'pramuka' ? '#2a1a10' : '#1b1b1b') });
+    if (d.cew && d.hs !== 'hijab') o.skirt = true; if (d.cew && d.hs === 'hijab') o.skirt = true;
+    return cacheSr[k] = o;
+  }
+  SISWA.forEach(d => { CHARS['sr_' + d.id] = { nama: d.nama, agama: d.agama, seragam: true }; Object.defineProperty(CHARS['sr_' + d.id], 'o', { enumerable: true, get() { return siswa(d.id); } }); });
+  root.PPOrang = { draw, CHARS, IDS: Object.keys(CHARS), SISWA, SERAGAM: SR, HARI, siswa, hari: 'senin' };
 })(typeof window !== 'undefined' ? window : this);

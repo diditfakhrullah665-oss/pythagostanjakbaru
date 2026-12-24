@@ -317,25 +317,32 @@ const PuzzleBab={
 
  /* ============ KENALAN: galeri karakter berpakaian adat dan busana ibadah ============ */
  let gal={grup:'suku',i:0,mode:'adegan',t0:0};
- const GRUP={suku:{n:'Pakaian adat',e:'👘',c:['#ffb066','#e8590c']},agama:{n:'Busana ibadah',e:'🙏',c:['#7fd6c2','#12a594']}};
- function keGaleri(){ticks=[];$('akhir').classList.remove('on');$('vMenu').classList.remove('on');$('vPz').classList.remove('on');$('vGal').classList.add('on');P=null;root.setAttribute('data-pz','kenalan');$('jd').textContent='Kenalan';$('sub').textContent='Pakaian adat dan busana ibadah';bar('gal');galPilih(gal.grup,gal.i);ticks.push(galGambar);maskot('sapa','👋');}
+ const GRUP={suku:{n:'Adat',e:'👘',c:['#ffb066','#e8590c']},agama:{n:'Ibadah',e:'🙏',c:['#7fd6c2','#12a594']},siswa:{n:'Seragam',e:'🎒',c:['#6db3f5','#3b8fe0']}};
+ const AGM={Islam:'Beragama Islam',Kristen:'Beragama Kristen',Katolik:'Beragama Katolik',Hindu:'Beragama Hindu',Buddha:'Beragama Buddha',Konghucu:'Beragama Konghucu'};
+ if(PPOrang.SISWA)D.kenalan.siswa=PPOrang.SISWA.map(x=>({id:'sr_'+x.id,k:null,n:x.nama,judul:AGM[x.agama]||x.agama,asal:'Siswa kelas 2 SD'}));
+ const SERA=()=>PPOrang.SERAGAM[PPOrang.hari]||PPOrang.SERAGAM.senin;
+ function keGaleri(){ticks=[];$('akhir').classList.remove('on');$('vMenu').classList.remove('on');$('vPz').classList.remove('on');$('vGal').classList.add('on');P=null;root.setAttribute('data-pz','kenalan');$('jd').textContent='Kenalan';$('sub').textContent='Adat, ibadah, dan seragam';bar('gal');galPilih(gal.grup,gal.i);ticks.push(galGambar);maskot('sapa','👋');}
  function galItem(){return D.kenalan[gal.grup][gal.i]}
  function galPilih(g,i){try{const _it=D.kenalan[g][i];PPRekap.lihat('kenalan',_it&&_it.n)}catch(e){}gal.grup=g;gal.i=i;gal.t0=performance.now();const it=galItem();
   $('gTabs').innerHTML='';Object.keys(GRUP).forEach(k=>{const b=el('button','tab',GRUP[k].e+' '+GRUP[k].n);b.type='button';b.setAttribute('aria-pressed',k===g);b.onclick=()=>{sfx('klik');galPilih(k,0)};$('gTabs').appendChild(b)});
   $('gTh').innerHTML='';D.kenalan[g].forEach((x,n)=>{const b=el('button','tb2','<canvas></canvas><span>'+x.n+'</span>');b.type='button';b.setAttribute('aria-pressed',n===i);b.setAttribute('aria-label',x.n+', '+x.judul);kepala(b.querySelector('canvas'),x.id);b.onclick=()=>{sfx('tukar');galPilih(g,n)};$('gTh').appendChild(b)});
+  if(g==='siswa'){const q=SERA(),sw=PPOrang.CHARS[it.id],cew=PPOrang.SISWA[i].cew,hij=PPOrang.SISWA[i].hs==='hijab';it.baju=['Hari '+q.nama+': seragam '+q.ket.toLowerCase(),(cew?(hij?'Berhijab dengan rok panjang':'Memakai rok'):'Memakai celana panjang')+', dengan sepatu sekolah'];it.fakta=it.n+' '+(hij?'berhijab sebagai tanda ia seorang muslimah. ':it.judul==='Beragama Islam'?'seorang muslim. ':'berteman baik dengan semua temannya. ')+'Kita berbeda-beda, tetapi tetap satu: teman sekelas!'}
   $('gInfo').innerHTML='<h3>'+it.n+' <small>'+it.judul+'</small></h3><p class="as">'+it.asal+'</p><ul>'+it.baju.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="fk">'+it.fakta+'</p>';
   $('gTag').textContent=it.judul;
-  const md=$('gMode');md.innerHTML='';[['adegan',g==='agama'?'🙏 Beribadah':'💃 Menari'],['putar','🔄 Putar'],['jalan','🚶 Jalan']].forEach(([k,tx])=>{const b=el('button','mb',tx);b.type='button';b.setAttribute('aria-pressed',k===gal.mode);b.onclick=()=>{sfx('klik');gal.mode=k;galPilih(gal.grup,gal.i)};md.appendChild(b)});
-  bubble('Ini <b>'+it.n+'</b>, '+it.judul.toLowerCase()+'. '+it.baju[0]+'.');}
+  const md=$('gMode');md.innerHTML='';if(g==='siswa'&&gal.mode==='adegan')gal.mode='salam';if(g!=='siswa'&&gal.mode==='salam')gal.mode='adegan';
+  if(g==='siswa'){const dr=el('div','hari','');PPOrang.HARI.forEach(h=>{const q=PPOrang.SERAGAM[h],b=el('button','hr2',q.nama.slice(0,3));b.type='button';b.title=q.nama+': '+q.ket;b.style.setProperty('--hc',q.warna);b.setAttribute('aria-pressed',h===PPOrang.hari);b.onclick=()=>{sfx('klik');PPOrang.hari=h;galPilih(gal.grup,gal.i)};dr.appendChild(b)});md.appendChild(dr)}
+  [g==='siswa'?['salam','👋 Salam']:['adegan',g==='agama'?'🙏 Beribadah':'💃 Menari'],['putar','🔄 Putar'],['jalan','🚶 Jalan']].forEach(([k,tx])=>{const b=el('button','mb',tx);b.type='button';b.setAttribute('aria-pressed',k===gal.mode);b.onclick=()=>{sfx('klik');gal.mode=k;galPilih(gal.grup,gal.i)};md.appendChild(b)});
+  bubble('Ini <b>'+it.n+'</b>, '+(g==='siswa'?it.judul:it.judul.toLowerCase())+'. '+it.baju[0]+'.');}
  function galGambar(t){const cv=$('gSt'),r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   const g=cv.getContext('2d'),it=galItem();g.clearRect(0,0,w,h);
-  if(gal.mode==='adegan'){PPAdegan.draw(g,{k:it.k},t,w,h,d,reduce);return}
+  if(gal.mode==='adegan'&&it.k){PPAdegan.draw(g,{k:it.k},t,w,h,d,reduce);return}
   const gr=GRUP[gal.grup],q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,gr.c[0]+'55');q.addColorStop(1,'#fff6dc');g.fillStyle=q;g.fillRect(0,0,w,h);
   g.fillStyle=gr.c[0]+'66';for(let i=0;i<9;i++){g.save();g.translate(w*(i+.5)/9,h*(.14+(i%2)*.1));g.rotate(Math.PI/4);g.fillRect(-h*.03,-h*.03,h*.06,h*.06);g.restore()}
   g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,h*.84,w,h*.16);
   const s=Math.min(h*.66/86,w*.4/50),gy=h*.84,o=PPOrang.CHARS[it.id].o,tt=(performance.now()-gal.t0)/1000;
   g.fillStyle='rgba(0,0,0,.14)';g.beginPath();g.ellipse(w/2,gy+2,s*26,s*6,0,0,7);g.fill();
-  if(gal.mode==='putar'){const ar=['bawah','kanan','atas','kiri'];PPOrang.draw(g,w/2,gy,s,o,t,{arah:ar[Math.floor(tt/1.3)%4],jalan:false})}
+  if(gal.mode==='salam'){PPOrang.draw(g,w/2,gy,s,o,t,{arah:'bawah',jalan:false,bicara:Math.max(0,Math.sin(tt*5))*.5,arm:k=>k>0?{ex:21,ey:-58,hx:24+Math.sin(tt*9)*5,hy:-76}:null})}
+  else if(gal.mode==='putar'){const ar=['bawah','kanan','atas','kiri'];PPOrang.draw(g,w/2,gy,s,o,t,{arah:ar[Math.floor(tt/1.3)%4],jalan:false})}
   else{const x=w/2+Math.sin(tt*.9)*w*.18,dir=Math.cos(tt*.9)>0?'kanan':'kiri';PPOrang.draw(g,x,gy,s,o,t,{arah:dir,jalan:true})}}
  /* ============ DAFTAR PUZZLE ============ */
  const DEF=[

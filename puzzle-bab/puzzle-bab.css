@@ -355,3 +355,9 @@
 #pzRoot .srg small{color:#7a6a50}
 #pzRoot .rpIsi .kos{font-size:calc(var(--u)*1.35);color:#7a6a50;margin:calc(var(--u)*.6) 0}
 #pzRoot .kmb{margin-bottom:calc(var(--u)*.6)}
+#pzRoot .mode .hari{display:flex;gap:calc(var(--u)*.5);flex-wrap:wrap;justify-content:center;width:100%;margin-bottom:calc(var(--u)*.4)}
+#pzRoot .mode .hr2{font:inherit;font-weight:800;font-size:calc(var(--u)*1.5);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4);border:calc(var(--u)*.25) solid #fff;border-radius:99px;padding:.15em .8em;cursor:pointer;background:var(--hc);box-shadow:0 3px 0 rgba(0,0,0,.28);opacity:.82}
+#pzRoot .mode .hr2[aria-pressed=true]{opacity:1;transform:translateY(-2px) scale(1.08);box-shadow:0 0 0 calc(var(--u)*.25) var(--f3,#f2c230),0 4px 0 rgba(0,0,0,.3)}
+#pzRoot .gal .mode{flex-wrap:wrap;justify-content:center}
+#pzRoot .gal .tabs{gap:calc(var(--u)*.4)}
+#pzRoot .gal .tab{font-size:calc(var(--u)*1.45);padding:calc(var(--u)*.5) calc(var(--u)*.5);min-width:0}
