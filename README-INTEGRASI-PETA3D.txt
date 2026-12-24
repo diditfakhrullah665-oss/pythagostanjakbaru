@@ -1,12 +1,13 @@
 INTEGRASI PETA 3D ZAPIN
 
-Peta Petualangan kini menggunakan `assets/3d/Peta_ZAPIN.glb`, hasil export Blender.
+Layar Jelajah Dunia (tampilan pixel-art 2D yang sebelumnya terlihat pada screenshot) kini memakai `assets/3d/Peta_ZAPIN.glb`, hasil export Blender. Layar Peta Petualangan juga memakai viewer 3D yang sama.
 
 Berkas terkait:
 - `assets/3d/Peta_ZAPIN.glb` — dunia 3D, karakter Bocil, NPC/hewan, bangunan, dan interior.
 - `js/peta3d.js` — viewer Three.js, WASD/tombol panah, kamera follow, hotspot pos, serta teleport masuk/keluar lima interior.
-- `js/app.js` — layar `PP.screens.peta` menggunakan viewer baru; tombol Pos tetap memakai alur misi aplikasi yang sudah ada.
-- `index.html` — import map Three.js dan pemuatan script viewer.
+- `js/jelajah_blender.js` — mengganti layar `PP.screens.jelajah` (dunia pixel-art pada screenshot) dengan viewer Blender.
+- `js/app.js` — layar `PP.screens.peta` juga menggunakan viewer; tombol Pos tetap memakai alur misi yang sudah ada.
+- `index.html` — import map Three.js dan pemuatan script viewer Jelajah.
 
 Kontrol:
 - W/A/S/D atau tombol panah: gerakkan karakter.
