@@ -10,8 +10,9 @@ Berkas terkait:
 - `index.html` — import map Three.js dan pemuatan script viewer Jelajah.
 
 Kontrol:
-- W/A/S/D atau tombol panah: gerakkan karakter; tahan Shift untuk berlari.
-- Animasi Bocil berganti otomatis antara Idle, Walk, dan Run.
+- A/panah kiri bergerak ke kiri; D/panah kanan bergerak ke kanan. W/S atau panah atas/bawah untuk maju/mundur.
+- Jalan dibuat lebih pelan. Tahan Shift atau tekan-tahan tombol LARI di layar untuk berlari.
+- Saat diam, Bocil membaca buku, sesekali menoleh dan menguap; saat bergerak animasinya berganti ke Walk/Run.
 - Tabrakan menghentikan pemain pada bangunan dan NPC/hewan (tidak bisa berjalan menembusnya).
 - Dekati Pos lalu tekan Enter: buka alur misi Pos yang lama.
 - Dekati pintu rumah lalu tekan Enter: masuk interior; dekati portal keluar untuk kembali.

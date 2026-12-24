@@ -37,6 +37,7 @@
       .p3d-touch{position:absolute;right:12px;bottom:72px;display:none;gap:6px;pointer-events:auto}
       .p3d-touch button{width:52px;height:52px;border-radius:14px;border:0;background:rgba(255,255,255,.9);font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.15);touch-action:none}
       .p3d-touch-row{display:flex;gap:6px;justify-content:center}
+      .p3d-touch .p3d-run{width:100%;height:42px;font-size:13px;font-weight:800;background:#ffc84a;color:#5a3a12}
       @media(max-width:800px){.p3d-touch{display:flex;flex-direction:column;align-items:center}.p3d-help{display:none}.p3d-wrap{height:min(68vh,640px);min-height:360px}}
     `;
     document.head.appendChild(style);
@@ -110,7 +111,7 @@
         <div class="p3d-hud-top"><div class="p3d-title">Jelajah Dunia 3D</div><div class="p3d-help">W/A/S/D atau tombol panah untuk bergerak, tahan Shift untuk berlari. Dekati bangunan lalu tekan Enter.</div></div>
         <div class="p3d-hud-bottom"><div id="p3dNear" class="p3d-near">Jelajahi peta...</div><div class="p3d-actions">
           <button class="btn green sm" id="p3dEnter" style="display:none">Masuk</button><button class="btn sm" id="p3dReset">Reset Kamera</button></div></div>
-        <div class="p3d-touch"><button data-m="up">▲</button><div class="p3d-touch-row"><button data-m="left">◀</button><button data-m="down">▼</button><button data-m="right">▶</button></div></div>`;
+        <div class="p3d-touch"><button data-m="up">▲</button><div class="p3d-touch-row"><button data-m="left">◀</button><button data-m="down">▼</button><button data-m="right">▶</button></div><button class="p3d-run" data-run="1">LARI</button></div>`;
       wrap.appendChild(hud);
       const nearLabel = hud.querySelector('#p3dNear');
       const enterButton = hud.querySelector('#p3dEnter');
@@ -195,6 +196,14 @@
         button.addEventListener('pointerleave', release);
         button.addEventListener('pointercancel', release);
       });
+      const runButton = hud.querySelector('[data-run]');
+      if (runButton) {
+        const runOff = event => { if (event) event.preventDefault(); state.touch.run = false; };
+        runButton.addEventListener('pointerdown', event => { event.preventDefault(); state.touch.run = true; });
+        runButton.addEventListener('pointerup', runOff);
+        runButton.addEventListener('pointerleave', runOff);
+        runButton.addEventListener('pointercancel', runOff);
+      }
 
       function onKeyDown(event) {
         const key = event.key.toLowerCase();
@@ -317,8 +326,8 @@
 
       function move(dt) {
         if (!state.player) return;
-        const running = !!state.keys.shift;
-        const step = (running ? 5.4 : 3.2) * dt;
+        const running = !!(state.keys.shift || state.touch.run);
+        const step = (running ? 4.8 : 1.8) * dt;
         let forward = 0, side = 0;
         if (state.keys.w || state.keys.arrowup || state.touch.up) forward += step;
         if (state.keys.s || state.keys.arrowdown || state.touch.down) forward -= step;
@@ -329,7 +338,7 @@
         if (requestedMove) {
           const direction = new THREE.Vector3();
           camera.getWorldDirection(direction); direction.y = 0; direction.normalize();
-          const right = new THREE.Vector3().crossVectors(direction, new THREE.Vector3(0, 1, 0)).negate().normalize();
+          const right = new THREE.Vector3().crossVectors(direction, new THREE.Vector3(0, 1, 0)).normalize();
           const delta = direction.multiplyScalar(forward).add(right.multiplyScalar(side));
           if (delta.lengthSq()) {
             delta.normalize().multiplyScalar(step);
