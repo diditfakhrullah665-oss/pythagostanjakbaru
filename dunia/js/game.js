@@ -297,7 +297,7 @@ function endType(){clearInterval(D.iv);D.typing=false;talking=false;$('#dtext').
  if(D.i<D.lines.length-1)$('#dnext').classList.remove('hidden');
  else{const c=$('#dchoices');c.innerHTML='';const b1=btn('pbtn','✅ Ya, ke sana!'),b2=btn('pbtn alt','Nanti dulu');
   b1.onclick=e=>{e.stopPropagation();const nn=closeDialog();if(!nn)return;if(window.TUTOR){setMode('tutor');TUTOR.buka(nn,ok=>{setMode('play');if(ok)goFeature(nn)})}else goFeature(nn)};b2.onclick=e=>{e.stopPropagation();closeDialog()};c.append(b1,b2)}}
-function goFeature(n){SAVE.done[n.id]=1;SAVE.stars=Object.keys(SAVE.done).length;SAVE.pos=[Math.round(player.x),Math.round(player.y)];persist();sfx('ding');updateHUD();
+function goFeature(n){SAVE.done[n.id]=1;SAVE.stars=Object.keys(SAVE.done).length;if(SC&&SC.indoor){const hh=SC.house;SAVE.pos=[doorX(hh),BASE+14]}else SAVE.pos=[Math.round(player.x),Math.round(player.y)];persist();sfx('ding');updateHUD();
  if(!toHost({type:'go',route:n.route,nama:n.nama}))toast('Fitur: <b>'+esc(n.nama)+'</b> (buka lewat aplikasi ZAPIN)')}
 function advance(){if(!D)return;if(D.typing){D.ch=D.lines[D.i].length;endType()}else if(D.i<D.lines.length-1){D.i++;typeLine()}}
 function closeDialog(){if(window.SUARA)SUARA.henti();if(D){clearInterval(D.iv)}const n=D&&D.n;D=null;talking=false;talkNpc=null;$('#dlg').classList.add('hidden');setMode('play');return n}
@@ -461,6 +461,8 @@ function startGame(cont){
  if(!SAVE.v2){delete SAVE.pos;SAVE.v2=1}
  if(cont&&SAVE.pos){player.x=SAVE.pos[0];player.y=SAVE.pos[1]}
  SAVE.scene=null;
+ if(blockedAt(player.x,player.y)||player.y<5*TS||RUMAH.some(h=>player.x>h.tx*TS-4&&player.x<h.tx*TS+HW+4&&player.y>BASE-100&&player.y<BASE+2)){const hh=RUMAH.find(h=>player.x>=h.tx*TS-4&&player.x<=h.tx*TS+HW+4);if(hh){player.x=doorX(hh);player.y=BASE+14}else{player.x=17*TS;player.y=14*TS}}
+
  if(AC==null)beep(1,.01,'sine',.001);
  setMode('play');updateHUD();banner(DESA.nama,DESA.warna);sfx('unlock');
  setTimeout(()=>{if(!Object.keys(SAVE.done).length)toast('👋 Halo '+esc(SAVE.name)+'! Temui NPC, setiap NPC adalah satu fitur')},900)}

@@ -215,8 +215,17 @@
     const main = el('div', 'tmain');
     const npcBox = el('div', 'tnpc'); const sz = 5;
     const sp = el('div', 'tsprite'); sp.style.cssText = `width:${32 * sz}px;height:${50 * sz}px;background-image:url(assets/npc_${npc.id}_bicara.png);background-size:${32 * 4 * sz}px ${50 * sz}px;--n:4;--end:-${32 * 4 * sz}px;--ms:600ms`;
-    const fit = () => { const port = innerWidth <= 720 && innerHeight > innerWidth; const h = port ? npcBox.clientHeight - 8 : npcBox.clientHeight * .74 - 30, w = npcBox.clientWidth * (port ? .5 : .8); const s = Math.max(2, Math.min(7, Math.floor(Math.min(h / 50, w / 32)))); sp.style.width = 32 * s + 'px'; sp.style.height = 50 * s + 'px'; sp.style.backgroundSize = `${32 * 4 * s}px ${50 * s}px`; sp.style.setProperty('--end', `-${32 * 4 * s}px`); };
-    npcBox.append(sp, el('div', 'tshadow'), el('div', 'tname', esc(npc.nama)));
+    /* NPC pembawa tutorial memakai karakter yang sama dengan NPC di desa (PPOrang), bukan sprite pixel lama */
+    const PPO = (() => { try { return window.parent !== window ? window.parent.PPOrang : null } catch (e) { return null } })();
+    let cvs = null;
+    if (PPO && npc.opts) {
+      cvs = document.createElement('canvas'); cvs.className = 'tsprite'; cvs.width = 256; cvs.height = 400; cvs.style.cssText = 'animation:none;background:none;image-rendering:auto;width:160px;height:250px';
+      const cx = cvs.getContext('2d'), t0 = performance.now();
+      const loop = now => { if (!cvs.isConnected) return; cx.clearRect(0, 0, 256, 400); cx.save(); try { PPO.draw(cx, 128, 392, 4.4, npc.opts, (now - t0) / 1000, { arah: 'bawah', bicara: !npcBox.classList.contains('diam') }) } catch (e) { } cx.restore(); requestAnimationFrame(loop) };
+      requestAnimationFrame(loop);
+    }
+    const fit = () => { const port = innerWidth <= 720 && innerHeight > innerWidth; const h = port ? npcBox.clientHeight - 8 : npcBox.clientHeight * .74 - 30, w = npcBox.clientWidth * (port ? .5 : .8); if (cvs) { const ch = Math.max(120, Math.min(h, w / .64)); cvs.style.height = ch + 'px'; cvs.style.width = ch * .64 + 'px'; return } const s = Math.max(2, Math.min(7, Math.floor(Math.min(h / 50, w / 32)))); sp.style.width = 32 * s + 'px'; sp.style.height = 50 * s + 'px'; sp.style.backgroundSize = `${32 * 4 * s}px ${50 * s}px`; sp.style.setProperty('--end', `-${32 * 4 * s}px`); };
+    npcBox.append(cvs || sp, el('div', 'tshadow'), el('div', 'tname', esc(npc.nama)));
     const mini = el('img', 'tmini'); mini.src = `assets/ikon_${npc.id}.png`; mini.alt = ''; npcBox.append(mini);
     const scr = el('div', 'tscr'); main.append(npcBox, scr);
     const sub = el('div', 'tsub', '');
