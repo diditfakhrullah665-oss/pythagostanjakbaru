@@ -83,6 +83,16 @@ function houseSprite(h){
  return cn}
 function drawHouse(c,h){c.drawImage(h.sprite,h.tx*TS,BASE-96);
  const wx=doorX(h);for(let i=0;i<3;i++){const a=((T/1500+i/3)%1);c.fillStyle='rgba(255,255,255,'+(.6*(1-a))+')';c.beginPath();c.arc(h.tx*TS+72+Math.sin(T/400+i)*3,BASE-98-a*20,2+a*3,0,7);c.fill()}
+ /* pintu terbuka bercahaya + panah "MASUK" supaya jelas rumah bisa dimasuki */
+ const dx0=h.tx*TS+38,pul=.55+.45*Math.sin(T/380+h.tx);
+ c.save();c.fillStyle='rgba(255,226,120,'+(.78+.2*pul)+')';c.fillRect(dx0,BASE-32,20,32);
+ const gr=c.createLinearGradient(0,BASE-32,0,BASE);gr.addColorStop(0,'rgba(255,255,255,.65)');gr.addColorStop(1,'rgba(255,190,60,.25)');c.fillStyle=gr;c.fillRect(dx0+2,BASE-30,16,30);
+ c.fillStyle='rgba(90,50,20,.85)';c.fillRect(dx0,BASE-32,3,32);c.fillRect(dx0+17,BASE-32,3,32);c.fillRect(dx0,BASE-34,20,3);
+ c.globalAlpha=.35*pul+.15;c.fillStyle='#ffe27a';c.beginPath();c.moveTo(dx0,BASE);c.lineTo(dx0+20,BASE);c.lineTo(dx0+34,BASE+22);c.lineTo(dx0-14,BASE+22);c.closePath();c.fill();
+ c.globalAlpha=.25*pul;c.beginPath();c.ellipse(wx,BASE-16,26,30,0,0,7);c.fill();c.restore();
+ const bob=Math.sin(T/230+h.tx)*2.5,col=FASE[h.fase].warna;
+ c.save();c.font='bold 6px sans-serif';c.textAlign='center';c.lineWidth=2.4;c.strokeStyle='#2a1c2e';c.strokeText('MASUK',wx,BASE+20);c.fillStyle='#ffe27a';c.fillText('MASUK',wx,BASE+20);
+ c.fillStyle=col;c.strokeStyle='#2a1c2e';c.lineWidth=1.4;c.beginPath();c.moveTo(wx,BASE+3+bob);c.lineTo(wx-5,BASE+10+bob);c.lineTo(wx+5,BASE+10+bob);c.closePath();c.stroke();c.fill();c.restore();
  if(nearDoor===h){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(wx-12,BASE-36,24,36)}}
 
 function buildOutdoor(){
@@ -464,7 +474,7 @@ function startGame(cont){
  if(blockedAt(player.x,player.y)||player.y<5*TS||RUMAH.some(h=>player.x>h.tx*TS-4&&player.x<h.tx*TS+HW+4&&player.y>BASE-100&&player.y<BASE+2)){const hh=RUMAH.find(h=>player.x>=h.tx*TS-4&&player.x<=h.tx*TS+HW+4);if(hh){player.x=doorX(hh);player.y=BASE+14}else{player.x=17*TS;player.y=14*TS}}
 
  if(AC==null)beep(1,.01,'sine',.001);
- setMode('play');updateHUD();banner(DESA.nama,DESA.warna);sfx('unlock');
+ setMode('play');updateHUD();banner(DESA.nama,DESA.warna);sfx('unlock');setTimeout(()=>{try{toast('Jalan ke <b>pintu bercahaya</b> di tiap rumah untuk masuk')}catch(e){}},1800);
  setTimeout(()=>{if(!Object.keys(SAVE.done).length)toast('👋 Halo '+esc(SAVE.name)+'! Temui NPC, setiap NPC adalah satu fitur')},900)}
 setInterval(()=>{if(mode==='play'&&SC&&!SC.indoor){SAVE.pos=[Math.round(player.x),Math.round(player.y)];persist()}},3000);
 
