@@ -60,6 +60,16 @@
     return object ? object.getWorldPosition(new THREE.Vector3()) : null;
   }
 
+  function stablePhase(text) {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619) >>> 0;
+    return hash / 4294967296;
+  }
+
+  function animationGroup(name) {
+    return name.replace(/\.\d+$/, '').replace(/_(Jalan_Idle|Kepala_Toleh|Kepala_Makan|MataBuka_Kedip|MataTutup_Kedip)$/, '');
+  }
+
   window.Peta3D = {
     async mount(container, options) {
       options = options || {};
@@ -99,7 +109,7 @@
 
       const state = {
         player: null, root: null, mixer: null, characterActions: Object.create(null), activeCharacterAction: null,
-        keys: Object.create(null), touch: Object.create(null), entityColliders: [], obstacleMeshes: [],
+        keys: Object.create(null), touch: Object.create(null), entityColliders: [], obstacleMeshes: [], boundaryObjects: [], mapBounds: null,
         raycaster: new THREE.Raycaster(), positions: [], doors: [], exitPos: null, room: null,
         roomReturn: null, roomSpawn: null, roomMoved: false, near: null, disposed: false,
         raf: 0, clock: new THREE.Clock()
@@ -242,10 +252,48 @@
         });
       }
 
+      function addMapBoundary(root) {
+        const ground = findObject(root, 'Peta_Tanah');
+        if (!ground) return;
+        const box = new THREE.Box3().setFromObject(ground);
+        const inset = 0.55;
+        const minX = box.min.x + inset, maxX = box.max.x - inset;
+        const minZ = box.min.z + inset, maxZ = box.max.z - inset;
+        state.mapBounds = { minX, maxX, minZ, maxZ };
+
+        // Low-poly green ridge around the island makes the edge visible and impassable.
+        const geometry = new THREE.IcosahedronGeometry(1, 1);
+        const materials = [0x53793a, 0x668745, 0x587c3d, 0x73934d].map(color =>
+          new THREE.MeshStandardMaterial({ color, roughness: 0.95 })
+        );
+        const addHill = (x, z, index, sx, sz) => {
+          const hill = new THREE.Mesh(geometry, materials[index % materials.length]);
+          hill.name = 'P3D_MapBoundaryHill';
+          hill.scale.set(sx, 1.35, sz);
+          hill.position.set(x, box.max.y + 0.05, z);
+          scene.add(hill);
+          state.boundaryObjects.push(hill);
+          state.obstacleMeshes.push(hill);
+        };
+        let i = 0;
+        for (let z = box.min.z + 1.0; z <= box.max.z - 1.0; z += 2.8) {
+          addHill(box.min.x - 0.8, z, i++, 1.7, 1.55);
+          addHill(box.max.x + 0.8, z, i++, 1.7, 1.55);
+        }
+        for (let x = box.min.x + 2.0; x <= box.max.x - 2.0; x += 2.8) {
+          addHill(x, box.min.z - 0.75, i++, 1.55, 1.7);
+          addHill(x, box.max.z + 0.75, i++, 1.55, 1.7);
+        }
+      }
+
       function isBlockedByWorld(delta) {
         if (!delta.lengthSq()) return false;
         const current = state.player.getWorldPosition(new THREE.Vector3());
         const candidate = current.clone().add(delta);
+        if (!state.room && state.mapBounds && (
+          candidate.x < state.mapBounds.minX || candidate.x > state.mapBounds.maxX ||
+          candidate.z < state.mapBounds.minZ || candidate.z > state.mapBounds.maxZ
+        )) return true;
         const playerRadius = 0.30;
         for (const collider of state.entityColliders) {
           const other = collider.object.getWorldPosition(new THREE.Vector3());
@@ -305,14 +353,17 @@
             if (['Idle', 'Walk', 'Run'].includes(clip.name)) {
               state.characterActions[clip.name] = state.mixer.clipAction(clip);
             } else if (/^Anim_(NPC|Hewan|Ikan|Burung|Peta)_/.test(clip.name)) {
-              // Keep NPC, animal, fish, bird, and tree idle loops running in the world.
-              state.mixer.clipAction(clip).play();
+              // Offset every character's action group so NPCs/herds don't move in sync.
+              const action = state.mixer.clipAction(clip);
+              action.time = stablePhase(animationGroup(clip.name)) * clip.duration;
+              action.play();
             }
           });
           playCharacterAction('Idle');
         }
         state.root.updateMatrixWorld(true);
         collectColliders(state.root);
+        addMapBoundary(state.root);
         focusCamera(false);
         loading.style.display = 'none';
       }, progress => {

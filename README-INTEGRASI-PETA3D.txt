@@ -13,7 +13,8 @@ Kontrol:
 - A/panah kiri bergerak ke kiri; D/panah kanan bergerak ke kanan. W/S atau panah atas/bawah untuk maju/mundur.
 - Jalan dibuat lebih pelan. Tahan Shift atau tekan-tahan tombol LARI di layar untuk berlari.
 - Saat diam, Bocil membaca buku, sesekali menoleh dan menguap; saat bergerak animasinya berganti ke Walk/Run.
-- Tabrakan menghentikan pemain pada bangunan dan NPC/hewan (tidak bisa berjalan menembusnya).
+- Animasi NPC/hewan diberi fase berbeda agar gerak dan makannya tidak serentak.
+- Tabrakan menghentikan pemain pada batas bukit, bangunan, tiang/papan, meja/aksesoris, serta NPC/hewan.
 - Dekati Pos lalu tekan Enter: buka alur misi Pos yang lama.
 - Dekati pintu rumah lalu tekan Enter: masuk interior; dekati portal keluar untuk kembali.
 - Di layar kecil tersedia tombol arah.
