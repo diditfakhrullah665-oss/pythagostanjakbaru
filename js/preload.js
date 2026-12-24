@@ -293,7 +293,7 @@
     const lambat = !!cn0.saveData || /^(slow-2g|2g|3g)$/.test(cn0.effectiveType || '');
     const pasti = p => /^assets\/video\/bab3\//.test(p) && !/animasi_hobi/.test(p);      // video opening & apersepsi harus siap sebelum masuk
     /* berat & jarang dipakai di awal: dimuat DI LATAR setelah aplikasi terbuka (tidak membuat pengguna menunggu) */
-    const berat = p => /^assets\/(ar\/|opening\/opening_[hv]\.|video\/petualangan-mengenal|video\/panduan_planning|video\/bab3\/animasi_hobi)/.test(p);
+    const berat = p => /^assets\/(ar\/|opening\/opening_[hv]\.|video\/petualangan-mengenal|video\/panduan_planning|video\/tv_belajar|video\/bab3\/animasi_hobi)/.test(p);
     const A = lambat ? all.filter(a => isA(a[0]) || pasti(a[0])) : all.filter(a => !berat(a[0]) || pasti(a[0]));
     const rest = lambat ? all.filter(a => !(isA(a[0]) || pasti(a[0]))) : all.filter(a => berat(a[0]) && !pasti(a[0]));
     /* urutan: berkas kecil dulu (cepat terlihat maju), video besar berjalan paralel */
