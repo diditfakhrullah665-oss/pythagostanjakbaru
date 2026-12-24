@@ -15,6 +15,7 @@
 
   if (PP.screens.menu && !PP.screens.menu_klasik) PP.screens.menu_klasik = PP.screens.menu;
 
+  const myKey = () => { const av = (S().data || {}).avatar || '', X = window.PPOX; if (X && X.is(av)) return av; return /girl|hijab|cewek|_p$/i.test(av) ? (teacher() ? 'oxg_gjilbab_P' : 'ox_sdjilbab_P') : (teacher() ? 'oxg_gbatik_L' : 'ox_sd_L'); };
   PP.screens.menu = function () {
     let onMsg = null, ifr = null, keyFwd = null;
     return {
@@ -25,7 +26,7 @@
         const send = () => {
           try {
             const me = S().data;
-            ifr.contentWindow.postMessage({ src: 'pp', type: 'identity', nama: me.name || 'Siswa', char: PP.Pix ? PP.Pix.char() : '', guru: teacher() }, location.origin === 'null' ? '*' : location.origin);
+            ifr.contentWindow.postMessage({ src: 'pp', type: 'identity', nama: me.name || 'Siswa', char: PP.Pix ? PP.Pix.char() : '', key: myKey(), guru: teacher() }, location.origin === 'null' ? '*' : location.origin);
           } catch (e) { }
         };
         onMsg = e => {
@@ -33,6 +34,7 @@
           if (location.origin !== 'null' && e.origin !== location.origin) return;
           const m = e.data; if (!m || m.src !== 'dunia') return;
           if (m.type === 'ready') send();
+          else if (m.type === 'pilih') { if (window.PPOXPick) PPOXPick.open({ guru: teacher(), key: myKey(), nama: (S().data || {}).name }).then(r => { if (!r) return; S().data.avatar = r.key; try { S().save(); } catch (x) { } send(); }); }
           else if (m.type === 'keluar') { try { const b = document.querySelector('[data-act="exit-game"]'); if (b) b.click(); } catch (x) { } }
           else if (m.type === 'go') {
             const r = String(m.route || '');

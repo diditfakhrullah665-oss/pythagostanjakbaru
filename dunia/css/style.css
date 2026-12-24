@@ -98,3 +98,6 @@ table.tb{width:100%;border-collapse:collapse}table.tb th{background:#f08a9a;colo
 #pname{width:100%;border:3px solid #2a1c2e;border-radius:8px;padding:8px;font:inherit;text-align:center;margin-bottom:10px;user-select:text}
 .load{font-size:12px;margin:8px 0 0}#contBtn{margin-top:8px;width:100%}#startBtn{width:100%}
 .cert .big{font-size:20px;font-weight:bold;color:#b5611a}.cert h1{font-size:30px}
+
+#dport{image-rendering:auto!important}
+#fade{position:fixed;inset:0;background:#120a24;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}#fade.on{opacity:1;pointer-events:auto}

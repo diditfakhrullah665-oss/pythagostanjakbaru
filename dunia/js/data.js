@@ -52,3 +52,15 @@ const NPCS=[
  {id:"pak_jawab",nama:"Rekap Desa Teman",fase:"penutup",bagian:"Progres siswa di Desa Teman-Temanku (guru).",x:22,y:17,head:false,route:"desa_rekap",guru:true,
   dialog:["Halo, {nama}! Aku penjaga Rekap Desa Teman.","Progres siswa di Desa Teman-Temanku (guru). Mau ke sana sekarang?"],pages:[]},
 ];
+
+/* RUMAH: tiap rumah berisi NPC (fitur) yang sejenis. tx = posisi rumah di desa (tile). Guru-only otomatis tersaring. */
+const RUMAH=[
+ {id:'pendahuluan',nama:'Rumah Kegiatan Pendahuluan',pendek:'Pendahuluan',fase:'pendahuluan',tx:2,ids:['bu_sapa','pak_tuju','ceka_cek','kiki_kunci','bu_profil','dina_gambar']},
+ {id:'inti1',nama:'Rumah Belajar dan Petualangan',pendek:'Belajar',fase:'inti',tx:10,ids:['pak_cerdas','pak_paham','kak_cerita','bu_baca','pak_amat','mas_karya']},
+ {id:'inti2',nama:'Rumah Stasiun dan Karya',pendek:'Stasiun',fase:'inti',tx:18,ids:['pasti_pasang','kak_nada','mbak_puisi','pak_pantun','kak_main','dik_simak']},
+ {id:'penutup',nama:'Rumah Kegiatan Penutup',pendek:'Penutup',fase:'penutup',tx:26,ids:['bu_tuntas','bu_refleksi','kak_latih','pak_jawab']}];
+/* penampilan tiap NPC: [pakaian, jenis kelamin] (dari karakter_baru.js di aplikasi induk) */
+const LOOK={bu_sapa:['gjilbab','P'],pak_tuju:['gpeci','L'],ceka_cek:['sunda','P'],kiki_kunci:['bali','P'],bu_profil:['gbatik','P'],dina_gambar:['papua','P'],
+ pak_cerdas:['gbatik','L'],pak_paham:['minang','L'],kak_cerita:['jawa','P'],bu_baca:['islam','P'],pak_amat:['batak','L'],mas_karya:['bugis','L'],
+ pasti_pasang:['kristen','L'],kak_nada:['konghucu','P'],mbak_puisi:['hindu','P'],pak_pantun:['buddha','L'],kak_main:['sdpeci','L'],dik_simak:['sdkacamata','L'],
+ bu_tuntas:['gpns','P'],bu_refleksi:['katolik','P'],kak_latih:['sd','P'],pak_jawab:['gpns','L']};
