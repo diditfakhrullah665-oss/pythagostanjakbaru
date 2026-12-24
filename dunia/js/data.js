@@ -64,3 +64,7 @@ const LOOK={bu_sapa:['gjilbab','P'],pak_tuju:['gpeci','L'],ceka_cek:['sunda','P'
  pak_cerdas:['gbatik','L'],pak_paham:['minang','L'],kak_cerita:['jawa','P'],bu_baca:['islam','P'],pak_amat:['batak','L'],mas_karya:['bugis','L'],
  pasti_pasang:['kristen','L'],kak_nada:['konghucu','P'],mbak_puisi:['hindu','P'],pak_pantun:['buddha','L'],kak_main:['sdpeci','L'],dik_simak:['sdkacamata','L'],
  bu_tuntas:['gpns','P'],bu_refleksi:['katolik','P'],kak_latih:['sd','P'],pak_jawab:['gpns','L']};
+
+/* TELEVISI di desa: taruh video pembelajaran di sini (relatif terhadap dunia/index.html). Boleh lebih dari satu: urut diputar bergantian. */
+const TV_JUDUL='TV Belajar';
+const TV_SRC=['../assets/video/tv_belajar.mp4'];

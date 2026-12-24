@@ -19,7 +19,7 @@
   PP.screens.menu = function () {
     let onMsg = null, ifr = null, keyFwd = null;
     return {
-      html: `<div class="dn-wrap" id="dnWrap"><iframe class="dn-frame" title="Dunia ZAPIN" src="dunia/index.html" allow="autoplay"></iframe></div>`,
+      html: `<div class="dn-wrap" id="dnWrap"><iframe class="dn-frame" title="Dunia ZAPIN" src="dunia/index.html" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`,
       mount(root) {
         ifr = root.querySelector('.dn-frame');
         document.body.classList.add('dn-on'); try { delete PP._dnBack; } catch (e) { } PP._dnBack = false; syncBack();
