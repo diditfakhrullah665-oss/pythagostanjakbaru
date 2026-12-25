@@ -634,7 +634,7 @@
       ['pengaturan', 'Pengaturan Akun', 'Ubah nama, kata sandi, kode guru.', 'pengaturan', 'c19']
     ];
     // LKPD Proyek & Integrasi Platform disembunyikan dari menu utama (bukan dihapus): rute #lkpd tetap hidup dan dibuka lewat Presentasi Kelas.
-    const HIDDEN_CARDS = ['lkpd', 'integrasi', 'buku', 'ebook', 'eksplorasi', 'video', 'scan_ar'];
+    const HIDDEN_CARDS = ['lkpd', 'integrasi', 'buku', 'ebook', 'video', 'scan_ar'];
     // Planning Pembelajaran khusus akun/karakter guru: siswa tidak melihat kartunya.
     const GURU_ONLY = ['planning', 'desa_rekap'];
     const teacherNow = PP.isTeacher();

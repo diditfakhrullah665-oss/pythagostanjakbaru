@@ -76,8 +76,8 @@
       { ic: 'mark_inti', j: 'Pilih stasiun', d: 'Pilih stasiun sesuai giliran kelompokmu, lalu baca petunjuknya.' },
       { ic: 'hobi_musik', j: 'Bekerja sama', d: 'Kerjakan tugas bersama teman satu kelompok dan dengarkan aba-aba guru.' },
       { ic: 'hobi_piala', j: 'Putar giliran', d: 'Ketika waktu habis, pindah ke stasiun berikutnya.' }] },
-    stasiun: { tag: 'Kegiatan kelompok stasiun satu, delapan, dan sembilan', langkah: [
-      { ic: 'ikon_mbak_puisi', j: 'Stasiun kelompok', d: 'Di sini ada kegiatan stasiun nomor satu, delapan, dan sembilan.' },
+    stasiun: { tag: 'Stasiun kelompok nomor satu, dua, dan tiga', langkah: [
+      { ic: 'ikon_mbak_puisi', j: 'Stasiun kelompok', d: 'Di sini kamu melihat stasiun nomor satu, dua, dan tiga untuk kelompokmu.' },
       { ic: 'hobi_buku', j: 'Ikuti petunjuk', d: 'Baca petunjuk tiap stasiun dengan tenang, lalu kerjakan langkah demi langkah.' },
       { ic: 'hobi_mikrofon', j: 'Bekerja sama', d: 'Bagi tugas dengan adil. Dengarkan pendapat teman, sekalipun berbeda.' },
       { ic: 'hobi_piala', j: 'Tunjukkan hasil', d: 'Tunjukkan hasil kelompokmu kepada guru dan teman-teman.' }] },
