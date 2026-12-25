@@ -88,3 +88,9 @@ body .sp-main .sp-sub { display: none !important; } /* sudah ada .sp-tag di atas
 /* keterangan kecil di bawah logo */
 .sp-kur { display: block !important; margin: 2px auto 0; max-width: 94vw; text-align: center; font: 800 clamp(.5rem, 1.5vh, .72rem)/1.2 Nunito, system-ui, sans-serif; letter-spacing: .3px; color: #fff; text-shadow: 0 1px 0 #4A0A18, 0 0 6px rgba(0,0,0,.55); text-wrap: balance; }
 @media (max-width: 420px) { .sp-kur { font-size: .54rem; } }
+
+/* DI SAPA: logo lengkap (lambang + tulisan + pita + semboyan) di layar awal, melayang pelan (tidak miring agar tulisan tetap terbaca) */
+.logo-img.zp-emblem.zp-full { width: min(84vw, 430px, 41vh * 1.045) !important; margin: -4% 0 -3%; transform-origin: 50% 50%; animation: zpFloat 4.6s ease-in-out infinite !important; }
+@keyframes zpFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (max-height: 520px) { .logo-img.zp-emblem.zp-full { width: min(48vw, 250px, 46vh * 1.045) !important; } }
+@media (prefers-reduced-motion: reduce) { .logo-img.zp-emblem.zp-full { animation: none !important; } }

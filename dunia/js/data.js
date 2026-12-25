@@ -1,5 +1,5 @@
-/* DATA DUNIA ZAPIN - setiap NPC memegang satu fitur aplikasi. Bicara dengan NPC lalu pilih "Ya, ke sana!"
-   untuk membuka fitur aslinya di ZAPIN. Ubah nama, teks, atau posisi (x,y dalam tile) di daftar NPCS. */
+/* DATA DUNIA DI SAPA - setiap NPC memegang satu fitur aplikasi. Bicara dengan NPC lalu pilih "Ya, ke sana!"
+   untuk membuka fitur aslinya di DI SAPA. Ubah nama, teks, atau posisi (x,y dalam tile) di daftar NPCS. */
 const FASE={
  pendahuluan:{nama:'Zona Mulai',warna:'#2f8fd8',gelap:'#1f5f94'},
  inti:{nama:'Zona Belajar dan Main',warna:'#38b24a',gelap:'#25782f'},

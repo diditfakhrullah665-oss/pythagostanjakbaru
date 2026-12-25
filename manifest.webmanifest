@@ -1,7 +1,7 @@
 {
-  "name": "ZAPIN — Zona Belajar Mandiri Pancasila Interaktif",
-  "short_name": "ZAPIN",
-  "description": "ZAPIN (Zona Belajar Mandiri, Aplikasi Digital Pendidikan Pancasila Interaktif): game edukasi Pendidikan Pancasila SD Kelas II Bab 3 Aku dan Teman-Temanku, dengan materi, kuis, dan jelajah dunia.",
+  "name": "DI SAPA — Digital Interaktif Sahabat Pancasila",
+  "short_name": "DI SAPA",
+  "description": "DI SAPA (Digital Interaktif Sahabat Pancasila): Belajar Bersama, Berteman Tanpa Membeda-bedakan! Game edukasi Pendidikan Pancasila SD Kelas II Bab 3 Aku dan Teman-Temanku, dengan materi, kuis, dan jelajah dunia.",
   "lang": "id",
   "start_url": "./index.html",
   "scope": "./",

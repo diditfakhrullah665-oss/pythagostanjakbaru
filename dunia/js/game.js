@@ -35,7 +35,7 @@ let ground,g,SC=null,WW=34,WH=32;const SCN={};
 const keys={};let joy={x:0,y:0};
 let near=null,nearTrophy=false,nearDoor=null,nearExit=false,talkNpc=null,talking=false,track=null,zone='pendahuluan';
 const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false;
-const DESA={nama:'Desa ZAPIN',warna:'#7a5bd6'};
+const DESA={nama:'Desa DI SAPA',warna:'#7a5bd6'};
 const houseOf=id=>RUMAH.find(h=>h.ids.includes(id));
 const doorX=h=>h.tx*TS+48;
 const subs=f=>NPCS.filter(n=>n.fase===f&&!n.head);
@@ -421,7 +421,7 @@ function endType(){clearInterval(D.iv);D.typing=false;talking=false;$('#dtext').
  else{const c=$('#dchoices');c.innerHTML='';const b1=btn('pbtn','✅ Ya, ke sana!'),b2=btn('pbtn alt','Nanti dulu');
   b1.onclick=e=>{e.stopPropagation();const nn=closeDialog();if(!nn)return;if(window.TUTOR){setMode('tutor');TUTOR.buka(nn,ok=>{setMode('play');if(ok)goFeature(nn)})}else goFeature(nn)};b2.onclick=e=>{e.stopPropagation();closeDialog()};c.append(b1,b2)}}
 function goFeature(n){SAVE.done[n.id]=1;SAVE.stars=Object.keys(SAVE.done).length;if(SC&&SC.indoor){const hh=SC.house;SAVE.pos=[doorX(hh),BASE+14]}else SAVE.pos=[Math.round(player.x),Math.round(player.y)];persist();sfx('ding');updateHUD();
- if(!toHost({type:'go',route:n.route,nama:n.nama}))toast('Fitur: <b>'+esc(n.nama)+'</b> (buka lewat aplikasi ZAPIN)')}
+ if(!toHost({type:'go',route:n.route,nama:n.nama}))toast('Fitur: <b>'+esc(n.nama)+'</b> (buka lewat aplikasi DI SAPA)')}
 function advance(){if(!D)return;if(D.typing){D.ch=D.lines[D.i].length;endType()}else if(D.i<D.lines.length-1){D.i++;typeLine()}}
 function closeDialog(){if(window.SUARA)SUARA.henti();if(D){clearInterval(D.iv)}const n=D&&D.n;D=null;talking=false;talkNpc=null;$('#dlg').classList.add('hidden');setMode('play');return n}
 $('#dbox').addEventListener('click',advance);

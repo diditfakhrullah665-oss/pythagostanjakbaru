@@ -1,5 +1,5 @@
 /* =========================================================
-   DUNIA NPC — layar utama (#menu) berupa desa pixel. Setiap NPC memegang satu fitur ZAPIN
+   DUNIA NPC — layar utama (#menu) berupa desa pixel. Setiap NPC memegang satu fitur DI SAPA
    dan bernama sesuai fitur itu. Bicara -> "Ya, ke sana!" -> fitur aslinya terbuka.
    Tombol "Kembali ke Desa" (dan Beranda/tombol kembali aplikasi) membawa pulang ke desa.
    Game ada di dunia/ (iframe). Daftar NPC dan teks: dunia/js/data.js.
@@ -19,7 +19,7 @@
   PP.screens.menu = function () {
     let onMsg = null, ifr = null, keyFwd = null;
     return {
-      html: `<div class="dn-wrap" id="dnWrap"><iframe class="dn-frame" title="Dunia ZAPIN" src="dunia/index.html" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`,
+      html: `<div class="dn-wrap" id="dnWrap"><iframe class="dn-frame" title="Dunia DI SAPA" src="dunia/index.html" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`,
       mount(root) {
         ifr = root.querySelector('.dn-frame');
         document.body.classList.add('dn-on'); try { delete PP._dnBack; } catch (e) { } PP._dnBack = false; syncBack();

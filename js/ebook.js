@@ -1,4 +1,4 @@
-/* E-Book Materi: flipbook Heyzine tampil langsung di dalam ZAPIN, menyesuaikan layar (laptop, tablet, HP tegak/mendatar). */
+/* E-Book Materi: flipbook Heyzine tampil langsung di dalam DI SAPA, menyesuaikan layar (laptop, tablet, HP tegak/mendatar). */
 (function () {
   'use strict';
   var SRC = 'https://heyzine.com/flip-book/9a7ab42a1c.html';

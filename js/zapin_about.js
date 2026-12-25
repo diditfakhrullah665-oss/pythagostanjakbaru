@@ -1,6 +1,6 @@
 /* =========================================================
-   ZAPIN — Tentang, nilai jual & pantun pembuka
-   1) Layar "Tentang ZAPIN" (tombol di layar pembuka + tautan di Panduan)
+   DI SAPA — Tentang, nilai jual & pantun pembuka
+   1) Layar "Tentang DI SAPA" (tombol di layar pembuka + tautan di Panduan)
    2) Kalimat nilai jual (di Tentang & Panduan)
    3) Pantun pembuka — tampil SEKALI saat aplikasi pertama dibuka
    Mengubah teks? Cari bagian "ISI TEKS" di bawah. Dimuat setelah icons_pro.js.
@@ -10,7 +10,7 @@
   if (!window.PP) return;
 
   /* ---------------- ISI TEKS (boleh diubah) ---------------- */
-  const NILAI_JUAL = 'Belajar mandiri tentang hobi, ciri fisik, dan keberagaman agama, bersama budaya Melayu Riau.';
+  const NILAI_JUAL = 'Belajar Bersama, Berteman Tanpa Membeda-bedakan! Hobi, ciri fisik, dan keberagaman agama.';
   const PANTUN = [
     'Lancang Kuning belayar tenang,',
     'Layarnya songket bersulam emas.',
@@ -18,18 +18,17 @@
     'Saling menghargai dengan ikhlas.'
   ];
   const KEPANJANGAN = [
-    ['Z', 'Zona Belajar Mandiri', 'Siswa belajar sendiri, sesuai langkah dan kecepatannya.'],
-    ['A', 'Aplikasi Digital', 'Dipakai lewat HP, tablet, atau komputer — ada mode offline.'],
-    ['P', 'Pendidikan Pancasila', 'Materi inti: hobi, ciri fisik, dan simbol keberagaman agama (Bab 3 Kelas II).'],
-    ['I', 'Interaktif', 'Kuis, game, dan tantangan dengan umpan balik langsung.']
+    ['DI', 'Digital Interaktif', 'Dipakai lewat HP, tablet, atau komputer, dengan kuis, game, dan tantangan yang memberi umpan balik langsung.'],
+    ['SA', 'Sahabat', 'Belajar bersama, berteman tanpa membeda-bedakan: setiap teman berharga.'],
+    ['PA', 'Pancasila', 'Materi inti: hobi, ciri fisik, dan keberagaman agama (Pendidikan Pancasila Kelas II, Bab 3).']
   ];
   const BUDAYA = [
-    ['⛵', 'Lancang Kuning', 'Perahu legenda dalam cerita rakyat dan lagu daerah Riau. Di logo, Lancang Kuning membawa layar belajar; lampunya melambangkan cahaya ilmu.'],
-    ['🧵', 'Songket', 'Kain tenun Melayu yang disulam benang emas atau perak. Di logo, layar bercorak songket melambangkan kebersamaan: benang yang berbeda warna ditenun menjadi satu kain yang indah.'],
-    ['🌱', 'Pucuk Rebung', 'Motif tunas bambu muda pada tepi kain Melayu, lazim dimaknai sebagai lambang pertumbuhan dan harapan. Tampil di tepi layar logo dan pita loading.'],
-    ['💃', 'Zapin', 'Tari tradisional Melayu yang diiringi gambus dan marwas, dikenal luas di Riau. Nama ZAPIN dipilih agar belajar terasa berirama dan bersemangat.']
+    ['🧒', 'Lima anak bergandengan', 'Lima anak dengan ciri berbeda saling berpegangan tangan: berbeda-beda tetapi tetap rukun, saling sayang, dan saling membantu.'],
+    ['⭐', 'Bintang', 'Bintang emas melambangkan Ketuhanan Yang Maha Esa: cahaya yang menuntun anak-anak berbuat baik kepada teman.'],
+    ['❤️', 'Hati', 'Hati merah melambangkan rasa sayang, tolong-menolong, dan menghargai teman.'],
+    ['🌤️', 'Langit cerah dan rumput hijau', 'Semangat belajar yang riang dan lingkungan sekolah yang tumbuh dan damai bersama.']
   ];
-  const WARNA = 'Kuning emas (kebesaran), merah marun (keberanian), dan hijau toska (kesuburan) — warna yang lazim dipakai dalam budaya Melayu.';
+  const WARNA = 'Biru langit (semangat belajar), kuning bintang (cahaya), merah hati (sayang teman), dan hijau rumput (tumbuh bersama).';
   const KREDIT = 'Dibuat oleh Didit Fakhrullah';
   /* --------------------------------------------------------- */
 
@@ -38,14 +37,14 @@
   /* ---------- 1. Layar Tentang (modal) ---------- */
   function tentangHTML() {
     return `<div class="zp-about">
-      <img class="zp-ab-logo" src="assets/img/logo.png" alt="ZAPIN">
+      <img class="zp-ab-logo" src="assets/img/disapa_logo_lengkap.svg" alt="DI SAPA — Digital Interaktif Sahabat Pancasila">
       <p class="zp-ab-tag">${esc(NILAI_JUAL)}</p>
-      <h3 class="zp-ab-h">Arti nama ZAPIN</h3>
+      <h3 class="zp-ab-h">Arti nama DI SAPA</h3>
       <ul class="zp-ab-kp">${KEPANJANGAN.map(k => `<li><span class="zp-ab-l">${k[0]}</span><div><b>${esc(k[1])}</b><p>${esc(k[2])}</p></div></li>`).join('')}</ul>
-      <h3 class="zp-ab-h">Unsur budaya Riau</h3>
+      <h3 class="zp-ab-h">Makna lambang</h3>
       <ul class="zp-ab-bd">${BUDAYA.map(b => `<li><span class="zp-ab-e">${b[0]}</span><div><b>${esc(b[1])}</b><p>${esc(b[2])}</p></div></li>`).join('')}</ul>
       <p class="zp-ab-warna">🎨 ${esc(WARNA)}</p>
-      <p class="zp-ab-kredit">${esc(KREDIT)} · ZAPIN</p>
+      <p class="zp-ab-kredit">${esc(KREDIT)} · DI SAPA</p>
       <div class="row end"><button class="btn green" data-act="zapin-lembar">📄 Lembar Identitas</button><button class="btn gold" data-close>Tutup</button></div>
     </div>`;
   }
@@ -72,7 +71,7 @@
     if (!pm || pm.querySelector('.zp-nilai')) return;
     const h = pm.querySelector('h2'); if (!h) return;
     const box = document.createElement('div'); box.className = 'zp-nilai';
-    box.innerHTML = '<p>' + esc(NILAI_JUAL) + '</p><button type="button" class="btn gold" data-act="show-tentang">ℹ️ Tentang ZAPIN</button>';
+    box.innerHTML = '<p>' + esc(NILAI_JUAL) + '</p><button type="button" class="btn gold" data-act="show-tentang">ℹ️ Tentang DI SAPA</button>';
     h.insertAdjacentElement('afterend', box);
   }
 

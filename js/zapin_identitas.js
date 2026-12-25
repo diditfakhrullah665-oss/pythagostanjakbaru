@@ -1,5 +1,5 @@
 /* =====================================================
-   LEMBAR IDENTITAS ZAPIN — jendela "Tentang ZAPIN" (lambang, kepanjangan, makna, warna).
+   LEMBAR IDENTITAS DI SAPA — jendela "Tentang DI SAPA" (lambang, kepanjangan, makna, warna).
    Tombol dipasang di layar pembuka dan di Pengaturan. Hanya menambah; tidak mengubah fitur lain.
    Buka dari kode lain: PP.zapinIdentitas()
    ===================================================== */
@@ -8,12 +8,12 @@
   const PP = window.PP = window.PP || {};
   const LB = 'assets/img/zapin_lambang.svg';
   const MAKNA = [
-    ['⛵', 'Kapal Lancang Kuning', 'Kapal kebanggaan Melayu Riau: perjalanan belajar mandiri. Cahaya kuning keemasan di belakangnya adalah ilmu yang menuntun arah.'],
-    ['🧵', 'Layar songket = kebersamaan', 'Layar kapal bercorak songket: benang yang berbeda warna ditenun menjadi satu kain yang indah, seperti kita yang berbeda tetapi tetap bersama.'],
-    ['🌱', 'Pucuk rebung = pertumbuhan', 'Motif pucuk rebung (tunas bambu muda) pada layar melambangkan pertumbuhan dan harapan: tumbuh menjadi anak yang saling menghargai.'],
-    ['🧭', 'Cincin lima simpul', 'Lima simpul melingkar dapat dimaknai sebagai lima sila Pancasila yang saling terhubung; panah searah jarum jam menuntun langkah belajar dari pos ke pos.']
+    ['🧒', 'Lima anak bergandengan', 'Lima anak dengan ciri berbeda saling berpegangan tangan: berbeda-beda tetapi tetap rukun, saling sayang, dan saling membantu. Jumlah lima mengingatkan pada lima sila Pancasila.'],
+    ['⭐', 'Bintang = sila pertama', 'Bintang emas di atas mereka adalah lambang Ketuhanan Yang Maha Esa: cahaya yang menuntun anak-anak berbuat baik kepada teman.'],
+    ['❤️', 'Hati = sayang teman', 'Hati merah di tengah bintang melambangkan rasa sayang, tolong-menolong, dan menghargai teman, inti dari materi Aku dan Teman-Temanku.'],
+    ['🌤️', 'Langit cerah dan rumput hijau', 'Langit biru menggambarkan semangat belajar yang riang; rumput hijau menggambarkan lingkungan sekolah yang tumbuh dan damai bersama.']
   ];
-  const WARNA = [['#FFC83D', 'Kuning Lancang Kuning'], ['#FFE27A', 'Emas Cahaya'], ['#9B1B30', 'Merah Songket'], ['#4A0A18', 'Maroon Tua'], ['#0A5C52', 'Hijau Zamrud Melayu']];
+  const WARNA = [['#2D9CDB', 'Biru Langit'], ['#FFD23F', 'Kuning Bintang'], ['#F0525A', 'Merah Hati'], ['#4CB85A', 'Hijau Rumput'], ['#F2A900', 'Emas Cincin']];
   PP._zidData = { MAKNA, WARNA };
   const css = `
   .zid{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(40,6,16,.72);backdrop-filter:blur(3px);animation:zidIn .25s ease}
@@ -44,20 +44,20 @@
   .zi img{width:100%;height:100%;display:block;object-fit:contain}
   #ppZapinBox .zb-row{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}#ppZapinBox img{width:72px;height:auto;flex:none}
   #ppZapinBox p{margin:2px 0 0;font-size:.85rem;font-weight:700}#ppZapinBox .btn{margin:0!important}
-  @media(max-width:520px){#spZapin .zt{font-size:0}#spZapin .zt::after{content:'ZAPIN';font-size:.8rem}}
+  @media(max-width:520px){#spZapin .zt{font-size:0}#spZapin .zt::after{content:'DI SAPA';font-size:.8rem}}
   @media(prefers-reduced-motion:reduce){.zid-logo img{animation:none}}`;
   function style() { if (document.getElementById('zidCss')) return; const s = document.createElement('style'); s.id = 'zidCss'; s.textContent = css; document.head.appendChild(s); }
   function close() { const e = document.getElementById('zid'); if (e) { e.remove(); document.removeEventListener('keydown', esc); } }
   function esc(ev) { if (ev.key === 'Escape') close(); }
   PP.zapinIdentitas = function () {
     style(); close();
-    const d = document.createElement('div'); d.className = 'zid'; d.id = 'zid'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Lembar identitas ZAPIN');
+    const d = document.createElement('div'); d.className = 'zid'; d.id = 'zid'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Lembar identitas DI SAPA');
     d.innerHTML = `<div class="zid-box"><div class="zid-pita"></div><button class="zid-x" aria-label="Tutup">✕</button>
-      <div class="zid-body"><div class="zid-logo"><img src="${LB}" alt="Lambang ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zid-eq">Bhinneka Tunggal Ika</div></div>
-      <div class="zid-tx"><h2>ZAPIN</h2><p class="zid-full"><b>Z</b>ona Belajar Mandiri · <b>A</b>plikasi Digital <b>P</b>endidikan Pancasila <b>I</b>nteraktif</p>
+      <div class="zid-body"><div class="zid-logo"><img src="${LB}" alt="Lambang DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zid-eq">Bhinneka Tunggal Ika</div></div>
+      <div class="zid-tx"><h2>DI SAPA</h2><p class="zid-full"><b>D</b>igital <b>I</b>nteraktif <b>SA</b>habat <b>PA</b>ncasila</p>
       <div class="zid-grid">${MAKNA.map(m => `<div class="zid-c"><b>${m[0]} ${m[1]}</b><p>${m[2]}</p></div>`).join('')}</div>
       <div class="zid-pal">${WARNA.map(w => `<div class="zid-sw"><i style="background:${w[0]}"></i><span>${w[1]}<br>${w[0]}</span></div>`).join('')}</div></div></div>
-      <div class="zid-foot"><span class="zid-tri" aria-hidden="true"></span><span style="flex:1;font-size:.8rem;font-weight:800;min-width:160px">Motif songket pucuk rebung melambangkan pertumbuhan dan kebersamaan. ZAPIN juga nama tarian tradisional Melayu.</span>
+      <div class="zid-foot"><span class="zid-tri" aria-hidden="true"></span><span style="flex:1;font-size:.8rem;font-weight:800;min-width:160px">Lima anak bergandengan tangan di bawah bintang berhati: rukun, sayang, dan saling menolong.</span>
       <a class="btn gold" href="assets/img/lembar_identitas_zapin.png" target="_blank" rel="noopener" download="lembar_identitas_zapin.png">⬇ Unduh Lembar</a><button class="btn green" id="zidOk">Tutup</button></div><div class="zid-pita b"></div></div>`;
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('.zid-x') || e.target.id === 'zidOk') close(); });
     document.addEventListener('keydown', esc); document.body.appendChild(d);
@@ -69,7 +69,7 @@
     if (w && !w.querySelector('#ppZapinBox')) {
       style();
       const x = document.createElement('div'); x.id = 'ppZapinBox'; x.className = 'pgt-box';
-      x.innerHTML = '<div class="zb-row"><img src="assets/img/zapin_lambang.png" alt="" draggable="false"><div><b>ℹ️ Tentang ZAPIN</b><p>Lambang, kepanjangan, dan makna rancangan aplikasi.</p></div><button class="btn gold sm" type="button" >Buka Lembar</button></div>';
+      x.innerHTML = '<div class="zb-row"><img src="assets/img/zapin_lambang.png" alt="" draggable="false"><div><b>ℹ️ Tentang DI SAPA</b><p>Lambang, kepanjangan, dan makna rancangan aplikasi.</p></div><button class="btn gold sm" type="button" >Buka Lembar</button></div>';
       x.querySelector('button').addEventListener('click', PP.zapinIdentitas);
       const t = w.querySelector('#ppTema'), h = w.querySelector('h2');
       (t || h || w.firstChild).insertAdjacentElement('afterend', x);

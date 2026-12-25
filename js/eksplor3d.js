@@ -139,24 +139,24 @@
   const x3Step = (n, ic, t, d) => `<li class="x3c-st" style="--i:${n}"><span class="x3c-n">${n}</span><span class="x3c-ic" aria-hidden="true">${ic}</span><div><b>${t}</b><p>${d}</p></div></li>`;
   const x3Guide = () => `<div class="x3c">
     <div class="x3c-hero"><div class="x3c-phone" aria-hidden="true"><i class="x3c-qr"></i><i class="x3c-scan"></i></div><div><h3>Cara Memakai Kode QR 3D AR</h3><p>Ada <b>dua jenis kode</b> di galeri. Cara memindainya <b>berbeda</b>, jadi lihat dulu jenis kodenya.</p></div></div>
-    <section class="x3c-card x3c-a"><div class="x3c-hd"><span class="x3c-badge">A</span><div><b>Kode QR biasa</b><small>berjudul “AR · …” (kotak QR hitam putih)</small></div><span class="x3c-chip">Pindai di ZAPIN</span></div>
-      <p class="x3c-lead">Dipindai dengan <b>fitur Scan di aplikasi ZAPIN</b> ini. Tidak perlu keluar aplikasi.</p>
+    <section class="x3c-card x3c-a"><div class="x3c-hd"><span class="x3c-badge">A</span><div><b>Kode QR biasa</b><small>berjudul “AR · …” (kotak QR hitam putih)</small></div><span class="x3c-chip">Pindai di DI SAPA</span></div>
+      <p class="x3c-lead">Dipindai dengan <b>fitur Scan di aplikasi DI SAPA</b> ini. Tidak perlu keluar aplikasi.</p>
       <div class="x3c-opt"><b>🅰 Cara 1 · Layar ke layar</b><ol class="x3c-steps">
         ${x3Step(1, '🖼️', 'Tampilkan kodenya', 'Di perangkat pertama (laptop/HP/layar kelas), buka galeri ini lalu ketuk kode QR sampai besar. Boleh juga tekan <em>⬇ Unduh</em> dulu.')}
-        ${x3Step(2, '📱', 'Buka ZAPIN di perangkat lain', 'Pakai HP atau perangkat digital kedua, buka aplikasi ZAPIN seperti biasa.')}
+        ${x3Step(2, '📱', 'Buka DI SAPA di perangkat lain', 'Pakai HP atau perangkat digital kedua, buka aplikasi DI SAPA seperti biasa.')}
         ${x3Step(3, '📷', 'Buka fitur Scan', 'Di <b>Menu Utama</b>, ketuk kartu <b>Scan Kamera AR</b>, lalu izinkan kamera.')}
         ${x3Step(4, '🎯', 'Pindai kodenya', 'Arahkan kamera ke QR di layar perangkat pertama sampai terbaca. Tunggu objek 3D dimuat lalu putar dengan jari.')}
       </ol></div>
       <div class="x3c-opt"><b>🅱 Cara 2 · Dicetak</b><ol class="x3c-steps">
         ${x3Step(1, '⬇️', 'Unduh kode QR', 'Tekan tombol biru <em>⬇</em> di pojok kode QR yang kamu mau.')}
         ${x3Step(2, '🖨️', 'Cetak', 'Cetak di kertas. Pastikan gambarnya jelas, tidak buram, dan tidak terlipat.')}
-        ${x3Step(3, '📷', 'Buka Scan di ZAPIN', 'Menu Utama → <b>Scan Kamera AR</b> → izinkan kamera.')}
+        ${x3Step(3, '📷', 'Buka Scan di DI SAPA', 'Menu Utama → <b>Scan Kamera AR</b> → izinkan kamera.')}
         ${x3Step(4, '🎯', 'Hadapkan ke kertas', 'Arahkan kamera ke QR yang sudah dicetak. Objek 3D akan muncul di layar.')}
       </ol></div>
       <button type="button" class="btn gold x3c-go" id="x3GoScan">📷 Buka Scan Kamera AR</button>
     </section>
     <section class="x3c-card x3c-b"><div class="x3c-hd"><span class="x3c-badge">B</span><div><b>Kode marker Assemblr</b><small>gambar bermotif kubus bertuliskan “ASSEMBLR”</small></div><span class="x3c-chip x3c-chip2">Pindai di Assemblr Edu</span></div>
-      <p class="x3c-lead">Kode ini <b>hanya bisa dipindai lewat Assemblr Edu</b> (platform pembuatnya), bukan lewat Scan ZAPIN.</p>
+      <p class="x3c-lead">Kode ini <b>hanya bisa dipindai lewat Assemblr Edu</b> (platform pembuatnya), bukan lewat Scan DI SAPA.</p>
       <ol class="x3c-steps">
         ${x3Step(1, '🖼️', 'Siapkan markernya', 'Tampilkan marker di layar lain, atau unduh (<em>⬇</em>) lalu cetak.')}
         ${x3Step(2, '🧊', 'Buka Assemblr Edu', 'Pakai aplikasi <b>Assemblr Edu</b> di HP, atau situs <b>edu.assemblrworld.com</b>, lalu masuk ke akunmu.')}

@@ -1,6 +1,6 @@
 /* =====================================================
-   LAYAR MASUK ZAPIN — setelah siswa/guru selesai mengisi data (nama, sekolah, kelas, karakter, kode ruangan),
-   tampil loading beberapa detik dengan Lembar Identitas ZAPIN sebesar layar, baru masuk ke Menu Utama.
+   LAYAR MASUK DI SAPA — setelah siswa/guru selesai mengisi data (nama, sekolah, kelas, karakter, kode ruangan),
+   tampil loading beberapa detik dengan Lembar Identitas DI SAPA sebesar layar, baru masuk ke Menu Utama.
    Hanya menyela perpindahan layar SEKALI, tepat setelah pendaftaran pertama selesai. Tidak mengubah fitur lain.
    Atur lama tampil: DURASI (milidetik).
    ===================================================== */
@@ -83,11 +83,11 @@
     aktif = true;
     if (!document.getElementById('zpMasukCss')) { const s = document.createElement('style'); s.id = 'zpMasukCss'; s.textContent = css; document.head.appendChild(s); }
         let nama = ''; try { nama = PP.nm ? PP.nm() : (PPStore.data.name || ''); } catch (e) { }
-    const el = document.createElement('div'); el.id = 'zpMasuk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Lembar identitas ZAPIN');
+    const el = document.createElement('div'); el.id = 'zpMasuk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Lembar identitas DI SAPA');
     el.innerHTML = `<div class="zm-scene"></div><div class="zm-pita"></div>
-      <div class="zm-sheet"><div class="zm-logo"><img src="assets/img/zapin_lambang.svg" alt="Lambang ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zm-eq">Bhinneka Tunggal Ika</div></div>
-      <div class="zm-txt"><p class="zm-hi">${nama ? 'Selamat datang, ' + esc(nama) + '!' : 'Selamat datang!'}</p><h2>ZAPIN</h2>
-      <p class="zm-full"><b>Z</b>ona Belajar Mandiri · <b>A</b>plikasi Digital <b>P</b>endidikan Pancasila <b>I</b>nteraktif</p>
+      <div class="zm-sheet"><div class="zm-logo"><img src="assets/img/zapin_lambang.svg" alt="Lambang DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zm-eq">Bhinneka Tunggal Ika</div></div>
+      <div class="zm-txt"><p class="zm-hi">${nama ? 'Selamat datang, ' + esc(nama) + '!' : 'Selamat datang!'}</p><h2>DI SAPA</h2>
+      <p class="zm-full"><b>D</b>igital <b>I</b>nteraktif <b>SA</b>habat <b>PA</b>ncasila</p>
       <div class="zm-grid">${KARTU.map(k => `<div class="zm-c">${pic(k[0], k[3])}<div><b>${esc(k[1])}</b><p>${esc(k[2])}</p></div></div>`).join('')}</div>
       <div class="zm-strip" aria-hidden="true">${STRIP.map((u, i) => pic(u[0], u[1]).replace('class="zm-pl"', 'class="zm-pl sm" style="animation-delay:-' + (i * .27).toFixed(2) + 's;--c1:' + u[1].split(',')[0] + ';--c2:' + u[1].split(',')[1] + '"').replace(/ style="--c1[^"]*"/, '')).join('')}</div></div></div>
       <div class="zm-load"><p class="zm-msg" aria-live="polite"></p><div class="zm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="zm-fill"></span><span class="zm-ship">${SHIP}</span></div>

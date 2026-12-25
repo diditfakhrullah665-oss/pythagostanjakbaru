@@ -1,5 +1,5 @@
 /* =========================================================
-   DESA TEMAN-TEMANKU + PETUALANGAN BAB 3 — dua game mandiri di dalam ZAPIN
+   DESA TEMAN-TEMANKU + PETUALANGAN BAB 3 — dua game mandiri di dalam DI SAPA
    Pilihan: game tetap berdiri sendiri (folder desa/ dan petualangan/), dimuat lewat
    <iframe> layar penuh. Alasan: kode game memakai canvas + variabel global sendiri,
    sehingga tidak bentrok dengan namespace PP; guru cukup mengganti desa/data/materi.js;
