@@ -12,10 +12,10 @@
   /* ---------------- ISI TEKS (boleh diubah) ---------------- */
   const NILAI_JUAL = 'Belajar Bersama, Berteman Tanpa Membeda-bedakan! Hobi, ciri fisik, dan keberagaman agama.';
   const PANTUN = [
-    'Lancang Kuning belayar tenang,',
-    'Layarnya songket bersulam emas.',
-    'Teman berbeda tetap disayang,',
-    'Saling menghargai dengan ikhlas.'
+    'Ke taman bunga memetik melati,',
+    'Dibawa pulang untuk ananda.',
+    'Berteman baik sepenuh hati,',
+    'Saling menyayangi sesama ananda.'
   ];
   const KEPANJANGAN = [
     ['DI', 'Digital Interaktif', 'Dipakai lewat HP, tablet, atau komputer, dengan kuis, game, dan tantangan yang memberi umpan balik langsung.'],

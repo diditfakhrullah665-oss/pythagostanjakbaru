@@ -18,27 +18,27 @@
   const css = `
   .zid{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(40,6,16,.72);backdrop-filter:blur(3px);animation:zidIn .25s ease}
   @keyframes zidIn{from{opacity:0}to{opacity:1}}
-  .zid-box{position:relative;width:min(960px,100%);max-height:100%;overflow:auto;border:4px solid #4A0A18;border-radius:16px;box-sizing:border-box;
-    background:linear-gradient(#fff6d8,#ffdc80);box-shadow:0 0 0 3px #FFE27A,0 10px 0 rgba(0,0,0,.3);font-family:Nunito,system-ui,sans-serif;color:#4A0A18}
-  .zid-pita{height:22px;background:url(assets/img/motif_songket_pita.svg) repeat-x left center/auto 22px;border-bottom:3px solid #4A0A18}
-  .zid-pita.b{border-bottom:0;border-top:3px solid #4A0A18}
-  .zid-x{position:absolute;top:30px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:3px solid #4A0A18;background:linear-gradient(#ff7a5a,#d62d28);color:#fff;font:900 1.2rem/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #4A0A18}
+  .zid-box{position:relative;width:min(960px,100%);max-height:100%;overflow:auto;border:4px solid #0E2F5A;border-radius:16px;box-sizing:border-box;
+    background:linear-gradient(#fff6d8,#ffdc80);box-shadow:0 0 0 3px #FFE27A,0 10px 0 rgba(0,0,0,.3);font-family:Nunito,system-ui,sans-serif;color:#0E2F5A}
+  .zid-pita{height:22px;background:url(assets/img/pita_disapa.svg) repeat-x left center/auto 22px;border-bottom:3px solid #0E2F5A}
+  .zid-pita.b{border-bottom:0;border-top:3px solid #0E2F5A}
+  .zid-x{position:absolute;top:30px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:3px solid #0E2F5A;background:linear-gradient(#ff7a5a,#d62d28);color:#fff;font:900 1.2rem/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #0E2F5A}
   .zid-body{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:18px;padding:16px 20px 12px;align-items:start}
   .zid-logo{text-align:center}.zid-logo img{width:100%;max-width:280px;height:auto;filter:drop-shadow(0 5px 0 rgba(0,0,0,.2)) drop-shadow(0 0 18px rgba(255,200,61,.55));animation:zidBob 3.2s ease-in-out infinite}
   @keyframes zidBob{50%{transform:translateY(-6px)}}
-  .zid-eq{display:inline-block;margin-top:8px;padding:4px 14px;border:3px solid #4A0A18;border-radius:12px;background:#fff6d8;font-weight:900;font-size:1.15rem;box-shadow:0 3px 0 #4A0A18}
-  .zid-tx h2{margin:0;font:900 clamp(1.7rem,5vw,2.4rem)/1 Nunito,sans-serif;color:#7a0f24;letter-spacing:1px}
-  .zid-full{margin:4px 0 12px;font-weight:800;color:#8a5a1a;font-size:clamp(.82rem,2.2vw,1rem);line-height:1.3}
-  .zid-full b{color:#9B1B30;font-size:1.1em}
+  .zid-eq{display:inline-block;margin-top:8px;padding:4px 14px;border:3px solid #0E2F5A;border-radius:12px;background:#fff6d8;font-weight:900;font-size:1.15rem;box-shadow:0 3px 0 #0E2F5A}
+  .zid-tx h2{margin:0;font:900 clamp(1.7rem,5vw,2.4rem)/1 Nunito,sans-serif;color:#1B5FB0;letter-spacing:1px}
+  .zid-full{margin:4px 0 12px;font-weight:800;color:#2a4a7a;font-size:clamp(.82rem,2.2vw,1rem);line-height:1.3}
+  .zid-full b{color:#1B5FB0;font-size:1.1em}
   .zid-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .zid-c{padding:9px 12px;border:3px solid #e9c46a;border-radius:12px;background:#fffaf0;box-shadow:0 2px 0 rgba(74,10,24,.25)}
   .zid-c b{display:block;font-size:.95rem}.zid-c p{margin:3px 0 0;font-size:.8rem;line-height:1.3;font-weight:700;color:#5a3a1a}
   .zid-pal{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .zid-sw{flex:1 1 90px;min-width:88px;border:3px solid #4A0A18;border-radius:10px;overflow:hidden;background:#fff;font-size:.68rem;font-weight:800;text-align:left}
+  .zid-sw{flex:1 1 90px;min-width:88px;border:3px solid #0E2F5A;border-radius:10px;overflow:hidden;background:#fff;font-size:.68rem;font-weight:800;text-align:left}
   .zid-sw i{display:block;height:34px}.zid-sw span{display:block;padding:3px 6px}
   .zid-foot{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:6px 20px 14px}
   .zid-foot .btn{font-weight:900}
-  .zid-tri{width:56px;height:53px;background:url(assets/img/motif_songket_siku.svg) no-repeat center/contain}
+  .zid-tri{width:56px;height:53px;background:url(assets/img/lambang_mini_disapa.svg) no-repeat center/contain}
   @media(max-width:640px){.zid-body{grid-template-columns:1fr;padding:12px}.zid-logo img{max-width:170px}.zid-grid{grid-template-columns:1fr}.zid-x{top:28px}}
   @media(max-height:480px){.zid-logo img{max-width:120px}.zid-eq{display:none}}
   .zi img{width:100%;height:100%;display:block;object-fit:contain}
