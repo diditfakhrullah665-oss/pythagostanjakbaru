@@ -16,7 +16,10 @@
     { title: 'Kegiatan Pendahuluan', door: 'Door_Peta_Rumah_D_Hinge', spawn: 'Interior_Rumah_Kegiatan_Pendahuluan_Spawn', exit: 'Interior_Rumah_Kegiatan_Pendahuluan_ExitPortal' },
     { title: 'Kegiatan Inti', door: 'Door_Peta_Rumah_B_Hinge', spawn: 'Interior_Rumah_Kegiatan_Inti_Spawn', exit: 'Interior_Rumah_Kegiatan_Inti_ExitPortal' },
     { title: 'Kegiatan Penutup', door: 'Door_Peta_Rumah_A_Hinge', spawn: 'Interior_Rumah_Kegiatan_Penutup_Spawn', exit: 'Interior_Rumah_Kegiatan_Penutup_ExitPortal' },
-    { title: 'Rumah Game Jelajah Dunia', door: 'Door_Peta_Rumah_F_Hinge', spawn: 'Interior_Rumah_Game_Jelajah_Dunia_Spawn', exit: 'Interior_Rumah_Game_Jelajah_Dunia_ExitPortal' }
+    { title: 'Rumah Game Jelajah Dunia', door: 'Door_Peta_Rumah_F_Hinge', spawn: 'Interior_Rumah_Game_Jelajah_Dunia_Spawn', exit: 'Interior_Rumah_Game_Jelajah_Dunia_ExitPortal' },
+    { title: 'Rumah Game Jelajah Dunia 2', door: 'Door_Peta_Rumah_G_Hinge', spawn: 'Interior_Rumah_Game_Jelajah_Dunia_2_Spawn', exit: 'Interior_Rumah_Game_Jelajah_Dunia_2_ExitPortal' },
+    { title: 'Pojok Baca', door: 'Door_Peta_Pojok_Baca_Hinge', spawn: 'Interior_Pojok_Baca_Spawn', exit: 'Interior_Pojok_Baca_ExitPortal' },
+    { title: 'Pojok Kreasi', door: 'Door_Peta_Pojok_Kreasi_Hinge', spawn: 'Interior_Pojok_Kreasi_Spawn', exit: 'Interior_Pojok_Kreasi_ExitPortal' }
   ];
 
   function ensureStyle() {
@@ -67,7 +70,7 @@
   }
 
   function animationGroup(name) {
-    return name.replace(/\.\d+$/, '').replace(/_(Jalan_Idle|Kepala_Toleh|Kepala_Makan|MataBuka_Kedip|MataTutup_Kedip)$/, '');
+    return name.replace(/\.\d+$/, '').replace(/_(Jalan_Idle|Kepala_Toleh|Kepala_Makan|MataBuka_Kedip|MataTutup_Kedip|Lompat)$/, '');
   }
 
   window.Peta3D = {
@@ -256,6 +259,9 @@
         const ground = findObject(root, 'Peta_Tanah');
         if (!ground) return;
         const box = new THREE.Box3().setFromObject(ground);
+        // Expand visual/play boundary a bit beyond the ground so the enlarged map feels roomy.
+        const pad = 2.2;
+        box.min.x -= pad; box.max.x += pad; box.min.z -= pad; box.max.z += pad;
         const inset = 0.55;
         const minX = box.min.x + inset, maxX = box.max.x - inset;
         const minZ = box.min.z + inset, maxZ = box.max.z - inset;
@@ -276,13 +282,13 @@
           state.obstacleMeshes.push(hill);
         };
         let i = 0;
-        for (let z = box.min.z + 1.0; z <= box.max.z - 1.0; z += 2.8) {
-          addHill(box.min.x - 0.8, z, i++, 1.7, 1.55);
-          addHill(box.max.x + 0.8, z, i++, 1.7, 1.55);
+        for (let z = box.min.z + 1.0; z <= box.max.z - 1.0; z += 2.6) {
+          addHill(minX - 0.45, z, i++, 2.1, 2.0);
+          addHill(maxX + 0.45, z, i++, 2.1, 2.0);
         }
-        for (let x = box.min.x + 2.0; x <= box.max.x - 2.0; x += 2.8) {
-          addHill(x, box.min.z - 0.75, i++, 1.55, 1.7);
-          addHill(x, box.max.z + 0.75, i++, 1.55, 1.7);
+        for (let x = box.min.x + 1.0; x <= box.max.x - 1.0; x += 2.6) {
+          addHill(x, minZ - 0.45, i++, 2.0, 2.1);
+          addHill(x, maxZ + 0.45, i++, 2.0, 2.1);
         }
       }
 
