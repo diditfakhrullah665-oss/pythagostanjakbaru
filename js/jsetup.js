@@ -337,7 +337,7 @@
         if (!m || !m.hidden || document.body.dataset.screen !== 'menu') return;
         const esc = (window.PP && PP.esc) ? PP.esc : (s => s);
         PP.ui.modal('<div style="text-align:center;padding:6px 0">' +
-          '<div style="width:84px;margin:0 auto 6px">' + PP.img('owl_2', '', 'Hoo-Pytha') + '</div>' +
+          '<div style="width:84px;margin:0 auto 6px">' + PP.img('owl_2', '', 'Hoo-Bijak') + '</div>' +
           '<h3 style="margin:0 0 8px">Selamat datang, ' + esc(PP.nm()) + '!</h3>' +
           '<p class="modal-text">Ikuti kartu <b>berurutan</b>. Mulai dari kartu yang <b>bersinar</b>. Setelah dibuka, sinarnya pindah ke langkah berikutnya.</p>' +
           '<p class="modal-text small">Kamu tetap boleh membuka fitur lain kapan saja.</p>' +

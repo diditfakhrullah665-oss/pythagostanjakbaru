@@ -279,9 +279,9 @@
   const X = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   B.TEMPLATE_ROWS = [
     ['No', 'Soal', 'A', 'B', 'C', 'D', 'E', 'Kunci', 'Pembahasan', 'Topik', 'Tingkat', 'Tipe'],
-    [1, 'Sisi tegak segitiga siku-siku 6 cm dan 8 cm. Berapa panjang sisi miringnya?', '10 cm', '14 cm', '12 cm', '100 cm', '', 'A', 'c² = 6² + 8² = 100, c = 10.', 'Pythagoras', 'Mudah', 'Pilihan ganda'],
-    [2, 'Segitiga dengan sisi 3, 4, 5 membentuk tripel Pythagoras.', '', '', '', '', '', 'Benar', '3² + 4² = 5².', 'Pythagoras', 'Mudah', 'Benar-salah'],
-    [3, 'Luas persegi bersisi 9 cm adalah … cm².', '', '', '', '', '', '81', 'Luas = s × s.', 'Persegi', 'Mudah', 'Isian singkat']
+    [1, 'Kegiatan yang kita sukai dan sering kita lakukan disebut ....', 'Hobi', 'Hukuman', 'Upacara', 'Tugas', '', 'A', 'Hobi adalah kegiatan yang disukai.', 'Hobi', 'Mudah', 'Pilihan ganda'],
+    [2, 'Hobi setiap orang harus sama.', '', '', '', '', '', 'Salah', 'Hobi setiap orang boleh berbeda-beda. Kita saling menghargai.', 'Hobi', 'Mudah', 'Benar-salah'],
+    [3, 'Ada ... agama yang diakui di Indonesia.', '', '', '', '', '', 'enam', 'Islam, Kristen, Katolik, Hindu, Buddha, dan Khonghucu.', 'Agama', 'Mudah', 'Isian singkat']
   ];
   B.templateXlsx = function () {
     const rows = B.TEMPLATE_ROWS, colL = i => String.fromCharCode(65 + i);
@@ -297,23 +297,23 @@
   B.TEMPLATE_TEXT = `PETUNJUK: tulis satu soal per nomor. Opsi A–E boleh ditulis "A." "A)" atau "(A)". Baris Kunci, Pembahasan, Topik, Tingkat, dan Tipe bersifat opsional.
 Tingkat: Mudah / Sedang / Sulit. Tipe: Pilihan ganda / Isian singkat / Benar-salah.
 
-1. Sisi tegak segitiga siku-siku 6 cm dan 8 cm. Berapa panjang sisi miringnya?
-A. 10 cm
-B. 14 cm
-C. 12 cm
-D. 100 cm
+1. Kegiatan yang kita sukai dan sering kita lakukan disebut ....
+A. Hobi
+B. Hukuman
+C. Upacara
+D. Tugas
 Kunci: A
-Pembahasan: c² = 6² + 8² = 100, jadi c = 10 cm.
-Topik: Pythagoras
+Pembahasan: Hobi adalah kegiatan yang disukai.
+Topik: Hobi
 Tingkat: Mudah
 
-2. Segitiga bersisi 3, 4, dan 5 membentuk tripel Pythagoras. (Benar/Salah)
-Kunci: Benar
-Pembahasan: 3² + 4² = 25 = 5².
+2. Hobi setiap orang harus sama. (Benar/Salah)
+Kunci: Salah
+Pembahasan: Hobi setiap orang boleh berbeda-beda. Kita saling menghargai.
 Tipe: Benar-salah
 
-3. Luas persegi bersisi 9 cm adalah … cm².
-Kunci: 81
+3. Ada ... agama yang diakui di Indonesia.
+Kunci: enam
 Tipe: Isian singkat
 `;
   B.templateDocx = function () {

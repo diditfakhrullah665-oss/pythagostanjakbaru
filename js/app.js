@@ -101,7 +101,7 @@
   PP.guide = (text, who) => {
     const owl = who === 'owl';
     return `<div class="guide hide-short ${owl ? 'is-owl' : ''}"><div class="guide-pic">${PP.img(owl ? 'owl_0' : 'teacher_0', 'bob')}</div>
-      <div class="panel guide-bubble"><b class="guide-name">${owl ? 'Hoo-Pytha' : 'Pak Guru'}</b><p>${text}</p></div></div>`;
+      <div class="panel guide-bubble"><b class="guide-name">${owl ? 'Hoo-Bijak' : 'Pak Guru'}</b><p>${text}</p></div></div>`;
   };
   PP.stars = (n, max) => { max = max || 3; let h = '<span class="stars" aria-label="' + n + ' dari ' + max + ' bintang">'; for (let i = 0; i < max; i++) h += PP.img(i < n ? 'star_gold' : 'star_silver', 'st' + (i < n ? '' : ' off')); return h + '</span>'; };
   PP.fmt = n => (Math.round(n * 100) / 100).toString().replace('.', ',');
