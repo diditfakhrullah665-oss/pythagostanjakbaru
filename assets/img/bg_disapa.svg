@@ -97,14 +97,7 @@
 <path d="M690 900 Q760 780 1000 700 Q1160 650 1290 590 L1330 594 Q1200 680 1080 730 Q900 800 900 900Z" fill="#f0d9a0"/>
 <g transform="translate(130 690) scale(1.2)"><rect x="-9" y="-10" width="18" height="90" fill="#7a4a24"/><circle cy="-50" r="62" fill="#3f9a3c"/><circle cx="-38" cy="-26" r="40" fill="#52b043"/><circle cx="40" cy="-28" r="42" fill="#52b043"/><circle cx="-10" cy="-86" r="34" fill="#63c352"/><circle cx="-22" cy="-52" r="7" fill="#ff5252"/><circle cx="26" cy="-70" r="7" fill="#ff5252"/><circle cx="34" cy="-34" r="7" fill="#ff5252"/></g>
 <g transform="translate(300 690) scale(0.9)"><rect x="-9" y="-10" width="18" height="90" fill="#7a4a24"/><circle cy="-50" r="62" fill="#3f9a3c"/><circle cx="-38" cy="-26" r="40" fill="#52b043"/><circle cx="40" cy="-28" r="42" fill="#52b043"/><circle cx="-10" cy="-86" r="34" fill="#63c352"/><circle cx="-22" cy="-52" r="7" fill="#ff5252"/><circle cx="26" cy="-70" r="7" fill="#ff5252"/><circle cx="34" cy="-34" r="7" fill="#ff5252"/></g>
-<g transform="translate(1000 780) scale(1.35)">
-<g class="kd" transform="translate(0 0)"><use href="#kid" style="--c:#e53935;--s:#f2c9a0;--h:#2b1a10"/></g>
-<g class="kd" transform="translate(46 0)"><use href="#kid" style="--c:#fff;--s:#c68642;--h:#1a1a1a"/></g>
-<g class="kd" transform="translate(92 0)"><use href="#kid" style="--c:#2f6fd0;--s:#8d5524;--h:#2b1a10"/></g>
-<g class="kd" transform="translate(138 0)"><use href="#kid" style="--c:#ffd23f;--s:#f5d1b0;--h:#7a4a24"/></g>
-<g class="kd" transform="translate(184 0)"><use href="#kid" style="--c:#fff;--s:#e0ac69;--h:#fff"/></g>
-<g class="kd" transform="translate(230 0)"><use href="#kid" style="--c:#e53935;--s:#6b4226;--h:#111"/></g>
-</g>
+
 <g class="sway" transform="translate(111 816) scale(0.83)" style="color:#ff6fa5"><rect x="-1.5" y="6" width="3" height="16" fill="#2f8a35"/><use href="#fl"/></g>
 <g class="sway" transform="translate(282 834) scale(1.09)" style="color:#ffffff"><rect x="-1.5" y="6" width="3" height="16" fill="#2f8a35"/><use href="#fl"/></g>
 <g class="sway" transform="translate(1117 790) scale(1.20)" style="color:#ff9f43"><rect x="-1.5" y="6" width="3" height="16" fill="#2f8a35"/><use href="#fl"/></g>
