@@ -98,3 +98,7 @@ body .sp-main .sp-sub { display: none !important; } /* sudah ada .sp-tag di atas
 /* ===== latar baru DI SAPA: sekolah, pelangi, anak-anak bergandengan (animasi di dalam SVG) ===== */
 .splash .sp-bg { background-image: url(../assets/img/bg_disapa.svg); background-position: center bottom; background-size: cover; }
 .splash .d-mill, .splash .d-house { display: none !important; }
+
+/* layar awal: rumah kecil, pohon & teman berjalan (lapisan tema) tampil di atas latar baru */
+body[data-screen=splash] #ppTemaBg .sk { background: url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat !important; }
+body[data-screen=splash] #ppTemaBg .hl, body[data-screen=splash] #ppTemaBg .gr, body[data-screen=splash] #ppTemaBg .cl { display: none !important; }

@@ -155,7 +155,7 @@
     const game = D.getElementById('game'); (game && game.parentNode ? game.parentNode : D.body).insertBefore(layer, game || null);
   }
   function apply() {
-    const s = D.body.dataset.screen || ''; const t = s === 'splash' ? null : THEME_OF[s];
+    const s = D.body.dataset.screen || ''; const t = s === 'splash' ? auto() : THEME_OF[s];
     if (!t || D.body.classList.contains('dn-on') || D.body.classList.contains('dsa-on')) { if (D.body.classList.contains('tema-on')) D.body.classList.remove('tema-on'); cur = ''; return; }
     ensure(); window.__tmLayer = layer; if (cur !== t) { build(t); cur = t; layer.id = 'ppTemaBg'; layer.classList.add('pptm'); } if (!D.body.classList.contains('tema-on')) D.body.classList.add('tema-on');
   }
