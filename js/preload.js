@@ -167,7 +167,7 @@
   const ov = D.createElement('div');
   ov.id = 'ppLoad'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Memuat aplikasi');
   ov.innerHTML = `<div class="pl-scene">${sceneSVG()}${sparkHTML()}</div><div class="pl-band t"></div><div class="pl-band b"></div><div class="pl-box">
-    <img class="pl-logo" src="assets/img/zapin_lambang.svg" alt="DI SAPA — Digital Interaktif Sahabat Pancasila" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'">
+    <img class="pl-logo" src="assets/img/disapa_lambang.svg" alt="DI SAPA — Digital Interaktif Sahabat Pancasila" draggable="false" onerror="this.onerror=null;this.src='assets/img/disapa_lambang.png'">
     <p class="pl-tag"><b>DI SAPA</b><span class="pl-t2">Digital Interaktif Sahabat Pancasila<br>Belajar Bersama, Berteman Tanpa Membeda-bedakan!</span></p>
     <div class="pl-track"><div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-fill"></span></div><span class="pl-ship" aria-hidden="true"><i><img src="assets/img/lambang_mini_disapa.svg" alt="" width="58" height="55" draggable="false"></i></span></div>
     <p class="pl-msg" aria-live="polite"></p><p class="pl-tip" aria-live="off"></p>
@@ -284,7 +284,7 @@
     const isA = p =>
       /^assets\/audio\/sfx\//.test(p) || p === 'assets/audio/bgm/bgm_main_theme.mp3' || p === 'assets/video/bab3/opening_sinkron.mp4' ||
       /^assets\/video\/tutor\/.+\.webm$/.test(p) ||
-      /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|zapin_lambang\.|disapa_logo|bg_village\.svg)/.test(p);
+      /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|disapa_lambang\.|disapa_logo|bg_disapa\.svg|bg_village\.svg)/.test(p);
     const cn0 = navigator.connection || {};
     const lambat = !!cn0.saveData || /^(slow-2g|2g|3g)$/.test(cn0.effectiveType || '');
     const A = all.filter(a => isA(a[0]));

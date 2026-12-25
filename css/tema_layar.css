@@ -4,7 +4,7 @@
 html[data-tema="desa"] body:is([data-screen="planning"],[data-screen="pendahuluan"],[data-screen="absen"],[data-screen="video"],[data-screen="materi_hub"],[data-screen="eksplorasi"]) { --tj-line:#3a2012; --tj-wood1:#b87636; --tj-wood2:#8b5224; --tj-cream1:#f9e8b9; --tj-cream2:#efd398; }
 
 /* ---- 1. latar desa pixel ---- */
-html[data-tema="desa"] body:is([data-screen="planning"],[data-screen="pendahuluan"],[data-screen="absen"],[data-screen="video"],[data-screen="materi_hub"],[data-screen="eksplorasi"]) #app:is(.scr-planning,.scr-pendahuluan,.scr-absen,.scr-video,.scr-materi_hub,.scr-eksplorasi) { background: url(../assets/ui/bg_desa.png) center bottom / cover no-repeat, #6cc04a !important; image-rendering: pixelated; }
+html[data-tema="desa"] body:is([data-screen="planning"],[data-screen="pendahuluan"],[data-screen="absen"],[data-screen="video"],[data-screen="materi_hub"],[data-screen="eksplorasi"]) #app:is(.scr-planning,.scr-pendahuluan,.scr-absen,.scr-video,.scr-materi_hub,.scr-eksplorasi) { background: url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat, #6cc04a !important; image-rendering: pixelated; }
 
 /* ---- 2. HUD kayu ---- */
 html[data-tema="desa"] body:is([data-screen="planning"],[data-screen="pendahuluan"],[data-screen="absen"],[data-screen="video"],[data-screen="materi_hub"],[data-screen="eksplorasi"]) #hud { background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,.05) 2px 4px), linear-gradient(#c68240, #8f5426) !important;

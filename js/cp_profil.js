@@ -68,7 +68,7 @@
     tutup();
     const d = document.createElement('div'); d.id = 'zdv'; d.className = 'zdv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Profil pengembang');
     d.innerHTML = '<div class="zdv-box"><button class="zdv-x" type="button" aria-label="Tutup">✕</button><i class="zdv-bg" aria-hidden="true"></i>' +
-      '<div class="zdv-top"><img src="assets/img/zapin_lambang.png" alt="" draggable="false"><div class="zdv-id"><div class="zdv-k">Profil Pengembang</div><h2>' + esc(DEV.nama) + '</h2>' +
+      '<div class="zdv-top"><img src="assets/img/disapa_lambang.png" alt="" draggable="false"><div class="zdv-id"><div class="zdv-k">Profil Pengembang</div><h2>' + esc(DEV.nama) + '</h2>' +
       /* TODO-PENGEMBANG: dua label berikut ('Mengajar: Teorema Pythagoras · Kelas VIII' dan 'Mata pelajaran: Matematika') adalah fakta pribadi, dibiarkan asli. */
       '<div class="zdv-tags"><span>📐 Mengajar: Teorema Pythagoras · Kelas VIII</span><span>🎓 Mata pelajaran: Matematika</span><span>🏫 ' + esc(DEV.sekolah) + '</span></div></div></div>' +
       '<div class="zdv-h">Di balik DI SAPA</div><div class="zdv-grid">' + KRD.map((k, i) => '<div class="zdv-c" style="--i:' + i + '"><span class="zdv-e" aria-hidden="true">' + k[0] + '</span><div><b>' + esc(k[1]) + '</b><small>' + esc(k[2]) + '</small></div></div>').join('') + '</div>' +

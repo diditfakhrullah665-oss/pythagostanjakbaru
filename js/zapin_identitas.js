@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   const PP = window.PP = window.PP || {};
-  const LB = 'assets/img/zapin_lambang.svg';
+  const LB = 'assets/img/disapa_lambang.svg';
   const MAKNA = [
     ['🧒', 'Lima anak bergandengan', 'Lima anak dengan ciri berbeda saling berpegangan tangan: berbeda-beda tetapi tetap rukun, saling sayang, dan saling membantu. Jumlah lima mengingatkan pada lima sila Pancasila.'],
     ['⭐', 'Bintang = sila pertama', 'Bintang emas di atas mereka adalah lambang Ketuhanan Yang Maha Esa: cahaya yang menuntun anak-anak berbuat baik kepada teman.'],
@@ -53,7 +53,7 @@
     style(); close();
     const d = document.createElement('div'); d.className = 'zid'; d.id = 'zid'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Lembar identitas DI SAPA');
     d.innerHTML = `<div class="zid-box"><div class="zid-pita"></div><button class="zid-x" aria-label="Tutup">✕</button>
-      <div class="zid-body"><div class="zid-logo"><img src="${LB}" alt="Lambang DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zid-eq">Bhinneka Tunggal Ika</div></div>
+      <div class="zid-body"><div class="zid-logo"><img src="${LB}" alt="Lambang DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/disapa_lambang.png'"><div class="zid-eq">Bhinneka Tunggal Ika</div></div>
       <div class="zid-tx"><h2>DI SAPA</h2><p class="zid-full"><b>D</b>igital <b>I</b>nteraktif <b>SA</b>habat <b>PA</b>ncasila</p>
       <div class="zid-grid">${MAKNA.map(m => `<div class="zid-c"><b>${m[0]} ${m[1]}</b><p>${m[2]}</p></div>`).join('')}</div>
       <div class="zid-pal">${WARNA.map(w => `<div class="zid-sw"><i style="background:${w[0]}"></i><span>${w[1]}<br>${w[0]}</span></div>`).join('')}</div></div></div>
@@ -69,7 +69,7 @@
     if (w && !w.querySelector('#ppZapinBox')) {
       style();
       const x = document.createElement('div'); x.id = 'ppZapinBox'; x.className = 'pgt-box';
-      x.innerHTML = '<div class="zb-row"><img src="assets/img/zapin_lambang.png" alt="" draggable="false"><div><b>ℹ️ Tentang DI SAPA</b><p>Lambang, kepanjangan, dan makna rancangan aplikasi.</p></div><button class="btn gold sm" type="button" >Buka Lembar</button></div>';
+      x.innerHTML = '<div class="zb-row"><img src="assets/img/disapa_lambang.png" alt="" draggable="false"><div><b>ℹ️ Tentang DI SAPA</b><p>Lambang, kepanjangan, dan makna rancangan aplikasi.</p></div><button class="btn gold sm" type="button" >Buka Lembar</button></div>';
       x.querySelector('button').addEventListener('click', PP.zapinIdentitas);
       const t = w.querySelector('#ppTema'), h = w.querySelector('h2');
       (t || h || w.firstChild).insertAdjacentElement('afterend', x);

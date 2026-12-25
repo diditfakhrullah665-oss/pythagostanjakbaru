@@ -94,3 +94,7 @@ body .sp-main .sp-sub { display: none !important; } /* sudah ada .sp-tag di atas
 @keyframes zpFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (max-height: 520px) { .logo-img.zp-emblem.zp-full { width: min(48vw, 250px, 46vh * 1.045) !important; } }
 @media (prefers-reduced-motion: reduce) { .logo-img.zp-emblem.zp-full { animation: none !important; } }
+
+/* ===== latar baru DI SAPA: sekolah, pelangi, anak-anak bergandengan (animasi di dalam SVG) ===== */
+.splash .sp-bg { background-image: url(../assets/img/bg_disapa.svg); background-position: center bottom; background-size: cover; }
+.splash .d-mill, .splash .d-house { display: none !important; }

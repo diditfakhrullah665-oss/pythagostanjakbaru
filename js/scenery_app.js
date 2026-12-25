@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   if (window.PP_SCENE_APP_OFF || !window.PPScenery) return;
-  const SCREENS = ['splash', 'profil', 'profil-guru', 'pengaturan', 'nilai', 'toko', 'lencana', 'games'];
+  const SCREENS = ['pengaturan', 'nilai', 'toko', 'lencana', 'games'];
   const D = document;
 
   const css = `

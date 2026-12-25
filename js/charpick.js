@@ -35,7 +35,7 @@
 
   .cp-ov{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;animation:cpIn .22s ease-out}
   .cp-bg{position:absolute;inset:0}
-  .cp-bg:not(.sc-root){background:url(assets/img/bg_village.svg) center bottom/cover no-repeat,#7ec8f0}
+  .cp-bg:not(.sc-root){background:url(assets/img/bg_disapa.svg) center bottom/cover no-repeat,#7ec8f0}
   .cp-top{position:relative;flex:none;display:flex;align-items:center;gap:10px;overflow:hidden;background:linear-gradient(90deg,var(--ac1,#b4605a),var(--ac2,#9c4a44));border-bottom:4px solid #ffd36e;
     box-shadow:0 4px 0 rgba(0,0,0,.2),0 10px 26px rgba(0,0,0,.2);transition:background .5s;
     padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left))}

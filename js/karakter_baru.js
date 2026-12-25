@@ -203,6 +203,21 @@
   const oldSrc = PP.imgSrc;
   PP.imgSrc = n => (typeof n === 'string' && /^oxg?_/.test(n)) ? url(n) : oldSrc(n);
 
+  /* migrasi: akun lama yang masih menyimpan karakter sprite lama (boy/girl/hijab/guru0..) dialihkan ke karakter baru */
+  const migrasi = () => {
+    try {
+      const S = window.PPStore, d = S && S.data; if (!d) return;
+      const a = d.avatar; if (/^oxg?_/.test(a || '') && (PP.AV[a] || PP.AV_GURU[a])) return;
+      const G = reg.guru.slice(), L = G.filter(k => reg.info[k].g === 'L'), Pg = G.filter(k => reg.info[k].g === 'P');
+      let n = null;
+      if (/^guru[0-5]$|^guru_/.test(a || '') || d.role === 'guru') n = (/^guru[2359]$|perempuan|wanita/.test(a || '') ? Pg : L)[0] || G[0];
+      else if (/^hijab/.test(a || '')) n = reg.siswa.find(k => reg.info[k].def.id === 'sdjilbab') || reg.siswa.find(k => reg.info[k].g === 'P');
+      else if (/^girl/.test(a || '')) n = reg.siswa.find(k => reg.info[k].g === 'P' && reg.info[k].def.id === 'sd') || reg.siswa.find(k => reg.info[k].g === 'P');
+      else n = reg.siswa.find(k => reg.info[k].g === 'L' && reg.info[k].def.id === 'sd') || reg.siswa[0];
+      if (n) { d.avatar = n; S.save && S.save(); }
+    } catch (e) { }
+  };
+  PP.migrasiAvatar = migrasi; migrasi(); try { window.PPStore.onChange(migrasi); } catch (e) { }
   window.PPOX = {
     KAT, DEF, reg, info: k => reg.info[k], url, opts: k => { const i = reg.info[k]; return i ? opts(i.def, i.g) : null; },
     keyOf: (id, g, guru) => (guru ? 'oxg_' : 'ox_') + id + '_' + g,

@@ -1,6 +1,6 @@
 /* Tampilan awal baru: Masuk sebagai, Profil Guru, Pendaftaran Siswa. Hanya aktif di layar terkait. */
 body:is([data-screen="profil"],[data-screen="profil-guru"]) { --mk-line:#3a2012; --mk-dia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 L19 10 L10 19 L1 10 Z' fill='%23ffd9a8' stroke='%23e8956a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 6 L14 10 L10 14 L6 10 Z' fill='%23fff4de'/%3E%3C/svg%3E"); }
-body:is([data-screen="profil"],[data-screen="profil-guru"]) #app { background: url(../assets/ui/bg_desa.png) center bottom / cover no-repeat, #6cc04a !important; image-rendering: auto; }
+body:is([data-screen="profil"],[data-screen="profil-guru"]) #app { background: url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat, #6cc04a !important; image-rendering: auto; }
 .mk-hide { display: none !important; }
 .wrap.narrow:has(.mk-board) { max-width: min(1020px, 98vw) !important; width: min(1020px, 98vw); }
 .mk-board.panel { position: relative; padding: 10px 16px 12px !important; border: 4px solid #8a521f !important; border-radius: 14px !important; overflow: hidden auto;
@@ -60,14 +60,14 @@ body:is([data-screen="profil"],[data-screen="profil-guru"]) #app { background: u
 .mk-lp .lp-row { gap: 14px !important; margin-top: 0 !important; }
 .mk-lp .lp-btn { position: relative; min-height: 0 !important; padding: 12px 8px 10px !important; gap: 3px !important; border: 3px solid #3a2012 !important; border-radius: 12px !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.5), inset 0 -5px 0 rgba(0,0,0,.12), 0 4px 0 #2a170a !important; }
 .mk-lp .lp-guru { background: linear-gradient(#ffd96a, #f0a81c) !important; } .mk-lp .lp-siswa { background: linear-gradient(#7fd0ff, #3d93ee) !important; }
-.mk-lp .lp-av { width: 72px !important; height: 80px !important; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.55); border: 3px solid #3a2012; animation: mk-bob 2.6s ease-in-out infinite; }
+.mk-lp .lp-av { overflow: hidden; width: 72px !important; height: 80px !important; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.55); border: 3px solid #3a2012; animation: mk-bob 2.6s ease-in-out infinite; }
 .mk-lp .lp-siswa .lp-av { animation-delay: -1.3s; }
 .mk-lp .lp-btn b { font: 700 1.3rem 'Pixelify Sans', var(--display), sans-serif; color: #fff; text-shadow: -1px 0 #3a2012, 1px 0 #3a2012, 0 -1px #3a2012, 0 1px #3a2012, 0 2px #3a2012; }
 .mk-lp .lp-btn small { font-size: .78rem; font-weight: 800; color: #3a2012; text-shadow: none !important; background: rgba(255,255,255,.7); border-radius: 999px; padding: 1px 10px; }
 .mk-go { margin-top: 3px; font: 700 .85rem 'Pixelify Sans', sans-serif; color: #3a2012; background: #fff4cf; border: 2px solid #3a2012; border-radius: 999px; padding: 0 12px; }
 .mk-lp .lp-btn:hover { filter: brightness(1.07); }
 .mk-lpp { margin: 10px 4px 0; text-align: center; font: italic 800 .8rem Nunito, system-ui, sans-serif; color: #5b3512; line-height: 1.3; }
-@media (max-width: 420px) { .mk-lp .lp-av { width: 60px !important; height: 66px !important; } .mk-lp .lp-btn b { font-size: 1.1rem; } }
+@media (max-width: 420px) { .mk-lp .lp-av { overflow: hidden; width: 60px !important; height: 66px !important; } .mk-lp .lp-btn b { font-size: 1.1rem; } }
 .mk-pan .rm-row input { letter-spacing: 0 !important; font-size: .84rem !important; text-transform: uppercase; } .mk-pan .rm-row input::placeholder { font-size: .78rem; text-transform: none; letter-spacing: 0; }
 
 .mk-form + .avs { margin-top: 10px !important; }
@@ -145,3 +145,8 @@ body:is([data-screen="profil"],[data-screen="profil-guru"]) #app { background: u
   body[data-screen="profil"] .cp-card .cp-open, body[data-screen="profil-guru"] .cp-card .cp-open { flex: 1 1 100%; width: 100%; white-space: normal; text-align: center; }
   body[data-screen="profil"] .cp-card-txt, body[data-screen="profil-guru"] .cp-card-txt { flex: 1 1 120px; }
 }
+
+/* ikon Guru/Siswa = karakter vektor baru yang bergerak */
+.mk-lp .lp-av { width: 92px !important; height: 112px !important; padding: 0 !important; overflow: hidden; background: linear-gradient(#fff, #d8efff) !important; border-radius: 18px; transform: none !important; }
+.mk-lp .lp-av .mk-cv { width: 100%; height: 100%; }
+@media (max-width: 420px) { .mk-lp .lp-av { width: 74px !important; height: 90px !important; } }

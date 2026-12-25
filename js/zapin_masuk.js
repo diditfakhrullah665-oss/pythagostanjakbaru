@@ -85,7 +85,7 @@
         let nama = ''; try { nama = PP.nm ? PP.nm() : (PPStore.data.name || ''); } catch (e) { }
     const el = document.createElement('div'); el.id = 'zpMasuk'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Lembar identitas DI SAPA');
     el.innerHTML = `<div class="zm-scene"></div><div class="zm-pita"></div>
-      <div class="zm-sheet"><div class="zm-logo"><img src="assets/img/zapin_lambang.svg" alt="Lambang DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"><div class="zm-eq">Bhinneka Tunggal Ika</div></div>
+      <div class="zm-sheet"><div class="zm-logo"><img src="assets/img/disapa_lambang.svg" alt="Lambang DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/disapa_lambang.png'"><div class="zm-eq">Bhinneka Tunggal Ika</div></div>
       <div class="zm-txt"><p class="zm-hi">${nama ? 'Selamat datang, ' + esc(nama) + '!' : 'Selamat datang!'}</p><h2>DI SAPA</h2>
       <p class="zm-full"><b>D</b>igital <b>I</b>nteraktif <b>SA</b>habat <b>PA</b>ncasila</p>
       <div class="zm-grid">${KARTU.map(k => `<div class="zm-c">${pic(k[0], k[3])}<div><b>${esc(k[1])}</b><p>${esc(k[2])}</p></div></div>`).join('')}</div>
