@@ -241,7 +241,7 @@
       function collectColliders(root) {
         state.entityColliders = [];
         state.obstacleMeshes = [];
-        const staticObstacle = /^(Peta_(Gerbang|Bangunan_Sekolah|Rumah_|Pojok_|Pagar|Kolam|Panggung|Kebun|Pohon|Tumbuhan|Properti|Ikon|Papan)|Door_Peta_|Interior_)/;
+        const staticObstacle = /^(Peta_(Gerbang|Bangunan_Sekolah|Rumah_|Pojok_|Pagar|Kolam|Panggung|Kebun|Pohon|Tumbuhan|Properti|Ikon|Papan|Gunung)|Door_Peta_|Interior_)/;
         root.traverse(object => {
           if (object.isObject3D && object.name.endsWith('_Jalan') && (object.name.startsWith('NPC_') || object.name.startsWith('Hewan_'))) {
             let radius = object.name.startsWith('NPC_') ? 0.34 : /Sapi/.test(object.name) ? 0.48 : /Domba/.test(object.name) ? 0.40 : /Ayam/.test(object.name) ? 0.24 : 0.34;
@@ -259,37 +259,14 @@
         const ground = findObject(root, 'Peta_Tanah');
         if (!ground) return;
         const box = new THREE.Box3().setFromObject(ground);
-        // Expand visual/play boundary a bit beyond the ground so the enlarged map feels roomy.
-        const pad = 2.2;
-        box.min.x -= pad; box.max.x += pad; box.min.z -= pad; box.max.z += pad;
-        const inset = 0.55;
-        const minX = box.min.x + inset, maxX = box.max.x - inset;
-        const minZ = box.min.z + inset, maxZ = box.max.z - inset;
-        state.mapBounds = { minX, maxX, minZ, maxZ };
-
-        // Low-poly green ridge around the island makes the edge visible and impassable.
-        const geometry = new THREE.IcosahedronGeometry(1, 1);
-        const materials = [0x53793a, 0x668745, 0x587c3d, 0x73934d].map(color =>
-          new THREE.MeshStandardMaterial({ color, roughness: 0.95 })
-        );
-        const addHill = (x, z, index, sx, sz) => {
-          const hill = new THREE.Mesh(geometry, materials[index % materials.length]);
-          hill.name = 'P3D_MapBoundaryHill';
-          hill.scale.set(sx, 1.35, sz);
-          hill.position.set(x, box.max.y + 0.05, z);
-          scene.add(hill);
-          state.boundaryObjects.push(hill);
-          state.obstacleMeshes.push(hill);
+        // Keep the player on the playable ground; mountain meshes (Peta_Gunung_*) form the visual border.
+        const inset = 0.9;
+        state.mapBounds = {
+          minX: box.min.x + inset,
+          maxX: box.max.x - inset,
+          minZ: box.min.z + inset,
+          maxZ: box.max.z - inset,
         };
-        let i = 0;
-        for (let z = box.min.z + 1.0; z <= box.max.z - 1.0; z += 2.6) {
-          addHill(minX - 0.45, z, i++, 2.1, 2.0);
-          addHill(maxX + 0.45, z, i++, 2.1, 2.0);
-        }
-        for (let x = box.min.x + 1.0; x <= box.max.x - 1.0; x += 2.6) {
-          addHill(x, minZ - 0.45, i++, 2.0, 2.1);
-          addHill(x, maxZ + 0.45, i++, 2.0, 2.1);
-        }
       }
 
       function isBlockedByWorld(delta) {
