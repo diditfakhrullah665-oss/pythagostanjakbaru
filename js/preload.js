@@ -26,7 +26,7 @@
 
   const MEDIA = 'pp-media';                       // nama gudang yang sama dengan sw.js
   const MSG = [
-    'Menghamparkan layar songket…', 'Menyalakan lampu Lancang Kuning…', 'Mengajak teman bermain…', 'Menyapa teman-teman baru…',
+    'Memanggil teman-temanmu…', 'Menyiapkan desa hobi…', 'Mengajak teman bermain…', 'Menyapa teman-teman baru…',
     'Membuka gerbang hobi…', 'Menyiapkan papan tulis digital…', 'Belajar menghargai perbedaan…', 'Memanggil para penjelajah…'
   ];
 
@@ -40,7 +40,7 @@
 .pl-track{position:relative;width:100%;margin-top:34px}
   .pl-ship{position:absolute;top:-33px;left:3%;width:58px;transform:translateX(-55%);pointer-events:none;z-index:2}
   .pl-ship i{display:block;animation:plBob 1.6s ease-in-out infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.28)) drop-shadow(0 0 10px rgba(255,214,70,.85))}
-  .pl-ship svg{display:block;width:100%;height:auto}
+  .pl-ship svg,.pl-ship img{display:block;width:100%;height:auto}
   @keyframes plBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
   .pl-tip{margin:2px 0 0;max-width:min(88vw,560px);min-height:2.3em;padding:4px 12px;border-radius:12px;background:rgba(42,11,20,.5);color:#fff3c4;font-weight:700;font-size:.76rem;line-height:1.3;text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.4);transition:opacity .35s}
   .pl-band{position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='26' viewBox='0 0 44 26'%3E%3Crect width='44' height='26' fill='%236d0f26'/%3E%3Cpath d='M0 26 L11 6 L22 26 M22 26 L33 6 L44 26Z' fill='%23ffd23f'/%3E%3Cpath d='M11 26 L11 14 M33 26 L33 14' stroke='%236d0f26' stroke-width='3'/%3E%3Ccircle cx='22' cy='5' r='2.4' fill='%2325b79c'/%3E%3Crect y='0' width='44' height='3' fill='%23ffd23f'/%3E%3C/svg%3E") repeat-x;background-size:44px 26px;box-shadow:0 3px 0 #2a0b14}
@@ -83,7 +83,7 @@
   .pl-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .pl-svg .tw{animation:plTw 3.4s ease-in-out infinite}
   @keyframes plTw{0%,100%{opacity:.25}50%{opacity:1}}
-  .pl-svg .rays{transform-origin:1250px 585px;animation:plRay 90s linear infinite}
+  .pl-svg .rays{transform-origin:1250px 300px;animation:plRay 90s linear infinite}
   @keyframes plRay{to{transform:rotate(360deg)}}
   .pl-svg .cl1{animation:plDrift 70s linear infinite alternate}.pl-svg .cl2{animation:plDrift 95s linear infinite alternate-reverse}
   @keyframes plDrift{from{transform:translateX(-70px)}to{transform:translateX(90px)}}
@@ -117,54 +117,50 @@
   @media (max-height:480px){.pl-logo{width:min(30vw,120px)}.pl-box{padding:8px 16px;gap:5px}.pl-go{padding:6px 20px}}
   @media (prefers-reduced-motion:reduce){.pl-svg *,.pl-spark i{animation:none!important}}`;
   css += css2;
+  const css3 = `
+  #ppLoad{background:#8FD8F5}
+  #ppLoad::after{background:radial-gradient(ellipse at 50% 46%,rgba(255,255,255,0) 55%,rgba(14,47,90,.22) 100%)}
+  .pl-band{height:18px;opacity:1;background:url(assets/img/pita_disapa.svg) repeat-x left center/auto 100%;box-shadow:0 2px 0 rgba(14,47,90,.3)}
+  .pl-band.b{box-shadow:0 -2px 0 rgba(14,47,90,.3)}
+  .pl-box{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(224,244,255,.9));border:3px solid #fff;box-shadow:0 10px 0 rgba(14,47,90,.18),0 18px 40px rgba(14,47,90,.28)}
+  .pl-logo{filter:drop-shadow(0 4px 0 rgba(14,47,90,.2))}
+  .pl-tag b{color:#1B5FB0;text-shadow:0 2px 0 #FFD23F;letter-spacing:1px}
+  .pl-t2{color:#0E2F5A;opacity:1;text-shadow:none}
+  .pl-tag{text-shadow:none}
+  .pl-bar{background:rgba(27,95,176,.14);border:2px solid #1B5FB0;box-shadow:inset 0 1px 3px rgba(14,47,90,.25)}
+  .pl-fill{background:linear-gradient(90deg,#2F8FE0,#3DBE6A,#FFC21F,#F0525A,#2F8FE0);background-size:200% 100%;box-shadow:none}
+  .pl-msg{color:#0E2F5A;text-shadow:none}
+  .pl-tip{color:#2a4a7a;font-weight:700}
+  .pl-pct{color:#1B5FB0}
+  .pl-go{border:3px solid #0E2F5A;color:#0E2F5A;background:linear-gradient(#FFE98A,#FFD23F 55%,#F2A900);box-shadow:0 5px 0 #0E2F5A,0 0 18px rgba(255,210,63,.6);animation:plPulse2b 1.8s ease-in-out infinite}
+  .pl-go:active{box-shadow:0 2px 0 #0E2F5A}
+  @keyframes plPulse2b{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .pl-skip{background:rgba(14,47,90,.82);border-color:#fff}
+  .pl-spark i{background:radial-gradient(circle,#fff,#FFE27A 55%,rgba(255,226,122,0) 72%)}`;
+  css += css3;
   const st = D.createElement('style'); st.id = 'pp-load-css'; st.textContent = css; D.head.appendChild(st);
 
 
   /* ---------- latar baru: senja di Sungai Siak, Lancang Kuning berlayar (vektor, sinematik) ---------- */
   function sceneSVG() {
     let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    let stars = ''; for (let i = 0; i < 70; i++) { const y = r() * 360; stars += `<circle class="tw" cx="${(r() * 1600) | 0}" cy="${y | 0}" r="${(0.6 + r() * 1.5).toFixed(1)}" fill="#fff6dc" style="animation-delay:${(r() * 3.4).toFixed(2)}s"/>`; }
-    let rays = ''; for (let i = 0; i < 28; i++) rays += `<path d="M1250 585 L${(1250 - 30).toFixed(0)} -900 L${(1250 + 30).toFixed(0)} -900Z" transform="rotate(${i * 360 / 28} 1250 585)"/>`;
-    let glint = ''; for (let i = 0; i < 16; i++) { const w = 220 - i * 11; glint += `<rect x="${1250 - w / 2}" y="${618 + i * 15}" width="${w}" height="4" rx="2" fill="#ffe08a" style="transform-origin:1250px ${620 + i * 15}px"/>`; }
-    const wave = (y, a, f) => { let d = `M-120 ${y}`; for (let x = -120; x <= 1720; x += f) d += ` q${f / 4} ${-a} ${f / 2} 0 t${f / 2} 0`; return d + ` V920 H-120Z`; };
+    let rays = ''; for (let i = 0; i < 20; i++) rays += `<path d="M1250 300 L1215 -900 L1285 -900Z" transform="rotate(${i * 360 / 20} 1250 300)"/>`;
+    let fl = ''; const cols = ['#FF8FB1', '#FFE27A', '#fff', '#F0525A'];
+    for (let k = 0; k < 40; k++) { fl += `<circle cx="${(r() * 1600) | 0}" cy="${(700 + r() * 190) | 0}" r="${(4 + r() * 4).toFixed(1)}" fill="${cols[k % 4]}"/>`; }
+    const cloud = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="#fff"><ellipse cx="0" cy="0" rx="120" ry="42"/><ellipse cx="70" cy="-34" rx="70" ry="48"/><ellipse cx="-50" cy="-28" rx="56" ry="38"/></g>`;
     return `<svg class="pl-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="plSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a2c"/><stop offset=".34" stop-color="#4a1346"/><stop offset=".56" stop-color="#b53a45"/><stop offset=".7" stop-color="#f08a3c"/><stop offset=".78" stop-color="#ffd27a"/></linearGradient>
-      <radialGradient id="plSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="plGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/><stop offset=".5" stop-color="#ff9a4a" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a3a" stop-opacity="0"/></radialGradient>
-      <linearGradient id="plWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a3c"/><stop offset=".18" stop-color="#8f2e4a"/><stop offset=".6" stop-color="#3a1240"/><stop offset="1" stop-color="#170a28"/></linearGradient>
-      <linearGradient id="plCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc58a" stop-opacity=".75"/><stop offset="1" stop-color="#e0507a" stop-opacity="0"/></linearGradient>
+      <linearGradient id="plSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D9CDB"/><stop offset=".6" stop-color="#8FD8F5"/><stop offset="1" stop-color="#E4F7FF"/></linearGradient>
+      <radialGradient id="plGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFBD0"/><stop offset="1" stop-color="#FFFBD0" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="1600" height="900" fill="url(#plSky)"/>
-    ${stars}
-    <g class="rays" fill="#ffe3a0" opacity=".07">${rays}</g>
-    <circle cx="1250" cy="585" r="430" fill="url(#plGlow)"/>
-    <circle cx="1250" cy="585" r="96" fill="url(#plSun)"/>
-    <g class="cl1"><ellipse cx="300" cy="300" rx="260" ry="22" fill="url(#plCloud)"/><ellipse cx="460" cy="334" rx="190" ry="14" fill="url(#plCloud)"/></g>
-    <g class="cl2"><ellipse cx="1260" cy="250" rx="300" ry="24" fill="url(#plCloud)"/><ellipse cx="1120" cy="290" rx="200" ry="14" fill="url(#plCloud)"/></g>
-    <path d="M-10 610 L0 566 Q120 520 240 560 T470 548 T700 590 V630 H-10Z" fill="#5a1a46" opacity=".85"/>
-    <path d="M900 620 Q1060 540 1210 575 T1460 552 T1610 580 V640 H900Z" fill="#4a1440" opacity=".9"/>
-    <g fill="#240a26">
-      <path d="M110 612 h4 v-22 h-4z M168 612 h4 v-22 h-4z M226 612 h4 v-22 h-4z M105 590 h130 l-16 -22 h-98z M132 568 q35 -34 70 0z"/>
-      <path d="M1330 618 h4 v-22 h-4z M1388 618 h4 v-22 h-4z M1446 618 h4 v-22 h-4z M1322 596 h140 l-18 -24 h-104z M1352 572 q35 -36 70 0z"/>
-      <path d="M520 600 q22 -58 44 0z M541 556 v-22 M541 534 q0 -10 6 -14 q-8 -2 -12 4z" />
-    </g>
-    <rect x="0" y="606" width="1600" height="300" fill="url(#plWater)"/>
-    <g class="glint">${glint}</g>
-    <g transform="translate(-935 0)"><g class="boat">
-      <g fill="#150616" stroke="#ffd27a" stroke-width="1.6" stroke-linejoin="round">
-        <path d="M980 648 Q1010 664 1100 666 L1280 666 Q1360 662 1392 640 Q1368 650 1346 646 L1318 618 L1306 646 L1010 646 L996 616 L990 640 Q984 646 980 648Z"/>
-        <path d="M1150 646 V556 M1230 646 V570" stroke="#150616" stroke-width="5" fill="none"/>
-        <path d="M1154 560 Q1214 588 1154 640Z M1234 574 Q1288 600 1234 640Z" fill="#a3193a" stroke="#ffd27a"/>
-        <path d="M1150 556 l22 -10 l-22 -2z" fill="#ffd23f" stroke="none"/>
-      </g>
-      <path d="M996 612 q-6 -16 10 -24 M1318 614 q6 -16 -10 -24" stroke="#ffd27a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M1020 654 H1300" stroke="#ffd27a" stroke-width="2" opacity=".7"/>
-      <ellipse cx="1180" cy="692" rx="200" ry="8" fill="#ffd27a" opacity=".13"/>
-    </g></g>
-    <path class="w1" d="${wave(668, 9, 160)}" fill="#3a1240" opacity=".55"/>
-    <path class="w2" d="${wave(720, 12, 190)}" fill="#2a0e38" opacity=".7"/>
-    <path class="w3" d="${wave(790, 14, 220)}" fill="#190a2a" opacity=".85"/>
+    <circle cx="1250" cy="300" r="320" fill="url(#plGlow)"/>
+    <g class="rays" fill="#fff" opacity=".28">${rays}</g>
+    <circle cx="1250" cy="300" r="62" fill="#FFE27A" stroke="#F2A900" stroke-width="8"/>
+    <g class="cl1">${cloud(260, 170, 1)}${cloud(760, 110, .7)}</g><g class="cl2">${cloud(1050, 250, .8)}${cloud(120, 330, .6)}</g>
+    <path class="w1" d="M-120 690 Q250 610 620 680 T1400 660 T1720 680 V920 H-120Z" fill="#7ED36B"/>
+    <path class="w2" d="M-120 760 Q300 710 700 760 T1500 750 T1720 760 V920 H-120Z" fill="#4CB85A"/>
+    ${fl}
   </svg>`;
   }
   function sparkHTML() { let h = '<div class="pl-spark" aria-hidden="true">'; for (let i = 0; i < 18; i++) { const l = (Math.random() * 100).toFixed(1), d = (7 + Math.random() * 8).toFixed(1), de = (-Math.random() * 14).toFixed(1), dx = ((Math.random() - .5) * 120).toFixed(0), z = (3 + Math.random() * 5).toFixed(1); h += `<i style="left:${l}%;animation-duration:${d}s;animation-delay:${de}s;--dx:${dx}px;width:${z}px;height:${z}px"></i>`; } return h + '</div>'; }
@@ -173,7 +169,7 @@
   ov.innerHTML = `<div class="pl-scene">${sceneSVG()}${sparkHTML()}</div><div class="pl-band t"></div><div class="pl-band b"></div><div class="pl-box">
     <img class="pl-logo" src="assets/img/zapin_lambang.svg" alt="DI SAPA — Digital Interaktif Sahabat Pancasila" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'">
     <p class="pl-tag"><b>DI SAPA</b><span class="pl-t2">Digital Interaktif Sahabat Pancasila<br>Belajar Bersama, Berteman Tanpa Membeda-bedakan!</span></p>
-    <div class="pl-track"><div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-fill"></span></div><span class="pl-ship" aria-hidden="true"><i><svg viewBox="0 0 64 46" aria-hidden="true"><g stroke="#10181c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3V28" fill="none"/><path d="M19 6V27H49Z" fill="#a3193a"/><path d="M17 3Q24 0 30 3Q24 6 17 6Z" fill="#e63950" stroke-width="2.2"/><path d="M5 28Q3 21 8 17Q8 25 15 28H52Q57 26 59 19Q63 30 53 37Q47 41 40 41H21Q10 41 5 28Z" fill="#ffd23f"/><path d="M13 31H55" fill="none" stroke="#a3193a" stroke-width="3.4"/></g><path d="M27 21l4-4 4 4-4 4z" fill="#ffd23f"/><path d="M36 22l3-3 3 3-3 3z" fill="#ffd23f"/><circle cx="9" cy="24" r="3.2" fill="#fff6c0" stroke="#10181c" stroke-width="1.8"/></svg></i></span></div>
+    <div class="pl-track"><div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-fill"></span></div><span class="pl-ship" aria-hidden="true"><i><img src="assets/img/lambang_mini_disapa.svg" alt="" width="58" height="55" draggable="false"></i></span></div>
     <p class="pl-msg" aria-live="polite"></p><p class="pl-tip" aria-live="off"></p>
     <p class="pl-pct">0%</p>
     <button type="button" class="pl-go">▶ Mulai Belajar</button>
@@ -192,11 +188,10 @@
 
   const TIPS = [
     'Tahukah kamu? Di Indonesia ada enam agama, dan kita belajar saling menghormati.',
-    'Songket adalah kain tenun Melayu bertabur benang emas atau perak.',
-    'Pucuk rebung: motif segitiga khas Melayu yang melambangkan pertumbuhan.',
-    'Lancang Kuning: perahu legenda dari cerita rakyat dan lagu daerah Riau.',
-    'Zapin: tari tradisional Melayu yang diiringi gambus dan marwas.',
+    'Setiap teman punya ciri fisik yang berbeda, dan semuanya sama berharga.',
+    'Teman yang berbeda hobi bisa saling belajar hal baru.',
     'Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu.',
+    'Belajar Bersama, Berteman Tanpa Membeda-bedakan!',
     'Hobi setiap orang boleh berbeda, dan itu tidak apa-apa!'
   ];
   { let ti = Math.floor(Math.random() * TIPS.length); const showTip = () => { if (!document.body.contains(tipEl)) { clearInterval(tid); return; } tipEl.style.opacity = 0; setTimeout(() => { tipEl.textContent = TIPS[ti]; tipEl.style.opacity = 1; ti = (ti + 1) % TIPS.length; }, 300); }; const tid = setInterval(showTip, 4200); tipEl.textContent = TIPS[ti]; ti = (ti + 1) % TIPS.length; }
@@ -285,24 +280,23 @@
     if (!list) { await new Promise(ok => setTimeout(ok, 600)); whenApp(ready); return; }      // tanpa daftar: langsung siap
 
     const all = (list.assets || []).concat(list.bgm || []);
+    /* HANYA yang dibutuhkan agar layar pertama terasa mulus (kira-kira 19 MB); sisanya dimuat di latar belakang */
     const isA = p =>
-      /^assets\/audio\/sfx\//.test(p) || p === 'assets/audio/bgm/bgm_main_theme.mp3' ||
+      /^assets\/audio\/sfx\//.test(p) || p === 'assets/audio/bgm/bgm_main_theme.mp3' || p === 'assets/video/bab3/opening_sinkron.mp4' ||
       /^assets\/video\/tutor\/.+\.webm$/.test(p) ||
-      /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|zapin_lambang\.|motif_songket_siku\.svg|bg_village\.svg)/.test(p);
+      /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|zapin_lambang\.|disapa_logo|bg_village\.svg)/.test(p);
     const cn0 = navigator.connection || {};
     const lambat = !!cn0.saveData || /^(slow-2g|2g|3g)$/.test(cn0.effectiveType || '');
-    const pasti = p => /^assets\/video\/bab3\//.test(p) && !/animasi_hobi/.test(p);      // video opening & apersepsi harus siap sebelum masuk
-    /* berat & jarang dipakai di awal: dimuat DI LATAR setelah aplikasi terbuka (tidak membuat pengguna menunggu) */
-    const berat = p => /^assets\/(ar\/|opening\/opening_[hv]\.|video\/petualangan-mengenal|video\/panduan_planning|video\/tv_belajar|video\/bab3\/animasi_hobi)/.test(p);
-    const A = lambat ? all.filter(a => isA(a[0]) || pasti(a[0])) : all.filter(a => !berat(a[0]) || pasti(a[0]));
-    const rest = lambat ? all.filter(a => !(isA(a[0]) || pasti(a[0]))) : all.filter(a => berat(a[0]) && !pasti(a[0]));
+    const A = all.filter(a => isA(a[0]));
+    const rest = all.filter(a => !isA(a[0]));
     /* urutan: berkas kecil dulu (cepat terlihat maju), video besar berjalan paralel */
     A.sort((x, y) => (x[1] || 0) - (y[1] || 0));
-    const rank = p => /^assets\/audio\//.test(p) ? 0 : /^assets\/video\//.test(p) ? 1 : /^assets\/img\//.test(p) ? 2 : 3;
+    const rank = p => /^assets\/video\/bab3\//.test(p) ? -1 : /^assets\/audio\//.test(p) ? 0 : /^assets\/video\//.test(p) ? 1 : /^assets\/img\//.test(p) ? 2 : 3;
     tierB = rest.slice().sort((x, y) => rank(x[0]) - rank(y[0]));
 
     const total = A.reduce((s, a) => s + (a[1] || 0), 0) || 1;
     let got = 0;
+    setTimeout(() => whenApp(ready), 9000);      // batas tunggu: maksimal 9 detik, sisanya lanjut di latar
     await runQueue(A, 8, n => { got += n; target = Math.min(99, got / total * 100); });
     const wait = MINMS - (Date.now() - t0); if (wait > 0) await new Promise(ok => setTimeout(ok, wait));
     if (!appUp()) { { clearInterval(msgTimer); say('Menyiapkan petualangan…'); } target = 99; }
