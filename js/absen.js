@@ -106,7 +106,7 @@
           <label class="ab-f col">Tautan absen saya<input id="abLink" type="url" inputmode="url" placeholder="https://..." value="${esc(eff())}" autocomplete="off" spellcheck="false"></label>
           <div class="row"><button class="btn green" id="abSaveLink">Simpan Tautan</button>${isDef() ? '' : '<button class="btn" id="abDelLink">Kembali ke tautan bawaan</button>'}</div>
           <div class="row center"><a class="btn gold xl" id="abOpen" href="${esc(eff())}" target="_blank" rel="noopener noreferrer">Buka Absen Saya</a></div>
-          <div class="row center"><button class="btn sm blue" id="abEmbed">Tampilkan di sini</button></div><div id="abFrame"></div>
+          <div id="abFrame"></div>
           <p class="small ab-note">Tautan milik Anda tersimpan di perangkat ini saja. Jika halaman absen tidak tampil di dalam game, gunakan tombol Buka Absen Saya.</p>`;
         const guruOnly = f => (...a) => { if (!GR()) return PPGuru.login(ok => ok && f(...a), 'mengabsen atau mengubah data siswa'); f(...a); };
         const dl = (name, text) => { const blob = new Blob(['﻿' + text], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
@@ -170,7 +170,7 @@
           } else if (view === 'link') {
             g('#abSaveLink').onclick = () => { const v = g('#abLink').value.trim(); if (!okUrl(v)) return PP.ui.toast('Tautan harus diawali https://'); D.link = v === DEFAULT_LINK ? '' : v; save(); PP.ui.toast(D.link ? 'Tautan Anda disimpan.' : 'Memakai tautan bawaan.'); draw(); };
             if (g('#abDelLink')) g('#abDelLink').onclick = () => PP.ui.confirm('Kembali memakai tautan absen bawaan aplikasi? Tautan milik Anda akan dihapus dari perangkat ini.', 'Ya, kembali', () => { D.link = ''; save(); PP.ui.toast('Memakai tautan bawaan.'); draw(); });
-            if (g('#abEmbed')) g('#abEmbed').onclick = () => { const f = document.createElement('iframe'); f.className = 'ab-frame'; f.src = eff(); f.title = 'Absen saya'; f.referrerPolicy = 'no-referrer'; f.setAttribute('sandbox', 'allow-scripts allow-forms allow-same-origin allow-popups'); g('#abFrame').replaceChildren(f); };
+            if (g('#abFrame') && okUrl(eff())) { const f = document.createElement('iframe'); f.className = 'ab-frame'; f.src = eff(); f.title = 'Absen saya'; f.referrerPolicy = 'no-referrer'; f.setAttribute('sandbox', 'allow-scripts allow-forms allow-same-origin allow-popups'); g('#abFrame').replaceChildren(f); }
           }
         };
         unC = PPGuru.onChange(() => { if (view === 'manual') { drawList(); drawTools(); } else if (view === 'face' && !GR()) { view = 'hub'; stops.forEach(f => f()); stops = []; draw(); } else if (view === 'hub') draw(); });
