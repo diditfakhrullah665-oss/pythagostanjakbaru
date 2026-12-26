@@ -91,7 +91,7 @@
     el.innerHTML = `<div class="zp-stage"><div class="zp-pt-card">${SP}<div class="zp-pt-top" style="--d:.2s">Pantun Pembuka</div>
       <div class="zp-brand" style="--d:1.5s">${BR}</div>
       <div class="zp-pt-lines">${PANTUN.map((l, i) => `<p style="--d:${PT_T[i]}s">${esc(l)}</p>`).join('')}</div>
-      <button class="btn xl gold zp-pt-go" type="button" style="--d:5s">▶ Mulai Belajar</button></div></div>`;
+      <button class="btn xl gold zp-pt-go" type="button" style="--d:11.4s">▶ Mulai Belajar</button></div></div>`;
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('on'));
     /* suara pantun: diputar begitu pantun tampil (pengguna sudah mengetuk "Mulai Belajar" di layar loading) */
@@ -101,8 +101,9 @@
       const pr = au.play(); if (pr && pr.catch) pr.catch(() => { const once = () => { try { au.play(); } catch (e) { } removeEventListener('pointerdown', once, true); }; addEventListener('pointerdown', once, true); });
     } catch (e) { }
     const go = el.querySelector('.zp-pt-go');
-    go.addEventListener('click', () => { try { if (au) { au.pause(); au = null; } } catch (e) { } el.classList.remove('on'); setTimeout(() => el.remove(), 350); release(); });
-    setTimeout(() => go.focus && go.focus(), 5200);
+    let armedGo = false; setTimeout(() => { armedGo = true; go.classList.add('rdy'); }, 11400);
+    go.addEventListener('click', (ev) => { if (!armedGo) { ev.preventDefault(); return; } try { if (au) { au.pause(); au = null; } } catch (e) { } el.classList.remove('on'); setTimeout(() => el.remove(), 350); release(); });
+    setTimeout(() => go.focus && go.focus(), 11600);
   }
 
   function ready() {
