@@ -116,6 +116,23 @@
   #ppLoad.pl-ready .pl-skip,#ppLoad.pl-ready .pl-track,#ppLoad.pl-ready .pl-chips{display:none!important}
   #ppLoad.pl-canskip:not(.pl-ready) .pl-skip{display:inline-block}
   @media (max-height:520px){.pl-tip{display:none}.pl-orb{width:min(30vh,130px);height:min(30vh,130px)}.pl-ring i{transform:rotate(var(--a)) translateY(calc(min(30vh,130px) / -2)) rotate(calc(var(--a) * -1))}.pl-box{flex-direction:row;flex-wrap:wrap;justify-content:center;width:min(94vw,720px);gap:4px 14px}.pl-tag{flex:1 1 55%}.pl-track,.pl-chips,.pl-msg{flex:1 1 100%}.pl-track{margin-top:44px}}
+
+  /* video sambutan: panggung di atas, kartu progres ringkas di bawah (video transparan, tidak menutupi kartu) */
+  .pl-vid{position:absolute;z-index:1;left:0;right:0;top:22px;bottom:var(--cardh,210px);width:100%;height:calc(100% - 22px - var(--cardh,210px));object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(8,36,100,.35));opacity:0;transition:opacity .6s}
+  .pl-vid.on{opacity:1}
+  .pl-vid.mp4{left:50%;right:auto;width:min(70vw,560px);transform:translateX(-50%);height:auto;max-height:calc(100% - 22px - var(--cardh,210px));aspect-ratio:16/9;border-radius:22px;border:4px solid #fff;object-fit:cover}
+  #ppLoad.vm .pl-box{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:min(94vw,640px);padding:10px 18px 12px;border-radius:24px;gap:5px}
+  #ppLoad.vm .pl-orb,#ppLoad.vm .pl-tag,#ppLoad.vm .pl-tip{display:none}
+  #ppLoad.vm .pl-track{margin-top:30px}
+  #ppLoad.vm.pl-ready .pl-box{padding-bottom:14px}
+  @media (max-height:520px){#ppLoad.vm .pl-chips{display:none}#ppLoad.vm .pl-box{flex-direction:column;flex-wrap:nowrap;bottom:22px;gap:3px}#ppLoad.vm .pl-track,#ppLoad.vm .pl-msg{flex:none;width:100%}#ppLoad.vm .pl-track{margin-top:26px}}
+  .pl-cap{position:absolute;z-index:6;left:50%;bottom:calc(var(--cardh,210px) + 6px);transform:translateX(-50%);width:min(92vw,760px);text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
+  .pl-cap.on{opacity:1}
+  .pl-cap div{display:inline-block;max-width:100%;padding:7px 16px 8px;border-radius:14px;background:rgba(14,47,90,.88);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .pl-cap b{display:block;font-weight:800;font-size:clamp(.78rem,2.1vh,1.02rem);line-height:1.3;color:#fff}
+  .pl-cap i{display:block;margin-top:2px;font-size:clamp(.66rem,1.7vh,.84rem);line-height:1.25;color:#ffe27a}
+  .pl-snd{position:absolute;z-index:6;right:12px;top:34px;display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:2px solid #fff;background:#ff7043;color:#fff;font:900 .8rem Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);animation:plPulse 1.1s ease-in-out infinite}
+  .pl-snd.show{display:flex}
   @media (prefers-reduced-motion:reduce){#ppLoad *{animation:none!important}}`;
   const st = D.createElement('style'); st.id = 'pp-load-css'; st.textContent = css; D.head.appendChild(st);
 
@@ -145,7 +162,7 @@
 
   const ov = D.createElement('div');
   ov.id = 'ppLoad'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Memuat aplikasi');
-  ov.innerHTML = `${fxHTML()}<div class="pl-band t"></div><div class="pl-band b"></div><div class="pl-box">
+  ov.innerHTML = `${fxHTML()}<div class="pl-band t"></div><div class="pl-band b"></div><div class="pl-cap" aria-live="off"><div><b></b><i></i></div></div><button type="button" class="pl-snd">🔊 Nyalakan suara</button><div class="pl-box">
     <div class="pl-orb"><div class="pl-glow"></div><div class="pl-ring">${ORB}</div>
       <img class="pl-logo" src="assets/img/disapa_lambang.svg" alt="DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/disapa_lambang.png'"></div>
     <p class="pl-tag"><span class="pl-title">${TITLE}</span><span class="pl-t2">Digital Interaktif Sahabat Pancasila<br>Belajar Bersama, Berteman Tanpa Membeda-bedakan!</span></p>
@@ -160,6 +177,43 @@
   const run = $('.pl-run'), tipEl = $('.pl-tip'), fill = $('.pl-fill'), bar = $('.pl-bar'), msg = $('.pl-msg'), pct = $('.pl-pct'), go = $('.pl-go'), skip = $('.pl-skip');
   const chip = k => ov.querySelector('.pl-chip[data-k="' + k + '"]');
   const setChip = (k, s) => { const c = chip(k); if (c) { c.classList.toggle('on', s === 'on'); c.classList.toggle('ok', s === 'ok'); } };
+
+
+  /* ---------- video sambutan (langsung diputar, latar transparan) ---------- */
+  const CUES = [[2.37, 7.9399999999999995, "Halo teman-teman, selamat datang. Hari ini kita akan menjelajahi pengalaman belajar yang seru bersama DI SAPA.", "Hello friends, welcome! Today we will explore a fun learning experience together with DI SAPA."], [8.55, 12.74, "DI SAPA adalah singkatan dari Digital Interaktif Sahabat Pancasila.", "DI SAPA stands for Digital Interaktif Sahabat Pancasila (Interactive Digital Friend of Pancasila)."], [13.13, 15.78, "Teman belajar digital yang siap menemani kalian.", "A digital learning buddy ready to keep you company."], [16.07, 20.6, "Di dalamnya, kalian bisa menemukan materi pembelajaran, video menarik,", "Inside, you can find learning materials, engaging videos,"], [20.71, 23.9, "permainan interaktif, dan berbagai aktivitas seru.", "interactive games, and all kinds of fun activities."], [24.74, 26.95, "Kalian tinggal memilih menu yang tersedia.", "Just choose from the menu."], [27.27, 31.53, "Lalu mulai menjelajahi berbagai kegiatan belajar yang sudah disiapkan.", "Then start exploring the learning activities prepared for you."], [32.07, 35.81, "Melalui DI SAPA, kita juga akan belajar mengenal nilai-nilai Pancasila,", "Through DI SAPA, we will also learn about the values of Pancasila,"], [36.04, 40.0, "menghargai perbedaan, dan membiasakan sikap baik dalam kehidupan sehari-hari.", "respect differences, and build good habits in everyday life."]];
+  const vidSafari = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android|CriOS|FxiOS|Edg/.test(navigator.userAgent));
+  const vid = D.createElement('video');
+  vid.className = 'pl-vid' + (vidSafari ? ' mp4' : ''); vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('webkit-playsinline', ''); vid.preload = 'auto'; vid.loop = true; vid.disablePictureInPicture = true;
+  vid.setAttribute('aria-label', 'Pak Guru menyambut: selamat datang di DI SAPA');
+  vid.src = vidSafari ? 'assets/video/disapa/disapa_sambutan.mp4' : 'assets/video/disapa/disapa_sambutan.webm';
+  ov.insertBefore(vid, ov.querySelector('.pl-box'));
+  ov.classList.add('vm');
+  const box = $('.pl-box'), measure = () => { try { ov.style.setProperty('--cardh', Math.round(box.getBoundingClientRect().height + 36) + 'px'); } catch (e) { } };
+  measure(); setInterval(measure, 600); addEventListener('resize', measure);
+  const cap = $('.pl-cap'), capId = cap.querySelector('b'), capEn = cap.querySelector('i'), snd = $('.pl-snd');
+  let capI = -2;
+  vid.addEventListener('timeupdate', () => {
+    if (vidSafari) return;                                   // mp4 sudah memuat teks sendiri
+    const t = vid.currentTime; let k = -1;
+    for (let i = 0; i < CUES.length; i++) if (t >= CUES[i][0] && t <= CUES[i][1]) { k = i; break; }
+    if (k === capI) return; capI = k;
+    if (k < 0) { cap.classList.remove('on'); return; }
+    capId.textContent = CUES[k][2]; capEn.textContent = CUES[k][3]; cap.classList.add('on');
+  });
+  let vidOk = false; const vidReady = new Promise(ok => { vid.addEventListener('canplay', () => ok(), { once: true }); setTimeout(ok, 3500); });
+  const showVid = () => { if (vidOk) return; vidOk = true; vid.classList.add('on'); };
+  vid.addEventListener('playing', showVid);
+  vid.addEventListener('error', () => { vid.remove(); cap.remove(); snd.remove(); ov.classList.remove('vm'); });
+  /* coba langsung dengan suara; bila diblokir peramban → jalan tanpa suara + tombol "Nyalakan suara" (atau sentuh layar) */
+  const unmute = () => { try { vid.muted = false; vid.volume = 1; if (vid.paused) vid.play().catch(() => { }); } catch (e) { } snd.classList.remove('show'); };
+  const startVid = () => {
+    vid.muted = false;
+    const pr = vid.play();
+    if (pr && pr.catch) pr.catch(() => { vid.muted = true; vid.play().then(() => { snd.classList.add('show'); }).catch(() => { }); });
+  };
+  snd.addEventListener('click', e => { e.stopPropagation(); unmute(); });
+  addEventListener('pointerdown', function h() { if (!D.body.contains(vid)) { removeEventListener('pointerdown', h, true); return; } if (vid.muted && !vid.paused) unmute(); else if (vid.paused) startVid(); }, true);
+  startVid();
 
   /* pesan sesuai tahap yang sedang berjalan */
   let phase = 'start', pi = 0, msgTimer = 0;
@@ -204,6 +258,7 @@
     clearInterval(msgTimer); finished = true; target = 100;
     try { window.PPAudio && PPAudio.unlock && PPAudio.unlock(); } catch (e) { }   // ketukan ini membuka kunci suara
     try { const el = D.documentElement; if (!D.fullscreenElement && el.requestFullscreen && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches)) el.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { }
+    try { vid.pause(); vid.muted = true; } catch (e) { }
     ov.classList.add('pl-out');
     window.PPLoadActive = false;
     try { D.dispatchEvent(new Event('pp-ready')); } catch (e) { }
@@ -293,6 +348,7 @@
     const list2 = hemat ? A : A.concat(rest);                 // Hemat Data / 2G: hanya yang penting
     const wait = hemat ? A : list2;
 
+    await vidReady;                                          // video sambutan dapat jatah unduhan pertama
     const tot = {}, dn = {}; let total = 0, got = 0;
     list2.forEach(a => { const k = kind(a[0]); tot[k] = (tot[k] || 0) + 1; dn[k] = 0; total += a[1] || 0; });
     total = total || 1;
