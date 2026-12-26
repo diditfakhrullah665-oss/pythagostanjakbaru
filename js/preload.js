@@ -70,13 +70,13 @@
     animation:plSpin 5s linear infinite;box-shadow:0 18px 50px rgba(8,36,100,.45),0 0 60px rgba(255,214,80,.35)}
   @keyframes plSpin{to{--pa:360deg}}
   /* logo + orbit ikon */
-  .pl-orb{position:relative;margin:clamp(8px,2vh,16px) 0 clamp(2px,.8vh,8px);width:min(36vh,230px);height:min(36vh,230px);flex:none}
+  .pl-orb{position:relative;margin:clamp(8px,2vh,16px) 0 clamp(2px,.8vh,8px);width:var(--orb);height:var(--orb);flex:none}
   .pl-logo{position:absolute;inset:19%;width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(14,47,90,.35));animation:plBeat 2.4s ease-in-out infinite;z-index:2}
   @keyframes plBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
   .pl-glow{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,#fff6b0,rgba(255,224,90,0) 70%);animation:plBeat 2.4s ease-in-out infinite reverse}
   .pl-ring{position:absolute;inset:0;border-radius:50%;border:3px dashed rgba(27,95,176,.35);animation:plRot 22s linear infinite}
   .pl-ring i{position:absolute;left:50%;top:50%;width:17%;height:17%;margin:-8.5% 0 0 -8.5%;display:flex;align-items:center;justify-content:center;border-radius:50%;
-    font-style:normal;font-size:clamp(14px,3.1vh,24px);background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.2),inset 0 -3px 0 rgba(0,0,0,.12);transform:rotate(var(--a)) translateY(calc(min(36vh,230px) / -2)) rotate(calc(var(--a) * -1))}
+    font-style:normal;font-size:clamp(14px,3.1vh,24px);background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.2),inset 0 -3px 0 rgba(0,0,0,.12);transform:rotate(var(--a)) translateY(calc(var(--orb) / -2)) rotate(calc(var(--a) * -1))}
   .pl-ring i b{font-weight:400;display:block;animation:plRotR 22s linear infinite}
   @keyframes plRot{to{transform:rotate(360deg)}}@keyframes plRotR{to{transform:rotate(-360deg)}}
   /* judul */
@@ -115,23 +115,22 @@
   #ppLoad.pl-ready .pl-go{display:inline-block}
   #ppLoad.pl-ready .pl-skip,#ppLoad.pl-ready .pl-track,#ppLoad.pl-ready .pl-chips{display:none!important}
   #ppLoad.pl-canskip:not(.pl-ready) .pl-skip{display:inline-block}
-  @media (max-height:520px){.pl-tip{display:none}.pl-orb{width:min(30vh,130px);height:min(30vh,130px)}.pl-ring i{transform:rotate(var(--a)) translateY(calc(min(30vh,130px) / -2)) rotate(calc(var(--a) * -1))}.pl-box{flex-direction:row;flex-wrap:wrap;justify-content:center;width:min(94vw,720px);gap:4px 14px}.pl-tag{flex:1 1 55%}.pl-track,.pl-chips,.pl-msg{flex:1 1 100%}.pl-track{margin-top:44px}}
+  @media (max-height:520px){.pl-tip{display:none}.pl-orb{width:var(--orb);height:var(--orb)}.pl-ring i{transform:rotate(var(--a)) translateY(calc(var(--orb) / -2)) rotate(calc(var(--a) * -1))}.pl-box{flex-direction:row;flex-wrap:wrap;justify-content:center;width:min(94vw,720px);gap:4px 14px}.pl-tag{flex:1 1 55%}.pl-track,.pl-chips,.pl-msg{flex:1 1 100%}.pl-track{margin-top:44px}}
 
-  /* video sambutan: panggung di atas, kartu progres ringkas di bawah (video transparan, tidak menutupi kartu) */
-  .pl-vid{position:absolute;z-index:1;left:0;right:0;top:22px;bottom:var(--cardh,210px);width:100%;height:calc(100% - 22px - var(--cardh,210px));object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(8,36,100,.35));opacity:0;transition:opacity .6s}
+  /* video sambutan: kecil di pojok kiri bawah (latar transparan, tidak menutupi fitur lain) */
+  #ppLoad{--vh:min(38vh,290px);--orb:min(29vh,200px)}
+  .pl-vid{position:absolute;z-index:4;bottom:16px;left:calc(8px - var(--vh) * .53);height:var(--vh);width:calc(var(--vh) * 16 / 9);object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(8,36,100,.35));opacity:0;transition:opacity .6s}
   .pl-vid.on{opacity:1}
-  .pl-vid.mp4{left:50%;right:auto;width:min(70vw,560px);transform:translateX(-50%);height:auto;max-height:calc(100% - 22px - var(--cardh,210px));aspect-ratio:16/9;border-radius:22px;border:4px solid #fff;object-fit:cover}
-  #ppLoad.vm .pl-box{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:min(94vw,640px);padding:10px 18px 12px;border-radius:24px;gap:5px}
-  #ppLoad.vm .pl-orb,#ppLoad.vm .pl-tag,#ppLoad.vm .pl-tip{display:none}
-  #ppLoad.vm .pl-track{margin-top:30px}
-  #ppLoad.vm.pl-ready .pl-box{padding-bottom:14px}
-  @media (max-height:520px){#ppLoad.vm .pl-chips{display:none}#ppLoad.vm .pl-box{flex-direction:column;flex-wrap:nowrap;bottom:22px;gap:3px}#ppLoad.vm .pl-track,#ppLoad.vm .pl-msg{flex:none;width:100%}#ppLoad.vm .pl-track{margin-top:26px}}
-  .pl-cap{position:absolute;z-index:6;left:50%;bottom:calc(var(--cardh,210px) + 6px);transform:translateX(-50%);width:min(92vw,760px);text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
+  .pl-vid.mp4{left:12px;width:min(34vw,220px);height:auto;aspect-ratio:16/9;border-radius:14px;border:3px solid #fff;object-fit:cover}
+  .pl-box{margin-bottom:clamp(44px,8vh,64px)}
+  @media (max-aspect-ratio:1/1){#ppLoad{--vh:min(22vh,190px);--orb:min(22vh,160px)}.pl-box{margin-bottom:calc(var(--vh) + 8px)}.pl-cap{left:auto;right:8px;transform:none;width:calc(100vw - var(--vh) * .85 - 26px);text-align:left;bottom:22px}.pl-cap div{padding:6px 10px}}
+  @media (max-height:520px){#ppLoad{--vh:44vh;--orb:min(30vh,120px)}.pl-box{margin-bottom:0;margin-left:calc(var(--vh) * .9)}.pl-cap{left:auto;right:8px;transform:none;width:calc(100vw - var(--vh) * .9 - 24px);bottom:20px}.pl-cap div{padding:5px 10px}}
+  .pl-cap{position:absolute;z-index:6;left:50%;bottom:clamp(24px,4.6vh,40px);transform:translateX(-50%);width:min(94vw,560px);text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
   .pl-cap.on{opacity:1}
   .pl-cap div{display:inline-block;max-width:100%;padding:7px 16px 8px;border-radius:14px;background:rgba(14,47,90,.88);box-shadow:0 4px 14px rgba(0,0,0,.3)}
   .pl-cap b{display:block;font-weight:800;font-size:clamp(.78rem,2.1vh,1.02rem);line-height:1.3;color:#fff}
   .pl-cap i{display:block;margin-top:2px;font-size:clamp(.66rem,1.7vh,.84rem);line-height:1.25;color:#ffe27a}
-  .pl-snd{position:absolute;z-index:6;right:12px;top:34px;display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:2px solid #fff;background:#ff7043;color:#fff;font:900 .8rem Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);animation:plPulse 1.1s ease-in-out infinite}
+  .pl-snd{position:absolute;z-index:6;left:10px;bottom:calc(var(--vh) + 24px);display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:2px solid #fff;background:#ff7043;color:#fff;font:900 .8rem Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);animation:plPulse 1.1s ease-in-out infinite}
   .pl-snd.show{display:flex}
   @media (prefers-reduced-motion:reduce){#ppLoad *{animation:none!important}}`;
   const st = D.createElement('style'); st.id = 'pp-load-css'; st.textContent = css; D.head.appendChild(st);
@@ -187,9 +186,6 @@
   vid.setAttribute('aria-label', 'Pak Guru menyambut: selamat datang di DI SAPA');
   vid.src = vidSafari ? 'assets/video/disapa/disapa_sambutan.mp4' : 'assets/video/disapa/disapa_sambutan.webm';
   ov.insertBefore(vid, ov.querySelector('.pl-box'));
-  ov.classList.add('vm');
-  const box = $('.pl-box'), measure = () => { try { ov.style.setProperty('--cardh', Math.round(box.getBoundingClientRect().height + 36) + 'px'); } catch (e) { } };
-  measure(); setInterval(measure, 600); addEventListener('resize', measure);
   const cap = $('.pl-cap'), capId = cap.querySelector('b'), capEn = cap.querySelector('i'), snd = $('.pl-snd');
   let capI = -2;
   vid.addEventListener('timeupdate', () => {
@@ -203,7 +199,7 @@
   let vidOk = false; const vidReady = new Promise(ok => { vid.addEventListener('canplay', () => ok(), { once: true }); setTimeout(ok, 3500); });
   const showVid = () => { if (vidOk) return; vidOk = true; vid.classList.add('on'); };
   vid.addEventListener('playing', showVid);
-  vid.addEventListener('error', () => { vid.remove(); cap.remove(); snd.remove(); ov.classList.remove('vm'); });
+  vid.addEventListener('error', () => { vid.remove(); cap.remove(); snd.remove(); });
   /* coba langsung dengan suara; bila diblokir peramban → jalan tanpa suara + tombol "Nyalakan suara" (atau sentuh layar) */
   const unmute = () => { try { vid.muted = false; vid.volume = 1; if (vid.paused) vid.play().catch(() => { }); } catch (e) { } snd.classList.remove('show'); };
   const startVid = () => {
