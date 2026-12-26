@@ -51,11 +51,11 @@ const AMBK=['sd_L','sunda_P','jawa_L','islam_P','batak_P','sdjilbab_P'];
 
 /* ---------- dunia ---------- */
 function tile(k,x,y){g.drawImage(IMG[k],x*TS,y*TS)}
-const PATH=new Uint8Array(40*40);
+const PATH=new Uint8Array(40*80);
 function pathRect(x0,y0,x1,y1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){tile('t_jalan',x,y);if(x>=0&&x<WW&&y>=0&&y<WH)PATH[y*40+x]=1}}
 function addCol(x,y,w,h,extra){const c=Object.assign({x,y,w,h,on:true},extra||{});colliders.push(c);return c}
-function addTree(px,py){const ph=Math.abs((px*7+py*13)|0)%8,sw=IMG.sw_pohon;objs.push({y:py+38,draw:sw&&sw.width>=320?(c=>{const f=(Math.floor(T/190)+ph)%8;c.drawImage(sw,f*40,0,40,44,px-4,py-4,40,44)}):(c=>c.drawImage(IMG.t_pohon,px,py))});addCol(px+11,py+30,10,7)}
-function addBuilding(k,tx,base){const im=IMG[k],w=im.width,h=im.height,x=tx*TS,y=base*TS-h;objs.push({y:base*TS,draw:c=>c.drawImage(im,x,y)});addCol(x+2,y+h-16,w-4,14)}
+function addTree(px,py){g.fillStyle='rgba(18,50,20,.24)';g.beginPath();g.ellipse(px+16,py+34,14,5.5,0,0,7);g.fill();const ph=Math.abs((px*7+py*13)|0)%8,sw=IMG.sw_pohon;objs.push({y:py+38,draw:sw&&sw.width>=320?(c=>{const f=(Math.floor(T/190)+ph)%8;c.drawImage(sw,f*40,0,40,44,px-4,py-4,40,44)}):(c=>c.drawImage(IMG.t_pohon,px,py))});addCol(px+11,py+30,10,7)}
+function addBuilding(k,tx,base){const im=IMG[k],w=im.width,h=im.height,x=tx*TS,y=base*TS-h;g.fillStyle='rgba(18,50,20,.22)';g.beginPath();g.ellipse(x+w/2+3,y+h-1,w/2,5,0,0,7);g.fill();objs.push({y:base*TS,draw:c=>c.drawImage(im,x,y)});addCol(x+2,y+h-16,w-4,14)}
 function newScene(id,w,h,indoor){const s={id,WW:w,WH:h,indoor,colliders:[],objs:[],npcs:[]};s.ground=document.createElement('canvas');s.ground.width=w*TS;s.ground.height=h*TS;SCN[id]=s;return s}
 function useScene(s){SC=s;WW=s.WW;WH=s.WH;ground=s.ground;g=ground.getContext('2d');g.imageSmoothingEnabled=false;colliders=s.colliders;objs=s.objs;npcs=s.npcs;if(cv.width)resize()}
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -96,7 +96,7 @@ function drawHouse(c,h){c.drawImage(h.sprite,h.tx*TS,BASE-96);
  if(nearDoor===h){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(wx-12,BASE-36,24,36)}}
 
 function buildOutdoor(){
- const s=newScene('luar',34,32,false);useScene(s);
+ const s=newScene('luar',34,60,false);useScene(s);
  
  const r=mulberry(11);
  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){const q=r();tile(q<.43?'t_rumput_1':q<.86?'t_rumput_2':'t_rumput_3',x,y)}
@@ -130,12 +130,13 @@ function buildOutdoor(){
  /* piala di plaza */
  objs.push({y:TROPHY.y,draw:c=>{c.drawImage(IMG.hobi_piala,0,0,32,32,TROPHY.x-32,TROPHY.y-62,64,64)}});addCol(TROPHY.x-10,TROPHY.y-6,20,8);
  /* warga desa yang berjalan-jalan */
- [[6,12.7],[27,13],[13,19.5],[21,20.5],[17,26],[8,22.5]].forEach(([tx,ty],i)=>{const o=makeActor('amb'+i,tx*TS,ty*TS,AMBK[i%AMBK.length]);o.R=[48,10];o.amb=true;npcs.push(o);objs.push({get y(){return o.py},draw:c=>drawNpc(c,o)})});
+ [[6,12.7],[27,13],[13,19.5],[21,20.5],[17,26],[8,22.5],[5.5,45.5],[14,49.5],[20,43.4],[22.5,54.5]].forEach(([tx,ty],i)=>{const o=makeActor('amb'+i,tx*TS,ty*TS,AMBK[i%AMBK.length]);o.R=[48,10];o.amb=true;npcs.push(o);objs.push({get y(){return o.py},draw:c=>drawNpc(c,o)})});
  /* hewan peliharaan desa: kucing dan kelinci (sedikit) */
  SC.fauna=[];
- [['cat','#e8943a',9,15.4],['cat','#8d8d96',24,15.8],['rab','#f4f0ea',5,21],['rab','#b98a5a',27,22.5],['rab','#f4f0ea',21,12.2]].forEach(([k,col,tx,ty],i)=>{
+ [['cat','#e8943a',9,15.4],['cat','#8d8d96',24,15.8],['rab','#f4f0ea',5,21],['rab','#b98a5a',27,22.5],['rab','#f4f0ea',21,12.2],['rab','#f4f0ea',6,55],['cat','#d9a066',20,49.5],['rab','#b98a5a',3,58]].forEach(([k,col,tx,ty],i)=>{
   const o={px:tx*TS,py:ty*TS,hx:tx*TS,hy:ty*TS,dir:i%2?'left':'right',moving:false,wt:Math.random()*3,tx:null,ty:null,R:k==='cat'?[40,14]:[34,16],amb:true,sp:k==='cat'?14:22,kind:k,col,ph:Math.random()*6};
   SC.fauna.push(o);objs.push({get y(){return o.py},draw:c=>drawAnimal(c,o)})});
+ DesaExt.build({g,TS,objs,addCol,addTree,ponds,PATH,WW,WH,pathRect,colliders,mulberry,drawPonds,SC:s,T:()=>T});
  npcs.forEach(o=>o.dist=null);
  SCN.luar=s;initFish();
 }
@@ -202,7 +203,7 @@ function drawNightLights(c){ /* cahaya lampu di dunia (koordinat dunia), hanya m
  c.save();c.globalCompositeOperation='lighter';
  const spot=(x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',(.55*k).toFixed(2)));g.addColorStop(1,col.replace('A','0'));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)};
  RUMAH.forEach(h=>{spot(doorX(h),BASE-16,46,'rgba(255,210,100,A)');spot(h.tx*TS+20,BASE-18,24,'rgba(255,220,130,A)');spot(h.tx*TS+76,BASE-18,24,'rgba(255,220,130,A)')});
- spot(TROPHY.x,TROPHY.y-30,60,'rgba(255,230,120,A)');spot(TVP.x,TVP.y-18,52,'rgba(140,200,255,A)');
+ (SC.lamps||[]).forEach(l=>spot(l[0],l[1],l[2],'rgba(255,222,140,A)'));spot(TROPHY.x,TROPHY.y-30,60,'rgba(255,230,120,A)');spot(TVP.x,TVP.y-18,52,'rgba(140,200,255,A)');
  c.restore()}
 
 /* ---------- televisi desa ---------- */
@@ -461,6 +462,7 @@ function render(){
  if(!SC.indoor)drawPondFx(ctx);
  const list=objs.slice();list.push({y:player.y,draw:drawPlayer});list.sort((a,b)=>a.y-b.y);
  list.forEach(o=>{const yy=o.y;if(yy>=camY-60&&yy<=camY+VH+110)o.draw(ctx)});
+ if(!SC.indoor&&window.DesaExt)DesaExt.overlay(ctx,T,WW*TS,WH*TS);
  /* panah petunjuk */
  const tg=mode==='play'?targetNpc():null,tp=tg?targetPt(tg):null;
  if(tp){const dx=tp.x-player.x,dy=tp.y-player.y,d=Math.hypot(dx,dy);if(d>56){const a=Math.atan2(dy,dx),r=30+Math.sin(T/200)*2,ax=player.x+Math.cos(a)*r,ay=player.y-14+Math.sin(a)*r;
@@ -704,6 +706,6 @@ document.addEventListener('touchmove',e=>{if(mode==='play'||mode==='title')e.pre
  SAVE.char=SAVE.char||'ujang';SAVE.name=SAVE.name||'Teman';
  if(IDENT.key)setKey(IDENT.key);else if(PPX)setKey('');buildOutdoor();(()=>{const w=document.createElement('div');w.id='wxChip';w.style.cssText='position:fixed;right:10px;top:54px;z-index:9;background:rgba(30,20,50,.78);color:#fff;font:800 12px Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:999px;border:2px solid #ffd23f;pointer-events:none';document.body.appendChild(w);setWx(0,true)})();setupTitle();requestAnimationFrame(frame);
  startGame(true);
- window.__game={MPP,KJP,get nearKJ(){return nearKJ},get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
+ window.__game={get colliders(){return colliders},blockedAt,MPP,KJP,get nearKJ(){return nearKJ},get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
 addEventListener('pagehide',()=>{try{if(SC&&!SC.indoor)SAVE.pos=[Math.round(player.x),Math.round(player.y)];localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}});
 })();
