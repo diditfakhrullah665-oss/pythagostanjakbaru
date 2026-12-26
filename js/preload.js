@@ -253,6 +253,19 @@
     let i = 0;
     const w = async () => { while (i < imgs.length) { const a = imgs[i++]; try { const im = new Image(); im.decoding = 'async'; im.src = enc(a[0]); await im.decode(); } catch (e) { } } };
     await Promise.all([w(), w(), w(), w()]);
+    /* panaskan Desa DI SAPA (layar utama): muat dunia/index.html di bingkai tersembunyi sampai siap, supaya saat dibuka tidak menunggu lagi */
+    try {
+      await new Promise(done => {
+        const f = D.createElement('iframe'); f.src = 'dunia/index.html'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+        f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1280px;height:720px;border:0;visibility:hidden;pointer-events:none';
+        let fin = false; const end = () => { if (fin) return; fin = true; removeEventListener('message', on); setTimeout(() => f.remove(), 400); done(); };
+        const on = () => { };
+        const poll = setInterval(() => { try { const c = f.contentDocument.querySelector('canvas'); if (c && c.width) { const d = c.getContext('2d').getImageData(c.width / 2 | 0, c.height / 2 | 0, 1, 1).data; if (d[3] > 0) { clearInterval(poll); setTimeout(end, 500); } } } catch (e) { } }, 300);
+        setTimeout(() => { clearInterval(poll); end(); }, 14000);
+        D.body.appendChild(f);
+      });
+      await fetch('js/harvest_scene.js').catch(() => { });
+    } catch (e) { }
     const t0 = Date.now(); while (!(window.PPOX && PPOX.list) && Date.now() - t0 < 3500) await new Promise(ok => setTimeout(ok, 100));
     try {
       const keys = [].concat(PPOX.list(false, 'semua') || [], PPOX.list(true, 'semua') || []).filter(k => typeof k === 'string');

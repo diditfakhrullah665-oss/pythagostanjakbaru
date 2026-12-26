@@ -1,0 +1,8 @@
+/* penutup pemuatan Desa DI SAPA */
+.dn-wrap{position:relative}
+.dn-load{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:linear-gradient(#4aa8f0,#bfe8ff 60%,#8fd36a);transition:opacity .4s}
+.dn-load.out{opacity:0;pointer-events:none}
+.dn-ld-box{display:flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;background:#fff;border:3px solid #1B5FB0;box-shadow:0 6px 0 rgba(14,47,90,.3);font:900 1rem Nunito,system-ui,sans-serif;color:#0E2F5A}
+.dn-ld-box i{width:12px;height:12px;border-radius:50%;background:#ffb02e;animation:dnb .9s ease-in-out infinite}
+.dn-ld-box i:nth-child(2){background:#5fd068;animation-delay:.15s}.dn-ld-box i:nth-child(3){background:#ff5c8a;animation-delay:.3s}
+@keyframes dnb{50%{transform:translateY(-9px)}}

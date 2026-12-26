@@ -22,6 +22,14 @@
       html: `<div class="dn-wrap" id="dnWrap"><iframe class="dn-frame" title="Dunia DI SAPA" src="dunia/index.html" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`,
       mount(root) {
         ifr = root.querySelector('.dn-frame');
+        /* penutup "Memuat desa…" sampai dunia siap (atau maksimal 7 dtk) */
+        try {
+          const wrap = root.querySelector('.dn-wrap'), ld = document.createElement('div'); ld.className = 'dn-load';
+          ld.innerHTML = '<div class="dn-ld-box"><i></i><i></i><i></i><b>Memuat Desa DI SAPA…</b></div>'; wrap.appendChild(ld);
+          const rm = () => { ld.classList.add('out'); setTimeout(() => ld.remove(), 400); removeEventListener('message', rdy); };
+          const rdy = () => { }, poll = setInterval(() => { try { const c = ifr.contentDocument.querySelector('canvas'); if (c && c.width) { const d = c.getContext('2d').getImageData(c.width / 2 | 0, c.height / 2 | 0, 1, 1).data; if (d[3] > 0) { clearInterval(poll); setTimeout(rm, 250); } } } catch (e) { } }, 200);
+          setTimeout(() => { clearInterval(poll); rm(); }, 8000);
+        } catch (e) { }
         document.body.classList.add('dn-on'); try { delete PP._dnBack; } catch (e) { } PP._dnBack = false; syncBack();
         const send = () => {
           try {
