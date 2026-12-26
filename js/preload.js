@@ -115,13 +115,16 @@
   #ppLoad.pl-ready .pl-go{display:inline-block}
   #ppLoad.pl-ready .pl-skip,#ppLoad.pl-ready .pl-track,#ppLoad.pl-ready .pl-chips{display:none!important}
   #ppLoad.pl-canskip:not(.pl-ready) .pl-skip{display:inline-block}
+  @media (max-height:520px){.pl-tip{display:none}.pl-orb{width:var(--orb);height:var(--orb)}.pl-ring i{transform:rotate(var(--a)) translateY(calc(var(--orb) / -2)) rotate(calc(var(--a) * -1))}.pl-box{flex-direction:row;flex-wrap:wrap;justify-content:center;width:min(94vw,720px);gap:4px 14px}.pl-tag{flex:1 1 55%}.pl-track,.pl-chips,.pl-msg{flex:1 1 100%}.pl-track{margin-top:44px}}
 
   /* video sambutan: kecil di pojok kiri bawah (latar transparan, tidak menutupi fitur lain) */
-  #ppLoad{--vh:min(32vh,245px);--orb:min(29vh,200px)}
-  .pl-vid{position:absolute;z-index:4;bottom:16px;left:calc(34px - var(--vh) * .53);height:var(--vh);width:calc(var(--vh) * 16 / 9);object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(8,36,100,.35));opacity:0;transition:opacity .6s}
+  #ppLoad{--vh:min(27vh,215px);--orb:min(24vh,170px)}
+  .pl-vid{position:absolute;z-index:4;bottom:16px;left:calc(14px - var(--vh) * .187);height:var(--vh);width:calc(var(--vh) * 16 / 9);object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(8,36,100,.35));opacity:0;transition:opacity .6s}
   .pl-vid.on{opacity:1}
   .pl-vid.mp4{left:12px;width:min(34vw,220px);height:auto;aspect-ratio:16/9;border-radius:14px;border:3px solid #fff;object-fit:cover}
   .pl-box{margin-bottom:clamp(44px,8vh,64px)}
+  @media (max-aspect-ratio:1/1){#ppLoad{--vh:min(18vh,150px);--orb:min(22vh,160px)}.pl-box{margin-bottom:calc(var(--vh) + 8px)}.pl-cap{left:auto!important;right:8px;transform:none!important;width:calc(100vw - var(--vh) * .85 - 52px)!important;text-align:left;bottom:22px!important}.pl-cap div{padding:5px 9px}.pl-cap b{font-size:.7rem!important}.pl-cap i{font-size:.6rem!important}}
+  @media (max-height:520px){#ppLoad{--vh:28vh;--orb:min(30vh,120px)}.pl-box{margin-bottom:8px;width:min(640px,calc(100vw - var(--vh) * 3.1 - 48px))}.pl-cap{left:auto!important;right:8px;transform:none!important;width:calc(100vw - var(--vh) * .9 - 50px)!important;bottom:20px!important}.pl-cap div{padding:4px 10px}.pl-cap i{display:none!important}.pl-cap b{font-size:.74rem!important}}
   .pl-cap{position:absolute;z-index:6;left:50%;bottom:clamp(24px,4.6vh,40px);transform:translateX(-50%);width:min(94vw,560px);text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
   .pl-cap.on{opacity:1}
   .pl-cap div{display:inline-block;max-width:100%;padding:7px 16px 8px;border-radius:14px;background:rgba(14,47,90,.88);box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -130,39 +133,22 @@
   .pl-snd{position:absolute;z-index:6;left:10px;bottom:calc(var(--vh) + 24px);display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:2px solid #fff;background:#ff7043;color:#fff;font:900 .8rem Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);animation:plPulse 1.1s ease-in-out infinite}
   .pl-snd.show{display:flex}
 
-  /* ===== kartu ringkas bergaya 3D ===== */
-  #ppLoad{--vh:min(27vh,215px)}
-  .pl-orb,.pl-chips,.pl-tip{display:none!important}
-  .pl-box{width:min(94vw,540px);padding:12px 20px 14px;gap:6px;margin-bottom:clamp(30px,6vh,50px);border-radius:26px;
-    box-shadow:inset 0 3px 0 #fff,inset 0 -4px 0 rgba(27,95,176,.18),0 9px 0 rgba(14,47,90,.38),0 24px 38px rgba(8,36,100,.45)}
-  .pl-head{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
-  .pl-logo2{width:clamp(48px,9vh,68px);height:auto;flex:none;filter:drop-shadow(0 4px 4px rgba(14,47,90,.4));animation:plBeat 2.4s ease-in-out infinite}
-  .pl-head .pl-tag{align-items:flex-start;text-align:left}
-  .pl-title{font-size:clamp(1.3rem,4.6vh,2rem)}
-  .pl-t2{font-size:clamp(.6rem,1.5vh,.78rem)}
-  .pl-track{margin-top:clamp(42px,7.6vh,60px)}
-  .pl-bar{height:clamp(22px,4vh,30px);padding:3px;border:0;border-radius:99px;background:linear-gradient(#8fb6de,#dff0ff 55%,#b7d3ee);
-    box-shadow:inset 0 5px 7px rgba(14,47,90,.5),inset 0 -3px 4px rgba(255,255,255,.9),0 0 0 3px #1B5FB0,0 7px 0 3px #0E2F5A,0 14px 16px rgba(8,36,100,.4)}
-  .pl-fill{border-radius:99px;box-shadow:inset 0 -6px 7px rgba(0,0,0,.28),inset 0 3px 3px rgba(255,255,255,.55),0 0 12px rgba(255,190,60,.8)}
+  /* bar bergaya 3D (tabung kaca) */
+  .pl-bar{border:0;background:linear-gradient(#8fb6de,#dff0ff 55%,#b7d3ee);box-shadow:inset 0 5px 7px rgba(14,47,90,.5),inset 0 -3px 4px rgba(255,255,255,.9),0 0 0 3px #1B5FB0,0 7px 0 3px #0E2F5A,0 14px 16px rgba(8,36,100,.4)}
+  .pl-fill{box-shadow:inset 0 -6px 7px rgba(0,0,0,.28),inset 0 3px 3px rgba(255,255,255,.55),0 0 12px rgba(255,190,60,.8)}
   .pl-fill::before{content:"";position:absolute;left:4px;right:4px;top:2px;height:42%;border-radius:99px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.08))}
-  .pl-run{bottom:calc(100% + 2px)}
-  .pl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:12px}
-  .pl-row .pl-msg{flex:1;text-align:left;min-height:0;font-size:clamp(.78rem,1.9vh,.95rem)}
-  .pl-pct{position:static;flex:none;min-width:58px;padding:3px 12px 4px;border-radius:99px;font-size:.88rem;color:#fff;text-align:center;
-    background:linear-gradient(#ff8a3d,#f2570c);border:2px solid #fff;box-shadow:0 3px 0 #a8380a,0 6px 8px rgba(0,0,0,.25);text-shadow:0 1px 0 rgba(0,0,0,.3)}
-  #ppLoad.pl-ready .pl-row{justify-content:center}#ppLoad.pl-ready .pl-row .pl-msg{text-align:center;flex:none;font-size:1.05rem}#ppLoad.pl-ready .pl-pct{display:none}
+  .pl-box{box-shadow:inset 0 3px 0 #fff,inset 0 -4px 0 rgba(27,95,176,.18),0 9px 0 rgba(14,47,90,.38),0 24px 38px rgba(8,36,100,.45)}
   .pl-go{box-shadow:0 7px 0 #0E2F5A,0 12px 20px rgba(8,36,100,.4),inset 0 3px 0 rgba(255,255,255,.7)}
-  .pl-skip{margin-top:2px}
-  /* video: pojok kiri bawah, kecil */
-  .pl-vid{left:calc(14px - var(--vh) * .187)}
-  .pl-vid.mp4{left:12px;width:min(30vw,190px)}
-  /* transkrip: di atas layar, tidak menutupi kartu */
+  .pl-box{margin-top:clamp(50px,9vh,64px);margin-bottom:clamp(26px,4.5vh,40px)}
+  .pl-pct{top:calc(100% + 13px)}
+  @media (max-aspect-ratio:1/1){#ppLoad{--orb:min(17vh,125px)}.pl-box{margin-top:64px;margin-bottom:calc(var(--vh) + 8px)}.pl-cap i{display:none!important}}
+  /* transkrip di atas layar, tidak menutupi kartu */
   .pl-cap{top:30px!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(92vw,620px)!important;text-align:center!important}
   .pl-cap div{padding:5px 14px 6px}
   .pl-cap b{font-size:clamp(.7rem,1.9vh,.9rem)!important}.pl-cap i{font-size:clamp(.6rem,1.5vh,.76rem)!important}
   .pl-snd{left:10px!important;bottom:calc(var(--vh) + 24px)!important}
-  @media (max-aspect-ratio:1/1){#ppLoad{--vh:min(18vh,150px)}.pl-box{margin-bottom:calc(var(--vh) + 20px)}.pl-cap{top:26px!important}}
-  @media (max-height:520px){#ppLoad{--vh:36vh}.pl-box{margin-bottom:6px;width:min(560px,calc(100vw - var(--vh) * 3.2))}.pl-cap i{display:none!important}.pl-head .pl-tag .pl-t2{display:none}.pl-track{margin-top:40px}.pl-row{margin-top:8px}}
+  @media (max-aspect-ratio:1/1){.pl-cap{top:26px!important}}
+  @media (max-height:520px){.pl-cap i{display:none!important}.pl-chips,.pl-tip{display:none!important}.pl-box{margin-top:50px}.pl-t2{font-size:.62rem}}
   @media (prefers-reduced-motion:reduce){#ppLoad *{animation:none!important}}`;
   const st = D.createElement('style'); st.id = 'pp-load-css'; st.textContent = css; D.head.appendChild(st);
 
@@ -193,11 +179,12 @@
   const ov = D.createElement('div');
   ov.id = 'ppLoad'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Memuat aplikasi');
   ov.innerHTML = `${fxHTML()}<div class="pl-band t"></div><div class="pl-band b"></div><div class="pl-cap" aria-live="off"><div><b></b><i></i></div></div><button type="button" class="pl-snd">🔊 Nyalakan suara</button><div class="pl-box">
-    <div class="pl-head"><img class="pl-logo2" src="assets/img/disapa_lambang.svg" alt="DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/disapa_lambang.png'">
-      <p class="pl-tag"><span class="pl-title">${TITLE}</span><span class="pl-t2">Belajar Bersama, Berteman Tanpa Membeda-bedakan!</span></p></div>
-    <div class="pl-track"><div class="pl-run" aria-hidden="true">${KIDS}</div><div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-fill"></span></div></div>
+    <div class="pl-orb"><div class="pl-glow"></div><div class="pl-ring">${ORB}</div>
+      <img class="pl-logo" src="assets/img/disapa_lambang.svg" alt="DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/disapa_lambang.png'"></div>
+    <p class="pl-tag"><span class="pl-title">${TITLE}</span><span class="pl-t2">Digital Interaktif Sahabat Pancasila<br>Belajar Bersama, Berteman Tanpa Membeda-bedakan!</span></p>
+    <div class="pl-track"><div class="pl-run" aria-hidden="true">${KIDS}</div><div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-fill"></span></div><span class="pl-pct">0%</span></div>
     <div class="pl-chips">${CHIPS}</div>
-    <div class="pl-row"><p class="pl-msg" aria-live="polite"></p><span class="pl-pct">0%</span></div><p class="pl-tip" aria-live="off"></p>
+    <p class="pl-msg" aria-live="polite"></p><p class="pl-tip" aria-live="off"></p>
     <button type="button" class="pl-go">▶ Mulai Belajar</button>
     <button type="button" class="pl-skip">Lewati loading</button>
   </div>`;
