@@ -34,7 +34,7 @@ let colliders=[],objs=[],npcs=[];const gates=[],ponds=[],fx=[];
 let ground,g,SC=null,WW=34,WH=32;const SCN={};
 const keys={};let joy={x:0,y:0};
 let near=null,nearTrophy=false,nearDoor=null,nearExit=false,talkNpc=null,talking=false,track=null,zone='pendahuluan';
-const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false;
+const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false,nearMP=false;const MPP={x:12*TS+8,y:21*TS};
 const DESA={nama:'Desa DI SAPA',warna:'#7a5bd6'};
 const houseOf=id=>RUMAH.find(h=>h.ids.includes(id));
 const doorX=h=>h.tx*TS+48;
@@ -107,6 +107,7 @@ function buildOutdoor(){
  [[3,17,6,19],[1,17,4,19]].length;[[2,16,6,19],[27,16,31,19]].forEach(p=>{ponds.push(p);addCol(p[0]*TS,p[1]*TS,(p[2]-p[0]+1)*TS,(p[3]-p[1]+1)*TS)});drawPonds(0);
  RUMAH.forEach(h=>{objs.push({y:BASE,draw:c=>drawHouse(c,h)});addCol(h.tx*TS+2,BASE-62,HW-4,56)});
  objs.push({y:TVP.y,draw:drawTV});addCol(TVP.x-20,TVP.y-12,40,12);
+ objs.push({y:MPP.y,draw:drawMP});addCol(MPP.x-22,MPP.y-10,44,10);
  [['bgn_masjid',1],['bgn_gereja',5],['bgn_pura',9],['bgn_vihara',22],['bgn_klenteng',26]].forEach(([k,tx])=>addBuilding(k,tx,29));
  /* papan "Tempat Ibadah" */
  [[2,'Tempat Ibadah'],[24,'Tempat Ibadah']].forEach(([tx])=>{const px=tx*TS+(tx<10?24:24),py=29*TS+4;objs.push({y:py+8,draw:c=>{rect(c,px-1,py,2,8,'#5b3a26');rect(c,px-24,py-8,48,9,'#a9783f');rect(c,px-24,py-8,48,1,'#5b3a26');rect(c,px-24,py,48,1,'#5b3a26');c.font='bold 5px sans-serif';c.textAlign='center';c.fillStyle='#3a2410';c.fillText('Tempat Ibadah',px,py-2)}})});
@@ -222,6 +223,45 @@ function drawTV(c){
  c.save();c.font='bold 6px sans-serif';c.textAlign='center';c.lineWidth=2.4;c.strokeStyle='#2a1c2e';c.strokeText(TV_JUDUL,x,y-56+bob);c.fillStyle='#bfe6ff';c.fillText(TV_JUDUL,x,y-56+bob);
  c.font='bold 5px sans-serif';c.strokeText('Dekati untuk menonton',x,y-49+bob);c.fillStyle='#fff';c.fillText('Dekati untuk menonton',x,y-49+bob);c.restore();
  if(nearTV){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(x-22,y-42,44,46)}}
+/* ---------- meja Monopoli Sahabat ---------- */
+function drawMP(c){
+ const x=MPP.x,y=MPP.y,t=T/1000;
+ c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y+2,26,6,0,0,7);c.fill();
+ /* meja + papan */
+ rect(c,x-20,y-14,40,3,'#5b3a26');rect(c,x-18,y-11,3,11,'#5b3a26');rect(c,x+15,y-11,3,11,'#5b3a26');
+ rect(c,x-19,y-24,38,11,'#f2a900');rect(c,x-18,y-23,36,9,'#1d4f95');
+ const cl=['#F2994A','#B56BD6','#2D9CDB','#2FA95B'];
+ for(let i=0;i<9;i++){rect(c,x-18+i*4,y-23,4,2,cl[i%4]);rect(c,x-18+i*4,y-16,4,2,cl[(i+2)%4])}
+ rect(c,x-13,y-20,26,4,'#ffe58a');rect(c,x-11,y-19,4,2,'#F0525A');rect(c,x-5,y-19,4,2,'#2FA95B');rect(c,x+2,y-19,4,2,'#2D9CDB');
+ /* dadu melompat */
+ const ph=(t*1.2)%2,hop=ph<.5?Math.abs(Math.sin(ph*Math.PI*2))*5:0,dx=x+4,dy=y-26-hop;
+ rect(c,dx,dy,6,6,'#fff');rect(c,dx,dy,6,1,'#dde7f2');
+ const f=1+(Math.floor(t*1.2/2*3)%6);const pips=[[3,3],[1,1,5,5],[1,1,3,3,5,5],[1,1,5,1,1,5,5,5],[1,1,5,1,3,3,1,5,5,5],[1,1,1,3,1,5,5,1,5,3,5,5]][f-1];
+ c.fillStyle='#0E2F5A';for(let i=0;i<pips.length;i+=2)c.fillRect(dx+pips[i]-.5,dy+pips[i+1]-.5,1.3,1.3);
+ /* dua anak duduk berhadapan */
+ [[-17,'#F0525A','#2B1B14'],[17,'#3A8DDE','#1F1F26']].forEach(([ox,sh,hr],k)=>{
+  const bx=x+ox,b=Math.sin(t*3+k*2)*1;
+  rect(c,bx-4,y-12,8,3,'#35405A');                       /* kaki */
+  rect(c,bx-4,y-20+b,8,9,sh);                            /* badan */
+  rect(c,bx-4.5,y-29+b,9,9,k?'#c98f5b':'#f3c9a5');       /* kepala */
+  rect(c,bx-5,y-30+b,10,4,hr);rect(c,bx-5,y-27+b,2,3,hr);
+  rect(c,bx+(k?-3:1),y-25+b,1.5,1.5,'#2B1B14');          /* mata */
+  /* lengan ke papan, bergerak saat giliran */
+  const go=(Math.floor(t/1.4)%2)===k;const ay=go?y-18+Math.sin(t*9)*1.5:y-17;
+  rect(c,bx+(k?-9:4),ay,5,2,sh);rect(c,bx+(k?-10:9),ay,2,2,k?'#c98f5b':'#f3c9a5');
+  /* gelembung bintang saat giliran */
+  if(go&&Math.sin(t*3)>0){c.font='bold 6px sans-serif';c.textAlign='center';c.fillStyle='#ffd23f';c.fillText('★',bx,y-36-((t*8)%4))}
+ });
+ const bob=Math.sin(T/230)*2;
+ c.save();c.font='bold 6px sans-serif';c.textAlign='center';c.lineWidth=2.4;c.strokeStyle='#2a1c2e';c.strokeText('Monopoli Sahabat',x,y-46+bob);c.fillStyle='#ffe58a';c.fillText('Monopoli Sahabat',x,y-46+bob);
+ c.font='bold 5px sans-serif';c.strokeText('Dekati untuk bermain',x,y-39+bob);c.fillStyle='#fff';c.fillText('Dekati untuk bermain',x,y-39+bob);c.restore();
+ if(nearMP){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(x-26,y-34,52,36)}}
+function openMP(){
+ if(mode!=='play')return;const w=$('#mp'),f=$('#mpF');setMode('mp');player.moving=false;
+ f.src='../monopoli/index.html';w.classList.remove('hidden');
+}
+function closeMP(){const w=$('#mp'),f=$('#mpF');w.classList.add('hidden');f.removeAttribute('src');f.src='about:blank';f.removeAttribute('src');if(mode==='mp')setMode('play')}
+$('#mpX').onclick=closeMP;
 let tvIdx=0;
 function openTV(){
  if(mode!=='play')return;const tv=$('#tv'),v=$('#tvVid'),msg=$('#tvMsg');
@@ -326,10 +366,11 @@ function update(dt){
  npcs.forEach(o=>wander(o,dt)); if(SC.fauna)SC.fauna.forEach(o=>wander(o,dt));
  if(!SC.indoor)updFish(dt);
  let best=null,bd=30;npcs.forEach(n=>{if(n.amb)return;const d=Math.hypot(player.x-n.px,(player.y-n.py)*1.2);if(d<bd){bd=d;best=n}});
- near=best;nearTrophy=false;nearDoor=null;nearExit=false;nearTV=false;
+ near=best;nearTrophy=false;nearDoor=null;nearExit=false;nearTV=false;nearMP=false;
  if(!SC.indoor){
   if(!near&&Math.hypot(player.x-TROPHY.x,(player.y-TROPHY.y)*1.2)<32)nearTrophy=true;
   if(!near&&Math.hypot(player.x-TVP.x,(player.y-TVP.y-8)*1.1)<34){nearTV=true;if(!openTV.hint){openTV.hint=1;toast('📺 Televisi ini bisa ditonton! Tekan <b>F</b> atau tombol Bicara')}}
+  if(!near&&!nearTV&&Math.hypot(player.x-MPP.x,(player.y-MPP.y-8)*1.1)<34){nearMP=true;if(!openMP.hint){openMP.hint=1;toast('🎲 Ada permainan Monopoli Sahabat! Tekan <b>F</b> atau tombol Bicara')}}
   for(const h of RUMAH){if(Math.abs(player.x-doorX(h))<24&&player.y>BASE-4&&player.y<BASE+24)nearDoor=h}
   if(nearDoor&&player.moving&&player.dir==='up'&&Math.abs(player.x-doorX(nearDoor))<11&&player.y<=BASE+4){enterHouse(nearDoor);return}
  }else{
@@ -337,15 +378,16 @@ function update(dt){
   if(player.y>(WH-1)*TS+6){leaveHouse();return}
  }
  const pr=$('#prompt'),ac=$('#act');
- if(near||nearTrophy||nearDoor||nearExit||nearTV){
+ if(near||nearTrophy||nearDoor||nearExit||nearTV||nearMP){
   let tx,ty,tt;
   if(near){tx=near.px;ty=near.py-66;tt='Bicara: '+esc(near.nama)}
   else if(nearDoor){tx=doorX(nearDoor);ty=BASE-44;tt='Masuk: '+esc(nearDoor.pendek)}
   else if(nearExit){tx=SC.exit.x;ty=(WH-1)*TS-26;tt='Keluar rumah'}
   else if(nearTV){tx=TVP.x;ty=TVP.y-64;tt='Tonton '+TV_JUDUL}
+  else if(nearMP){tx=MPP.x;ty=MPP.y-62;tt='Main Monopoli Sahabat'}
   else{tx=TROPHY.x;ty=TROPHY.y-66;tt='Ambil piala'}
   pr.classList.remove('hidden');pr.style.left=((tx-camX)*S/dpr)+'px';pr.style.top=((ty-camY)*S/dpr)+'px';
-  pr.innerHTML='<kbd>F</kbd> ▸ '+tt;ac.classList.add('ready');$('#act small').textContent=near?'Bicara':nearTV?'Tonton':nearTrophy?'Piala':nearExit?'Keluar':'Masuk'}
+  pr.innerHTML='<kbd>F</kbd> ▸ '+tt;ac.classList.add('ready');$('#act small').textContent=near?'Bicara':nearTV?'Tonton':nearMP?'Main':nearTrophy?'Piala':nearExit?'Keluar':'Masuk'}
  else{pr.classList.add('hidden');ac.classList.remove('ready');$('#act small').textContent='Bicara'}
 }
 /* pindah ruang (dengan layar memudar) */
@@ -432,6 +474,7 @@ function interact(){
  else if(nearDoor)enterHouse(nearDoor);
  else if(nearExit)leaveHouse();
  else if(nearTV)openTV();
+ else if(nearMP)openMP();
  else if(nearTrophy){ if(doneCount('penutup')>=subs('penutup').length)openFinal(); else{sfx('buzz');toast('🏆 Selesaikan 3 kegiatan Penutup dulu (Kak Latih, Bu Refleksi, Pak Jawab)')}}
 }
 
@@ -599,7 +642,7 @@ addEventListener('keydown',e=>{
  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
  if(mode==='play'||mode==='dialog'){keys[k]=true}
  if(k==='f'||k==='enter'||k===' '){if(mode==='play'||mode==='dialog')interact()}
- else if(k==='escape'){if(mode==='play')openMenu();else if(mode==='menu')closeMenu();else if(mode==='book')closeBook();else if(mode==='dialog')closeDialog();else if(mode==='tv')closeTV()}
+ else if(k==='escape'){if(mode==='play')openMenu();else if(mode==='menu')closeMenu();else if(mode==='book')closeBook();else if(mode==='dialog')closeDialog();else if(mode==='tv')closeTV();else if(mode==='mp')closeMP()}
  else if(mode==='book'){if(k==='arrowright')$('#bnext').click();else if(k==='arrowleft')$('#bprev').click()}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joy={x:0,y:0}});
@@ -619,6 +662,6 @@ document.addEventListener('touchmove',e=>{if(mode==='play'||mode==='title')e.pre
  SAVE.char=SAVE.char||'ujang';SAVE.name=SAVE.name||'Teman';
  if(IDENT.key)setKey(IDENT.key);else if(PPX)setKey('');buildOutdoor();(()=>{const w=document.createElement('div');w.id='wxChip';w.style.cssText='position:fixed;right:10px;top:54px;z-index:9;background:rgba(30,20,50,.78);color:#fff;font:800 12px Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:999px;border:2px solid #ffd23f;pointer-events:none';document.body.appendChild(w);setWx(0,true)})();setupTitle();requestAnimationFrame(frame);
  startGame(true);
- window.__game={setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
+ window.__game={MPP,get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
 addEventListener('pagehide',()=>{try{if(SC&&!SC.indoor)SAVE.pos=[Math.round(player.x),Math.round(player.y)];localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}});
 })();
