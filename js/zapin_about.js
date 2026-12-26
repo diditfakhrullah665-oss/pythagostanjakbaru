@@ -12,11 +12,12 @@
   /* ---------------- ISI TEKS (boleh diubah) ---------------- */
   const NILAI_JUAL = 'Belajar Bersama, Berteman Tanpa Membeda-bedakan! Hobi, ciri fisik, dan keberagaman agama.';
   const PANTUN = [
-    'Ke taman bunga memetik melati,',
-    'Dibawa pulang untuk ananda.',
-    'Berteman baik sepenuh hati,',
-    'Saling menyayangi sesama ananda.'
+    'Burung serindit terbang ke taman,',
+    'Hinggap sebentar di pohon jati.',
+    'Walau berbeda kita berteman,',
+    'Saling menyayangi sepenuh hati.'
   ];
+  const PT_T = [3.3, 6.2, 9.15, 10.6];          // detik kemunculan tiap baris, selaras dengan suara pantun
   const KEPANJANGAN = [
     ['DI', 'Digital Interaktif', 'Dipakai lewat HP, tablet, atau komputer, dengan kuis, game, dan tantangan yang memberi umpan balik langsung.'],
     ['SA', 'Sahabat', 'Belajar bersama, berteman tanpa membeda-bedakan: setiap teman berharga.'],
@@ -84,14 +85,24 @@
   function showPantun() {
     if (document.getElementById('zpPantun')) return;
     const el = document.createElement('div'); el.id = 'zpPantun'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Pantun pembuka');
-    el.innerHTML = `<div class="zp-pt-card"><div class="zp-pt-top">Pantun Pembuka</div>
-      <div class="zp-pt-lines">${PANTUN.map((l, i) => `<p style="--d:${0.5 + i * 0.9}s">${esc(l)}</p>`).join('')}</div>
-      <button class="btn xl gold zp-pt-go" type="button" style="--d:${0.5 + PANTUN.length * 0.9 + 0.2}s">▶ Mulai Belajar</button></div>`;
+    const BR = [['D', '#2f7fe0'], ['I', '#2f7fe0'], [' ', ''], ['S', '#ef4444'], ['A', '#f59e0b'], ['P', '#22a559'], ['A', '#2f7fe0']]
+      .map((c, i) => c[1] ? `<span style="--c:${c[1]};--i:${i}">${c[0]}</span>` : '<span class="gap"></span>').join('');
+    const SP = [8, 90, 16, 80, 50, 4].map((x, i) => `<i class="zp-sp" style="left:${x}%;top:${[6, 14, 70, 78, 92, 40][i]}%;--d:${i * .6}s">${['✦', '★', '✦', '★', '✦', '✨'][i]}</i>`).join('');
+    el.innerHTML = `<div class="zp-stage"><div class="zp-pt-card">${SP}<div class="zp-pt-top" style="--d:.2s">Pantun Pembuka</div>
+      <div class="zp-brand" style="--d:1.5s">${BR}</div>
+      <div class="zp-pt-lines">${PANTUN.map((l, i) => `<p style="--d:${PT_T[i]}s">${esc(l)}</p>`).join('')}</div>
+      <button class="btn xl gold zp-pt-go" type="button" style="--d:5s">▶ Mulai Belajar</button></div></div>`;
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('on'));
+    /* suara pantun: diputar begitu pantun tampil (pengguna sudah mengetuk "Mulai Belajar" di layar loading) */
+    let au = null;
+    try {
+      au = new Audio('assets/audio/sfx/pantun_pembuka.mp3'); au.preload = 'auto'; au.volume = 1;
+      const pr = au.play(); if (pr && pr.catch) pr.catch(() => { const once = () => { try { au.play(); } catch (e) { } removeEventListener('pointerdown', once, true); }; addEventListener('pointerdown', once, true); });
+    } catch (e) { }
     const go = el.querySelector('.zp-pt-go');
-    go.addEventListener('click', () => { el.classList.remove('on'); setTimeout(() => el.remove(), 350); release(); });
-    setTimeout(() => go.focus && go.focus(), 600);
+    go.addEventListener('click', () => { try { if (au) { au.pause(); au = null; } } catch (e) { } el.classList.remove('on'); setTimeout(() => el.remove(), 350); release(); });
+    setTimeout(() => go.focus && go.focus(), 5200);
   }
 
   function ready() {
