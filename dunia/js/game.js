@@ -34,7 +34,7 @@ let colliders=[],objs=[],npcs=[];const gates=[],ponds=[],fx=[];
 let ground,g,SC=null,WW=34,WH=32;const SCN={};
 const keys={};let joy={x:0,y:0};
 let near=null,nearTrophy=false,nearDoor=null,nearExit=false,talkNpc=null,talking=false,track=null,zone='pendahuluan';
-const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false,nearMP=false,nearKJ=false;const MPP={x:12*TS+8,y:21*TS},KJP={x:30*TS,y:21*TS};
+const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false,nearMP=false,nearKJ=false;const MPP={x:12*TS+8,y:21*TS},KJP={x:31*TS,y:25*TS+4};
 const DESA={nama:'Desa DI SAPA',warna:'#7a5bd6'};
 const houseOf=id=>RUMAH.find(h=>h.ids.includes(id));
 const doorX=h=>h.tx*TS+48;
@@ -123,6 +123,7 @@ function buildOutdoor(){
   if(tx>=15&&tx<=18)continue;                      // jalan tengah
   if(ty>=25)continue;                              // tempat ibadah
   if(tx>=22&&tx<=29&&ty>=18&&ty<=25)continue;      // televisi
+  if(tx>=26&&tx<=33&&ty>=21&&ty<=25)continue;      // kartu jawab gambar
   if(ponds.some(p=>tx>=p[0]-2&&tx<=p[2]+1&&ty>=p[1]-3&&ty<=p[3]+1))continue;
   addTree(tx*TS-8,ty*TS);placed++}
  for(let i=0;i<70;i++){const tx=1+Math.floor(rr()*32),ty=4+Math.floor(rr()*26);if(PATH[ty*40+tx])continue;if(ty>=5&&ty<=11)continue;if(ponds.some(p=>tx>=p[0]-1&&tx<=p[2]+1&&ty>=p[1]-1&&ty<=p[3]+1))continue;if(colliders.some(c=>tx*TS+8>c.x&&tx*TS+8<c.x+c.w&&ty*TS+8>c.y&&ty*TS+8<c.y+c.h))continue;g.drawImage(IMG.t_semak,tx*TS,ty*TS)}
