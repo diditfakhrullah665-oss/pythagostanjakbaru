@@ -1,0 +1,40 @@
+1
+00:00:00,300 --> 00:00:01,176
+Assalamualaikum!
+
+2
+00:00:01,356 --> 00:00:05,230
+Sebelum mulai bermain, dengarkan penjelasan guru tentang cara bermainnya.
+
+3
+00:00:05,410 --> 00:00:07,765
+Di TV Belajar ada video yang bisa kalian tonton.
+
+4
+00:00:07,945 --> 00:00:09,847
+Di halaman ada permainan Monopoli Pancasila.
+
+5
+00:00:10,027 --> 00:00:12,595
+Di ujung jalan ada rumah-rumah yang bisa kalian masuki.
+
+6
+00:00:12,775 --> 00:00:16,510
+Setiap rumah punya NPC yang bisa diajak bicara, lengkap dengan nama dan perannya.
+
+7
+00:00:16,690 --> 00:00:22,087
+Ada Pendahuluan, Kegiatan Inti, Penutup, LKPD, dan banyak lagi.
+
+8
+00:00:22,267 --> 00:00:25,756
+Temui NPC yang kalian inginkan, lalu ikuti tampilannya.
+
+9
+00:00:25,936 --> 00:00:27,606
+Untuk kembali ke sini, klik Kembali ke Desa.
+
+10
+00:00:27,786 --> 00:00:29,066
+Selamat bermain, dan ingat waktu!
+

@@ -34,7 +34,7 @@ let colliders=[],objs=[],npcs=[];const gates=[],ponds=[],fx=[];
 let ground,g,SC=null,WW=34,WH=32;const SCN={};
 const keys={};let joy={x:0,y:0};
 let near=null,nearTrophy=false,nearDoor=null,nearExit=false,talkNpc=null,talking=false,track=null,zone='pendahuluan';
-const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false,nearMP=false;const MPP={x:12*TS+8,y:21*TS};
+const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false,nearMP=false,nearKJ=false;const MPP={x:12*TS+8,y:21*TS},KJP={x:30*TS,y:21*TS};
 const DESA={nama:'Desa DI SAPA',warna:'#7a5bd6'};
 const houseOf=id=>RUMAH.find(h=>h.ids.includes(id));
 const doorX=h=>h.tx*TS+48;
@@ -108,6 +108,7 @@ function buildOutdoor(){
  RUMAH.forEach(h=>{objs.push({y:BASE,draw:c=>drawHouse(c,h)});addCol(h.tx*TS+2,BASE-62,HW-4,56)});
  objs.push({y:TVP.y,draw:drawTV});addCol(TVP.x-20,TVP.y-12,40,12);
  objs.push({y:MPP.y,draw:drawMP});addCol(MPP.x-22,MPP.y-10,44,10);
+ objs.push({y:KJP.y,draw:drawKJ});addCol(KJP.x-18,KJP.y-10,36,10);
  [['bgn_masjid',1],['bgn_gereja',5],['bgn_pura',9],['bgn_vihara',22],['bgn_klenteng',26]].forEach(([k,tx])=>addBuilding(k,tx,29));
  /* papan "Tempat Ibadah" */
  [[2,'Tempat Ibadah'],[24,'Tempat Ibadah']].forEach(([tx])=>{const px=tx*TS+(tx<10?24:24),py=29*TS+4;objs.push({y:py+8,draw:c=>{rect(c,px-1,py,2,8,'#5b3a26');rect(c,px-24,py-8,48,9,'#a9783f');rect(c,px-24,py-8,48,1,'#5b3a26');rect(c,px-24,py,48,1,'#5b3a26');c.font='bold 5px sans-serif';c.textAlign='center';c.fillStyle='#3a2410';c.fillText('Tempat Ibadah',px,py-2)}})});
@@ -256,8 +257,45 @@ function drawMP(c){
  c.save();c.font='bold 6px sans-serif';c.textAlign='center';c.lineWidth=2.4;c.strokeStyle='#2a1c2e';c.strokeText('Monopoli Sahabat',x,y-46+bob);c.fillStyle='#ffe58a';c.fillText('Monopoli Sahabat',x,y-46+bob);
  c.font='bold 5px sans-serif';c.strokeText('Dekati untuk bermain',x,y-39+bob);c.fillStyle='#fff';c.fillText('Dekati untuk bermain',x,y-39+bob);c.restore();
  if(nearMP){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(x-26,y-34,52,36)}}
+function drawKJ(c){
+ const x=KJP.x,y=KJP.y,t=T/1000;
+ c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y+2,24,6,0,0,7);c.fill();
+ /* meja kartu */
+ rect(c,x-22,y-12,44,3,'#5b3a26');rect(c,x-20,y-9,3,9,'#5b3a26');rect(c,x+17,y-9,3,9,'#5b3a26');
+ const cc=['#F0525A','#F2A900','#2FA95B','#2D9CDB','#B56BD6'];
+ for(let i=0;i<5;i++){c.save();c.translate(x-14+i*5,y-13);c.rotate((i-2)*.18);rect(c,-3,-9,7,10,'#fff');rect(c,-2,-8,5,8,cc[i]);rect(c,-1,-6,3,3,'rgba(255,255,255,.7)');c.restore()}
+ /* tablet berkamera di kiri */
+ rect(c,x-23,y-34,13,19,'#2a2230');rect(c,x-22,y-33,11,15,'#101820');rect(c,x-17,y-15,2,4,'#5b3a26');
+ const ok=Math.floor(t/1.4)%2===0;
+ rect(c,x-21,y-32,9,12,ok?'#d9f5df':'#bfe6ff');
+ c.fillStyle=ok?'#2FA95B':'#3b8fe0';c.beginPath();c.arc(x-16.5,y-26,3,0,7);c.fill();
+ if(ok){c.strokeStyle='#fff';c.lineWidth=1;c.beginPath();c.moveTo(x-18,y-26);c.lineTo(x-16.7,y-24.6);c.lineTo(x-14.5,y-27.6);c.stroke()}
+ else{c.fillStyle='rgba(255,255,255,.8)';c.fillRect(x-20,y-32+((t*14)%10),7,1)}
+ rect(c,x-17,y-34,1.5,1.5,'#4fd0ff');
+ /* anak mengangkat kartu */
+ const bx=x+10,b=Math.sin(t*3)*1,sh='#2FA95B',up=Math.sin(t*2.2)*1.5;
+ rect(c,bx-4,y-12,8,3,'#35405A');rect(c,bx-4,y-21+b,8,9,sh);
+ rect(c,bx-4.5,y-30+b,9,9,'#f0c29b');rect(c,bx-5,y-31+b,10,4,'#2B1B14');rect(c,bx-5,y-28+b,2,3,'#2B1B14');
+ rect(c,bx-3,y-26+b,1.5,1.5,'#2B1B14');
+ rect(c,bx-9,y-27+up,6,2,sh);rect(c,bx-12,y-28+up,3,3,'#f0c29b');
+ const k=cc[Math.floor(t/1.4)%5];
+ c.save();c.translate(bx-14,y-36+up);c.rotate(-.15);rect(c,-5,-7,10,13,'#fff');rect(c,-4,-6,8,11,k);rect(c,-2,-4,4,4,'rgba(255,255,255,.75)');c.restore();
+ if(ok&&Math.sin(t*4)>0){c.font='bold 6px sans-serif';c.textAlign='center';c.fillStyle='#ffd23f';c.fillText('★',x-16,y-38-((t*8)%3))}
+ const bob=Math.sin(T/230)*2;
+ c.save();c.font='bold 6px sans-serif';c.textAlign='center';c.lineWidth=2.4;c.strokeStyle='#2a1c2e';c.strokeText('Kartu Jawab Gambar',x,y-53+bob);c.fillStyle='#ffd0d6';c.fillText('Kartu Jawab Gambar',x,y-53+bob);
+ c.font='bold 5px sans-serif';c.strokeText('Dekati untuk bermain',x,y-46+bob);c.fillStyle='#fff';c.fillText('Dekati untuk bermain',x,y-46+bob);c.restore();
+ if(nearKJ){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(x-26,y-40,52,44)}}
+function openKJ(){
+ if(mode!=='play')return;const w=$('#kj'),f=$('#kjF');setMode('kj');player.moving=false;
+ try{window.GuruTutorial&&GuruTutorial.tutup()}catch(e){}
+ const nm=(SAVE&&SAVE.name)?SAVE.name:'';
+ f.src='../kartu-jawab/index.html'+(nm?'?nama='+encodeURIComponent(nm):'');w.classList.remove('hidden');
+}
+function closeKJ(){const w=$('#kj'),f=$('#kjF');w.classList.add('hidden');f.src='about:blank';f.removeAttribute('src');if(mode==='kj')setMode('play')}
+$('#kjX').onclick=closeKJ;
+$('#guruBtn').onclick=()=>{if(mode!=='play')return;try{sfx('click')}catch(e){}if(window.GuruTutorial)GuruTutorial.mulai()};
 function openMP(){
- if(mode!=='play')return;const w=$('#mp'),f=$('#mpF');setMode('mp');player.moving=false;
+ if(mode!=='play')return;const w=$('#mp'),f=$('#mpF');setMode('mp');player.moving=false;try{window.GuruTutorial&&GuruTutorial.tutup()}catch(e){}
  f.src='../monopoli/index.html';w.classList.remove('hidden');
 }
 function closeMP(){const w=$('#mp'),f=$('#mpF');w.classList.add('hidden');f.removeAttribute('src');f.src='about:blank';f.removeAttribute('src');if(mode==='mp')setMode('play')}
@@ -366,11 +404,12 @@ function update(dt){
  npcs.forEach(o=>wander(o,dt)); if(SC.fauna)SC.fauna.forEach(o=>wander(o,dt));
  if(!SC.indoor)updFish(dt);
  let best=null,bd=30;npcs.forEach(n=>{if(n.amb)return;const d=Math.hypot(player.x-n.px,(player.y-n.py)*1.2);if(d<bd){bd=d;best=n}});
- near=best;nearTrophy=false;nearDoor=null;nearExit=false;nearTV=false;nearMP=false;
+ near=best;nearTrophy=false;nearDoor=null;nearExit=false;nearTV=false;nearMP=false;nearKJ=false;
  if(!SC.indoor){
   if(!near&&Math.hypot(player.x-TROPHY.x,(player.y-TROPHY.y)*1.2)<32)nearTrophy=true;
   if(!near&&Math.hypot(player.x-TVP.x,(player.y-TVP.y-8)*1.1)<34){nearTV=true;if(!openTV.hint){openTV.hint=1;toast('📺 Televisi ini bisa ditonton! Tekan <b>F</b> atau tombol Bicara')}}
   if(!near&&!nearTV&&Math.hypot(player.x-MPP.x,(player.y-MPP.y-8)*1.1)<34){nearMP=true;if(!openMP.hint){openMP.hint=1;toast('🎲 Ada permainan Monopoli Sahabat! Tekan <b>F</b> atau tombol Bicara')}}
+  if(!near&&!nearTV&&!nearMP&&Math.hypot(player.x-KJP.x,(player.y-KJP.y-8)*1.1)<34){nearKJ=true;if(!openKJ.hint){openKJ.hint=1;toast('🃏 Ada Kartu Jawab Gambar! Tekan <b>F</b> atau tombol Bicara')}}
   for(const h of RUMAH){if(Math.abs(player.x-doorX(h))<24&&player.y>BASE-4&&player.y<BASE+24)nearDoor=h}
   if(nearDoor&&player.moving&&player.dir==='up'&&Math.abs(player.x-doorX(nearDoor))<11&&player.y<=BASE+4){enterHouse(nearDoor);return}
  }else{
@@ -378,16 +417,17 @@ function update(dt){
   if(player.y>(WH-1)*TS+6){leaveHouse();return}
  }
  const pr=$('#prompt'),ac=$('#act');
- if(near||nearTrophy||nearDoor||nearExit||nearTV||nearMP){
+ if(near||nearTrophy||nearDoor||nearExit||nearTV||nearMP||nearKJ){
   let tx,ty,tt;
   if(near){tx=near.px;ty=near.py-66;tt='Bicara: '+esc(near.nama)}
   else if(nearDoor){tx=doorX(nearDoor);ty=BASE-44;tt='Masuk: '+esc(nearDoor.pendek)}
   else if(nearExit){tx=SC.exit.x;ty=(WH-1)*TS-26;tt='Keluar rumah'}
   else if(nearTV){tx=TVP.x;ty=TVP.y-64;tt='Tonton '+TV_JUDUL}
   else if(nearMP){tx=MPP.x;ty=MPP.y-62;tt='Main Monopoli Sahabat'}
+  else if(nearKJ){tx=KJP.x;ty=KJP.y-62;tt='Main Kartu Jawab Gambar'}
   else{tx=TROPHY.x;ty=TROPHY.y-66;tt='Ambil piala'}
   pr.classList.remove('hidden');pr.style.left=((tx-camX)*S/dpr)+'px';pr.style.top=((ty-camY)*S/dpr)+'px';
-  pr.innerHTML='<kbd>F</kbd> ▸ '+tt;ac.classList.add('ready');$('#act small').textContent=near?'Bicara':nearTV?'Tonton':nearMP?'Main':nearTrophy?'Piala':nearExit?'Keluar':'Masuk'}
+  pr.innerHTML='<kbd>F</kbd> ▸ '+tt;ac.classList.add('ready');$('#act small').textContent=near?'Bicara':nearTV?'Tonton':nearMP||nearKJ?'Main':nearTrophy?'Piala':nearExit?'Keluar':'Masuk'}
  else{pr.classList.add('hidden');ac.classList.remove('ready');$('#act small').textContent='Bicara'}
 }
 /* pindah ruang (dengan layar memudar) */
@@ -475,6 +515,7 @@ function interact(){
  else if(nearExit)leaveHouse();
  else if(nearTV)openTV();
  else if(nearMP)openMP();
+ else if(nearKJ)openKJ();
  else if(nearTrophy){ if(doneCount('penutup')>=subs('penutup').length)openFinal(); else{sfx('buzz');toast('🏆 Selesaikan 3 kegiatan Penutup dulu (Kak Latih, Bu Refleksi, Pak Jawab)')}}
 }
 
@@ -642,7 +683,7 @@ addEventListener('keydown',e=>{
  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
  if(mode==='play'||mode==='dialog'){keys[k]=true}
  if(k==='f'||k==='enter'||k===' '){if(mode==='play'||mode==='dialog')interact()}
- else if(k==='escape'){if(mode==='play')openMenu();else if(mode==='menu')closeMenu();else if(mode==='book')closeBook();else if(mode==='dialog')closeDialog();else if(mode==='tv')closeTV();else if(mode==='mp')closeMP()}
+ else if(k==='escape'){if(mode==='play')openMenu();else if(mode==='menu')closeMenu();else if(mode==='book')closeBook();else if(mode==='dialog')closeDialog();else if(mode==='tv')closeTV();else if(mode==='mp')closeMP();else if(mode==='kj')closeKJ()}
  else if(mode==='book'){if(k==='arrowright')$('#bnext').click();else if(k==='arrowleft')$('#bprev').click()}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joy={x:0,y:0}});
@@ -662,6 +703,6 @@ document.addEventListener('touchmove',e=>{if(mode==='play'||mode==='title')e.pre
  SAVE.char=SAVE.char||'ujang';SAVE.name=SAVE.name||'Teman';
  if(IDENT.key)setKey(IDENT.key);else if(PPX)setKey('');buildOutdoor();(()=>{const w=document.createElement('div');w.id='wxChip';w.style.cssText='position:fixed;right:10px;top:54px;z-index:9;background:rgba(30,20,50,.78);color:#fff;font:800 12px Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:999px;border:2px solid #ffd23f;pointer-events:none';document.body.appendChild(w);setWx(0,true)})();setupTitle();requestAnimationFrame(frame);
  startGame(true);
- window.__game={MPP,get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
+ window.__game={MPP,KJP,get nearKJ(){return nearKJ},get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
 addEventListener('pagehide',()=>{try{if(SC&&!SC.indoor)SAVE.pos=[Math.round(player.x),Math.round(player.y)];localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}});
 })();

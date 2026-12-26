@@ -9,6 +9,7 @@
  <div class="chip" id="faseChip"><img id="faseIco" class="px" width="24" height="24"><span id="faseNm"></span></div>
  <div class="chip" id="prog"><div id="progBar"><i></i></div><span id="progTx"></span></div>
  <div class="chip" id="starChip"><img class="px" src="assets/ui_bintang.png" width="18" height="18"> <b id="starN">0</b></div>
+ <button class="chip" id="guruBtn" type="button" title="Penjelasan Guru">🎓 <span>Guru</span></button>
  <button class="chip" id="menuBtn">☰</button>
 </div>
 <div id="quest" class="hidden"></div>
@@ -19,6 +20,7 @@
 <button id="act"><span>F</span><small>Bicara</small></button>
 <div id="fade"></div>
 <div id="mp" class="hidden"><iframe id="mpF" title="Monopoli Sahabat" allow="autoplay"></iframe><button id="mpX" type="button">✕ Tutup Monopoli</button></div>
+<div id="kj" class="hidden"><iframe id="kjF" title="Kartu Jawab Gambar" allow="camera; autoplay; fullscreen"></iframe><button id="kjX" type="button">✕ Tutup Kartu Jawab</button></div>
 <div id="tv" class="hidden"><video id="tvVid" preload="metadata" playsinline controls controlsList="nodownload"></video><div id="tvMsg" class="hidden"><div style="font-size:54px">📺</div><b>Video pembelajaran segera hadir</b><small>Taruh videonya di assets/video/tv_belajar.mp4</small></div><button id="tvX" type="button">✕ Tutup TV</button></div>
 <div id="toast" class="hidden"></div>
 
@@ -61,5 +63,6 @@
 <script src="js/dekor.js"></script>
 <script src="js/suara.js"></script>
 <script src="js/tutor.js"></script>
+<script src="../guru-tutorial/guru-tutorial.js"></script>
 <script src="js/game.js"></script>
 </body></html>

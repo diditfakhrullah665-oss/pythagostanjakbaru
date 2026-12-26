@@ -19,7 +19,7 @@
   PP.screens.menu = function () {
     let onMsg = null, ifr = null, keyFwd = null;
     return {
-      html: `<div class="dn-wrap" id="dnWrap"><iframe class="dn-frame" title="Dunia DI SAPA" src="dunia/index.html" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`,
+      html: `<div class="dn-wrap" id="dnWrap"><iframe class="dn-frame" title="Dunia DI SAPA" src="dunia/index.html" allow="autoplay; fullscreen; camera" allowfullscreen></iframe></div>`,
       mount(root) {
         ifr = root.querySelector('.dn-frame');
         /* penutup "Memuat desa…" sampai dunia siap (atau maksimal 7 dtk) */
