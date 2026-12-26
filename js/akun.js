@@ -223,14 +223,43 @@
   @media (max-width:640px){.akun .ak2-grid{grid-template-columns:1fr}.akun .ak2-stage{height:clamp(80px,16vh,120px)}}
   @media (prefers-reduced-motion:reduce){.akun .ak2-big,.akun .ak2-sp,.akun .ak2-q{animation:none!important}}`; document.head.appendChild(c2); }
   function stopTutor() { try { window.PPTutor && PPTutor.stop(); } catch (e) { } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } try { window.PPA11y && PPA11y.stop && PPA11y.stop(); } catch (e) { } }
+
+  const AK3CSS = `
+  .akun .ak2-head{position:relative;text-align:center;padding:2px 0 6px}.akun .ak2-head p{margin:0}.akun .ak2-fields .fld>span{display:block;white-space:nowrap}.akun .ak2-fields .fld>span small{display:inline!important}
+  .akun .ak3-ttl{margin:2px 0 4px;color:#1B5FB0!important;-webkit-text-fill-color:#1B5FB0;background:none!important;-webkit-text-stroke:0;text-shadow:0 2px 0 #fff,0 4px 0 rgba(255,159,28,.55),0 6px 10px rgba(14,47,90,.3);animation:ak3Tt 3s ease-in-out infinite}
+  @keyframes ak3Tt{50%{transform:scale(1.04)}}
+  @keyframes ak3Sh{to{background-position:250% 0}}
+  .akun .ak3-fl{position:absolute;font-style:normal;font-size:clamp(16px,3.4vh,26px);animation:ak3Fl 4s ease-in-out infinite;opacity:.9;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+  .akun .ak3-fl.f1{left:4%;top:0}.akun .ak3-fl.f2{right:4%;top:2px;animation-delay:-1s}.akun .ak3-fl.f3{left:3%;top:46%;animation-delay:-2s}.akun .ak3-fl.f4{right:3%;top:48%;animation-delay:-3s}
+  @keyframes ak3Fl{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(10deg)}}
+  .akun .ak2-pick{animation:ak3In .6s cubic-bezier(.2,1.3,.4,1) both}.akun .ak2-fields .fld{animation:ak3In .5s ease both}.akun .ak2-fields .fld:nth-child(2){animation-delay:.08s}.akun .ak2-fields .fld:nth-child(3){animation-delay:.16s}
+  @keyframes ak3In{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .akun .ak3-i{font-style:normal;margin-right:5px;display:inline-block;animation:ak3Pop 3s ease-in-out infinite}
+  @keyframes ak3Pop{0%,90%,100%{transform:scale(1)}95%{transform:scale(1.3) rotate(-8deg)}}
+  .akun .ak2-fields input{border-radius:14px;transition:box-shadow .25s,transform .25s,border-color .25s}
+  .akun .ak2-fields input:focus{outline:0;border-color:#ff9f1c;box-shadow:0 0 0 4px rgba(255,159,28,.28),0 6px 14px rgba(27,95,176,.18);transform:translateY(-1px)}
+  .akun .ak3-guide{margin-top:8px;padding:9px 12px 10px;border-radius:16px;border:2px solid #7cc4f5;background:linear-gradient(160deg,#eaf6ff,#fff7d6);box-shadow:inset 0 2px 0 #fff,0 4px 0 rgba(27,95,176,.2);animation:ak3In .6s .25s ease both}
+  .akun .ak3-gh{display:flex;align-items:center;gap:7px;color:#0E2F5A;font-size:clamp(.82rem,2vh,.98rem)}
+  .akun .ak3-bulb{font-size:1.25em;animation:ak3Bulb 1.8s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffd23f)}@keyframes ak3Bulb{50%{transform:scale(1.2) rotate(8deg);filter:drop-shadow(0 0 12px #ffb02e)}}
+  .akun .ak3-badge{margin-left:auto;padding:2px 9px;border-radius:99px;background:#43a047;color:#fff;font-size:.68rem;font-weight:900;box-shadow:0 2px 0 #2d7a31}
+  .akun .ak3-guide ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+  .akun .ak3-guide li{display:flex;gap:8px;align-items:flex-start;font-size:clamp(.72rem,1.75vh,.84rem);line-height:1.35;color:#23406b}
+  .akun .ak3-guide li em{font-style:normal;flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(27,95,176,.25);font-size:.95rem}
+  .akun .ak3-guide li.rec em{background:#ffe27a;animation:ak3Bulb 2s ease-in-out infinite}
+  .akun .ak3-juri{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;padding:6px 8px 6px 10px;border-radius:12px;background:#fff;border:2px dashed #ff9f1c;font-size:clamp(.72rem,1.75vh,.84rem);color:#0E2F5A}
+  .akun .ak3-juri code{padding:1px 7px;border-radius:7px;background:#0E2F5A;color:#ffe27a;font-weight:900;letter-spacing:1px}
+  .akun .ak3-fill{position:relative;overflow:hidden;padding:5px 12px;border-radius:99px;border:2px solid #fff;cursor:pointer;color:#fff;font:900 .78rem Nunito,system-ui,sans-serif;background:linear-gradient(#ff9a4d,#f2570c);box-shadow:0 3px 0 #a8380a;animation:ak3Pu 1.6s ease-in-out infinite}
+  .akun .ak3-fill::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:ak3Sw 2.2s linear infinite}
+  .akun .ak3-fill.done{background:linear-gradient(#5fd068,#2f9a3c);box-shadow:0 3px 0 #1e6e28;animation:none}
+  @keyframes ak3Pu{50%{transform:scale(1.07)}}@keyframes ak3Sw{to{left:120%}}
+  .akun .ak2-go{box-shadow:0 5px 0 #1e6e28,0 10px 16px rgba(30,110,40,.35),inset 0 3px 0 rgba(255,255,255,.45);transition:transform .15s}.akun .ak2-go:hover{transform:translateY(-2px) scale(1.04)}
+  @media (prefers-reduced-motion:reduce){.akun .ak3-ttl,.akun .ak3-fl,.akun .ak3-i,.akun .ak3-bulb,.akun .ak3-fill,.akun .ak3-guide li.rec em{animation:none!important}}`;
   function loginScreen(role) {
     const guru = role === 'guru';
     return {
       html: `<div class="wrap narrow"><div class="panel fill pad scrollbox reg akun">
-        <div class="ak2-head"><h2 class="h-title">Masuk ${guru ? 'Guru' : 'Penjelajah'}</h2><p>Isi nama &amp; sekolah, pilih karakter, lalu masuk.</p></div>
-        <details class="ak-juri ak2-juri"><summary>🔑 Panduan juri &amp; pengunjung</summary>
-          <p>PIN dan kode ruang boleh <b>dikosongkan</b>, tetap bisa masuk.</p>
-          <p>Kode ruang kelas, Kode Guru, dan Panel Guru: <b>230297</b>.</p></details>
+        <div class="ak2-head"><i class="ak3-fl f1">⭐</i><i class="ak3-fl f2">📚</i><i class="ak3-fl f3">🌈</i><i class="ak3-fl f4">✏️</i><h2 class="h-title ak3-ttl">${guru ? '🎓' : '🧭'} Masuk ${guru ? 'Guru' : 'Penjelajah'}</h2><p>Isi nama &amp; sekolah, pilih karakter, lalu masuk.</p></div>
+
         <form id="akForm" autocomplete="off" novalidate>
          <div class="ak2-grid">
           <div class="ak2-pick" id="akPick">
@@ -239,13 +268,23 @@
             <button type="button" class="btn ak2-pickbtn" id="akPickBtn">🎭 Pilih Karakter</button>
           </div>
           <div class="ak2-fields">
-          <label class="fld"><span>${guru ? 'Nama guru' : 'Nama lengkap'} <b class="req">*</b></span><input id="akNama" maxlength="40" placeholder="Tulis namamu" required></label>
-          ${guru ? '' : '<label class="fld"><span>Kelas <b class="req">*</b></span><input id="akKelas" maxlength="12" placeholder="Contoh: 2A" required></label>'}
-          <label class="fld"><span>Nama sekolah <b class="req">*</b></span><input id="akSek" maxlength="60" placeholder="Contoh: SD Negeri 1 Pekanbaru" required></label>
+          <label class="fld"><span><em class="ak3-i">👤</em>${guru ? 'Nama guru' : 'Nama lengkap'} <b class="req">*</b></span><input id="akNama" maxlength="40" placeholder="Tulis namamu" required></label>
+          ${guru ? '' : '<label class="fld"><span><em class="ak3-i">🎒</em>Kelas <b class="req">*</b></span><input id="akKelas" maxlength="12" placeholder="Contoh: 2A" required></label>'}
+          <label class="fld"><span><em class="ak3-i">🏫</em>Nama sekolah <b class="req">*</b></span><input id="akSek" maxlength="60" placeholder="Contoh: SD Negeri 1 Pekanbaru" required></label>
           <div class="ak2-two">
-          <label class="fld"><span>PIN <small>opsional</small></span><input id="akPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4–8 angka"></label>
-          ${window.PPNet && PPNet.configured() ? `<label class="fld"><span>Kode ruang <small>opsional</small></span><input id="akRoom" maxlength="10" value="${esc(PPNet.room() !== PPNet.defaultRoom() && PPNet.room() || PPNet.fromUrl())}" placeholder="Kosong = umum" autocapitalize="characters" spellcheck="false"></label>` : ''}
-          </div></div></div>
+          <label class="fld"><span><em class="ak3-i">🔐</em>PIN <small>opsional</small></span><input id="akPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4–8 angka"></label>
+          ${window.PPNet && PPNet.configured() ? `<label class="fld"><span><em class="ak3-i">🚪</em>Kode ruang <small>opsional</small></span><input id="akRoom" maxlength="10" value="${esc(PPNet.room() !== PPNet.defaultRoom() && PPNet.room() || PPNet.fromUrl())}" placeholder="Kosong = umum" autocapitalize="characters" spellcheck="false"></label>` : ''}
+          </div>
+          <div class="ak3-guide" id="akGuide">
+            <div class="ak3-gh"><span class="ak3-bulb">💡</span><b>Panduan singkat</b><span class="ak3-badge">Boleh dikosongkan</span></div>
+            <ul>
+              <li><em>🔐</em><span><b>PIN</b> mengunci akunmu supaya aman. Tidak diisi pun <b>tetap bisa masuk</b>.</span></li>
+              <li><em>🚪</em><span><b>Kode ruang</b> menyatukan satu kelas secara online. Yang kodenya sama <b>saling terhubung</b> (papan peringkat, tugas, dan lain-lain). Kosong = ruang umum.</span></li>
+              <li class="rec"><em>⭐</em><span><b>Disarankan</b> mengisi kode ruang agar terhubung ke server online dengan teman satu kelas.</span></li>
+            </ul>
+            <div class="ak3-juri"><span>🎓 <b>Juri &amp; pengunjung:</b> PIN dan kode ruang <code>230297</code></span><button type="button" class="ak3-fill" id="akFill">✨ Isi otomatis</button></div>
+          </div>
+          </div></div>
           <p class="err" id="akErr" hidden></p><div class="ak-ask" id="akAsk" hidden></div>
           <div class="row center"><button class="btn green ak2-go" type="submit" id="akGo">Masuk ▶</button><button class="btn" type="button" data-go="splash">Kembali</button></div>
           <p class="ak-net" id="akNet"></p>
@@ -253,6 +292,8 @@
       mount(root) {
         const $ = s => root.querySelector(s), err = m => { const e = $('#akErr'); e.textContent = m; e.hidden = !m; };
         $('#akNet').innerHTML = online() ? '<span class="ak-ok">☁ Terhubung ke server. Akunmu tersimpan aman di sana.</span>' : '<span class="ak-off">📴 Server belum aktif. Akun disimpan di perangkat ini.</span>';
+        { const f = $('#akFill'); if (f) f.addEventListener('click', () => { $('#akPin').value = '230297'; const r = $('#akRoom'); if (r) r.value = '230297'; try { PPAudio.sfx('tick'); } catch (x) { } PP.ui.toast('PIN & kode ruang 230297 terisi ✓'); f.classList.add('done'); f.textContent = '✓ Terisi'; }); }
+        if (!document.getElementById('ak3css')) { const c3 = document.createElement('style'); c3.id = 'ak3css'; c3.textContent = AK3CSS; document.head.appendChild(c3); }
         let pilih = '';   // karakter yang dipilih di formulir ini
         const AVS = guru ? PP.AV_GURU : PP.AV, big = $('#akBig'), nmEl = $('#akNm');
         const setAv = k => { pilih = k;           big.innerHTML = PP.img(AVS[k].idle); $('#akPickBtn').textContent = '🎭 Ganti Karakter'; big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); nmEl.textContent = AVS[k].name; try { PPAudio.sfx('tick'); } catch (e) { } };
