@@ -80,6 +80,16 @@ html.luas textarea{min-height:270px;font-size:26px}html.luas .besar{font-size:30
 html.luas .piala{width:110px;height:110px}html.luas .cincin{width:200px;height:200px}html.luas .cincin b{width:156px;height:156px;font-size:68px}html.luas .bintang svg{width:64px;height:64px}
 html.luas .gulir{max-height:440px;overflow:auto}html.luas .baris{font-size:20px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+
+.pgd{display:block;width:100%;margin-top:10px;padding:8px 12px;border-radius:18px;background:rgba(255,255,255,.88);color:#43299c;font-family:Bl;font-size:17px;box-shadow:0 5px 0 rgba(45,28,74,.25);cursor:pointer}
+html.luas .pgd{font-size:22px;padding:12px 16px}
+.pgd-o{position:fixed;inset:0;z-index:99999;background:rgba(30,16,60,.72);display:flex;align-items:center;justify-content:center;padding:12px}
+.pgd-k{background:#fff;color:#2d1c4a;border-radius:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px;box-shadow:0 10px 0 rgba(45,28,74,.35);font-family:Bl,system-ui,sans-serif}
+.pgd-k h2{margin:0 0 8px;font-size:24px;color:#5b3fd1}
+.pgd-pin{display:flex;align-items:center;justify-content:center;gap:14px;background:#fff3c4;border:4px dashed #ff9416;border-radius:18px;padding:8px;margin:6px 0 10px}
+.pgd-pin small{font-size:16px}.pgd-pin b{font-size:44px;letter-spacing:.18em;color:#d96a00}
+.pgd-k ol{margin:6px 0 8px;padding-left:24px;font-size:17px;line-height:1.45}.pgd-n{font-size:14px;opacity:.8;margin:6px 0 10px}
+.pgd-k .besar{width:100%}
 </style></head><body>
 <div id="langit"></div><main id="m"></main>
 <script>
@@ -133,6 +143,12 @@ function pas(){var h=document.documentElement,m=document.querySelector('main'),v
   if(k&&k.parentNode.className==='tirai'&&!k.parentNode.hidden)k.style.zoom=Math.min(vw*.96/k.offsetWidth,vh*.94/k.offsetHeight,3)}
 window.addEventListener('resize',pas);document.addEventListener('load',pas,true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pas);
+/* ---------- panduan PIN untuk guru dan juri ---------- */
+function panduanPin(){var o=document.createElement('div');o.className='pgd-o';o.setAttribute('role','dialog');o.setAttribute('aria-label','Panduan PIN Guru');
+  o.innerHTML='<div class="pgd-k"><h2>🔑 Panduan PIN Guru &amp; Juri</h2><div class="pgd-pin"><small>PIN guru</small><b>'+PIN_GURU+'</b></div>'+
+  '<ol><li>Di beranda, sentuh <b>Rekap Nilai</b>.</li><li>Sentuh <b>Masuk sebagai guru</b> di bagian bawah, lalu ketik PIN <b>'+PIN_GURU+'</b>.</li><li>Sentuh nama siswa untuk memeriksa jawabannya.</li><li>Soal <b>Uraian</b> dinilai guru: pilih <b>10</b> (benar), <b>5</b> (sebagian), atau <b>0</b> (salah).</li><li>Sentuh <b>Unduh Excel (CSV)</b> untuk menyimpan rekap kelas.</li></ol>'+
+  '<p class="pgd-n">Tiap soal bernilai 10 poin, nilai akhir 0 sampai 100. Siswa tidak perlu PIN. Nilai tersimpan di perangkat ini dan dapat dikirim ke Google Sheets bila aplikasi tersambung.</p><button class="besar" id="pgdX" type="button">Mengerti</button></div>';
+  document.body.appendChild(o);var t=function(){o.remove()};o.querySelector('#pgdX').onclick=t;o.onclick=function(e){if(e.target===o)t()};o.querySelector('#pgdX').focus()}
 /* ---------- beranda ---------- */
 function beranda(){clearInterval(jamId);diam();S=null;
   function kartu(k){var p=PAKET[k];return '<button class="kartu" data-p="'+k+'" style="--c:'+p.c+';--d:'+p.d+'">'+IK[p.ik]+p.n+'<small>'+(k==='ur'?5:10)+' soal</small></button>'}
@@ -141,7 +157,8 @@ function beranda(){clearInterval(jamId);diam();S=null;
   (namaApp?'<p class="teks">Halo, '+esc(namaApp)+'!</p>':'<input id="nama" maxlength="30" autocomplete="off" aria-label="Namamu" placeholder="Tulis namamu di sini" value="'+esc(baca('am_nama',''))+'">')+'</div></div><div class="kol">'+
   '<div class="menu">'+kartu('pg')+kartu('cr')+kartu('ur')+'</div>'+
   '<button class="lebar" data-p="acak" style="--c:#ff9416;--d:#b86200">'+IK.acak+'<span>15 Soal Acak<small>Pilihan ganda, cerita, dan uraian</small></span></button>'+
-  '<button class="lebar" id="bR" style="--c:#6c4ee3;--d:#43299c">'+IK.rekap+'<span>Rekap Nilai<small>Lihat hasil belajar</small></span></button></div></div>');
+  '<button class="lebar" id="bR" style="--c:#6c4ee3;--d:#43299c">'+IK.rekap+'<span>Rekap Nilai<small>Lihat hasil belajar</small></span></button><button class="pgd" id="bPin" type="button">🔑 Panduan PIN Guru &amp; Juri</button></div></div>');
+  $('#bPin').onclick=panduanPin;
   if($('#nama'))$('#nama').oninput=function(){tulis('am_nama',this.value)};
   klik('[data-p]',function(e){mulai(e.dataset.p)});$('#bR').onclick=rekap}
 /* ---------- mengerjakan ---------- */
@@ -198,10 +215,10 @@ function daftar(f){var n=namaSiswa().toLowerCase();
   layar('<div class="atas"><button class="bulat" id="bH" aria-label="Beranda">'+IK.rumah+'</button><h1 style="flex:1;font-size:32px">'+(guru?'Rekap Kelas':'Nilaiku')+'</h1><span style="width:44px"></span></div>'+
   '<div class="panel gulir" id="dft"><div class="saring">'+['semua','pg','cr','ur','acak'].map(function(k){return '<button data-f="'+k+'" style="'+(k===f?'background:#5b3fd1;color:#fff':'')+'">'+(k==='semua'?'Semua':PAKET[k].n)+'</button>'}).join('')+'</div>'+
   (l.length?l.map(function(r){var h=hitung(r);return '<button class="baris" data-id="'+esc(r.id)+'"><div><b>'+esc(r.nama)+'</b><small>'+(PAKET[r.paket]||{n:''}).n+' · '+new Date(r.tanggal).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</small></div>'+(h.tunggu?'<b class="tunggu">Menunggu<br>dinilai</b>':'<b>'+h.nilai+'</b>')+'</button>'}).join(''):'<p class="teks" style="padding:20px">Belum ada nilai.</p>')+'</div>'+
-  (guru?'<button class="besar putih" id="bC">Unduh Excel (CSV)</button><button class="besar putih" id="bX">Keluar mode guru</button>':'<button class="besar putih" id="bG">Masuk sebagai guru</button>'));
+  (guru?'<button class="besar putih" id="bC">Unduh Excel (CSV)</button><button class="besar putih" id="bX">Keluar mode guru</button>':'<button class="besar putih" id="bG">Masuk sebagai guru</button><p class="teks" style="font-size:15px;margin:4px 0 0;text-align:center">PIN guru: <b>'+PIN_GURU+'</b> (juri dan guru)</p>'));
   $('#bH').onclick=beranda;klik('[data-f]',function(e){daftar(e.dataset.f)});
   klik('.baris',function(e){var r=semua().filter(function(x){return x.id===e.dataset.id})[0];if(guru)periksa(r);else hasil(r,true)});
-  if($('#bG'))$('#bG').onclick=function(){var p=prompt('PIN guru');if(p===PIN_GURU){guru=true;rekap()}else if(p!==null)alert('PIN salah')};
+  if($('#bG'))$('#bG').onclick=function(){var p=prompt('PIN guru (untuk juri dan guru: '+PIN_GURU+')');if(p===PIN_GURU){guru=true;rekap()}else if(p!==null)alert('PIN salah')};
   if($('#bX'))$('#bX').onclick=function(){guru=false;rekap()};
   if($('#bC'))$('#bC').onclick=unduh}
 function periksa(r){var h=hitung(r);
