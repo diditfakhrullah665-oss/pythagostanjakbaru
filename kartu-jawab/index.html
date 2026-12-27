@@ -85,12 +85,30 @@ h2{font-family:var(--fd);margin:0;line-height:1.05}
 .pita{align-self:center;position:relative;background:linear-gradient(#f9ecc6,#ecd49a);border:calc(.3*1cqw) solid #7a5424;border-radius:calc(.8*1cqw);padding:calc(.5*1cqw) calc(4*1cqw);font-family:var(--fd);font-weight:800;font-size:calc(2.2*1cqw);color:#5a2f10;letter-spacing:.06em;box-shadow:0 calc(.4*1cqw) 0 rgba(0,0,0,.3);flex:none}
 .pita::before,.pita::after{content:"";position:absolute;top:50%;width:calc(1.6*1cqw);height:calc(1.6*1cqw);margin-top:calc(-.8*1cqw);background:linear-gradient(135deg,#ffe28a,#c58a1c 60%,#8a5a0c);border:calc(.2*1cqw) solid #4a3008;transform:rotate(45deg)}
 .pita::before{left:calc(1.3*1cqw)}.pita::after{right:calc(1.3*1cqw)}
-.menu1{height:calc(12.5*1cqw);flex:none}.menu1 .rb{width:100%;height:100%}.menu4{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(1.9*1cqw)}
+.menu1 .rb .tx b{font-size:calc(2.1*1cqw)}
+.menu1{height:calc(12.5*1cqw);flex:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(1.9*1cqw)}.menu1 .rb{width:100%;height:100%}.menu4{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(1.9*1cqw)}
 .menu4 .rb{height:100%}
 
 /* kuis */
 .kiri{flex:1.3;min-width:0;display:flex;flex-direction:column;padding:calc(2*1cqw);gap:calc(1.2*1cqw)}
 .kanan{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(1*1cqw)}
+#susunPanel{display:none}
+.mSusun .kanan>*:not(#susunPanel){display:none!important}
+.mSusun #susunPanel{display:flex;flex-direction:column;justify-content:center;gap:calc(2.6*1cqw);height:100%;min-height:0}
+.deret{display:flex;justify-content:center;gap:calc(.9*1cqw);flex-wrap:nowrap}
+.hk{--n:6;width:min(calc(7.4*1cqw),calc(calc(33*1cqw)/var(--n)));aspect-ratio:1;flex:none;display:grid;place-items:center;border-radius:calc(1.1*1cqw);font:800 calc(3.6*1cqw) var(--fd);color:#5a3a00;user-select:none;touch-action:manipulation;padding:0}
+.deret.slot .hk{background:rgba(255,255,255,.7);border:calc(.28*1cqw) dashed #b98a14;color:#8f2433;cursor:pointer}
+.deret.slot .hk.isi{border-style:solid;background:#fff6d6}
+.deret.slot.benar .hk{background:#bff0c6;border:calc(.28*1cqw) solid #2f9a4a;color:#14602a;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.deret.slot.salah{animation:geser .45s}
+.deret.slot.salah .hk{border-color:#c0392b;background:#ffe0dc}
+@keyframes geser{20%{transform:translateX(-calc(1.2*1cqw))}40%{transform:translateX(calc(1.2*1cqw))}60%{transform:translateX(-calc(.8*1cqw))}80%{transform:translateX(calc(.8*1cqw))}}
+.deret.ubin .hk{background:linear-gradient(#ffe58a,#f1b93c);border:calc(.28*1cqw) solid #b98a14;box-shadow:0 calc(.5*1cqw) 0 #8a6410;cursor:pointer;transition:transform .12s}
+.deret.ubin .hk:active{transform:translateY(calc(.3*1cqw))}
+.deret.ubin .hk.pakai{visibility:hidden}
+.susunBtn{display:flex;gap:calc(1.2*1cqw);justify-content:center}
+.susunLbl{text-align:center;font:700 calc(1.5*1cqw) var(--fb,inherit);color:var(--ink2)}
+.kataBesar{display:flex;gap:calc(.6*1cqw)}.kataBesar i{font-style:normal;display:grid;place-items:center;width:calc(5*1cqw);height:calc(5*1cqw);border-radius:calc(1*1cqw);background:linear-gradient(#ffe58a,#f1b93c);border:calc(.25*1cqw) solid #b98a14;font:800 calc(3*1cqw) var(--fd);color:#5a3a00}
 .prog{display:flex;align-items:center;gap:calc(1*1cqw);font-family:var(--fd);font-size:calc(1.7*1cqw)}
 .prog .seg{display:flex;gap:calc(.3*1cqw);flex:1}
 .prog .seg i{height:calc(1*1cqw);flex:1;border-radius:99px;background:var(--line)}
@@ -276,10 +294,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="card kiri">
       <div class="prog"><span id="noSoal"></span><span class="tpill" id="tTema"></span><div class="seg" id="seg"></div><button class="btn abu sm" id="bBaca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>Bacakan</button></div>
       <div class="tanya" id="tanya"></div>
-      <div class="petunjuk"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="26" height="20" rx="4" fill="#fff" stroke="#8f2433" stroke-width="3"/><circle cx="20" cy="22" r="5" fill="#f4c24a" stroke="#8f2433" stroke-width="2.5"/><path d="M30 34l6 8 2-9 9-2z" fill="#f4c24a" stroke="#8f2433" stroke-width="2.5" stroke-linejoin="round"/></svg><span>Cari kartu yang gambarnya menjawab soal ini.</span><div class="clue" id="clue"><span>Awalan</span><b id="clueH">?</b></div></div>
+      <div class="petunjuk"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="26" height="20" rx="4" fill="#fff" stroke="#8f2433" stroke-width="3"/><circle cx="20" cy="22" r="5" fill="#f4c24a" stroke="#8f2433" stroke-width="2.5"/><path d="M30 34l6 8 2-9 9-2z" fill="#f4c24a" stroke="#8f2433" stroke-width="2.5" stroke-linejoin="round"/></svg><span id="petTeks">Cari kartu yang gambarnya menjawab soal ini.</span><div class="clue" id="clue"><span>Awalan</span><b id="clueH">?</b></div></div>
       <div class="panggung"><canvas id="avSoal" width="260" height="320"></canvas><div class="gel" id="gel"></div></div>
     </div>
     <div class="kanan">
+      <div id="susunPanel"><div class="susunLbl">Susun huruf menjadi jawaban</div><div class="deret slot" id="slotRow"></div><div class="deret ubin" id="tileRow"></div><div class="susunBtn"><button class="btn abu sm" id="sHapus">Hapus</button><button class="btn abu sm" id="sAcak">Acak ulang</button><button class="btn abu sm" id="sLewati">Lewati soal</button></div><div class="susunLbl" id="sInfo">Ketuk huruf, atau ketik dengan keyboard.</div></div>
       <div class="stagecam">
         <canvas id="stage" width="640" height="480"></canvas>
         <div class="sudut a"></div><div class="sudut b"></div><div class="sudut c"></div><div class="sudut d"></div>
@@ -3176,6 +3195,41 @@ function acakArr(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floo
 
 /* ================= PENGATURAN GURU (disimpan) ================= */
 var PG=Object.assign({soal:null,jumlah:CONFIG.jumlahSoal,acak:CONFIG.acak,auto:CONFIG.autoLanjut,pin:CONFIG.pinAwal,nama:CONFIG.namaUji}, bacaLS('kj3_set',{}));
+var KATA=CONFIG.kata||[
+ {tema:'fisik',kata:'MATA',k:'mata',t:'Alat tubuh untuk melihat bunga dan buku.',pen:'Mata dipakai untuk melihat. Jaga mata dengan tidak menatap layar terlalu lama.'},
+ {tema:'fisik',kata:'TELINGA',k:'telinga',t:'Alat tubuh untuk mendengar suara dan musik.',pen:'Telinga dipakai untuk mendengar. Jangan memasukkan benda ke dalam telinga.'},
+ {tema:'fisik',kata:'HIDUNG',k:'hidung',t:'Alat tubuh untuk mencium harumnya bunga.',pen:'Hidung dipakai untuk mencium bau dan bernapas.'},
+ {tema:'fisik',kata:'GIGI',k:'gigi',t:'Alat di dalam mulut untuk mengunyah makanan.',pen:'Gigi dipakai untuk mengunyah. Sikat gigi sesudah makan dan sebelum tidur.'},
+ {tema:'fisik',kata:'KAKI',k:'kaki',t:'Alat tubuh untuk berjalan dan berlari.',pen:'Kaki dipakai untuk berjalan dan berlari.'},
+ {tema:'fisik',kata:'TANGAN',k:null,t:'Alat tubuh untuk memegang pensil dan menulis.',pen:'Tangan dipakai untuk memegang, menulis, dan membantu orang lain.'},
+ {tema:'fisik',kata:'RAMBUT',k:'rambut',t:'Tumbuh di kepala. Ada yang lurus dan ada yang keriting.',pen:'Bentuk rambut setiap orang berbeda, dan semuanya bagus.'},
+ {tema:'hobi',kata:'MELUKIS',k:'melukis',t:'Hobi membuat gambar memakai kuas dan cat warna.',pen:'Melukis adalah hobi membuat gambar dengan kuas dan cat.'},
+ {tema:'hobi',kata:'BOLA',k:'bola',t:'Benda bulat yang ditendang saat bermain sepak di lapangan.',pen:'Bermain bola membuat badan sehat. Mainkan dengan jujur dan sportif.'},
+ {tema:'hobi',kata:'BERKEBUN',k:'berkebun',t:'Hobi menanam bunga dan sayur di halaman.',pen:'Berkebun melatih kesabaran dan merawat tanaman.'},
+ {tema:'hobi',kata:'MEMBACA',k:'membaca',t:'Hobi melihat huruf di buku agar kita pintar.',pen:'Membaca membuat kita tahu banyak hal.'},
+ {tema:'hobi',kata:'MENYANYI',k:'menyanyi',t:'Hobi bersuara mengikuti nada sebuah lagu.',pen:'Menyanyi membuat hati gembira.'},
+ {tema:'budaya',kata:'GADANG',k:'gadang',t:'Rumah adat Minangkabau bernama Rumah ... dengan atap runcing.',pen:'Rumah Gadang adalah rumah adat suku Minangkabau.'},
+ {tema:'budaya',kata:'JOGLO',k:'joglo',t:'Rumah adat suku Jawa bernama ...',pen:'Joglo adalah rumah adat suku Jawa.'},
+ {tema:'budaya',kata:'HONAI',k:'honai',t:'Rumah adat Papua beratap bulat dari jerami bernama ...',pen:'Honai adalah rumah adat Papua.'},
+ {tema:'budaya',kata:'BOLON',k:'bolon',t:'Rumah adat Batak di Sumatra Utara bernama Rumah ...',pen:'Rumah Bolon adalah rumah adat suku Batak.'},
+ {tema:'budaya',kata:'TIFA',k:'tifa',t:'Alat musik Papua yang dipukul bernama ...',pen:'Tifa adalah alat musik pukul dari Papua.'},
+ {tema:'budaya',kata:'ANGKLUNG',k:'angklung',t:'Alat musik bambu yang digoyangkan dari Jawa Barat.',pen:'Angklung dimainkan dengan cara digoyangkan.'},
+ {tema:'budaya',kata:'SASANDO',k:'sasando',t:'Alat musik petik dari Nusa Tenggara Timur bernama ...',pen:'Sasando adalah alat musik petik dari NTT.'},
+ {tema:'budaya',kata:'BATIK',k:'batik',t:'Kain bermotif indah yang berasal dari Jawa.',pen:'Batik adalah kain tradisional Indonesia dengan motif indah.'},
+ {tema:'agama',kata:'MASJID',k:'masjid',t:'Tempat ibadah umat Islam.',pen:'Masjid adalah tempat ibadah umat Islam.'},
+ {tema:'agama',kata:'GEREJA',k:'gereja',t:'Tempat ibadah umat Kristen dan Katolik.',pen:'Gereja adalah tempat ibadah umat Kristen dan Katolik.'},
+ {tema:'agama',kata:'PURA',k:'pura',t:'Tempat ibadah umat Hindu.',pen:'Pura adalah tempat ibadah umat Hindu.'},
+ {tema:'agama',kata:'VIHARA',k:'vihara',t:'Tempat ibadah umat Buddha.',pen:'Vihara adalah tempat ibadah umat Buddha.'},
+ {tema:'agama',kata:'KLENTENG',k:'klenteng',t:'Tempat ibadah umat Khonghucu.',pen:'Klenteng adalah tempat ibadah umat Khonghucu.'},
+ {tema:'sikap',kata:'MAAF',k:'maaf',t:'Kata yang kita ucapkan saat tidak sengaja membuat teman sedih.',pen:'Ucapkan maaf dengan tulus dan mau memaafkan.'},
+ {tema:'sikap',kata:'TOLONG',k:'tolong',t:'Kata sopan yang kita ucapkan saat meminta bantuan.',pen:'Ucapkan tolong dan terima kasih agar kita sopan.'},
+ {tema:'sikap',kata:'BERBAGI',k:'berbagi',t:'Memberi sebagian milik kita kepada teman yang membutuhkan.',pen:'Berbagi membuat teman senang dan persahabatan semakin erat.'},
+ {tema:'sikap',kata:'RUKUN',k:'ajak',t:'Hidup damai dan akur bersama teman, walau berbeda suku dan agama.',pen:'Rukun berarti hidup damai bersama, walau kita berbeda.'},
+ {tema:'sikap',kata:'JUJUR',k:null,t:'Berkata apa adanya dan tidak berbohong.',pen:'Anak jujur dipercaya oleh guru dan teman.'},
+ {tema:'sikap',kata:'SOPAN',k:null,t:'Berbicara halus dan hormat kepada guru dan orang tua.',pen:'Sopan santun membuat orang lain senang kepada kita.'},
+ {tema:'sikap',kata:'SALAM',k:'salaman',t:'Ucapan yang kita katakan saat bertemu teman dan guru.',pen:'Mengucapkan salam dan bersalaman menunjukkan sikap ramah.'}
+].map(function(w,i){ w.id='w'+(i+1); return w; });
+function aktifKata(tema){ return KATA.filter(function(w){ return !tema||tema==='semua'||w.tema===tema; }); }
 var SOAL=(PG.soal&&PG.soal.length)?PG.soal:CONFIG.soal.map(function(s,i){ return {id:'s'+(i+1),t:s.t,kunci:s.kunci,tema:s.tema,pen:s.pen,aktif:true}; });
 function simpanPG(){ PG.soal=SOAL; simpanLS('kj3_set',PG); if(typeof CONFIG.simpanPengaturan==='function'){ try{ CONFIG.simpanPengaturan(JSON.parse(JSON.stringify(PG))); }catch(e){} } }
 
@@ -3369,7 +3423,8 @@ function segarHub(){
 }
 function bangunHub(){
   var m1=$('#menu1'), m4=$('#menu4'); m1.innerHTML=''; m4.innerHTML='';
-  var b=rpg('kamera','Mulai kuis','Jawab soal dengan kartu gambar','emas'); b.style.height='100%'; b.onclick=function(){ ac(); bukaTema(); }; m1.appendChild(b);
+  var b=rpg('kamera','Kuis kartu','Pakai kartu gambar','emas'); b.style.height='100%'; b.onclick=function(){ ac(); bukaTema('kartu'); }; m1.appendChild(b);
+  var b2=rpg('semua','Susun kata','Susun huruf','emas'); b2.style.height='100%'; b2.onclick=function(){ ac(); bukaTema('susun'); }; m1.appendChild(b2);
   var d=[['kartu','Kartu','Lihat semua kartu',function(){ buka('kartu'); }],['bintang','Nilaiku','Skor dan bintangmu',function(){ buka('nilai'); }],['tanya','Cara main','Empat langkah mudah',function(){ bukaCara(); }],['kunci','Guru','Atur kunci dan rekap',function(){ masukGuru(); }]];
   d.forEach(function(x){ if(x[0]==='kunci'&&PERAN==='siswa') return; var bt=rpg(x[0],x[1],x[2]); bt.addEventListener('click',x[3]); m4.appendChild(bt); });
   if(m4.children.length===3) m4.lastChild.style.gridColumn='1 / span 2';
@@ -3381,33 +3436,42 @@ $('#caraTutup').onclick=function(){ $('#mCara').hidden=true; henti(); };
 $('#caraDengar').onclick=function(){ ac(); if(!panduan()) toast('Suara tidak tersedia atau dimatikan.'); };
 
 /* ================= PILIH TEMA DAN MULAI ================= */
-function bukaTema(){
+var TMODE='kartu';
+function bukaTema(mode){
+  TMODE=mode||'kartu'; $('#mTema h2').textContent=TMODE==='susun'?'Susun kata: pilih tema':'Pilih tema soal';
   var g=$('#temaGrid'); g.innerHTML='';
   var all=[{k:'semua',n:'Semua tema'}].concat(TEMA);
-  all.forEach(function(t){ var n=aktifSoal(t.k).length; var b=rpg('semua',t.n,n+' soal',t.k==='semua'?'emas kc':'kc'); if(!n) b.disabled=true; b.onclick=function(){ $('#mTema').hidden=true; mulaiKuis(t.k); }; g.appendChild(b); });
+  all.forEach(function(t){ var n=(TMODE==='susun'?aktifKata(t.k):aktifSoal(t.k)).length; var b=rpg('semua',t.n,n+(TMODE==='susun'?' kata':' soal'),t.k==='semua'?'emas kc':'kc'); if(!n) b.disabled=true; b.onclick=function(){ $('#mTema').hidden=true; if(TMODE==='susun') mulaiSusun(t.k); else mulaiKuis(t.k); }; g.appendChild(b); });
   $('#mTema').hidden=false;
 }
 $('#temaBatal').onclick=function(){ $('#mTema').hidden=true; };
 function mulaiKuis(tema){
   var list=aktifSoal(tema); if(!list.length) return toast('Belum ada soal aktif untuk tema ini.');
   if(PG.acak) list=acakArr(list); var n=PG.jumlah>0?Math.min(PG.jumlah,list.length):list.length; list=list.slice(0,n);
-  Q={list:list,i:0,b:0,s:0,k:0,u:0,pt:0,coba:0,jaw:[],tema:tema,poin:Math.round(100/n)}; buka('kuis'); $('#bLewati').hidden=false; tampilSoal();
+  Q={mode:'kartu',list:list,i:0,b:0,s:0,k:0,u:0,pt:0,coba:0,jaw:[],tema:tema,poin:Math.round(100/n)}; buka('kuis'); $('#v-kuis').classList.remove('mSusun'); $('#petTeks').textContent='Cari kartu yang gambarnya menjawab soal ini.'; $('#bLewati').hidden=false; tampilSoal();
+}
+function mulaiSusun(tema){
+  var list=aktifKata(tema); if(!list.length) return toast('Belum ada kata untuk tema ini.');
+  list=acakArr(list); var n=PG.jumlah>0?Math.min(PG.jumlah,list.length):list.length; list=list.slice(0,n);
+  matikan(); Q={mode:'susun',list:list,i:0,b:0,s:0,k:0,u:0,pt:0,coba:0,jaw:[],tema:'susun',poin:Math.round(100/n)}; buka('kuis'); $('#v-kuis').classList.add('mSusun'); $('#petTeks').textContent='Susun huruf-huruf menjadi jawabannya.'; tampilSoal();
 }
 
 /* ================= SOAL ================= */
 function tampilSoal(){
-  var s=Q.list[Q.i]; S.fase='scan'; S.trk=null; S.aktif=null; S.abaikan=null; Q.coba=0; simMeja=null; henti();
+  var s=Q.list[Q.i]; S.fase=Q.mode==='susun'?'susun':'scan'; S.trk=null; S.aktif=null; S.abaikan=null; Q.coba=0; simMeja=null; henti();
   $('#hasil').hidden=true; $('#noSoal').textContent='Soal '+(Q.i+1)+'/'+Q.list.length;
   var tm=temaDari(s.tema), tp=$('#tTema'); tp.textContent=tm.n; tp.style.background=tm.w;
   var seg=$('#seg'); seg.innerHTML=''; Q.list.forEach(function(_,i){ seg.appendChild(el('i', i<Q.i?'on':(i===Q.i?'now':''))); });
   var t=$('#tanya'); t.textContent=s.t; t.style.animation='none'; void t.offsetWidth; t.style.animation='';
   var lama=S.pembaca; do{ S.pembaca=IDSR[Math.floor(Math.random()*IDSR.length)]; }while(S.pembaca===lama&&IDSR.length>1);
-  $('#gel').textContent='Aku '+dataChar(S.pembaca).nama+'. Ayo, '+NAMA+'! Cari kartunya.'; segarClue(); bacaSoal();
+  $('#gel').textContent='Aku '+dataChar(S.pembaca).nama+'. Ayo, '+NAMA+'! '+(Q.mode==='susun'?'Susun katanya.':'Cari kartunya.'); segarClue(); bacaSoal();
+  if(Q.mode==='susun'){ bangunSusun(s); return; }
   $('#statusKamera').textContent=S.camOn?'Kamera menyala. Tunjukkan kartu gambar ke kamera.':'Menunggu kartu...'; tampilTerbaca(null,false);
 }
-function hurufClue(){ var s=Q.list[Q.i], kk=s&&kartuK(s.kunci); return kk?kk.judul.replace(/[^A-Za-z]/g,'').slice(0,Q.coba+1).toUpperCase().split('').join(', '):''; }
-function bacaSoal(){ var s=Q.list[Q.i]; if(!s) return false; return ucap('Soal nomor '+(Q.i+1)+'. '+s.t+' Petunjuk: jawabannya diawali huruf '+hurufClue()+'.',S.pembaca); }
-function segarClue(){ var s=Q.list[Q.i], kk=s&&kartuK(s.kunci); if(!kk) return; var h=kk.judul.replace(/[^A-Za-z]/g,'').slice(0,Q.coba+1).toUpperCase(); var b=$('#clueH'), c=$('#clue'); b.textContent=h; c.classList.remove('baru'); void c.offsetWidth; c.classList.add('baru'); }
+function judulJawab(s){ if(!s) return ''; if(s.kata) return s.kata; var kk=kartuK(s.kunci); return kk?kk.judul:''; }
+function hurufClue(){ return judulJawab(Q.list[Q.i]).replace(/[^A-Za-z]/g,'').slice(0,Q.coba+1).toUpperCase().split('').join(', '); }
+function bacaSoal(){ var s=Q.list[Q.i]; if(!s) return false; return ucap('Soal nomor '+(Q.i+1)+'. '+s.t+(Q.mode==='susun'?' Susun huruf-huruf menjadi katanya. Jumlah hurufnya '+s.kata.length+'.':'')+' Petunjuk: jawabannya diawali huruf '+hurufClue()+'.',S.pembaca); }
+function segarClue(){ var h=judulJawab(Q.list[Q.i]).replace(/[^A-Za-z]/g,'').slice(0,Q.coba+1).toUpperCase(); if(!h) return; var b=$('#clueH'), c=$('#clue'); b.textContent=h; c.classList.remove('baru'); void c.offsetWidth; c.classList.add('baru'); }
 function tampilTerbaca(no,kunci){
   var b=$('#terbaca'), cv=$('#tbCanvas'), tk=$('#tbTeks');
   if(!no){ b.className='terbaca kosong2'; cv.getContext('2d').clearRect(0,0,cv.width,cv.height); tk.innerHTML='Belum ada kartu terbaca.'; return; }
@@ -3415,6 +3479,7 @@ function tampilTerbaca(no,kunci){
 }
 $('#bBaca').onclick=function(){ ac(); if(!SUARA.on) return toast('Suara dimatikan. Tekan tombol Suara untuk menyalakan.'); if(!window.speechSynthesis) return toast('Suara tidak tersedia di perangkat ini.'); bacaSoal(); };
 $('#bLewati').onclick=function(){ if(S.fase==='scan'){ S.fase='tunggu'; periksa(null); } };
+$('#sLewati').onclick=function(){ if(S.fase==='susun'){ S.fase='tunggu'; periksaKata(null); } };
 function kunciKartu(no){ if(S.fase!=='scan') return; S.fase='tunggu'; S.aktif=no; bunyiKunci(); tampilTerbaca(no,true); $('#statusKamera').textContent='Kartu '+no+' terkunci. Memeriksa...'; setTimeout(function(){ periksa(no); },900); }
 function catat(s,ok,no){ Q.jaw.push({id:s.id,kartu:no||0,ok:ok,ke:Q.coba+1}); var st=stat[s.id]||(stat[s.id]={b:0,s:0}); if(ok) st.b++; else st.s++; simpanRekap(); }
 function periksa(no){
@@ -3455,6 +3520,49 @@ $('#bSuara').onclick=function(){ SUARA.on=!SUARA.on; simpanLS('kj3_suara',SUARA)
 aturSuaraTombol();
 (function(){ function pertama(){ document.removeEventListener('pointerdown',pertama,true); if(!PAN.mulai&&S.view==='hub'&&SUARA.on){ ac(); setTimeout(panduan,150); } } document.addEventListener('pointerdown',pertama,true); })();
 function tepuk(){ if(!SUARA.on) return; var a=ac(); if(!a) return; try{ var t=a.currentTime; for(var k=0;k<14;k++){ var n=a.sampleRate*.05, buf=a.createBuffer(1,n,a.sampleRate), d=buf.getChannelData(0); for(var i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2); var src=a.createBufferSource(); src.buffer=buf; var g=a.createGain(); g.gain.value=.12; var f=a.createBiquadFilter(); f.type='highpass'; f.frequency.value=1500; src.connect(f); f.connect(g); g.connect(a.destination); src.start(t+k*.11+Math.random()*.05); } }catch(e){} }
+
+/* ================= SUSUN KATA ================= */
+var SK={huruf:[],slot:[],kunci:false};
+function acakHuruf(k){ var a=k.split(''), uniq=a.filter(function(x,i){ return a.indexOf(x)===i; }).length; var r=a.slice(), tries=0; do{ r=acakArr(a); tries++; }while(uniq>1&&r.join('')===k&&tries<20); return r; }
+function bangunSusun(s){
+  SK.kata=s.kata; SK.huruf=acakHuruf(s.kata); SK.slot=[]; SK.kunci=false; for(var i=0;i<s.kata.length;i++) SK.slot.push(-1);
+  $('#sInfo').textContent='Ketuk huruf, atau ketik dengan keyboard.'; gambarSusun();
+}
+function kotakHuruf(txt,cls,fn){ var b=document.createElement('button'); b.type='button'; b.className='hk'+(cls?' '+cls:''); b.style.setProperty('--n',Math.max(5,SK.kata.length)); b.textContent=txt||''; if(fn) b.onclick=fn; return b; }
+function gambarSusun(){
+  var sr=$('#slotRow'), tr=$('#tileRow'); sr.textContent=''; tr.textContent=''; sr.className='deret slot';
+  SK.slot.forEach(function(ti,i){ var b=kotakHuruf(ti>=0?SK.huruf[ti]:'',ti>=0?'isi':'',function(){ lepasSlot(i); }); b.setAttribute('aria-label',ti>=0?'Huruf '+SK.huruf[ti]+', ketuk untuk melepas':'Kotak kosong '+(i+1)); sr.appendChild(b); });
+  var dipakai={}; SK.slot.forEach(function(ti){ if(ti>=0) dipakai[ti]=1; });
+  SK.huruf.forEach(function(h,i){ var b=kotakHuruf(h,dipakai[i]?'pakai':'',function(){ taruhHuruf(i); }); b.setAttribute('aria-label','Huruf '+h); tr.appendChild(b); });
+}
+function taruhHuruf(ti){ if(S.fase!=='susun'||SK.kunci) return; if(SK.slot.indexOf(ti)>=0) return; var k=SK.slot.indexOf(-1); if(k<0) return; SK.slot[k]=ti; nada(520+k*40,0,.08,'triangle',.12); gambarSusun(); if(SK.slot.indexOf(-1)<0){ SK.kunci=true; setTimeout(cekSusun,450); } }
+function lepasSlot(i){ if(S.fase!=='susun'||SK.kunci) return; if(SK.slot[i]<0) return; SK.slot[i]=-1; gambarSusun(); }
+function cekSusun(){ if(S.fase!=='susun') return; var j=SK.slot.map(function(ti){ return SK.huruf[ti]; }).join(''); S.fase='tunggu'; $('#slotRow').classList.add(j===SK.kata?'benar':'salah'); setTimeout(function(){ periksaKata(j); },j===SK.kata?500:600); }
+$('#sHapus').onclick=function(){ if(S.fase!=='susun'||SK.kunci) return; SK.slot=SK.slot.map(function(){ return -1; }); gambarSusun(); };
+$('#sAcak').onclick=function(){ if(S.fase!=='susun'||SK.kunci) return; SK.huruf=acakHuruf(SK.kata); SK.slot=SK.slot.map(function(){ return -1; }); gambarSusun(); };
+document.addEventListener('keydown',function(e){ if(S.view!=='kuis'||Q.mode!=='susun'||S.fase!=='susun'||e.ctrlKey||e.metaKey||e.altKey) return; var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT') return;
+  if(e.key==='Backspace'){ for(var i=SK.slot.length-1;i>=0;i--) if(SK.slot[i]>=0){ lepasSlot(i); break; } e.preventDefault(); return; }
+  if(/^[a-zA-Z]$/.test(e.key)){ var h=e.key.toUpperCase(); for(var i2=0;i2<SK.huruf.length;i2++){ if(SK.huruf[i2]===h&&SK.slot.indexOf(i2)<0){ taruhHuruf(i2); break; } } } });
+function catatKata(s,ok){ Q.jaw.push({id:s.id,kartu:0,ok:ok,ke:Q.coba+1}); var st=stat[s.id]||(stat[s.id]={b:0,s:0}); if(ok) st.b++; else st.s++; simpanRekap(); }
+function periksaKata(j){
+  var s=Q.list[Q.i], ok=(j===s.kata), ke=Q.coba+1;
+  if(typeof CONFIG.saatJawab==='function'){ try{ CONFIG.saatJawab({nama:NAMA,soalId:s.id,soal:s.t,tema:s.tema,mode:'susun',jawaban:j||null,benar:ok,percobaan:ke,poin:ok?(ke>1?Math.round(Q.poin/2):Q.poin):0}); }catch(e){} }
+  if(ok){ var P=Q.coba?Math.round(Q.poin/2):Q.poin; Q.pt+=P; Q.b++; if(Q.coba) Q.u++; catatKata(s,true); S.fase='hasil'; bunyiBenar(); perayaan('siu',function(){ hasilKata(true,s,P); }); return; }
+  if(j&&Q.coba===0){ Q.coba=1; catatKata(s,false); S.fase='ups'; perayaan('ups',function(){ SK.slot=SK.slot.map(function(){ return -1; }); SK.kunci=false; S.fase='susun'; $('#slotRow').classList.remove('salah'); gambarSusun(); segarClue(); $('#gel').textContent='Coba lagi, '+NAMA+'! Petunjuk bertambah.'; $('#sInfo').textContent='Kesempatan kedua. Susun lagi dengan teliti.'; ucap('Hampir! Coba sekali lagi. Petunjuknya: diawali huruf '+hurufClue()+'.',S.pembaca); },'Hampir! Susun lagi'); return; }
+  if(j||Q.coba) Q.s++; else Q.k++; catatKata(s,false); S.fase='hasil'; perayaan('semangat',function(){ hasilKata(false,s,0); },'Tidak apa-apa, semangat!');
+}
+function hasilKata(ok,s,P){
+  var kt=$('#kotak'); kt.innerHTML=''; kt.className='kotak'+(ok?'':' salah'); var last=(Q.i===Q.list.length-1), teks=el('div','teks'), kk=s.k?kartuK(s.k):null;
+  if(kk) kt.appendChild(kartuEl(kk.no,ok?'benar':'bukan','Gambar jawabannya',true)); else { var kb=el('div','kataBesar'); s.kata.split('').forEach(function(h){ kb.appendChild(el('i',null,h)); }); kt.appendChild(kb); }
+  if(ok){ kt.insertAdjacentHTML('afterbegin',BINTANG); teks.appendChild(el('h2',null,PUJI[Q.i%PUJI.length]+'!')); teks.appendChild(el('div','nama',s.kata+'. '+NAMA)); teks.appendChild(el('div','poin','+'+P+' poin'+(P<Q.poin?' (percobaan kedua)':'')));
+    var av=document.createElement('canvas'); av.className='av'; av.width=200; av.height=240; teks.appendChild(av); avBig=av; S.rayakan=performance.now();
+  } else { teks.appendChild(el('h2',null,'Belum tepat')); teks.appendChild(el('div','nama','Jawabannya: '+s.kata)); avBig=null; }
+  teks.appendChild(el('p','pen',s.pen));
+  var aksi=el('div','aksi'); var bn=el('button','btn',last?'Lihat nilai akhir':'Soal berikutnya'); bn.onclick=lanjut; aksi.appendChild(bn); teks.appendChild(aksi);
+  var t=el('p'); t.style.fontSize='1.5cqw'; teks.appendChild(t); kt.appendChild(teks); $('#hasil').hidden=false;
+  if(ok){ konfeti(); tepuk(); ucap(PUJI[Q.i%PUJI.length]+', '+NAMA+'! Katanya '+s.kata+'.',S.pembaca); } else ucap('Belum tepat. Jawabannya adalah '+s.kata+'. '+s.pen,S.pembaca);
+  var n=PG.auto; t.textContent='Lanjut otomatis dalam '+n+' detik'; clearInterval(autoT); autoT=setInterval(function(){ n--; if(n<=0){ clearInterval(autoT); lanjut(); } else t.textContent='Lanjut otomatis dalam '+n+' detik'; },1000);
+}
 
 /* ================= PERAYAAN ("SIUUU" saat benar, "UPS" saat salah) ================= */
 var PR={raf:0,on:false};
@@ -3538,11 +3646,11 @@ function selesai(){
   var nl=Math.min(100,Math.round(Q.pt)), k=kunciNama(NAMA), r=rekap[k]||(rekap[k]={nama:NAMA,main:0,riwayat:[],terbaik:0});
   r.nama=NAMA; r.main++; r.terbaik=Math.max(r.terbaik||0,nl); r.riwayat.push({t:Date.now(),tema:Q.tema,b:Q.b,u:Q.u,s:Q.s,k:Q.k,n:Q.list.length,nilai:nl}); if(r.riwayat.length>30) r.riwayat.shift(); simpanRekap();
   kt.insertAdjacentHTML('afterbegin',BINTANG);
-  var teks=el('div','teks'); teks.style.textAlign='center'; teks.style.maxWidth='none'; teks.appendChild(el('h2',null,'Kuis selesai!')); teks.appendChild(el('div','nama',NAMA)); teks.appendChild(el('div','poin',nl+' poin'));
+  var teks=el('div','teks'); teks.style.textAlign='center'; teks.style.maxWidth='none'; teks.appendChild(el('h2',null,Q.mode==='susun'?'Susun kata selesai!':'Kuis selesai!')); teks.appendChild(el('div','nama',NAMA)); teks.appendChild(el('div','poin',nl+' poin'));
   teks.appendChild(el('p',null,Q.b+' benar'+(Q.u?' ('+Q.u+' di percobaan kedua)':'')+', '+Q.s+' salah, '+Q.k+' dilewati dari '+Q.list.length+' soal.'));
   var av=document.createElement('canvas'); av.className='av'; av.width=200; av.height=240; av.style.margin='0 auto'; teks.appendChild(av); avBig=av; S.rayakan=performance.now(); ucap('Kuis selesai! Nilaimu '+nl+'. '+(nl>=80?'Hebat sekali, ':(nl>=50?'Bagus, ':'Terus semangat, '))+NAMA+'!',S.pembaca||charId());
   var aksi=el('div','aksi'); aksi.style.justifyContent='center';
-  var b0=el('button','btn','Main lagi'); b0.onclick=function(){ stopKonfeti(); $('#hasil').hidden=true; avBig=null; S.fase='idle'; bukaTema(); };
+  var b0=el('button','btn','Main lagi'); b0.onclick=function(){ stopKonfeti(); $('#hasil').hidden=true; avBig=null; S.fase='idle'; bukaTema(Q.mode); };
   var b1=el('button','btn bi','Lihat nilaiku'); b1.onclick=function(){ stopKonfeti(); $('#hasil').hidden=true; avBig=null; buka('nilai'); };
   var b2=el('button','btn abu','Menu'); b2.onclick=function(){ stopKonfeti(); $('#hasil').hidden=true; avBig=null; buka('hub'); };
   aksi.appendChild(b0); aksi.appendChild(b1); aksi.appendChild(b2); teks.appendChild(aksi); kt.appendChild(teks); bunyiBenar(); konfeti();
@@ -3641,7 +3749,7 @@ function renderNilai(){
   var last=r.riwayat[r.riwayat.length-1], bt=last.nilai>=80?3:(last.nilai>=50?2:1);
   var sk=el('div','skorB'); sk.appendChild(el('div','lbl','Nilai terakhir')); sk.appendChild(el('div','ang',last.nilai)); var st=el('div','bt'); for(var i=0;i<3;i++) st.insertAdjacentHTML('beforeend',bintangSvg(i<bt)); sk.appendChild(st); sk.appendChild(el('div','lbl','Terbaik: '+r.terbaik+'. Main '+r.main+' kali.')); box.appendChild(sk);
   var rw=el('div','riw'); rw.appendChild(el('h2',null,'Riwayat '+NAMA)); rw.firstChild.style.fontSize='2.8cqw';
-  r.riwayat.slice(-5).reverse().forEach(function(x){ var row=el('div','row'); var tm=x.tema==='semua'?{n:'Semua tema',w:'#8f2433'}:temaDari(x.tema); var tp=el('span','tpill',tm.n); tp.style.background=tm.w; row.appendChild(tp); row.appendChild(el('span',null,x.b+' benar, '+x.s+' salah, '+x.k+' dilewati')); row.appendChild(el('span',null,new Date(x.t).toLocaleDateString('id-ID',{day:'numeric',month:'short'}))); row.appendChild(el('b',null,x.nilai)); rw.appendChild(row); });
+  r.riwayat.slice(-5).reverse().forEach(function(x){ var row=el('div','row'); var tm=x.tema==='semua'?{n:'Semua tema',w:'#8f2433'}:(x.tema==='susun'?{n:'Susun kata',w:'#2a7f8f'}:temaDari(x.tema)); var tp=el('span','tpill',tm.n); tp.style.background=tm.w; row.appendChild(tp); row.appendChild(el('span',null,x.b+' benar, '+x.s+' salah, '+x.k+' dilewati')); row.appendChild(el('span',null,new Date(x.t).toLocaleDateString('id-ID',{day:'numeric',month:'short'}))); row.appendChild(el('b',null,x.nilai)); rw.appendChild(row); });
   var bb=el('div','baris'); var b1=el('button','btn','Main lagi'); b1.onclick=function(){ bukaTema(); }; bb.appendChild(b1); rw.appendChild(bb); box.appendChild(rw);
 }
 
@@ -3778,7 +3886,7 @@ window.KartuJawab.ambilPengaturan=function(){ return JSON.parse(JSON.stringify(O
 /* ================= MULAI ================= */
 NAMA=namaLogin(); renderSim(); bangunHub(); segarHeader(); $('#kosong').hidden=false;
 window.KartuJawab.ready=siapKartu().then(function(){ segarHub(); setTimeout(function(){ if(S.view==='hub'&&!PAN.sudah&&SUARA.on){ PAN.sudah=true; ucap(teksPanduan(),charId()); } },900); });
-window.KartuJawab._uji={S:S,get Q(){return Q;},bacaKartu:bacaKartu,simTaruh:simTaruh,kartuK:kartuK,kartuNo:kartuNo,buka:buka,mulaiKuis:mulaiKuis,lembarCanvas:lembarCanvas,get KARTU(){return KARTU;},get SOAL(){return SOAL;},get rekap(){return rekap;},PG:PG,masukGuru:masukGuru,bukaTema:bukaTema};
+window.KartuJawab._uji={get SK(){return SK;},S:S,get Q(){return Q;},bacaKartu:bacaKartu,simTaruh:simTaruh,kartuK:kartuK,kartuNo:kartuNo,buka:buka,mulaiKuis:mulaiKuis,lembarCanvas:lembarCanvas,get KARTU(){return KARTU;},get SOAL(){return SOAL;},get rekap(){return rekap;},PG:PG,masukGuru:masukGuru,bukaTema:bukaTema};
 })();
 </script>
 
