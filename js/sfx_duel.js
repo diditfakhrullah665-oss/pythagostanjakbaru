@@ -80,6 +80,20 @@
       else if (t === 'ice') { noise({ dur: .35, f: 7000, vol: .5, type: 'highpass', atk: .003 }); [2400, 3100, 1900, 3600].forEach((f, i) => tone({ f0: f, f1: f * .6, dur: .15, vol: .15, delay: i * .03, type: 'triangle' })); tone({ f0: 100, f1: 45, dur: .3, vol: .5 }); }
       else { noise({ dur: .5, f: 6000, f2: 200, vol: .8, atk: .002, type: 'bandpass', q: .6 }); tone({ f0: 70, f1: 30, dur: .9, vol: .8 }); }
     },
+    /* pukulan menghancurkan: benturan keras + retakan/pecahan; big = pukulan terakhir lebih dahsyat */
+    smash(big) {
+      noise({ dur: .09, f: 3500, vol: .8, atk: .001, type: 'bandpass', q: .7 }); tone({ f0: 150, f1: 40, dur: .3, vol: .9 }); noise({ dur: .25, f: 900, f2: 150, vol: .6, atk: .002 });
+      for (let i = 0; i < 5; i++) noise({ dur: .05, f: 2500 + i * 600, vol: .35, type: 'highpass', delay: .03 + i * .035, atk: .001 });
+      if (big) { tone({ f0: 70, f1: 28, dur: .6, vol: 1 }); noise({ dur: .5, f: 5000, f2: 400, vol: .5, type: 'bandpass', q: 1 }); }
+    },
+    /* cipratan basah */
+    splat() { noise({ dur: .22, f: 700, f2: 200, vol: .5, type: 'bandpass', q: 3, atk: .01 }); tone({ f0: 260, f1: 90, dur: .12, vol: .3, type: 'triangle' }); },
+    /* sorak selebrasi: arpeggio naik + tepuk tangan */
+    cheer() {
+      [523, 659, 784, 1047, 1319].forEach((f, i) => { tone({ f0: f, dur: .3, vol: .22, delay: i * .1, type: 'triangle' }); tone({ f0: f * 2, dur: .2, vol: .08, delay: i * .1, type: 'sine' }); });
+      for (let i = 0; i < 14; i++) noise({ dur: .08, f: 3000 + Math.random() * 2500, vol: .22, type: 'bandpass', q: .8, atk: .002, delay: .5 + i * .11 + Math.random() * .05 });
+      tone({ f0: 1568, dur: .6, vol: .2, delay: .55, type: 'triangle' });
+    },
     /* musik seram saat duel: dengung rendah sumbang + detak jantung + angin + sengatan nada sumbang. Berhenti sendiri bila layar duel hilang. */
     horrorStart() {
       const c = ctx(); if (!c || H.on) return; H.on = true;
