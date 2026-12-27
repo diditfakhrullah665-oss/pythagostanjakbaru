@@ -34,7 +34,7 @@ let colliders=[],objs=[],npcs=[];const gates=[],ponds=[],fx=[];
 let ground,g,SC=null,WW=34,WH=32;const SCN={};
 const keys={};let joy={x:0,y:0};
 let near=null,nearTrophy=false,nearDoor=null,nearExit=false,talkNpc=null,talking=false,track=null,zone='pendahuluan';
-const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false,nearMP=false,nearKJ=false;const MPP={x:12*TS+8,y:21*TS},KJP={x:31*TS,y:25*TS+4};
+const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false,nearMP=false,nearKJ=false,nearTS=false,nearAS=false;const MPP={x:12*TS+8,y:21*TS},KJP={x:31*TS,y:25*TS+4},TSP={x:26*TS+8,y:34*TS+8},ASP={x:7*TS+8,y:34*TS+8};
 const DESA={nama:'Desa DI SAPA',warna:'#7a5bd6'};
 const houseOf=id=>RUMAH.find(h=>h.ids.includes(id));
 const doorX=h=>h.tx*TS+48;
@@ -109,6 +109,8 @@ function buildOutdoor(){
  objs.push({y:TVP.y,draw:drawTV});addCol(TVP.x-20,TVP.y-12,40,12);
  objs.push({y:MPP.y,draw:drawMP});addCol(MPP.x-22,MPP.y-10,44,10);
  objs.push({y:KJP.y,draw:drawKJ});addCol(KJP.x-18,KJP.y-10,36,10);
+ objs.push({y:TSP.y,draw:drawTS});addCol(TSP.x-20,TSP.y-10,40,10);
+ objs.push({y:ASP.y,draw:drawAS});addCol(ASP.x-20,ASP.y-10,40,10);
  [['bgn_masjid',1],['bgn_gereja',5],['bgn_pura',9],['bgn_vihara',22],['bgn_klenteng',26]].forEach(([k,tx])=>addBuilding(k,tx,29));
  /* papan "Tempat Ibadah" */
  [[2,'Tempat Ibadah'],[24,'Tempat Ibadah']].forEach(([tx])=>{const px=tx*TS+(tx<10?24:24),py=29*TS+4;objs.push({y:py+8,draw:c=>{rect(c,px-1,py,2,8,'#5b3a26');rect(c,px-24,py-8,48,9,'#a9783f');rect(c,px-24,py-8,48,1,'#5b3a26');rect(c,px-24,py,48,1,'#5b3a26');c.font='bold 5px sans-serif';c.textAlign='center';c.fillStyle='#3a2410';c.fillText('Tempat Ibadah',px,py-2)}})});
@@ -293,6 +295,60 @@ function openKJ(){
  const nm=(SAVE&&SAVE.name)?SAVE.name:'';
  f.src='../kartu-jawab/index.html'+(nm?'?nama='+encodeURIComponent(nm):'');w.classList.remove('hidden');
 }
+function stBoard(c,x,y,t1,t2,col,bob){
+ c.save();c.font='bold 6px sans-serif';c.textAlign='center';c.lineWidth=2.4;c.strokeStyle='#2a1c2e';c.strokeText(t1,x,y-53+bob);c.fillStyle=col;c.fillText(t1,x,y-53+bob);
+ c.font='bold 5px sans-serif';c.strokeText(t2,x,y-46+bob);c.fillStyle='#fff';c.fillText(t2,x,y-46+bob);c.restore()}
+function drawTS(c){
+ const x=TSP.x,y=TSP.y,t=T/1000,bob=Math.sin(T/230)*2;
+ c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y+2,24,6,0,0,7);c.fill();
+ /* bilik tebak-tebakan: atap bergaris dan papan tanya */
+ rect(c,x-21,y-10,3,10,'#5b3a26');rect(c,x+18,y-10,3,10,'#5b3a26');rect(c,x-22,y-12,44,3,'#7a4f26');
+ rect(c,x-22,y-34,44,6,'#7B4FD0');for(let i=0;i<6;i++)rect(c,x-22+i*8,y-34,4,6,'#F4C84A');rect(c,x-22,y-28,44,1,'#4b2f86');
+ rect(c,x-19,y-27,38,15,'#E9E0FF');rect(c,x-19,y-27,38,1,'#4b2f86');
+ /* tanda tanya besar yang berdenyut */
+ const pu=1+Math.sin(t*3)*.08;c.save();c.translate(x-8,y-19);c.scale(pu,pu);c.font='bold 16px sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=2.5;c.strokeStyle='#4b2f86';c.strokeText('?',0,0);c.fillStyle='#FFD23F';c.fillText('?',0,0);c.restore();
+ /* siluet teman yang harus ditebak */
+ c.fillStyle='#8b78c8';c.beginPath();c.arc(x+9,y-22,4,0,7);c.fill();rect(c,x+4,y-18,10,6,'#8b78c8');
+ /* anak berpikir di samping bilik */
+ const bx=x+27,b=Math.sin(t*2.4)*.8;
+ rect(c,bx-4,y-11,8,3,'#35405A');rect(c,bx-4,y-20+b,8,9,'#E0525E');
+ rect(c,bx-4.5,y-29+b,9,9,'#f0c29b');rect(c,bx-5,y-30+b,10,4,'#2B1B14');rect(c,bx-3,y-25+b,1.5,1.5,'#2B1B14');rect(c,bx+1,y-25+b,1.5,1.5,'#2B1B14');
+ rect(c,bx-8,y-19+b,5,2,'#E0525E');rect(c,bx-9,y-23+b,3,3,'#f0c29b');
+ if(Math.sin(t*2)>-.2){c.font='bold 7px sans-serif';c.textAlign='center';c.lineWidth=2;c.strokeStyle='#4b2f86';c.strokeText('?',bx+8,y-34+b);c.fillStyle='#fff';c.fillText('?',bx+8,y-34+b)}
+ stBoard(c,x,y,'Tebak Siapa Aku','Dekati untuk bermain','#e6d6ff',bob);
+ if(nearTS){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(x-26,y-40,60,44)}}
+function drawAS(c){
+ const x=ASP.x,y=ASP.y,t=T/1000,bob=Math.sin(T/230+1)*2;
+ c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y+2,24,6,0,0,7);c.fill();
+ /* meja ujian dan lembar soal */
+ rect(c,x-22,y-12,44,3,'#5b3a26');rect(c,x-20,y-9,3,9,'#5b3a26');rect(c,x+17,y-9,3,9,'#5b3a26');
+ rect(c,x-15,y-18,16,6,'#fff');rect(c,x-15,y-18,16,1,'#c9d3df');for(let i=0;i<3;i++)rect(c,x-13,y-16+i*2,11,1,'#7a8fa8');
+ rect(c,x+3,y-17,3,5,'#F2A900');rect(c,x+3,y-18,3,1,'#E0525E');
+ /* papan tulis kecil bertuliskan A B C */
+ rect(c,x-12,y-42,26,20,'#5b3a26');rect(c,x-11,y-41,24,18,'#1f6b4a');
+ c.font='bold 6px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.fillText('A  B  C',x+1,y-30);
+ const ck=Math.floor(t/1.2)%3;rect(c,x-8+ck*8,y-28,5,1,'#FFD23F');
+ /* jam dinding berdetak */
+ c.fillStyle='#fff';c.beginPath();c.arc(x+20,y-36,5,0,7);c.fill();c.strokeStyle='#5b3a26';c.lineWidth=1;c.stroke();
+ c.strokeStyle='#2a1c2e';c.lineWidth=.9;c.beginPath();c.moveTo(x+20,y-36);c.lineTo(x+20+Math.cos(t*2)*3.4,y-36+Math.sin(t*2)*3.4);c.stroke();c.beginPath();c.moveTo(x+20,y-36);c.lineTo(x+20,y-39);c.stroke();
+ /* anak menulis */
+ const bx=x-27,b=Math.sin(t*5)*.6;
+ rect(c,bx-4,y-11,8,3,'#35405A');rect(c,bx-4,y-20,8,9,'#2D9CDB');
+ rect(c,bx-4.5,y-29,9,9,'#f0c29b');rect(c,bx-5,y-30,10,4,'#2B1B14');rect(c,bx-3,y-25,1.5,1.5,'#2B1B14');rect(c,bx+1,y-25,1.5,1.5,'#2B1B14');
+ rect(c,bx+4,y-17+b,6,2,'#2D9CDB');rect(c,bx+9,y-17+b,2,2,'#f0c29b');
+ stBoard(c,x,y,'Asesmen Sumatif','Dekati untuk mengerjakan','#bff0ff',bob);
+ if(nearAS){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(x-34,y-46,62,50)}}
+function openFrame(id,src,hint){
+ if(mode!=='play')return;const w=$('#'+id),f=$('#'+id+'F');setMode(id);player.moving=false;
+ try{window.GuruTutorial&&GuruTutorial.tutup()}catch(e){}
+ f.src=src;w.classList.remove('hidden');
+ const nm=(SAVE&&SAVE.name)?SAVE.name:'';let guru=false;try{guru=!!(parent.PP&&parent.PP.isTeacher&&parent.PP.isTeacher())}catch(e){}
+ f.onload=()=>{try{f.contentWindow.postMessage({type:'kj-siswa',nama:nm,peran:guru?'guru':'siswa'},'*')}catch(e){}};
+}
+function closeFrame(id){const w=$('#'+id),f=$('#'+id+'F');w.classList.add('hidden');f.onload=null;f.src='about:blank';f.removeAttribute('src');if(mode===id)setMode('play')}
+function openTS(){const nm=(SAVE&&SAVE.name)?SAVE.name:'';openFrame('ts','../tebak-siapa-aku/index.html'+(nm?'?nama='+encodeURIComponent(nm):''))}
+function openAS(){const nm=(SAVE&&SAVE.name)?SAVE.name:'';openFrame('as','../asesmen-sumatif/index.html'+(nm?'?nama='+encodeURIComponent(nm):''))}
+$('#tsX').onclick=()=>closeFrame('ts');$('#asX').onclick=()=>closeFrame('as');
 function closeKJ(){const w=$('#kj'),f=$('#kjF');w.classList.add('hidden');f.src='about:blank';f.removeAttribute('src');if(mode==='kj')setMode('play')}
 $('#kjX').onclick=closeKJ;
 $('#guruBtn').onclick=()=>{if(mode!=='play')return;try{sfx('click')}catch(e){}if(window.GuruTutorial)GuruTutorial.mulai()};
@@ -406,12 +462,14 @@ function update(dt){
  npcs.forEach(o=>wander(o,dt)); if(SC.fauna)SC.fauna.forEach(o=>wander(o,dt));
  if(!SC.indoor)updFish(dt);
  let best=null,bd=30;npcs.forEach(n=>{if(n.amb)return;const d=Math.hypot(player.x-n.px,(player.y-n.py)*1.2);if(d<bd){bd=d;best=n}});
- near=best;nearTrophy=false;nearDoor=null;nearExit=false;nearTV=false;nearMP=false;nearKJ=false;
+ near=best;nearTrophy=false;nearDoor=null;nearExit=false;nearTV=false;nearMP=false;nearKJ=false;nearTS=false;nearAS=false;
  if(!SC.indoor){
   if(!near&&Math.hypot(player.x-TROPHY.x,(player.y-TROPHY.y)*1.2)<32)nearTrophy=true;
   if(!near&&Math.hypot(player.x-TVP.x,(player.y-TVP.y-8)*1.1)<34){nearTV=true;if(!openTV.hint){openTV.hint=1;toast('📺 Televisi ini bisa ditonton! Tekan <b>F</b> atau tombol Bicara')}}
   if(!near&&!nearTV&&Math.hypot(player.x-MPP.x,(player.y-MPP.y-8)*1.1)<34){nearMP=true;if(!openMP.hint){openMP.hint=1;toast('🎲 Ada permainan Monopoli Sahabat! Tekan <b>F</b> atau tombol Bicara')}}
   if(!near&&!nearTV&&!nearMP&&Math.hypot(player.x-KJP.x,(player.y-KJP.y-8)*1.1)<34){nearKJ=true;if(!openKJ.hint){openKJ.hint=1;toast('🃏 Ada Kartu Jawab Gambar! Tekan <b>F</b> atau tombol Bicara')}}
+  if(!near&&!nearTV&&!nearMP&&!nearKJ&&Math.hypot(player.x-TSP.x,(player.y-TSP.y-8)*1.1)<34){nearTS=true;if(!openTS.hint){openTS.hint=1;toast('❓ Ada permainan Tebak Siapa Aku! Tekan <b>F</b> atau tombol Bicara')}}
+  if(!near&&!nearTV&&!nearMP&&!nearKJ&&!nearTS&&Math.hypot(player.x-ASP.x,(player.y-ASP.y-8)*1.1)<34){nearAS=true;if(!openAS.hint){openAS.hint=1;toast('📝 Ada Asesmen Sumatif! Tekan <b>F</b> atau tombol Bicara')}}
   for(const h of RUMAH){if(Math.abs(player.x-doorX(h))<24&&player.y>BASE-4&&player.y<BASE+24)nearDoor=h}
   if(nearDoor&&player.moving&&player.dir==='up'&&Math.abs(player.x-doorX(nearDoor))<11&&player.y<=BASE+4){enterHouse(nearDoor);return}
  }else{
@@ -419,7 +477,7 @@ function update(dt){
   if(player.y>(WH-1)*TS+6){leaveHouse();return}
  }
  const pr=$('#prompt'),ac=$('#act');
- if(near||nearTrophy||nearDoor||nearExit||nearTV||nearMP||nearKJ){
+ if(near||nearTrophy||nearDoor||nearExit||nearTV||nearMP||nearKJ||nearTS||nearAS){
   let tx,ty,tt;
   if(near){tx=near.px;ty=near.py-66;tt='Bicara: '+esc(near.nama)}
   else if(nearDoor){tx=doorX(nearDoor);ty=BASE-44;tt='Masuk: '+esc(nearDoor.pendek)}
@@ -427,9 +485,11 @@ function update(dt){
   else if(nearTV){tx=TVP.x;ty=TVP.y-64;tt='Tonton '+TV_JUDUL}
   else if(nearMP){tx=MPP.x;ty=MPP.y-62;tt='Main Monopoli Sahabat'}
   else if(nearKJ){tx=KJP.x;ty=KJP.y-62;tt='Main Kartu Jawab Gambar'}
+  else if(nearTS){tx=TSP.x;ty=TSP.y-62;tt='Main Tebak Siapa Aku'}
+  else if(nearAS){tx=ASP.x;ty=ASP.y-62;tt='Kerjakan Asesmen Sumatif'}
   else{tx=TROPHY.x;ty=TROPHY.y-66;tt='Ambil piala'}
   pr.classList.remove('hidden');pr.style.left=((tx-camX)*S/dpr)+'px';pr.style.top=((ty-camY)*S/dpr)+'px';
-  pr.innerHTML='<kbd>F</kbd> ▸ '+tt;ac.classList.add('ready');$('#act small').textContent=near?'Bicara':nearTV?'Tonton':nearMP||nearKJ?'Main':nearTrophy?'Piala':nearExit?'Keluar':'Masuk'}
+  pr.innerHTML='<kbd>F</kbd> ▸ '+tt;ac.classList.add('ready');$('#act small').textContent=near?'Bicara':nearTV?'Tonton':nearMP||nearKJ||nearTS?'Main':nearAS?'Kerjakan':nearTrophy?'Piala':nearExit?'Keluar':'Masuk'}
  else{pr.classList.add('hidden');ac.classList.remove('ready');$('#act small').textContent='Bicara'}
 }
 /* pindah ruang (dengan layar memudar) */
@@ -519,6 +579,8 @@ function interact(){
  else if(nearTV)openTV();
  else if(nearMP)openMP();
  else if(nearKJ)openKJ();
+ else if(nearTS)openTS();
+ else if(nearAS)openAS();
  else if(nearTrophy){ if(doneCount('penutup')>=subs('penutup').length)openFinal(); else{sfx('buzz');toast('🏆 Selesaikan 3 kegiatan Penutup dulu (Kak Latih, Bu Refleksi, Pak Jawab)')}}
 }
 
@@ -686,7 +748,7 @@ addEventListener('keydown',e=>{
  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
  if(mode==='play'||mode==='dialog'){keys[k]=true}
  if(k==='f'||k==='enter'||k===' '){if(mode==='play'||mode==='dialog')interact()}
- else if(k==='escape'){if(mode==='play')openMenu();else if(mode==='menu')closeMenu();else if(mode==='book')closeBook();else if(mode==='dialog')closeDialog();else if(mode==='tv')closeTV();else if(mode==='mp')closeMP();else if(mode==='kj')closeKJ()}
+ else if(k==='escape'){if(mode==='play')openMenu();else if(mode==='menu')closeMenu();else if(mode==='book')closeBook();else if(mode==='dialog')closeDialog();else if(mode==='tv')closeTV();else if(mode==='mp')closeMP();else if(mode==='ts')closeFrame('ts');else if(mode==='as')closeFrame('as');else if(mode==='kj')closeKJ()}
  else if(mode==='book'){if(k==='arrowright')$('#bnext').click();else if(k==='arrowleft')$('#bprev').click()}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joy={x:0,y:0}});
@@ -706,7 +768,7 @@ document.addEventListener('touchmove',e=>{if(mode==='play'||mode==='title')e.pre
  SAVE.char=SAVE.char||'ujang';SAVE.name=SAVE.name||'Teman';
  if(IDENT.key)setKey(IDENT.key);else if(PPX)setKey('');buildOutdoor();(()=>{const w=document.createElement('div');w.id='wxChip';w.style.cssText='position:fixed;right:10px;top:54px;z-index:9;background:rgba(30,20,50,.78);color:#fff;font:800 12px Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:999px;border:2px solid #ffd23f;pointer-events:none';document.body.appendChild(w);setWx(0,true)})();setupTitle();requestAnimationFrame(frame);
  startGame(true);
- window.__game={get colliders(){return colliders},blockedAt,MPP,KJP,get nearKJ(){return nearKJ},get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
+ window.__game={get colliders(){return colliders},blockedAt,MPP,KJP,TSP,ASP,get nearTS(){return nearTS},get nearAS(){return nearAS},get nearKJ(){return nearKJ},get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
 (()=>{const K='disapa_guru_auto';try{if(sessionStorage.getItem(K))return}catch(e){}let n=0;const iv=setInterval(()=>{if(++n>80){clearInterval(iv);return}
   if(mode==='play'&&window.GuruTutorial){clearInterval(iv);try{sessionStorage.setItem(K,'1')}catch(e){}setTimeout(()=>{if(mode==='play'){try{GuruTutorial.mulai()}catch(e){}}},1400)}},500)})();
  addEventListener('pagehide',()=>{try{if(SC&&!SC.indoor)SAVE.pos=[Math.round(player.x),Math.round(player.y)];localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}});
