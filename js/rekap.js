@@ -125,7 +125,8 @@
           const jobs = [C().del('rapor/' + r.id), C().del('lkpd/nilai/' + r.id), C().del('players/' + r.id)];
           try { const a = A(), role = r.k === 'GURU' ? 'guru' : 'siswa', key = await a.key(role, r.n, r.sk || '', r.k), sk = await a.schKey(role, r.sk || ''), sa = await a.schAll(r.sk || '');
             jobs.push(a.req('DELETE', 'akun/' + key), a.req('DELETE', 'sekolah/' + sk + '/' + key)); if (sa) jobs.push(a.req('DELETE', 'daftar/' + sa + '/' + key)); } catch (e) { }
-          await Promise.allSettled(jobs);
+          const res = await Promise.allSettled(jobs);
+          return res[0].status === 'fulfilled' && res[0].value !== false;   // true bila catatan rapor benar-benar terhapus
         };
         const manage = kind => {
           const pick = rows.filter(r => sel.has(r.id)); if (!pick.length) return;
@@ -137,8 +138,22 @@
             if (del && String((PP.$('#rkTxt') || {}).value || '').trim().toUpperCase() !== 'HAPUS') return PP.ui.toast('Ketik HAPUS dulu.');
             ok.disabled = true; ok.textContent = 'Memproses…';
             try {
-              for (const r of pick) { if (del) await gone(r); else { await Promise.allSettled([C().put('rapor/' + r.id, { n: r.n, k: r.k, sk: r.sk || '', ts: Date.now() }), C().del('lkpd/nilai/' + r.id)]); } }
-              sel.clear(); PP.ui.close(); PP.ui.toast(del ? 'Siswa dihapus.' : 'Nilai direset.'); load();
+              /* diproses paralel (8 sekaligus) dengan penghitung, agar ratusan siswa tidak menunggu satu per satu */
+              const total = pick.length, queue = pick.slice(); let n = 0, fail = 0;
+              const worker = async () => {
+                while (queue.length) {
+                  const r = queue.shift();
+                  try {
+                    if (del) { if (!(await gone(r))) fail++; }
+                    else { const res = await Promise.allSettled([C().put('rapor/' + r.id, { n: r.n, k: r.k, sk: r.sk || '', ts: Date.now() }), C().del('lkpd/nilai/' + r.id)]); if (res[0].status !== 'fulfilled' || res[0].value === false) fail++; }
+                  } catch (e) { fail++; }
+                  n++; ok.textContent = 'Memproses ' + n + '/' + total + '…';
+                }
+              };
+              await Promise.all(Array.from({ length: Math.min(8, total) }, worker));
+              if (fail >= total) { ok.disabled = false; ok.textContent = 'Coba lagi'; return PP.ui.toast('Gagal terhubung ke server. Periksa koneksi, lalu coba lagi.'); }
+              sel.clear(); PP.ui.close();
+              PP.ui.toast((del ? 'Siswa dihapus: ' : 'Nilai direset: ') + (total - fail) + ' dari ' + total + (fail ? '. ' + fail + ' gagal, ulangi untuk sisanya.' : '.')); load();
             } catch (e) { PP.ui.close(); PP.ui.toast('Gagal: ' + (e.message || e)); }
           };
         };

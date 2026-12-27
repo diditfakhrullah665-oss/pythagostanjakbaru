@@ -9,9 +9,31 @@ body.ek-on #hud, body.ek-on #dock, body.ek-on #npcFloat, body.ek-on #calcDock, b
 .ek-btn, .ek-skip { border: 4px solid #2a1c2e; background: #ffd23f; color: #2a1c2e; font: bold 20px 'Trebuchet MS', sans-serif; border-radius: 12px; padding: 10px 22px; box-shadow: 0 5px 0 #2a1c2e; cursor: pointer; }
 .ek-btn.alt { background: #fff4d6; } .ek-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #2a1c2e; }
 .ek-skip { position: absolute; right: 12px; top: 12px; font-size: 15px; padding: 6px 14px; opacity: .9; }
-.mx-extra { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 8px 0 2px; }
-.mx-extra button { border: 3px solid #2a1c2e; background: linear-gradient(#ffe27a, #f5b915); color: #2a1c2e; font: 800 clamp(12px, 2.4vh, 17px) 'Trebuchet MS', sans-serif; border-radius: 14px; padding: 7px 16px; box-shadow: 0 4px 0 #2a1c2e; cursor: pointer; }
-.mx-extra button:active { transform: translateY(3px); box-shadow: 0 1px 0 #2a1c2e; }
+/* panel kegiatan seru: ubin batu dan perkamen bergaya RPG (ringkas, muat satu layar) */
+.mx-extra { width: 100%; max-width: 1180px; margin: 6px auto 2px; padding: 8px 10px 10px; flex: none; border: 3px solid #3a2a1e; border-radius: 16px; background: linear-gradient(180deg, #f7e9c6, #ead4a1); box-shadow: 0 4px 0 #2a1c2e, inset 0 0 0 2px #c9a45a, inset 0 0 18px rgba(120, 80, 20, .22); position: relative; box-sizing: border-box; }
+.mx-xg { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 8px; }
+.mx-x { position: relative; display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 6px; min-height: 46px; cursor: pointer; border: 3px solid #3a2a1e; border-radius: 12px; background: linear-gradient(180deg, #8d8d94, #5f5f68); box-shadow: 0 4px 0 #231810, inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(0, 0, 0, .2); color: #fff8e4; font: 800 clamp(11px, 2.1vh, 14px)/1.1 var(--display, 'Trebuchet MS', sans-serif); text-align: left; transition: transform .12s, box-shadow .12s, filter .12s; animation: mxXin .45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--i, 0) * 40ms); -webkit-tap-highlight-color: transparent; }
+.mx-x.guru { background: linear-gradient(180deg, #5b6cb8, #364283); }
+.mx-x::before, .mx-x::after { content: ''; position: absolute; width: 7px; height: 7px; background: #f2b81f; border: 2px solid #3a2a1e; top: 2px; transform: rotate(45deg); }
+.mx-x::before { left: 2px; } .mx-x::after { right: 2px; }
+.mx-xi { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; background: radial-gradient(circle at 35% 30%, #fff8e4, #f0dba8); border: 3px solid var(--c, #c9a45a); box-shadow: 0 0 0 2px #3a2a1e, inset 0 -2px 0 rgba(0, 0, 0, .12); transition: transform .18s; }
+.mx-x b { text-shadow: 0 2px 0 #1d130c; font-weight: 800; }
+.mx-gb { position: absolute; right: 8px; bottom: 2px; font: 900 8px var(--display, sans-serif); color: #ffd23f; letter-spacing: .08em; }
+.mx-x:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 6px 0 #231810, inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(0, 0, 0, .2); }
+.mx-x:hover .mx-xi { transform: scale(1.12) rotate(-6deg); }
+.mx-x:active { transform: translateY(3px); box-shadow: 0 1px 0 #231810, inset 0 2px 0 rgba(255, 255, 255, .25); }
+.mx-x:focus-visible { outline: 4px solid #ffd23f; outline-offset: 2px; }
+@keyframes mxXin { from { opacity: 0; transform: translateY(12px) scale(.88); } }
+/* layar sempit: satu baris yang bisa digeser, ubin tegak */
+@media (max-width: 640px) {
+  .mx-extra { padding: 6px 6px 8px; }
+  .mx-xg { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 7px; padding: 2px 2px 5px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mx-xg::-webkit-scrollbar { display: none; }
+  .mx-x { flex: 0 0 86px; flex-direction: column; justify-content: center; gap: 3px; min-height: 70px; padding: 6px 3px; text-align: center; scroll-snap-align: start; font-size: 11px; }
+  .mx-xi { width: 32px; height: 32px; font-size: 17px; }
+  .mx-gb { right: 50%; transform: translateX(50%); bottom: 1px; }
+}
+@media (prefers-reduced-motion: reduce) { .mx-x { animation: none; } }
 
 /* video apersepsi & video animasi */
 .pd-vv { position: relative; background: #0f0819 !important; align-items: center; justify-content: center; }

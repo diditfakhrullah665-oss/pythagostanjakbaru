@@ -273,7 +273,13 @@
         <h3>${b.t}</h3><p>${b.d}</p>
         <div class="mx-btns">${b.ids.map(id => `<button type="button" class="mx-chip${seen(id) ? ' done' : ''}" data-go="materi-${id}"><img src="${IK}${IKON_ID[id]}.svg" alt="" draggable="false"><span>${PP.TABLAB[id]}</span><i aria-hidden="true">${seen(id) ? '✓' : '▶'}</i></button>`).join('')}</div>
       </section>`).join('')}</div>
-      <div class="mx-extra"><button type="button" data-go="video_animasi">🎞️ Video Animasi</button><button type="button" data-go="opening">🎬 Opening</button><button type="button" data-go="cerita">📚 Cerita Pilihan</button><button type="button" data-go="kartu_adegan">🃏 Kartu Adegan</button><button type="button" data-go="puzzle_bab">🧩 Puzzle Seru</button><button type="button" data-go="eksplorasi">🔍 Eksplor Pythagoras</button><button type="button" data-go="aktivitas">🧩 Aktivitas</button><button type="button" data-go="lagu_gerak">🎵 Lagu</button><button type="button" data-go="perasaan">😊 Perasaan</button><button type="button" data-go="koleksi">🏆 Stikerku</button>${(PP.isTeacher && PP.isTeacher()) ? '<button type="button" data-go="mode_kelas">👩‍🏫 Mode Kelas</button><button type="button" data-go="ringkasan">📊 Ringkasan</button>' : ''}</div>
+      ${(() => {
+        const T = [['video_animasi', '🎞️', 'Video Animasi', '#e0525e'], ['opening', '🎬', 'Opening', '#8a5ad8'], ['cerita', '📚', 'Cerita Pilihan', '#2d9cdb'], ['kartu_adegan', '🃏', 'Kartu Adegan', '#e08a10'], ['puzzle_bab', '🧩', 'Puzzle Seru', '#2fa24a'], ['eksplorasi', '🔍', 'Eksplorasi Sahabat', '#1e9aa5'], ['aktivitas', '🎯', 'Aktivitas', '#d9467e'], ['lagu_gerak', '🎵', 'Lagu', '#5a6ad8'], ['perasaan', '😊', 'Perasaan', '#e6a100'], ['koleksi', '🏆', 'Stikerku', '#b9763f']];
+        const G = [['mode_kelas', '👩‍🏫', 'Mode Kelas', '#3a4a8f'], ['ringkasan', '📊', 'Ringkasan', '#3a4a8f']];
+        const tile = (t, k, g) => `<button type="button" class="mx-x${g ? ' guru' : ''}" data-go="${t[0]}" style="--c:${t[3]};--i:${k}"><span class="mx-xi" aria-hidden="true">${t[1]}</span><b>${t[2]}</b>${g ? '<small class="mx-gb">GURU</small>' : ''}</button>`;
+        const guru = PP.isTeacher && PP.isTeacher();
+        return `<section class="mx-extra" aria-label="Kegiatan seru lainnya"><div class="mx-xg">${T.map((t, k) => tile(t, k)).join('')}${guru ? G.map((t, k) => tile(t, k + T.length, true)).join('') : ''}</div></section>`;
+      })()}
       <p class="mx-by">Bahan: Buku Siswa Pendidikan Pancasila SD/MI Kelas II, Kemendikbudristek 2023. Made by Didit Fakhrullah</p></div></div>` };
   };
 
