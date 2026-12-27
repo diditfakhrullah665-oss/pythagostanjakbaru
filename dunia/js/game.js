@@ -368,6 +368,42 @@ $('#tsX').onclick=()=>closeFrame('ts');$('#asX').onclick=()=>closeFrame('as');
    return}}
  });
 })();
+/* Catatan penilaian: dibacakan setelah video guru selesai (bukan saat dilewati atau ditutup) */
+(function(){
+ const BARIS=[
+  'Catatan penilaian untuk guru dan juri.',
+  'Pertama, nilai soal uraian di Asesmen Sumatif diberikan guru di dalam Asesmen itu sendiri, lewat menu Rekap Nilai. PIN guru ada di tombol Panduan PIN pada menu Asesmen.',
+  'Nilai uraian itu tersimpan di perangkat tempat penilaian dilakukan. Karena itu, di Rekap Kelas siswa tetap tampil dengan status menunggu dinilai guru, dan nilainya masih sementara.',
+  'Kedua, siswa harus sudah mendaftar atau masuk ke aplikasi, supaya nilai Kartu Jawab, Tebak Siapa Aku, Asesmen, dan Monopoli terkirim ke Rekap Nilai guru.',
+  'Selamat belajar dan bermain!'];
+ let box=null,gen=0;
+ const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+ function henti(){gen++;try{TTS&&speechSynthesis.cancel()}catch(e){}}
+ function tutupBox(){henti();if(box){box.remove();box=null}}
+ function baca(){
+  if(!TTS)return;henti();const g=gen,ps=box?[...box.querySelectorAll('p')]:[];
+  const v=(speechSynthesis.getVoices()||[]).find(x=>/^id/i.test(x.lang));
+  let mulaiOk=false;
+  BARIS.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.95;if(v)u.voice=v;
+   u.onstart=()=>{if(g!==gen)return;mulaiOk=true;ps.forEach((x,k)=>x.classList.toggle('on',k===i));const b=box&&box.querySelector('.pn-play');if(b)b.hidden=true};
+   u.onend=()=>{if(g===gen&&i===BARIS.length-1){ps.forEach(x=>x.classList.remove('on'));const b=box&&box.querySelector('.pn-play');if(b){b.hidden=false;b.textContent='🔊 Putar lagi'}}};
+   speechSynthesis.speak(u)});
+  /* bila peramban menahan suara otomatis, tampilkan tombol putar */
+  setTimeout(()=>{if(g===gen&&!mulaiOk){const b=box&&box.querySelector('.pn-play');if(b){b.hidden=false;b.textContent='🔊 Ketuk untuk mendengarkan'}}},1600);
+ }
+ function tampil(){
+  if(mode!=='play'||box)return;
+  box=document.createElement('div');box.id='penilaianBox';box.setAttribute('role','dialog');box.setAttribute('aria-label','Catatan penilaian');
+  box.innerHTML='<div class="pn-h"><b>📋 Catatan Penilaian</b><button type="button" class="pn-x" aria-label="Tutup">✕</button></div><div class="pn-t">'+BARIS.map(t=>'<p>'+t+'</p>').join('')+'</div><button type="button" class="pn-play" hidden>🔊 Ketuk untuk mendengarkan</button>';
+  document.body.appendChild(box);
+  box.querySelector('.pn-x').onclick=tutupBox;box.querySelector('.pn-play').onclick=baca;
+  baca();
+ }
+ document.addEventListener('guru-selesai',e=>{const d=e.detail||{};if(d.alasan==='akhir')setTimeout(tampil,500);else tutupBox()});
+ /* ikut tertutup bila pemain membuka game di Desa */
+ setInterval(()=>{if(box&&mode!=='play')tutupBox()},500);
+ window.__penilaian={tampil,tutup:tutupBox};
+})();
 function closeKJ(){const w=$('#kj'),f=$('#kjF');w.classList.add('hidden');f.src='about:blank';f.removeAttribute('src');if(mode==='kj')setMode('play')}
 $('#kjX').onclick=closeKJ;
 $('#guruBtn').onclick=()=>{if(mode!=='play')return;try{sfx('click')}catch(e){}if(window.GuruTutorial)GuruTutorial.mulai()};

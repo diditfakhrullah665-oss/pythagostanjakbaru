@@ -58,14 +58,14 @@
     };
   }
 
-  function tutup(selesai) {
+  function tutup(selesai, alasan) {
     if (!aktif) return;
     var s = aktif; aktif = null;
     s.video.pause(); s.video.removeAttribute('src'); s.video.load();
     s.wadah.remove();
     if (selesai) ingat(true);
     if (tombol) tombol.style.display = (ATUR.sekaliSaja && ingat()) ? 'none' : '';
-    document.dispatchEvent(new CustomEvent('guru-selesai'));
+    document.dispatchEvent(new CustomEvent('guru-selesai', { detail: { selesai: !!selesai, alasan: alasan || (selesai ? 'lewati' : 'tutup') } }));
   }
 
   function mulai() {
@@ -78,7 +78,7 @@
     var lewati = buat('button', 'position:absolute;top:calc(104px + env(safe-area-inset-top));right:16px;pointer-events:auto;cursor:pointer;' +
       'font:bold 15px sans-serif;padding:8px 16px;border-radius:20px;border:3px solid #2b1b2e;background:#fff3d6');
     lewati.type = 'button'; lewati.textContent = 'Lewati \u00bb';
-    lewati.onclick = function () { tutup(true); };
+    lewati.onclick = function () { tutup(true, 'lewati'); };
 
     aktif = { wadah: wadah, video: video };
     if (tombol) tombol.style.display = 'none';
@@ -103,7 +103,7 @@
     wadah.appendChild(lewati);
     document.body.appendChild(wadah);
 
-    video.onended = function () { tutup(true); };
+    video.onended = function () { tutup(true, 'akhir'); };
     video.onerror = function () { console.warn('Video guru tidak ditemukan di ' + folder); tutup(false); };
     function tombolSuara() {
       var b = buat('button', 'position:absolute;left:16px;top:calc(104px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;' +
