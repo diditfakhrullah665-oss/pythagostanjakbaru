@@ -349,6 +349,25 @@ function closeFrame(id){const w=$('#'+id),f=$('#'+id+'F');w.classList.add('hidde
 function openTS(){const nm=(SAVE&&SAVE.name)?SAVE.name:'';openFrame('ts','../tebak-siapa-aku/index.html'+(nm?'?nama='+encodeURIComponent(nm):''))}
 function openAS(){const nm=(SAVE&&SAVE.name)?SAVE.name:'';openFrame('as','../asesmen-sumatif/index.html'+(nm?'?nama='+encodeURIComponent(nm):''))}
 $('#tsX').onclick=()=>closeFrame('ts');$('#asX').onclick=()=>closeFrame('as');
+/* nilai dari game di dalam Desa diteruskan ke aplikasi induk agar masuk Rekap Nilai */
+(function(){
+ const Q='pp_hasil_q',W={kjF:'kj',tsF:'tb',asF:'asm',mpF:'ms'};
+ function teruskan(j,d){
+  let ok=false;try{if(window.parent!==window&&parent.PPHasil)ok=parent.PPHasil.catat(j,d)}catch(e){}
+  if(!ok){try{const q=JSON.parse(localStorage.getItem(Q)||'[]');q.push({j,d});localStorage.setItem(Q,JSON.stringify(q.slice(-50)))}catch(e){}}
+  try{toast('✅ Nilaimu tersimpan di Rekap Nilai')}catch(e){}
+ }
+ addEventListener('message',e=>{
+  const m=e.data;if(!m||typeof m!=='object')return;
+  for(const id in W){const f=document.getElementById(id);if(f&&f.contentWindow&&e.source===f.contentWindow){
+   const j=W[id];
+   if(j==='kj'&&m.tipe==='kartu-jawab-selesai'&&m.hasil)teruskan('kj',m.hasil);
+   else if(j==='tb'&&m.type==='tsa-nilai')teruskan('tb',m);
+   else if(j==='asm'&&m.type==='asesmen-nilai')teruskan('asm',m);
+   else if(j==='ms'&&m.type==='ms-selesai')teruskan('ms',m);
+   return}}
+ });
+})();
 function closeKJ(){const w=$('#kj'),f=$('#kjF');w.classList.add('hidden');f.src='about:blank';f.removeAttribute('src');if(mode==='kj')setMode('play')}
 $('#kjX').onclick=closeKJ;
 $('#guruBtn').onclick=()=>{if(mode!=='play')return;try{sfx('click')}catch(e){}if(window.GuruTutorial)GuruTutorial.mulai()};

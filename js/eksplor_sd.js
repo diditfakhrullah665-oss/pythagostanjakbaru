@@ -261,7 +261,7 @@
         const b = e.target.closest('.opt'); if (!b || b.classList.contains('bad') || $('.opt.good', body)) return;
         if (+b.dataset.i === it.a) {
           b.classList.add('good'); fb.className = 'lt-fb ok'; fb.textContent = 'Benar! ' + it.e; sfx('correct');
-          if (!answered) { answered = true; solved[cur] = 1; S.save(); S.addXP(8); try { PP.ui.confetti && PP.ui.confetti(14); } catch (x) { } done('lat' + cur, 0); }
+          if (!answered) { answered = true; solved[cur] = 1; S.save(); S.addXP(8); try { PP.ui.confetti && PP.ui.confetti(14); } catch (x) { } }
           $$('.lt-pick .chip', body)[cur].classList.add('done');
         } else { b.classList.add('bad'); fb.className = 'lt-fb no'; fb.textContent = 'Belum tepat. Coba lagi, atau tekan Petunjuk.'; sfx('wrong'); }
       };
