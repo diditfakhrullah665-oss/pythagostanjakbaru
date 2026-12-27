@@ -93,14 +93,13 @@
     <path d="M24 56h16M32 46v10" stroke="${K}" stroke-width="3.2" stroke-linecap="round"/>
     <rect x="21" y="53" width="22" height="6" rx="3" fill="${C.purpleD}" ${S}/>`);
 
-  /* Eksplorasi Pythagoras: segitiga siku-siku + tiga persegi */
+  /* Eksplorasi Sahabat: tiga anak bergandengan tangan */
   I.eksplorasi = svg('eksplorasi', `
-    <path d="M24 22L42 4L60 22L42 40Z" fill="${C.pink}" ${S}/>
-    <rect x="6" y="22" width="18" height="18" fill="${C.sky}" ${S}/>
-    <rect x="24" y="40" width="18" height="18" fill="${C.amber}" ${S}/>
-    <path d="M24 40V22L42 40Z" fill="${C.teal}" ${S}/>
-    <path d="M24 35h5v5" fill="none" stroke="${K}" stroke-width="2.4"/>
-    <path d="M12 31h6M30 49h6M38 20l6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`);
+    <circle cx="14" cy="22" r="7" fill="#ffe3c8" ${S}/><rect x="8" y="30" width="12" height="16" rx="4" fill="${C.sky}" ${S}/>
+    <circle cx="32" cy="20" r="7" fill="#b9763f" ${S}/><rect x="26" y="28" width="12" height="18" rx="4" fill="${C.pink}" ${S}/>
+    <circle cx="50" cy="22" r="7" fill="#d9a066" ${S}/><rect x="44" y="30" width="12" height="16" rx="4" fill="${C.amber}" ${S}/>
+    <path d="M19 38H27M37 38H45" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 8c-2-3-6-1-4 2 1 1.5 4 3.5 4 3.5s3-2 4-3.5c2-3-2-5-4-2z" fill="${C.pink}" ${S}/>`);
 
   /* Game dan Tantangan: stik game */
   I.games = svg('games', `

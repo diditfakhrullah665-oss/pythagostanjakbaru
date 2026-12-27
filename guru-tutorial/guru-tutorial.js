@@ -20,6 +20,9 @@
   // Safari dan semua browser iPhone/iPad memakai versi MP4
   var apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
+  // browser yang tidak bisa memutar WebM transparan juga memakai versi MP4
+  try { var tv = document.createElement('video'); if (!apple && tv.canPlayType && !tv.canPlayType('video/webm; codecs="vp9"') && !tv.canPlayType('video/webm; codecs="vp8"')) apple = true; } catch (e) { }
+
 
   function buat(tag, gaya) {
     var el = document.createElement(tag);
@@ -102,8 +105,22 @@
 
     video.onended = function () { tutup(true); };
     video.onerror = function () { console.warn('Video guru tidak ditemukan di ' + folder); tutup(false); };
+    function tombolSuara() {
+      var b = buat('button', 'position:absolute;left:16px;top:calc(104px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;' +
+        'font:bold 15px sans-serif;padding:8px 16px;border-radius:20px;border:3px solid #2b1b2e;background:#ffd23f;color:#2b1b2e');
+      b.type = 'button'; b.textContent = '\ud83d\udd0a Ketuk untuk suara';
+      b.onclick = function () { video.muted = false; try { video.play(); } catch (e) { } b.remove(); };
+      wadah.appendChild(b);
+    }
     var janji = video.play();
-    if (janji) janji.catch(function () { tutup(false); });   // tombol muncul lagi
+    if (janji) janji.catch(function () {
+      // browser menolak memutar dengan suara: putar tanpa suara + teks, suara bisa dinyalakan lewat tombol
+      if (aktif && aktif.video === video) {
+        video.muted = true;
+        var j2 = video.play();
+        if (j2) j2.then(tombolSuara).catch(function () { tutup(false); }); else tombolSuara();
+      }
+    });
   }
 
   function pasang() {

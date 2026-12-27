@@ -200,7 +200,7 @@
 /* =========================================================
    URUTAN KARTU MENU UTAMA (Beranda).
    Urutan belajar: Kegiatan Pendahuluan -> Absen -> Tujuan Pembelajaran ->
-   Video Animasi -> Materi Pembelajaran -> Buku Digital -> Eksplorasi Pythagoras ->
+   Video Animasi -> Materi Pembelajaran -> Buku Digital -> Eksplorasi Sahabat ->
    Peta Petualangan -> (sisanya tetap: Game, Kuis, Refleksi, Penilaian, dst).
    Kartu lain yang tidak ada di daftar ini tetap di belakang dengan urutan aslinya,
    jadi tidak ada fitur yang hilang. Cara kerja: kartu disusun ulang di layar
@@ -250,7 +250,7 @@
   const LANGKAH = [
     ['pendahuluan', 'Kegiatan Pendahuluan'], ['absen', 'Absen Kehadiran'], ['tujuan', 'Tujuan Pembelajaran'],
     ['video', 'Video Animasi'], ['materi_hub', 'Materi Pembelajaran'], ['buku', 'Buku Digital'],
-    ['eksplorasi', 'Eksplorasi Pythagoras'], ['peta', 'Peta Petualangan']
+    ['eksplorasi', 'Eksplorasi Sahabat'], ['peta', 'Peta Petualangan']
   ];
   const LATIHAN = ['games', 'kuis', 'refleksi', 'nilai'];
   const RUTE = LANGKAH.map(x => x[0]);

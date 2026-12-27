@@ -37,7 +37,7 @@ window.PP_AUDIO_CONFIG = {
                       use: 'Game C (Misi Jembatan) dan Game D (Tantangan Akhir)' },
     /* 09 — musik latar eksplorasi (loop ±12,9 dtk), dipakai di halaman Eksplorasi */
     bgm_explore:    { file: 'bgm/09_musik_latar_eksplorasi_loop.wav', category: 'bgm', loop: true, volume: 0.50, available: true,
-                      use: 'Eksplorasi Pythagoras' },
+                      use: 'Eksplorasi Sahabat' },
 
     /* ---------- 8 EFEK SUARA (WAV dari guru) ---------- */
     sfx_klik:       { file: 'sfx/01_klik_tombol.wav',          category: 'sfx', volume: 0.70, available: true, synth: 'click',   use: 'Tombol ditekan' },
