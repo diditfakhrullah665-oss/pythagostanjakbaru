@@ -97,7 +97,7 @@
   /* ---------- 3D Assemblr: daftar, pemuatan di latar, dan penempatan ---------- */
   const NAVH = `<div class="x3-nav"><button class="x3-nb" data-v="3dlink"><img class="px" src="assets/lomba/ikon/ikon_topik.png" alt=""><b>Atur 3D</b><span>Tambah kode embed</span></button><button class="x3-nb" data-v="3dqr"><img class="px" src="assets/lomba/ikon/ikon_pratinjau.png" alt=""><b>Kode QR AR</b><span>Objek 3D Augmented Reality</span></button><button class="x3-nb" data-v="3dhelp"><img class="px" src="assets/lomba/ikon/ikon_tahukah_kamu.png" alt=""><b>Panduan</b><span>Cara memakai</span></button></div>`;
   const X3_ITEMS = [
-    { id: 'pyth', t: '3D Bangun Ruang', ic: '📐', e: 'https://viewer-edu.assemblrworld.com/Embed/-baRnR87qXuC9QHH5QmG' },
+    { id: 'masjid', t: '3D MASJID DAN BUDAYA', ic: '📐', e: 'https://viewer-edu.assemblrworld.com/Embed/-lm8pniRygSAudwpodQa'  },
     { id: 'rumah', t: 'Rumah Adat', ic: '🏠', e: 'https://viewer-edu.assemblrworld.com/Embed/-q5ytAZZKp2CLWwl4EdK' },
     { id: 'tiga', t: 'Rumah Adat 2', ic: '🏛️', e: 'https://viewer-edu.assemblrworld.com/Embed/-q5ytAZZKp2CLWwl4EdK' }
   ];
