@@ -99,7 +99,7 @@
   const X3_ITEMS = [
     { id: 'masjid', t: '3D MASJID DAN BUDAYA', ic: '🕌', e: 'https://viewer-edu.assemblrworld.com/Embed/-lm8pniRygSAudwpodQa'  },
     { id: 'agama', t: 'Agama', ic: '🛕', e: 'https://viewer-edu.assemblrworld.com/Embed/-Rz67HgxtVTFvUyeqfjn' },
-    { id: 'tiga', t: 'Rumah Adat 2', ic: '🏛️', e: 'https://viewer-edu.assemblrworld.com/Embed/-q5ytAZZKp2CLWwl4EdK' }
+    { id: 'tiga', t: 'Rumah Adat 2', ic: '🏛️', e: 'https://viewer-edu.assemblrworld.com/Embed/-vblxwaeT64ieZj5dmx7' }
   ];
   const x3Items = lk => X3_ITEMS.concat((lk || []).filter(l => embedSrc(l.e) && !X3_ITEMS.some(z => z.e === embedSrc(l.e))).map(l => ({ id: 'l_' + l.id, t: l.t || '3D', ic: '🧊', e: embedSrc(l.e) })));
   const x3F = {}, x3S = {};       // id -> pembungkus iframe ; id -> 0 belum, 1 memuat, 2 selesai
