@@ -1,6 +1,6 @@
 /* =========================================================
    OBJEK 3D AR — dibuka dari kamera Scan QR (tombol 📷).
-   Kode QR berisi teks  PPAR:<id>  (contoh PPAR:segitiga). Saat kamera Scan QR membaca kode itu,
+   Kode QR berisi teks  PPAR:<id>  (contoh AR:biksu). Saat kamera Scan QR membaca kode itu,
    objek 3D (berkas .glb di assets/ar/) muncul DI ATAS gambar kamera. Cara yang sama untuk HP dan laptop:
    - Satu jari / mouse: putar objek.  Cubit / roda mouse: besar-kecil.  Dua jari / klik kanan: geser.
    - Tombol "AR di HP" (hanya muncul di HP yang mendukung) memasang objek di lantai/meja lewat ARCore / Quick Look.
@@ -11,11 +11,10 @@
 (function () {
   'use strict';
   var OBJ = [
-    { id: 'segitiga', t: 'Segitiga Siku-siku AR', d: 'Segitiga siku-siku dengan tiga persegi di sisinya.' },
-    { id: 'segitiga-polos', t: 'Segitiga Siku-siku Polos', d: 'Segitiga siku-siku tanpa keterangan.' },
-    { id: 'rumus-pythagoras', t: 'Rumus Pythagoras', d: 'Rumus Pythagoras dalam bentuk 3D.' },
-    { id: 'bendera-seimbang', t: 'Bendera Seimbang', d: 'Objek bendera pada tiang yang seimbang.' },
-    { id: 'tiang-seimbang', t: 'Tiang Seimbang', d: 'Objek tiang yang seimbang.' }
+    { id: 'biksu', t: 'Biksu', d: 'Biksu berjubah.' },
+    { id: 'pemain-bola', t: 'Pemain Bola', d: 'Pemain sepak bola.' },
+    { id: 'pakaian-melayu', t: 'Pakaian Melayu', d: 'Pakaian adat Melayu.' },
+    { id: 'pelukis', t: 'Pelukis', d: 'Pelukis dengan kanvas.' }
   ];
   var BY = {}; OBJ.forEach(function (o) { BY[o.id] = o; });
   var VER = '3.5.0';
@@ -29,9 +28,9 @@
 
   /* teks QR -> id objek ('' bila bukan kode AR). Terima PPAR:id, atau tautan yang memuat ?ar=id */
   function parse(text) {
-    var t = String(text == null ? '' : text).trim(), m = /^PPAR:([a-z0-9-]{1,40})$/i.exec(t), id = '';
+    var t = String(text == null ? '' : text).trim(), m = /^(?:PPAR|AR)\s*:\s*([a-z0-9-]{1,40})$/i.exec(t), id = '';
     if (m) id = m[1].toLowerCase();
-    else { try { var u = new URL(t); id = String(u.searchParams.get('ar') || '').toLowerCase(); } catch (e) { } }
+    else { try { var u = new URL(t); id = String(u.searchParams.get('ar') || u.searchParams.get('m') || '').toLowerCase(); } catch (e) { } }
     return BY[id] ? id : '';
   }
 
@@ -182,7 +181,7 @@
     return true;
   }
 
-  window.PPAR = { list: OBJ, parse: parse, show: show, hide: hide, src: url, qrText: function (id) { return 'PPAR:' + id; } };
+  window.PPAR = { list: OBJ, parse: parse, show: show, hide: hide, src: url, qrText: function (id) { return 'AR:' + id; } };
 
   /* tautan langsung ?ar=id -> buka pemindai dengan objek itu di atas kamera */
   function deep() {

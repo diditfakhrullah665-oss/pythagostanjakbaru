@@ -233,7 +233,8 @@
   .akun .ak3-fl.f1{left:4%;top:0}.akun .ak3-fl.f2{right:4%;top:2px;animation-delay:-1s}.akun .ak3-fl.f3{left:3%;top:46%;animation-delay:-2s}.akun .ak3-fl.f4{right:3%;top:48%;animation-delay:-3s}
   @keyframes ak3Fl{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(10deg)}}
   .akun .ak2-pick{animation:ak3In .6s cubic-bezier(.2,1.3,.4,1) both}.akun .ak2-fields .fld{animation:ak3In .5s ease both}.akun .ak2-fields .fld:nth-child(2){animation-delay:.08s}.akun .ak2-fields .fld:nth-child(3){animation-delay:.16s}
-  @keyframes ak3In{from{transform:translateY(14px) scale(.97)}to{transform:none}}
+  @keyframes akShake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}.ak-shake{animation:akShake .6s ease 1;outline:3px solid #ff5a5a;outline-offset:3px}
+@keyframes ak3In{from{transform:translateY(14px) scale(.97)}to{transform:none}}
   .akun .ak3-i{font-style:normal;margin-right:5px;display:inline-block;animation:ak3Pop 3s ease-in-out infinite}
   @keyframes ak3Pop{0%,90%,100%{transform:scale(1)}95%{transform:scale(1.3) rotate(-8deg)}}
   .akun .ak2-fields input{border-radius:14px;transition:box-shadow .25s,transform .25s,border-color .25s}
@@ -318,7 +319,7 @@
           let res; try { res = await find(role, nm, sk0, kl); } catch (x) { res = null; }
           go.disabled = false; go.textContent = 'Masuk ▶'; if (!res) { err('Gagal memeriksa akun. Coba lagi.'); return; }
           const pin0 = $('#akPin').value.trim();
-          const register = () => { if (pin0 && !validPin(pin0)) { err('PIN harus 4 sampai 8 angka.'); $('#akPin').focus(); return; } PP.ctx.akunStage = { role, name: nm, school: sk0, kelas: kl, pin: pin0, av: pilih }; pakaiRuang(); PP.go(guru ? 'profil-guru' : 'profil'); };
+          const register = () => { if (!pilih || !AVS[pilih]) { err('Pilih karakter dulu, ya. Tekan tombol “Pilih Karakter”, baru bisa masuk.'); try { const pb = $('#akPickBtn'); pb.scrollIntoView({ block: 'center', behavior: 'smooth' }); pb.classList.remove('ak-shake'); void pb.offsetWidth; pb.classList.add('ak-shake'); setTimeout(() => pb.classList.remove('ak-shake'), 900); pb.focus(); } catch (x) { } return; } if (pin0 && !validPin(pin0)) { err('PIN harus 4 sampai 8 angka.'); $('#akPin').focus(); return; } PP.ctx.akunStage = { role, name: nm, school: sk0, kelas: kl, pin: pin0, av: pilih }; pakaiRuang(); PP.go(guru ? 'profil-guru' : 'profil'); };
           if (res.exact) {
             if (MODE() === 'tolak' && !res.rec.e && !res.local) {        // akun sudah ada & bukan dari perangkat ini → pendaftaran ganda ditolak
               logEvent('ditolak', { name: nm, kelas: kl, role, school: sk0 }); err('Akun dengan nama' + (guru ? '' : ' dan kelas') + ' ini sudah ada, jadi pendaftaran ganda ditolak. Kalau itu akunmu, masuk dari perangkat yang dulu dipakai, atau minta guru menghapus akun lama.'); return;

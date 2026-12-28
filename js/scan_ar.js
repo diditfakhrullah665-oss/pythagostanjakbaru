@@ -1,6 +1,6 @@
 /* Scan Kamera AR: kartu di Menu Utama + layar fitur (kamera, unggah gambar QR, galeri QR siap pakai).
    Memakai pemindai yang sudah ada (PPScan dari rotasi.js). Tombol kamera lama di bilah atas disembunyikan lewat css/scan_ar.css.
-   Kode QR berisi "PPAR:<id>". Untuk menyambungkan ke konten AR nanti: PPAR.onScan = (id, raw) => {...}
+   Kode QR berisi "AR:<id>". Untuk menyambungkan ke konten AR nanti: PPAR.onScan = (id, raw) => {...}
    atau dengarkan event window 'pp-ar-scan' (detail: {id, raw}). */
 (function () {
   'use strict';
@@ -8,11 +8,10 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const url = t => { try { const u = new URL(String(t).trim()); return /^https?:$/.test(u.protocol) ? u : null; } catch (e) { return null; } };
   const QR = [
-    { id: 'tiang-seimbang', t: 'Tiang Seimbang' },
-    { id: 'segitiga', t: 'Segitiga' },
-    { id: 'segitiga-polos', t: 'Segitiga Polos' },
-    { id: 'rumus-pythagoras', t: 'Rumus Pythagoras' },
-    { id: 'bendera-seimbang', t: 'Bendera Seimbang' }
+    { id: 'biksu', t: 'Biksu' },
+    { id: 'pemain-bola', t: 'Pemain Bola' },
+    { id: 'pakaian-melayu', t: 'Pakaian Melayu' },
+    { id: 'pelukis', t: 'Pelukis' }
   ];
   const nameOf = id => { const q = QR.find(x => x.id === id); return q ? q.t : id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()); };
   const IK = 'assets/ui/ikon/';
@@ -27,9 +26,9 @@
   const jget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   const hash = str => { let out = ''; for (let k = 0; k < 2; k++) { let h = 0x811c9dc5 ^ (k * 0x9e3779b1); for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } out += (h >>> 0).toString(36); } return 'q' + out.slice(0, 14); };
-  const builtinRaw = new Set(QR.map(q => 'PPAR:' + q.id));
+  const builtinRaw = new Set(QR.map(q => 'AR:' + q.id));
   const labelOf = raw => {
-    const m = /^PPAR:([\w-]+)$/.exec(raw); if (m) return nameOf(m[1]);
+    const m = /^(?:PPAR|AR):([\w-]+)$/i.exec(raw); if (m) return nameOf(m[1]);
     const u = url(raw); if (u) { const seg = u.pathname.split('/').filter(Boolean).pop() || ''; const host = u.hostname.replace(/^www\./, ''); return (seg ? decodeURIComponent(seg).replace(/^-/, '').slice(0, 14) + ' · ' : '') + host.slice(0, 22); }
     return String(raw).slice(0, 28);
   };
@@ -69,7 +68,7 @@
         const q = s => document.querySelector(s), res = q('#sarRes');
         const show = (raw, err) => {
           if (!res) return; res.hidden = false; res.className = 'sar-res' + (err ? ' err' : '');
-          const m = !err && /^PPAR:([\w-]+)$/.exec(String(raw).trim());
+          const m = !err && /^(?:PPAR|AR):([\w-]+)$/i.exec(String(raw).trim());
           const u = !err && !m && url(raw);
           if (m) {
             res.innerHTML = '<span class="sar-badge">✔</span><div><b>Penanda AR terdeteksi</b><div class="sar-name">' + esc(nameOf(m[1])) + '</div><div class="sar-code">' + esc(raw) + '</div></div>';
@@ -107,7 +106,7 @@
         document.querySelectorAll('.sar-tile').forEach(b => b.onclick = async () => {
           document.querySelectorAll('.sar-tile.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
           const id = b.dataset.qr;
-          try { const r = await fetch('assets/ar/qr/' + id + '.png'); await decode(await r.blob(), 'PPAR:' + id); } catch (e) { show('PPAR:' + id); }
+          try { const r = await fetch('assets/ar/qr/' + id + '.png'); await decode(await r.blob(), 'AR:' + id); } catch (e) { show('AR:' + id); }
         });
       },
       unmount() { try { window.removeEventListener('pp-scan-found', window.__sarFound); } catch (e) { } }
