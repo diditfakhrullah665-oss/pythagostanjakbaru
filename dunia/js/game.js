@@ -869,7 +869,8 @@ document.addEventListener('touchmove',e=>{if(mode==='play'||mode==='title')e.pre
  if(IDENT.key)setKey(IDENT.key);else if(PPX)setKey('');buildOutdoor();(()=>{const w=document.createElement('div');w.id='wxChip';w.style.cssText='position:fixed;right:10px;top:54px;z-index:9;background:rgba(30,20,50,.78);color:#fff;font:800 12px Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:999px;border:2px solid #ffd23f;pointer-events:none';document.body.appendChild(w);setWx(0,true)})();setupTitle();requestAnimationFrame(frame);
  startGame(true);
  window.__game={get colliders(){return colliders},blockedAt,MPP,KJP,TSP,ASP,get nearTS(){return nearTS},get nearAS(){return nearAS},get nearKJ(){return nearKJ},get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
-(()=>{const K='disapa_guru_auto';try{if(sessionStorage.getItem(K))return}catch(e){}let n=0;const iv=setInterval(()=>{if(++n>80){clearInterval(iv);return}
-  if(mode==='play'&&window.GuruTutorial){clearInterval(iv);try{sessionStorage.setItem(K,'1')}catch(e){}setTimeout(()=>{if(mode==='play'){try{GuruTutorial.mulai()}catch(e){}}},1400)}},500)})();
+(()=>{/* video guru pemandu: tampil setiap desa dibuka (pojok kiri bawah), dicoba ulang sampai benar-benar jalan */
+ let n=0,done=false;const iv=setInterval(()=>{if(done||++n>120){clearInterval(iv);return}
+  if(mode==='play'&&window.GuruTutorial&&document.visibilityState!=='hidden'){done=true;clearInterval(iv);setTimeout(()=>{try{if(mode==='play')GuruTutorial.mulai()}catch(e){}},900)}},500)})();
  addEventListener('pagehide',()=>{try{if(SC&&!SC.indoor)SAVE.pos=[Math.round(player.x),Math.round(player.y)];localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}});
 })();

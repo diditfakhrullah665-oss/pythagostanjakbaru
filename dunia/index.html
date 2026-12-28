@@ -70,4 +70,6 @@
 <script src="js/ibadah.js"></script>
 <script src="js/desa_ext.js"></script>
 <script src="js/game.js"></script>
+<script>/* fokus keyboard otomatis ke fitur yang baru dibuka (tanpa harus klik halaman) */
+addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IFRAME'){setTimeout(function(){try{t.focus();t.contentWindow&&t.contentWindow.focus()}catch(x){}},50)}},true);</script>
 </body></html>

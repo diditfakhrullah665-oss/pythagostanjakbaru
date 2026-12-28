@@ -168,8 +168,8 @@
   css.textContent = `
   .dsa-wrap{position:fixed;inset:0;z-index:900;background:#8fd16a}
   .dsa-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#8fd16a}
-  .dsa-back{position:absolute;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:5;font:800 16px/1 inherit;min-height:44px;padding:0 16px;border-radius:14px;border:3px solid #2b1a12;background:#ffd23d;color:#2b1a12;box-shadow:0 3px 0 #2b1a12;cursor:pointer}
-  .dsa-back:active{transform:translateX(-50%) translateY(2px);box-shadow:0 1px 0 #2b1a12}
+  .dsa-back{position:absolute;left:50%;transform:translate3d(-50%,0,0);top:calc(8px + env(safe-area-inset-top));z-index:2147483000;display:block!important;visibility:visible!important;opacity:1!important;will-change:transform;isolation:isolate;font:800 16px/1 inherit;min-height:44px;padding:0 16px;border-radius:14px;border:3px solid #2b1a12;background:#ffd23d;color:#2b1a12;box-shadow:0 3px 0 #2b1a12;cursor:pointer}
+  .dsa-back:active{transform:translate3d(-50%,2px,0);box-shadow:0 1px 0 #2b1a12}
   body.dsa-on #hud,body.dsa-on #dock,body.dsa-on #calcDock,body.dsa-on #jba-host,body.dsa-on #audioBtn,body.dsa-on #a11yRead,body.dsa-on #wm{display:none!important}
   body.dsa-on #app{position:fixed;inset:0;z-index:50}
   .dr-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}

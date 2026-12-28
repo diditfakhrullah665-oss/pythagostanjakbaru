@@ -1645,5 +1645,7 @@
 <script src="js/puzzle_bab_app.js"></script>
 <script src="js/kelas2.js"></script>
 <script src="js/satu_layar.js"></script>
+<script>/* fokus keyboard otomatis ke fitur yang baru dibuka (tanpa harus klik halaman) */
+addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IFRAME'){setTimeout(function(){try{t.focus();t.contentWindow&&t.contentWindow.focus()}catch(x){}},50)}},true);</script>
 </body>
 </html>
