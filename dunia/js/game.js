@@ -33,6 +33,7 @@ const player={x:17*TS,y:30*TS-6,dir:'up',anim:0,moving:false};
 let colliders=[],objs=[],npcs=[];const gates=[],ponds=[],fx=[];
 let ground,g,SC=null,WW=34,WH=32;const SCN={};
 const keys={};let joy={x:0,y:0};
+let nearIbd=null,IBDS=[],IBD_NOW=null;
 let near=null,nearTrophy=false,nearDoor=null,nearExit=false,talkNpc=null,talking=false,track=null,zone='pendahuluan';
 const TROPHY={x:17*TS,y:20*TS+6},BASE=11*TS,HW=96,TVP={x:25*TS+8,y:21*TS};let nearTV=false,nearMP=false,nearKJ=false,nearTS=false,nearAS=false;const MPP={x:12*TS+8,y:21*TS},KJP={x:31*TS,y:25*TS+4},TSP={x:26*TS+8,y:34*TS+8},ASP={x:7*TS+8,y:34*TS+8};
 const DESA={nama:'Desa DI SAPA',warna:'#7a5bd6'};
@@ -95,6 +96,43 @@ function drawHouse(c,h){c.drawImage(h.sprite,h.tx*TS,BASE-96);
  c.fillStyle=col;c.strokeStyle='#2a1c2e';c.lineWidth=1.4;c.beginPath();c.moveTo(wx,BASE+3+bob);c.lineTo(wx-5,BASE+10+bob);c.lineTo(wx+5,BASE+10+bob);c.closePath();c.stroke();c.fill();c.restore();
  if(nearDoor===h){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(wx-12,BASE-36,24,36)}}
 
+/* gedung ibadah yang bisa dimasuki */
+function addIbd(b){const sp=IbadahBgn.sprite(b.id),base=29*TS;b.sp=sp;b.base=base;b.dx=b.x+sp.door;
+ g.fillStyle='rgba(18,50,20,.26)';g.beginPath();g.ellipse(b.x+sp.w/2+4,base-1,sp.w/2+2,6,0,0,7);g.fill();
+ objs.push({y:base,draw:c=>drawIbd(c,b)});addCol(b.x+3,base-56,sp.w-6,50)}
+function drawIbd(c,b){const sp=b.sp,x=b.x,y=b.base-sp.h,wx=b.dx;
+ c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(sp.cv,x,y,sp.w,sp.h);c.restore();
+ const pul=.55+.45*Math.sin(T/380+x);
+ /* cahaya pintu */
+ c.save();c.globalAlpha=.3*pul+.12;c.fillStyle='#ffe27a';c.beginPath();c.moveTo(wx-sp.doorW/2,b.base-6);c.lineTo(wx+sp.doorW/2,b.base-6);c.lineTo(wx+sp.doorW/2+12,b.base+22);c.lineTo(wx-sp.doorW/2-12,b.base+22);c.closePath();c.fill();c.restore();
+ /* papan nama melayang */
+ const bob=Math.sin(T/260+x)*1.6;
+ c.save();c.font='bold 7px Trebuchet MS,sans-serif';c.textAlign='center';c.lineWidth=2.6;c.strokeStyle='#2a1c2e';const tt=b.ikon+' '+b.nama;c.strokeText(tt,x+sp.w/2,y-4+bob);c.fillStyle='#fff6c9';c.fillText(tt,x+sp.w/2,y-4+bob);c.restore();
+ /* panah MASUK */
+ const ab=Math.sin(T/230+x)*2.5;
+ c.save();c.font='bold 6px sans-serif';c.textAlign='center';c.lineWidth=2.4;c.strokeStyle='#2a1c2e';c.strokeText('MASUK',wx,b.base+21);c.fillStyle='#ffe27a';c.fillText('MASUK',wx,b.base+21);
+ c.fillStyle=b.warna;c.strokeStyle='#2a1c2e';c.lineWidth=1.4;c.beginPath();c.moveTo(wx,b.base+3+ab);c.lineTo(wx-5,b.base+10+ab);c.lineTo(wx+5,b.base+10+ab);c.closePath();c.stroke();c.fill();c.restore();
+ if(nearIbd===b){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(wx-sp.doorW/2-2,b.base-34,sp.doorW+4,34)}}
+function openIbd(b){
+ if(mode!=='play')return;setMode('ibd');player.moving=false;joy={x:0,y:0};
+ try{window.GuruTutorial&&GuruTutorial.tutup()}catch(e){}
+ try{sfx('unlock')}catch(e){}
+ IBD_NOW=b;const w=$('#ibd'),f=$('#ibdF'),L=$('#ibdL');
+ $('#ibdLi').textContent=b.ikon;$('#ibdLt').textContent='Memasuki '+b.nama+'…';L.classList.remove('hidden');w.classList.remove('hidden');
+ f.onload=()=>{setTimeout(()=>L.classList.add('hidden'),700)};
+ setTimeout(()=>L.classList.add('hidden'),4500);
+ f.src=b.src+'?auto=1&t='+Date.now();
+ try{SAVE.ibadah=SAVE.ibadah||{};SAVE.ibadah[b.id]=1;persist()}catch(e){}}
+function closeIbd(){
+ const w=$('#ibd'),f=$('#ibdF'),b=IBD_NOW;if(!b&&w.classList.contains('hidden'))return;
+ try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+ w.classList.add('hidden');$('#ibdL').classList.add('hidden');f.onload=null;f.src='about:blank';f.removeAttribute('src');IBD_NOW=null;
+ if(mode==='ibd'){setMode('play');if(b){player.x=b.dx;player.y=b.base+16;player.dir='down'}try{toast('Kamu keluar dari '+(b?b.nama:'gedung'))}catch(e){}}}
+$('#ibdX').onclick=closeIbd;
+addEventListener('message',e=>{const f=document.getElementById('ibdF'),m=e.data;if(!f||!f.contentWindow||e.source!==f.contentWindow||!m||typeof m!=='object')return;
+ if(m.type==='ibadah-keluar'||m.type==='masjid-keluar')closeIbd();
+ else if(m.type==='ibadah-selesai'||m.type==='masjid-selesai'){try{toast('🌟 Ibadah selesai. Kamu belajar saling menghormati tempat ibadah teman.')}catch(e){}}});
+
 function buildOutdoor(){
  const s=newScene('luar',34,60,false);useScene(s);
  
@@ -111,9 +149,11 @@ function buildOutdoor(){
  objs.push({y:KJP.y,draw:drawKJ});addCol(KJP.x-18,KJP.y-10,36,10);
  objs.push({y:TSP.y,draw:drawTS});addCol(TSP.x-20,TSP.y-10,40,10);
  objs.push({y:ASP.y,draw:drawAS});addCol(ASP.x-20,ASP.y-10,40,10);
- [['bgn_masjid',1],['bgn_gereja',5],['bgn_pura',9],['bgn_vihara',22],['bgn_klenteng',26]].forEach(([k,tx])=>addBuilding(k,tx,29));
+ [['bgn_vihara',18.5],['bgn_pura',30]].forEach(([k,tx])=>addBuilding(k,tx,29));
+ /* masjid, gereja, klenteng: gedung besar yang bisa dimasuki (fitur ibadah) */
+ IBDS=Object.values(IbadahBgn.data);IBDS.forEach(addIbd);
  /* papan "Tempat Ibadah" */
- [[2,'Tempat Ibadah'],[24,'Tempat Ibadah']].forEach(([tx])=>{const px=tx*TS+(tx<10?24:24),py=29*TS+4;objs.push({y:py+8,draw:c=>{rect(c,px-1,py,2,8,'#5b3a26');rect(c,px-24,py-8,48,9,'#a9783f');rect(c,px-24,py-8,48,1,'#5b3a26');rect(c,px-24,py,48,1,'#5b3a26');c.font='bold 5px sans-serif';c.textAlign='center';c.fillStyle='#3a2410';c.fillText('Tempat Ibadah',px,py-2)}})});
+ [[129,'Tempat Ibadah'],[349,'Tempat Ibadah']].forEach(([px])=>{const py=29*TS+4;objs.push({y:py+8,draw:c=>{rect(c,px-1,py,2,8,'#5b3a26');rect(c,px-24,py-8,48,9,'#a9783f');rect(c,px-24,py-8,48,1,'#5b3a26');rect(c,px-24,py,48,1,'#5b3a26');c.font='bold 5px sans-serif';c.textAlign='center';c.fillStyle='#3a2410';c.fillText('Tempat Ibadah',px,py-2)}})});
  /* pohon */
  for(let x=-1;x<WW;x+=2)addTree(x*TS-4,-6);
  for(let y=4;y<WH-1;y+=3){addTree(-10,y*TS);addTree(WW*TS-22,y*TS)}
@@ -124,6 +164,7 @@ function buildOutdoor(){
   if(tx>=10&&tx<=23&&ty>=14&&ty<=24)continue;      // plaza
   if(tx>=15&&tx<=18)continue;                      // jalan tengah
   if(ty>=25)continue;                              // tempat ibadah
+  if(ty>=22&&(tx<=14||tx>=19))continue;            // atap gedung ibadah
   if(tx>=22&&tx<=29&&ty>=18&&ty<=25)continue;      // televisi
   if(tx>=26&&tx<=33&&ty>=21&&ty<=25)continue;      // kartu jawab gambar
   if(ponds.some(p=>tx>=p[0]-2&&tx<=p[2]+1&&ty>=p[1]-3&&ty<=p[3]+1))continue;
@@ -517,7 +558,7 @@ function update(dt){
  npcs.forEach(o=>wander(o,dt)); if(SC.fauna)SC.fauna.forEach(o=>wander(o,dt));
  if(!SC.indoor)updFish(dt);
  let best=null,bd=30;npcs.forEach(n=>{if(n.amb)return;const d=Math.hypot(player.x-n.px,(player.y-n.py)*1.2);if(d<bd){bd=d;best=n}});
- near=best;nearTrophy=false;nearDoor=null;nearExit=false;nearTV=false;nearMP=false;nearKJ=false;nearTS=false;nearAS=false;
+ near=best;nearTrophy=false;nearDoor=null;nearIbd=null;nearExit=false;nearTV=false;nearMP=false;nearKJ=false;nearTS=false;nearAS=false;
  if(!SC.indoor){
   if(!near&&Math.hypot(player.x-TROPHY.x,(player.y-TROPHY.y)*1.2)<32)nearTrophy=true;
   if(!near&&Math.hypot(player.x-TVP.x,(player.y-TVP.y-8)*1.1)<34){nearTV=true;if(!openTV.hint){openTV.hint=1;toast('📺 Televisi ini bisa ditonton! Tekan <b>F</b> atau tombol Bicara')}}
@@ -527,15 +568,18 @@ function update(dt){
   if(!near&&!nearTV&&!nearMP&&!nearKJ&&!nearTS&&Math.hypot(player.x-ASP.x,(player.y-ASP.y-8)*1.1)<34){nearAS=true;if(!openAS.hint){openAS.hint=1;toast('📝 Ada Asesmen Sumatif! Tekan <b>F</b> atau tombol Bicara')}}
   for(const h of RUMAH){if(Math.abs(player.x-doorX(h))<24&&player.y>BASE-4&&player.y<BASE+24)nearDoor=h}
   if(nearDoor&&player.moving&&player.dir==='up'&&Math.abs(player.x-doorX(nearDoor))<11&&player.y<=BASE+4){enterHouse(nearDoor);return}
+  if(!nearDoor)for(const b of IBDS){if(Math.abs(player.x-b.dx)<26&&player.y>b.base-4&&player.y<b.base+26)nearIbd=b}
+  if(nearIbd&&player.moving&&player.dir==='up'&&Math.abs(player.x-nearIbd.dx)<12&&player.y<=nearIbd.base+4){openIbd(nearIbd);return}
  }else{
   if(Math.abs(player.x-SC.exit.x-0)<30&&player.y>(WH-1)*TS-22)nearExit=true;
   if(player.y>(WH-1)*TS+6){leaveHouse();return}
  }
  const pr=$('#prompt'),ac=$('#act');
- if(near||nearTrophy||nearDoor||nearExit||nearTV||nearMP||nearKJ||nearTS||nearAS){
+ if(near||nearTrophy||nearDoor||nearIbd||nearExit||nearTV||nearMP||nearKJ||nearTS||nearAS){
   let tx,ty,tt;
   if(near){tx=near.px;ty=near.py-66;tt='Bicara: '+esc(near.nama)}
   else if(nearDoor){tx=doorX(nearDoor);ty=BASE-44;tt='Masuk: '+esc(nearDoor.pendek)}
+  else if(nearIbd){tx=nearIbd.dx;ty=nearIbd.base-44;tt='Masuk '+nearIbd.nama}
   else if(nearExit){tx=SC.exit.x;ty=(WH-1)*TS-26;tt='Keluar rumah'}
   else if(nearTV){tx=TVP.x;ty=TVP.y-64;tt='Tonton '+TV_JUDUL}
   else if(nearMP){tx=MPP.x;ty=MPP.y-62;tt='Main Monopoli Sahabat'}
@@ -544,7 +588,7 @@ function update(dt){
   else if(nearAS){tx=ASP.x;ty=ASP.y-62;tt='Kerjakan Asesmen Sumatif'}
   else{tx=TROPHY.x;ty=TROPHY.y-66;tt='Ambil piala'}
   pr.classList.remove('hidden');pr.style.left=((tx-camX)*S/dpr)+'px';pr.style.top=((ty-camY)*S/dpr)+'px';
-  pr.innerHTML='<kbd>F</kbd> ▸ '+tt;ac.classList.add('ready');$('#act small').textContent=near?'Bicara':nearTV?'Tonton':nearMP||nearKJ||nearTS?'Main':nearAS?'Kerjakan':nearTrophy?'Piala':nearExit?'Keluar':'Masuk'}
+  pr.innerHTML='<kbd>F</kbd> ▸ '+tt;ac.classList.add('ready');$('#act small').textContent=near?'Bicara':nearTV?'Tonton':nearMP||nearKJ||nearTS?'Main':nearAS?'Kerjakan':nearTrophy?'Piala':nearIbd?'Masuk':nearExit?'Keluar':'Masuk'}
  else{pr.classList.add('hidden');ac.classList.remove('ready');$('#act small').textContent='Bicara'}
 }
 /* pindah ruang (dengan layar memudar) */
@@ -630,6 +674,7 @@ function interact(){
  if(mode!=='play')return;
  if(near)startDialog(near);
  else if(nearDoor)enterHouse(nearDoor);
+ else if(nearIbd)openIbd(nearIbd);
  else if(nearExit)leaveHouse();
  else if(nearTV)openTV();
  else if(nearMP)openMP();
@@ -803,7 +848,7 @@ addEventListener('keydown',e=>{
  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
  if(mode==='play'||mode==='dialog'){keys[k]=true}
  if(k==='f'||k==='enter'||k===' '){if(mode==='play'||mode==='dialog')interact()}
- else if(k==='escape'){if(mode==='play')openMenu();else if(mode==='menu')closeMenu();else if(mode==='book')closeBook();else if(mode==='dialog')closeDialog();else if(mode==='tv')closeTV();else if(mode==='mp')closeMP();else if(mode==='ts')closeFrame('ts');else if(mode==='as')closeFrame('as');else if(mode==='kj')closeKJ()}
+ else if(k==='escape'){if(mode==='play')openMenu();else if(mode==='menu')closeMenu();else if(mode==='book')closeBook();else if(mode==='dialog')closeDialog();else if(mode==='tv')closeTV();else if(mode==='mp')closeMP();else if(mode==='ts')closeFrame('ts');else if(mode==='as')closeFrame('as');else if(mode==='kj')closeKJ();else if(mode==='ibd')closeIbd()}
  else if(mode==='book'){if(k==='arrowright')$('#bnext').click();else if(k==='arrowleft')$('#bprev').click()}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joy={x:0,y:0}});

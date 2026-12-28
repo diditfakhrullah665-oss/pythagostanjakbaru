@@ -115,3 +115,12 @@ table.tb{width:100%;border-collapse:collapse}table.tb th{background:#f08a9a;colo
 #penilaianBox p{margin:4px 0;padding:3px 6px;border-radius:8px;opacity:.78}
 #penilaianBox p.on{background:rgba(255,210,63,.22);opacity:1}
 #penilaianBox .pn-play{margin-top:6px;width:100%;padding:8px;border-radius:12px;border:2px solid #ffd23f;background:#ffd23f;color:#2a1c2e;font:900 13px Nunito,system-ui,sans-serif;cursor:pointer}
+
+/* gedung ibadah (masjid, gereja, klenteng) */
+#ibd{position:fixed;inset:0;background:#000;z-index:70}#ibd.hidden{display:none}
+#ibdF{width:100%;height:100%;border:0;display:block;background:#000}
+#ibdX{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;opacity:.85;padding:7px 14px;border-radius:12px;border:2px solid #fff8;background:#1a0e08cc;color:#fff;font:700 13px 'Trebuchet MS',sans-serif;cursor:pointer;z-index:3}
+#ibdL{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(#4a2c1a,#0d0604 80%);color:#ffe9b0;transition:opacity .5s}
+#ibdL.hidden{display:flex;opacity:0;pointer-events:none}
+#ibdLi{font-size:72px;animation:ibdP 1s ease-in-out infinite alternate}#ibdLt{font:700 22px 'Trebuchet MS',sans-serif}
+@keyframes ibdP{from{transform:scale(.9)}to{transform:scale(1.12)}}
