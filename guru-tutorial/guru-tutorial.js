@@ -110,6 +110,10 @@
         'font:bold 15px sans-serif;padding:8px 16px;border-radius:20px;border:3px solid #2b1b2e;background:#ffd23f;color:#2b1b2e');
       b.type = 'button'; b.textContent = '\ud83d\udd0a Ketuk untuk suara';
       b.onclick = function () { video.muted = false; try { video.play(); } catch (e) { } b.remove(); };
+      /* tombol/ketukan apa saja (mis. tombol panah) juga langsung menyalakan suara */
+      var auto = function () { if (!aktif || aktif.video !== video) { cabut(); return; } video.muted = false; try { video.play(); } catch (e) { } if (b.parentNode) b.remove(); cabut(); };
+      var cabut = function () { ['keydown', 'pointerdown', 'touchend'].forEach(function (k) { removeEventListener(k, auto, true); }); };
+      ['keydown', 'pointerdown', 'touchend'].forEach(function (k) { addEventListener(k, auto, true); });
       wadah.appendChild(b);
     }
     var janji = video.play();

@@ -99,6 +99,7 @@
             if (location.origin !== 'null' && e.origin !== location.origin) return;
             const m = e.data; if (!m || m.src !== cfg.key) return;
             if (m.type === 'ready') sendId();
+            else if (m.type === 'refocus') { try { ifr.focus(); ifr.contentWindow.focus(); } catch (e) { } }
             else if (m.type === 'progress') cfg.onProgress(m);
           };
           window.addEventListener('message', onMsg);

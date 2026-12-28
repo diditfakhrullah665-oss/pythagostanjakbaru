@@ -28,7 +28,8 @@ function sfx(k){if(k==='click')beep(640,.06);else if(k==='blip')beep(900+Math.ra
 /* ---------- state ---------- */
 const cv=$('#c'),ctx=cv.getContext('2d');
 let S=3,VW=0,VH=0,dpr=1,camX=0,camY=0,T=0,mode='title';
-const setMode=m=>{mode=m;document.body.dataset.mode=m};
+const refokus=()=>{try{const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur();window.focus();try{parent.postMessage({src:'desa',type:'refocus'},'*')}catch(e){}}catch(e){}};
+const setMode=m=>{mode=m;document.body.dataset.mode=m;if(m==='play'){refokus();setTimeout(refokus,120);setTimeout(refokus,500)}};
 const player={x:17*TS,y:30*TS-6,dir:'up',anim:0,moving:false};
 let colliders=[],objs=[],npcs=[];const gates=[],ponds=[],fx=[];
 let ground,g,SC=null,WW=34,WH=32;const SCN={};
@@ -126,7 +127,7 @@ function openIbd(b){
 function closeIbd(){
  const w=$('#ibd'),f=$('#ibdF'),b=IBD_NOW;if(!b&&w.classList.contains('hidden'))return;
  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
- w.classList.add('hidden');$('#ibdL').classList.add('hidden');f.onload=null;f.src='about:blank';f.removeAttribute('src');IBD_NOW=null;
+ w.classList.add('hidden');$('#ibdL').classList.add('hidden');f.onload=null;{const nf=f.cloneNode(false);nf.removeAttribute('src');f.replaceWith(nf)}IBD_NOW=null;
  if(mode==='ibd'){setMode('play');if(b){player.x=b.dx;player.y=b.base+16;player.dir='down'}try{toast('Kamu keluar dari '+(b?b.nama:'gedung'))}catch(e){}}}
 $('#ibdX').onclick=closeIbd;
 addEventListener('message',e=>{const f=document.getElementById('ibdF'),m=e.data;if(!f||!f.contentWindow||e.source!==f.contentWindow||!m||typeof m!=='object')return;
