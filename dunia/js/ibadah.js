@@ -210,12 +210,78 @@ function klenteng(){
  sinar(x,12,50,W-24,H-57);
  return {cv:c,w:W,h:H,door:D,doorW:22}}
 
+/* ================= PURA BALI / KORI AGUNG (112 x 106) ================= */
+function pura(){
+ const W=112,H=106,{c,x}=mk(W,H),D=56;
+ const BT=['#b9ad98','#8d8068'],BT2='#a29682';
+ const ijuk=(cx,y,w,h,k)=>{ /* atap ijuk hitam bertingkat */
+  x.beginPath();x.moveTo(cx-w/2-3,y);x.quadraticCurveTo(cx-w/2+2,y-2,cx-w*.22,y-h);x.lineTo(cx+w*.22,y-h);x.quadraticCurveTo(cx+w/2-2,y-2,cx+w/2+3,y);x.closePath();
+  x.fillStyle=lg(x,y-h,y,'#4a4036','#1c1712');x.fill();line(x,'#0c0907',.6);
+  x.save();x.clip();x.strokeStyle='rgba(180,160,120,.28)';x.lineWidth=.35;for(let xx=cx-w/2-2;xx<cx+w/2+3;xx+=1.9){x.beginPath();x.moveTo(cx+(xx-cx)*.45,y-h);x.lineTo(xx,y+1);x.stroke()}x.restore();
+  x.fillStyle=lg(x,y,y+2.4,'#caa24a','#8a6420');x.fillRect(cx-w/2-3,y,w+6,2.4);line(x,'#4a3008',.35);x.strokeRect(cx-w/2-3,y,w+6,2.4)};
+ const hiasanBatu=(cx,y,w,h)=>{ /* pahatan ukiran */
+  x.strokeStyle='rgba(60,48,30,.5)';x.lineWidth=.4;for(let i=0;i<4;i++){const xx=cx-w/2+3+i*(w-6)/3;x.beginPath();x.arc(xx,y+h/2,Math.min(3,h/3),0,7);x.stroke();x.beginPath();x.moveTo(xx+2.6,y+h/2);x.quadraticCurveTo(xx+4.4,y+h*.2,xx+6,y+h/2);x.stroke()}};
+ const poleng=(cx,y,w,h)=>{x.save();x.beginPath();x.rect(cx-w/2,y,w,h);x.clip();for(let r=0;r<Math.ceil(h/2.2);r++)for(let q=0;q<Math.ceil(w/2.2);q++){x.fillStyle=(r+q)%2?'#f4f1e8':'#1c1a18';x.fillRect(cx-w/2+q*2.2,y+r*2.2,2.2,2.2)}x.restore();line(x,'#2a1c10',.4);x.strokeRect(cx-w/2,y,w,h)};
+ const arca=(sx,s)=>{x.save();x.translate(sx,H-8);x.scale(s,1);
+  x.fillStyle='rgba(0,0,0,.2)';x.beginPath();x.ellipse(0,0,7,1.8,0,0,7);x.fill();
+  x.fillStyle=lgx(x,-6,6,'#8d8068','#c1b49c','#7b6f58');x.fillRect(-5,-5,10,5);line(x,'#3a3020',.45);x.strokeRect(-5,-5,10,5);
+  x.fillStyle=lgx(x,-5,5,'#a79b85','#756a54','#c8bca5');x.beginPath();x.moveTo(-4,-5);x.quadraticCurveTo(-5,-12,-2.6,-14);x.lineTo(2.6,-14);x.quadraticCurveTo(5,-12,4,-5);x.closePath();x.fill();line(x,'#3a3020',.45);
+  x.beginPath();x.arc(0,-16.6,3.4,0,7);x.fillStyle='#b8ac94';x.fill();line(x,'#3a3020',.45);
+  x.fillStyle='#d9d3c3';x.fillRect(-2.6,-14.3,5.2,1.6);poleng(0,-11.5,5.4,4.4); /* kain poleng di pinggang */
+  x.fillStyle='#e8c44a';x.beginPath();x.moveTo(-3,-19.6);x.lineTo(0,-23.4);x.lineTo(3,-19.6);x.closePath();x.fill();line(x,'#8a5d08',.3);
+  x.fillStyle='#1a1410';x.beginPath();x.arc(-1.1,-16.8,.5,0,7);x.arc(1.1,-16.8,.5,0,7);x.fill();x.restore()};
+ /* lantai dan tangga batu */
+ x.fillStyle=lg(x,H-9,H,'#cfc4ae','#8f836c');x.fillRect(2,H-8,W-4,8);line(x,'#4a4030',.5);x.strokeRect(2,H-8,W-4,8);
+ for(let i=0;i<3;i++){x.fillStyle=i%2?'#d8cdb7':'#c7bca5';x.fillRect(D-15+i*2,H-11+i*1.5,30-i*4,3.4);line(x,'#51472f',.35);x.strokeRect(D-15+i*2,H-11+i*1.5,30-i*4,3.4)}
+ /* tembok penyengker kiri-kanan (batu bata merah-abu) */
+ for(const s of [-1,1]){const a=s<0?6:W-34;
+  bata(x,a,58,28,H-66,'#b4713f','rgba(70,30,10,.5)',6,3.4);x.strokeStyle='#5a2c10';x.lineWidth=.7;x.strokeRect(a,58,28,H-66);
+  x.fillStyle=lg(x,52,58,'#cfc4ae','#9b8f78');x.fillRect(a-2,53,32,5);line(x,'#4a4030',.45);x.strokeRect(a-2,53,32,5);
+  x.fillStyle=BT2;x.fillRect(a+2,66,24,13);line(x,'#4a4030',.45);x.strokeRect(a+2,66,24,13);hiasanBatu(a+14,66,24,13);
+  /* hiasan puncak tembok */
+  for(const q of [a+3,a+14,a+25]){x.fillStyle=lg(x,45,53,'#d8cdb7','#9b8f78');x.beginPath();x.moveTo(q-3,53);x.lineTo(q,46);x.lineTo(q+3,53);x.closePath();x.fill();line(x,'#4a4030',.4)}
+  sinar(x,a,58,28,H-66)}
+ /* badan kori agung: batu padas */
+ bata(x,D-24,40,48,H-48,BT[0],'rgba(60,48,30,.45)',8,4);
+ x.fillStyle=lg(x,40,H-8,'rgba(255,255,255,.12)','rgba(0,0,0,.28)');x.fillRect(D-24,40,48,H-48);
+ x.strokeStyle='#4a4030';x.lineWidth=.8;x.strokeRect(D-24,40,48,H-48);
+ /* pilar samping bertingkat */
+ for(const s of [-1,1]){const a=s<0?D-28:D+20;for(let i=0;i<4;i++){x.fillStyle=lg(x,0,1,'#cdc2ab','#9b8f78');x.fillRect(a+(s<0?i*.6:-i*.6),44+i*14,8-i*1.2,12.4);line(x,'#4a4030',.4);x.strokeRect(a+(s<0?i*.6:-i*.6),44+i*14,8-i*1.2,12.4)}}
+ /* ambang pintu dan kepala Kala */
+ x.fillStyle='#2a1a0e';x.beginPath();x.moveTo(D-10,H-8);x.lineTo(D-10,62);x.quadraticCurveTo(D,52,D+10,62);x.lineTo(D+10,H-8);x.closePath();x.fill();line(x,'#e0b030',1.1);
+ for(const s of [-1,1]){const a=s<0?D-9:D+.4;x.fillStyle=lgx(x,a,a+8.6,'#5a3418','#8a5528');x.beginPath();x.moveTo(a,H-8);x.lineTo(a,s<0?62.4:63);x.quadraticCurveTo(s<0?a+4.6:a+4,s<0?58.4:58.8,s<0?a+8.6:a+8.6,s<0?59.6:62.4);x.lineTo(a+8.6,H-8);x.closePath();x.fill();line(x,'#2a1408',.5);
+  x.strokeStyle='#e0b030';x.lineWidth=.5;for(let r=0;r<4;r++){x.strokeRect(a+1.2,66+r*6.4,6.2,5)}x.fillStyle='#ffd24a';x.beginPath();x.arc(s<0?a+7.4:a+1.2,H-24,1.2,0,7);x.fill()}
+ x.fillStyle=lg(x,H-24,H-8,'rgba(255,225,140,0)','rgba(255,215,110,.45)');x.fillRect(D-10,H-30,20,22);
+ /* kepala Bhoma/Kala di atas pintu */
+ x.fillStyle=lg(x,46,60,'#b9ad98','#7b6f58');x.beginPath();x.ellipse(D,52,12,6.4,0,0,7);x.fill();line(x,'#3a3020',.6);
+ x.fillStyle='#f4f1e8';x.beginPath();x.arc(D-4.4,50.6,2.1,0,7);x.arc(D+4.4,50.6,2.1,0,7);x.fill();x.fillStyle='#1a1410';x.beginPath();x.arc(D-4.4,50.8,1,0,7);x.arc(D+4.4,50.8,1,0,7);x.fill();
+ x.fillStyle='#f4f1e8';x.beginPath();x.moveTo(D-4,54);x.lineTo(D-2.6,58);x.lineTo(D-1.4,54);x.moveTo(D+4,54);x.lineTo(D+2.6,58);x.lineTo(D+1.4,54);x.fill();x.fillStyle='#b81c1c';x.beginPath();x.ellipse(D,55,2.4,1.2,0,0,7);x.fill();
+ /* tingkat atap kori agung */
+ ijuk(D,40,52,7,0);
+ x.fillStyle=BT[0];x.fillRect(D-17,26,34,8);line(x,'#4a4030',.6);x.strokeRect(D-17,26,34,8);hiasanBatu(D,26,34,8);
+ ijuk(D,26,42,8,1);
+ x.fillStyle=BT2;x.fillRect(D-10,14,20,7);line(x,'#4a4030',.5);x.strokeRect(D-10,14,20,7);
+ ijuk(D,14,28,7,2);
+ /* puncak */
+ x.fillStyle=lg(x,2,7,GOLD1,GOLD2);x.beginPath();x.moveTo(D,0);x.lineTo(D+3,6);x.lineTo(D-3,6);x.closePath();x.fill();line(x,GOLD3,.4);
+ /* umbul-umbul merah-putih-kuning di kedua sisi */
+ for(const s of [-1,1]){const px=D+s*46;x.strokeStyle='#6a4a22';x.lineWidth=1.2;x.beginPath();x.moveTo(px,H-8);x.lineTo(px,18);x.stroke();
+  for(let i=0;i<3;i++){x.fillStyle=['#c62828','#fafafa','#f2b705'][i];x.beginPath();x.moveTo(px,20+i*9);x.quadraticCurveTo(px+s*8,24+i*9,px+s*13,29+i*9);x.lineTo(px,27+i*9);x.closePath();x.fill();line(x,'#3a2410',.3)}
+  x.fillStyle=GOLD1;x.beginPath();x.arc(px,17,1.6,0,7);x.fill()}
+ /* arca penjaga */
+ arca(D-26,1);arca(D+26,-1);
+ /* canang sari di tangga */
+ for(const [qx,qc] of [[D-6,'#ff6fa1'],[D+6,'#ffd23d']]){x.fillStyle='#7bbf5a';x.beginPath();x.ellipse(qx,H-9.4,2.6,1.1,0,0,7);x.fill();x.fillStyle=qc;x.beginPath();x.arc(qx,H-10.4,1,0,7);x.fill()}
+ sinar(x,D-24,40,48,H-48);
+ return {cv:c,w:W,h:H,door:D,doorW:20}}
+
 const cache={};
 window.IbadahBgn={
  data:{
-  masjid:{id:'masjid',nama:'Masjid',ikon:'🕌',x:6,src:'../ibadah/masjid.html',warna:'#1f9f87',buat:masjid},
-  gereja:{id:'gereja',nama:'Gereja',ikon:'⛪',x:134,src:'../ibadah/gereja.html',warna:'#b3322a',buat:gereja},
-  klenteng:{id:'klenteng',nama:'Klenteng',ikon:'🏮',x:354,src:'../ibadah/klenteng.html',warna:'#d62a2a',buat:klenteng}},
+  masjid:{id:'masjid',nama:'Masjid',ikon:'🕌',x:4,sc:.78,src:'../ibadah/masjid.html',warna:'#1f9f87',buat:masjid},
+  gereja:{id:'gereja',nama:'Gereja',ikon:'⛪',x:170,sc:.78,src:'../ibadah/gereja.html',warna:'#b3322a',buat:gereja},
+  pura:{id:'pura',nama:'Pura',ikon:'🛕',x:302,sc:.78,src:'../ibadah/hindu.html',warna:'#e8a317',buat:pura},
+  klenteng:{id:'klenteng',nama:'Klenteng',ikon:'🏮',x:406,sc:.78,src:'../ibadah/klenteng.html',warna:'#d62a2a',buat:klenteng}},
  /* gambar sprite sekali saja */
  sprite(id){return cache[id]||(cache[id]=this.data[id].buat())}
 };

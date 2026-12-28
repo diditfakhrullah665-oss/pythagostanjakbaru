@@ -97,11 +97,11 @@ function drawHouse(c,h){c.drawImage(h.sprite,h.tx*TS,BASE-96);
  if(nearDoor===h){c.strokeStyle='#ffd23f';c.lineWidth=1.2;c.strokeRect(wx-12,BASE-36,24,36)}}
 
 /* gedung ibadah yang bisa dimasuki */
-function addIbd(b){const sp=IbadahBgn.sprite(b.id),base=29*TS;b.sp=sp;b.base=base;b.dx=b.x+sp.door;
- g.fillStyle='rgba(18,50,20,.26)';g.beginPath();g.ellipse(b.x+sp.w/2+4,base-1,sp.w/2+2,6,0,0,7);g.fill();
- objs.push({y:base,draw:c=>drawIbd(c,b)});addCol(b.x+3,base-56,sp.w-6,50)}
-function drawIbd(c,b){const sp=b.sp,x=b.x,y=b.base-sp.h,wx=b.dx;
- c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(sp.cv,x,y,sp.w,sp.h);c.restore();
+function addIbd(b){const sp=IbadahBgn.sprite(b.id),base=29*TS,k=b.sc||1;b.sp=sp;b.base=base;b.w=sp.w*k;b.h=sp.h*k;b.doorW=sp.doorW*k;b.dx=b.x+sp.door*k;
+ g.fillStyle='rgba(18,50,20,.26)';g.beginPath();g.ellipse(b.x+b.w/2+3,base-1,b.w/2+2,5,0,0,7);g.fill();
+ objs.push({y:base,draw:c=>drawIbd(c,b)});addCol(b.x+3,base-Math.round(48*k)-4,b.w-6,Math.round(48*k))}
+function drawIbd(c,b){const sp=Object.assign({},b.sp,{w:b.w,h:b.h,doorW:b.doorW}),x=b.x,y=b.base-b.h,wx=b.dx;
+ c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(b.sp.cv,x,y,b.w,b.h);c.restore();
  const pul=.55+.45*Math.sin(T/380+x);
  /* cahaya pintu */
  c.save();c.globalAlpha=.3*pul+.12;c.fillStyle='#ffe27a';c.beginPath();c.moveTo(wx-sp.doorW/2,b.base-6);c.lineTo(wx+sp.doorW/2,b.base-6);c.lineTo(wx+sp.doorW/2+12,b.base+22);c.lineTo(wx-sp.doorW/2-12,b.base+22);c.closePath();c.fill();c.restore();
@@ -149,11 +149,11 @@ function buildOutdoor(){
  objs.push({y:KJP.y,draw:drawKJ});addCol(KJP.x-18,KJP.y-10,36,10);
  objs.push({y:TSP.y,draw:drawTS});addCol(TSP.x-20,TSP.y-10,40,10);
  objs.push({y:ASP.y,draw:drawAS});addCol(ASP.x-20,ASP.y-10,40,10);
- [['bgn_vihara',18.5],['bgn_pura',30]].forEach(([k,tx])=>addBuilding(k,tx,29));
+ [['bgn_vihara',7.4]].forEach(([k,tx])=>addBuilding(k,tx,29));
  /* masjid, gereja, klenteng: gedung besar yang bisa dimasuki (fitur ibadah) */
  IBDS=Object.values(IbadahBgn.data);IBDS.forEach(addIbd);
  /* papan "Tempat Ibadah" */
- [[129,'Tempat Ibadah'],[349,'Tempat Ibadah']].forEach(([px])=>{const py=29*TS+4;objs.push({y:py+8,draw:c=>{rect(c,px-1,py,2,8,'#5b3a26');rect(c,px-24,py-8,48,9,'#a9783f');rect(c,px-24,py-8,48,1,'#5b3a26');rect(c,px-24,py,48,1,'#5b3a26');c.font='bold 5px sans-serif';c.textAlign='center';c.fillStyle='#3a2410';c.fillText('Tempat Ibadah',px,py-2)}})});
+ [[524,'Tempat Ibadah']].forEach(([px])=>{const py=29*TS+4;objs.push({y:py+8,draw:c=>{rect(c,px-1,py,2,8,'#5b3a26');rect(c,px-24,py-8,48,9,'#a9783f');rect(c,px-24,py-8,48,1,'#5b3a26');rect(c,px-24,py,48,1,'#5b3a26');c.font='bold 5px sans-serif';c.textAlign='center';c.fillStyle='#3a2410';c.fillText('Tempat Ibadah',px,py-2)}})});
  /* pohon */
  for(let x=-1;x<WW;x+=2)addTree(x*TS-4,-6);
  for(let y=4;y<WH-1;y+=3){addTree(-10,y*TS);addTree(WW*TS-22,y*TS)}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masuk Pura</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;color:#fff}
+#awal{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(#5a3a22,#120a05 75%)}
+#awal button{font:inherit;font-weight:700;font-size:clamp(20px,4vmin,34px);padding:.5em 1.4em;border:0;border-radius:999px;background:#ffd96b;color:#3a2410;cursor:pointer;box-shadow:0 6px 0 #a8801f}
+#awal h1{margin:0 0 14px;font-size:clamp(26px,6vmin,52px);color:#ffe9b0}
+</style></head><body>
+<div id="awal"><div><h1>🛕 Pura</h1><button id="b" type="button">Masuk Pura</button></div></div>
+<script src="orang_gereja.js"></script>
+<script src="hindu.js"></script>
+<script>
+(function(){
+ var P=parent!==window?parent:null;
+ function kirim(t){try{P&&P.postMessage({type:t,id:'pura'},'*')}catch(e){}}
+ var awal=document.getElementById('awal'),auto=/[?&]auto=1/.test(location.search),g=null;
+ function buka(){
+  awal.style.display='none';
+  try{g=PPHindu.mulai({layarPenuh:true,onKeluar:function(){kirim('ibadah-keluar');awal.style.display=''},onSelesai:function(){kirim('ibadah-selesai')}})}catch(e){awal.style.display=''}
+ }
+ document.getElementById('b').onclick=buka;
+ if(auto){awal.style.display='none';if(document.readyState==='complete')setTimeout(buka,60);else addEventListener('load',function(){setTimeout(buka,60)})}
+ kirim('ibadah-siap');
+})();
+</script></body></html>
