@@ -97,8 +97,9 @@
   /* ---------- 3D Assemblr: daftar, pemuatan di latar, dan penempatan ---------- */
   const NAVH = `<div class="x3-nav"><button class="x3-nb" data-v="3dlink"><img class="px" src="assets/lomba/ikon/ikon_topik.png" alt=""><b>Atur 3D</b><span>Tambah kode embed</span></button><button class="x3-nb" data-v="3dqr"><img class="px" src="assets/lomba/ikon/ikon_pratinjau.png" alt=""><b>Kode QR AR</b><span>Objek 3D Augmented Reality</span></button><button class="x3-nb" data-v="3dhelp"><img class="px" src="assets/lomba/ikon/ikon_tahukah_kamu.png" alt=""><b>Panduan</b><span>Cara memakai</span></button></div>`;
   const X3_ITEMS = [
-    { id: 'masjid', t: '3D MASJID DAN BUDAYA', ic: '🕌', e: 'https://viewer.assemblrworld.com/Embed/-P9ECGr8ExFATzTYZvye' },
+    { id: 'Budaya', t: 'BUDAYA', ic: '🕌', e: 'https://viewer-edu.assemblrworld.com/Embed/-qgqejlYKtZiLclmT5tp' },
     { id: 'agama', t: 'Agama', ic: '🛕', e: 'https://viewer-edu.assemblrworld.com/Embed/-Rz67HgxtVTFvUyeqfjn' },
+    { id: 'masjid', t: '3D MASJID DAN BUDAYA', ic: '🕌', e: 'https://viewer-edu.assemblrworld.com/Embed/-P9ECGr8ExFATzTYZvye' },
     { id: 'tiga', t: 'Rumah Adat 2', ic: '🏛️', e: 'https://viewer-edu.assemblrworld.com/Embed/-vblxwaeT64ieZj5dmx7' }
   ];
   const x3Items = lk => X3_ITEMS.concat((lk || []).filter(l => embedSrc(l.e) && !X3_ITEMS.some(z => z.e === embedSrc(l.e))).map(l => ({ id: 'l_' + l.id, t: l.t || '3D', ic: '🧊', e: embedSrc(l.e) })));
