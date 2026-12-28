@@ -105,15 +105,16 @@
   const x3F = {}, x3S = {};       // id -> pembungkus iframe ; id -> 0 belum, 1 memuat, 2 selesai
   const x3State = id => x3S[id] || 0;
   const x3Wrap = id => x3F[id] && x3F[id].w;
+  const X3_WARM = 'display:block;position:fixed;left:0;top:0;width:480px;height:320px;opacity:0;pointer-events:none;z-index:-1';
   function x3Make(it) {
     if (x3F[it.id]) return;
-    const w = document.createElement('div'); w.className = 'x3-fw'; w.dataset.id = it.id;
+    const w = document.createElement('div'); w.className = 'x3-fw'; w.dataset.id = it.id; w.style.cssText = X3_WARM;
     const f = document.createElement('iframe'); f.title = it.t; f.setAttribute('allowfullscreen', '');
     f.setAttribute('allow', 'camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen; autoplay');
     f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-    x3S[it.id] = 1; f.addEventListener('load', () => { setTimeout(() => { x3S[it.id] = 2; }, 1200); });
+    x3S[it.id] = 1; f.addEventListener('load', () => { setTimeout(() => { x3S[it.id] = 2; }, 15000); });
     f.src = it.e; w.appendChild(f);
-    const wt = document.createElement('div'); wt.className = 'x3-wait'; wt.innerHTML = '<div class="x3-spin" aria-hidden="true"></div><b>Mohon tunggu…</b><span>Objek 3D sedang dimuat. Bisa 10–30 detik tergantung sinyal. Tulisan ini hilang sendiri saat 3D sudah muncul.</span>'; w.appendChild(wt);
+    const wt = document.createElement('div'); wt.className = 'x3-wait'; wt.innerHTML = '<div class="x3-spin" aria-hidden="true"></div><b>Mohon tunggu…</b><span>Objek 3D sedang dimuat. Bisa 10–30 detik tergantung sinyal.</span><a class="btn sm gold" href="' + it.e + '" target="_blank" rel="noopener">Buka di tab baru</a>'; w.appendChild(wt);
     document.body.appendChild(w); x3F[it.id] = { w: w, f: f };
   }
   const x3Known = {}; let x3Timer = 0, x3Q = [];
@@ -122,19 +123,19 @@
     items.forEach(it => { x3Known[it.id] = it; if (!x3F[it.id] && !x3Q.some(q => q.id === it.id)) x3Q.push(it); });
     if (x3Timer) return;
     const step = () => { const it = x3Q.shift(); if (it && !x3F[it.id]) x3Make(it); if (!x3Q.length) { clearInterval(x3Timer); x3Timer = 0; } };
-    step(); if (x3Q.length) x3Timer = setInterval(step, 9000);
+    step(); if (x3Q.length) x3Timer = setInterval(step, 2500);
   }
   function x3Destroy(id) { const o = x3F[id]; if (!o) return; try { o.f.src = 'about:blank'; o.w.remove(); } catch (e) { } delete x3F[id]; delete x3S[id]; }
-  function x3Hide() { Object.keys(x3F).forEach(k => { const w = x3F[k].w; w.classList.remove('show'); w.style.cssText = ''; }); }
+  function x3Hide() { Object.keys(x3F).forEach(k => { const w = x3F[k].w; w.classList.remove('show'); w.style.cssText = X3_WARM; }); }
   function x3Place(id, host) {
     const o = x3F[id]; if (!o || !host.isConnected) return; const r = host.getBoundingClientRect();
-    Object.keys(x3F).forEach(k => { if (k !== id) { x3F[k].w.classList.remove('show'); x3F[k].w.style.cssText = ''; } });
-    if (r.bottom < 70 || r.top > innerHeight - 40) { o.w.classList.remove('show'); o.w.style.cssText = ''; return; }
+    Object.keys(x3F).forEach(k => { if (k !== id) { x3F[k].w.classList.remove('show'); x3F[k].w.style.cssText = X3_WARM; } });
+    if (r.bottom < 70 || r.top > innerHeight - 40) { o.w.classList.remove('show'); o.w.style.cssText = X3_WARM; return; }
     o.w.classList.add('show'); o.w.classList.toggle('loading', x3State(id) !== 2); o.w.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
   }
   function x3Show(id, host) { if (!x3F[id] && x3Known[id]) x3Make(x3Known[id]); x3Place(id, host); }
   /* mulai memuat di latar setelah pengguna melewati layar pembuka */
-  (function () { let n = 0; const iv = setInterval(() => { n++; const sc = document.body && document.body.dataset.screen; if (sc && !/^(splash|masuk|petunjuk|profil|profil-guru)$/.test(sc) && !document.getElementById('ppLoad')) { clearInterval(iv); setTimeout(() => x3Preload(X3_ITEMS), 4000); } else if (n > 600) clearInterval(iv); }, 1000); })();
+  (function () { let n = 0; const iv = setInterval(() => { n++; const sc = document.body && document.body.dataset.screen; if (sc && !/^(splash|masuk|petunjuk|profil|profil-guru)$/.test(sc) && !document.getElementById('ppLoad')) { clearInterval(iv); setTimeout(() => x3Preload(X3_ITEMS), 1000); } else if (n > 600) clearInterval(iv); }, 1000); })();
   /* ---------- Cara Pakai Kode QR AR (dipercantik + animasi) ---------- */
   const x3Step = (n, ic, t, d) => `<li class="x3c-st" style="--i:${n}"><span class="x3c-n">${n}</span><span class="x3c-ic" aria-hidden="true">${ic}</span><div><b>${t}</b><p>${d}</p></div></li>`;
   const x3Guide = () => `<div class="x3c">
@@ -360,6 +361,7 @@
           root.scrollTop = 0;
         }
         root.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b && root.contains(b)) go(b.dataset.v); });
+        Promise.resolve(C().get('eks3d/links')).then(v => { if (v !== undefined) { links = lArr(v); x3Preload(x3Items(links)); } }).catch(() => { });
         draw();
       }
     };
