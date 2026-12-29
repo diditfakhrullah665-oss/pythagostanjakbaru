@@ -239,6 +239,7 @@
   /* progres halus: angka yang tampil mengejar angka sebenarnya */
   let target = 0, shown = 0, raf = 0, finished = false;
   const tick = () => {
+    if (!isFinite(target)) target = 0; if (!isFinite(shown)) shown = 0;
     shown += (target - shown) * 0.1; if (target - shown < 0.12) shown = target;
     const p = Math.max(0, Math.min(100, shown));
     fill.style.width = p + '%'; run.style.left = p + '%'; pct.textContent = Math.round(p) + '%'; bar.setAttribute('aria-valuenow', String(Math.round(p)));
