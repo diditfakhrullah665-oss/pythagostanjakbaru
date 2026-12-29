@@ -48,7 +48,7 @@
   function autoHide(d) {
     if (d._ah) { d._ah.col(); return; }
     let t = 0; const por = () => innerHeight > innerWidth || innerHeight <= 520;
-    const col = () => { clearTimeout(t); if (!por() || (window.PP && PP.alatOpen)) { d.style.transform = ''; delete d.dataset.col; return; } const r = d.getBoundingClientRect(), right = (r.left + r.width / 2) > innerWidth / 2; d.style.transition = 'transform .25s, opacity .3s'; d.style.transform = 'translateX(' + (right ? 70 : -70) + '%)'; d.dataset.col = '1'; };
+    const col = () => { clearTimeout(t); if (!por() || (window.PP && PP.alatOpen)) { d.style.transform = ''; delete d.dataset.col; return; } const r = d.getBoundingClientRect(), right = (r.left + r.width / 2) > innerWidth / 2; d.style.transition = 'transform .25s, opacity .3s'; d.style.transform = 'translateX(' + (right ? 52 : -52) + '%)'; d.dataset.col = '1'; };
     const arm = () => { clearTimeout(t); t = setTimeout(col, 3500); };
     d.addEventListener('pointerdown', e => { if (d.dataset.col) { e.stopPropagation(); e.preventDefault(); d.style.transform = ''; delete d.dataset.col; arm(); } else arm(); }, true);
     d._ah = { col }; setTimeout(col, 1200);

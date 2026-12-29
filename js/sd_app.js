@@ -278,9 +278,10 @@
         const G = [['mode_kelas', '👩‍🏫', 'Mode Kelas', '#3a4a8f'], ['ringkasan', '📊', 'Ringkasan', '#3a4a8f']];
         const tile = (t, k, g) => `<button type="button" class="mx-x${g ? ' guru' : ''}" data-go="${t[0]}" style="--c:${t[3]};--i:${k}"><span class="mx-xi" aria-hidden="true">${t[1]}</span><b>${t[2]}</b>${g ? '<small class="mx-gb">GURU</small>' : ''}</button>`;
         const guru = PP.isTeacher && PP.isTeacher();
-        return `<section class="mx-extra" aria-label="Kegiatan seru lainnya"><div class="mx-xg">${T.map((t, k) => tile(t, k)).join('')}${guru ? G.map((t, k) => tile(t, k + T.length, true)).join('') : ''}</div></section>`;
+        return `<section class="mx-extra" aria-label="Kegiatan seru lainnya"><div class="mx-xg">${T.map((t, k) => tile(t, k)).join('')}${guru ? G.map((t, k) => tile(t, k + T.length, true)).join('') : ''}</div><p class="mx-geser">Geser ke samping <b>➜</b> masih ada fitur lain</p></section>`;
       })()}
-      <p class="mx-by">Bahan: Buku Siswa Pendidikan Pancasila SD/MI Kelas II, Kemendikbudristek 2023. Made by Didit Fakhrullah</p></div></div>` };
+      <p class="mx-by">Bahan: Buku Siswa Pendidikan Pancasila SD/MI Kelas II, Kemendikbudristek 2023. Made by Didit Fakhrullah</p></div></div>`,
+      mount(root) { try { const g = root.querySelector('.mx-xg'), x = root.querySelector('.mx-extra'); if (g && x) g.addEventListener('scroll', () => { if (g.scrollLeft > 30) x.classList.add('sudah'); }, { passive: true }); } catch (e) { } } };
   };
 
   /* ---------------- PPGen: soal latihan otomatis dari bank soal Bab 3 ---------------- */
