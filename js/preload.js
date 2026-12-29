@@ -277,6 +277,18 @@
     window.PPLoadActive = false;
     try { D.dispatchEvent(new Event('pp-ready')); } catch (e) { }
     setTimeout(() => { cancelAnimationFrame(raf); ov.remove(); st.remove(); }, 650);
+    /* pemberitahuan di layar kosong setelah "Mulai Belajar": hilang otomatis saat isi layar pembuka muncul */
+    try {
+      const n = D.createElement('div'); n.id = 'ppMemuat'; n.setAttribute('role', 'status');
+      n.innerHTML = '<div class="pm-b"><i></i><b>Sedang memuat petualangan…</b><small>Tunggu sebentar ya</small></div>';
+      const sty = D.createElement('style');
+      sty.textContent = '#ppMemuat{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .35s}#ppMemuat.pm-off{opacity:0}.pm-b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 26px;border:3px solid #0E2F5A;border-radius:22px;background:rgba(255,255,255,.93);box-shadow:0 6px 0 #0E2F5A,0 12px 24px rgba(0,0,0,.25);font-family:Nunito,system-ui,sans-serif;color:#0E2F5A;text-align:center}.pm-b b{font-size:clamp(1rem,4.2vw,1.35rem);font-weight:900}.pm-b small{font-size:.8rem;font-weight:700;opacity:.75}.pm-b i{width:34px;height:34px;border-radius:50%;border:5px solid #bfe3ff;border-top-color:#F4A91C;animation:pmSpin .8s linear infinite}@keyframes pmSpin{to{transform:rotate(360deg)}}';
+      D.head.appendChild(sty); D.body.appendChild(n);
+      let t0 = Date.now(), iv = setInterval(() => {
+        const sp = D.querySelector('.sp-btns,.logo-img,.menu-grid,.cards');
+        if ((sp && Date.now() - t0 > 600) || Date.now() - t0 > 20000) { clearInterval(iv); n.classList.add('pm-off'); setTimeout(() => { n.remove(); sty.remove(); }, 400); }
+      }, 250);
+    } catch (e) { }
   }
   function ready() {
     if (entered || ov.classList.contains('pl-ready')) return;
