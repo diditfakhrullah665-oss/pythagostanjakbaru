@@ -118,6 +118,7 @@ function openIbd(b){
  if(mode!=='play')return;setMode('ibd');player.moving=false;joy={x:0,y:0};
  try{window.GuruTutorial&&GuruTutorial.tutup()}catch(e){}
  try{sfx('unlock')}catch(e){}
+ try{toHost({type:'jejak',k:'akses',id:'ibd',bid:b.id,nama:b.nama})}catch(e){}
  IBD_NOW=b;const w=$('#ibd'),f=$('#ibdF'),L=$('#ibdL');
  $('#ibdLi').textContent=b.ikon;$('#ibdLt').textContent='Memasuki '+b.nama+'…';L.classList.remove('hidden');w.classList.remove('hidden');
  f.onload=()=>{setTimeout(()=>L.classList.add('hidden'),700)};

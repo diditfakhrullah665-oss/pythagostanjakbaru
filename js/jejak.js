@@ -33,6 +33,7 @@
     lkpd_detektif: ['LKPD Detektif', 'Tugas'], buatsoal: ['Buat Soal', 'Tugas'],
     refleksi: ['Refleksi', 'Penutup'], perasaan: ['Perasaan Belajar', 'Penutup'], nilai: ['Program Penilaian', 'Penutup'], laporan: ['Sertifikat dan Rapor', 'Penutup'],
     misi: ['Misi Harian', 'Penghargaan'], toko: ['Toko Kostum', 'Penghargaan'], lencana: ['Koleksi Lencana', 'Penghargaan'], koleksi: ['Koleksi', 'Penghargaan'], papan: ['Peringkat Pemain', 'Penghargaan'],
+    pengaturan: ['Pengaturan Akun', 'Pembuka'],
     planning: ['Planning Pembelajaran', 'Guru']
   };
   /* stasiun di dalam Desa (id desa -> id catatan) */
@@ -160,6 +161,7 @@
     try {
       const m = e.data; if (!m || m.src !== 'dunia' || m.type !== 'jejak') return;
       if (location.origin !== 'null' && e.origin !== location.origin) return;
+      if (m.k === 'akses' && m.id === 'ibd') { J.buka('ibd-' + safe(m.bid || 'x'), 'Tempat Ibadah: ' + String(m.nama || '').slice(0, 30), 'Desa'); return; }
       if (m.k === 'akses') { const x = DESA[m.id]; if (x) J.buka(x[0], x[1], x[2]); return; }
       if (m.k === 'hasil') {
         const x = DESA[Object.keys(DESA).find(k => DESA[k][0] === m.id)]; if (!x) return;
