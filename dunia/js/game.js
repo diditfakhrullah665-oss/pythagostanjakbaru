@@ -118,6 +118,7 @@ function openIbd(b){
  if(mode!=='play')return;setMode('ibd');player.moving=false;joy={x:0,y:0};
  try{window.GuruTutorial&&GuruTutorial.tutup()}catch(e){}
  try{sfx('unlock')}catch(e){}
+ try{toHost({type:'jejak',k:'akses',id:'ibd',bid:b.id,nama:b.nama})}catch(e){}
  IBD_NOW=b;const w=$('#ibd'),f=$('#ibdF'),L=$('#ibdL');
  $('#ibdLi').textContent=b.ikon;$('#ibdLt').textContent='Memasuki '+b.nama+'…';L.classList.remove('hidden');w.classList.remove('hidden');
  f.onload=()=>{setTimeout(()=>L.classList.add('hidden'),700)};
@@ -448,7 +449,7 @@ $('#tsX').onclick=()=>closeFrame('ts');$('#asX').onclick=()=>closeFrame('as');
   box.querySelector('.pn-x').onclick=tutupBox;box.querySelector('.pn-play').onclick=baca;
   baca();
  }
- document.addEventListener('guru-selesai',e=>{const d=e.detail||{};if(d.alasan==='akhir')setTimeout(tampil,500);else tutupBox()});
+ document.addEventListener('guru-selesai',e=>{const d=e.detail||{};const oto=window.__guruOtomatis;window.__guruOtomatis=0;if(oto&&(d.alasan==='akhir'||d.alasan==='gagal'))setTimeout(tampil,500);else tutupBox()});
  /* ikut tertutup bila pemain membuka game di Desa */
  setInterval(()=>{if(box&&mode!=='play')tutupBox()},500);
  window.__penilaian={tampil,tutup:tutupBox};
@@ -672,7 +673,7 @@ function endType(){clearInterval(D.iv);D.typing=false;talking=false;$('#dtext').
  if(D.i<D.lines.length-1)$('#dnext').classList.remove('hidden');
  else{const c=$('#dchoices');c.innerHTML='';const b1=btn('pbtn','✅ Ya, ke sana!'),b2=btn('pbtn alt','Nanti dulu');
   b1.onclick=e=>{e.stopPropagation();const nn=closeDialog();if(!nn)return;if(window.TUTOR){setMode('tutor');TUTOR.buka(nn,ok=>{setMode('play');if(ok)goFeature(nn)})}else goFeature(nn)};b2.onclick=e=>{e.stopPropagation();closeDialog()};c.append(b1,b2)}}
-function goFeature(n){SAVE.done[n.id]=1;SAVE.stars=Object.keys(SAVE.done).length;if(SC&&SC.indoor){const hh=SC.house;SAVE.pos=[doorX(hh),BASE+14]}else SAVE.pos=[Math.round(player.x),Math.round(player.y)];persist();sfx('ding');updateHUD();
+function goFeature(n){SAVE.done[n.id]=1;SAVE.stars=Object.keys(SAVE.done).length;if(SC&&SC.indoor){const hh=SC.house;SAVE.pos=[doorX(hh),BASE+14];SAVE.ind={id:hh.id,x:Math.round(player.x),y:Math.round(player.y)}}else{SAVE.pos=[Math.round(player.x),Math.round(player.y)];SAVE.ind=null}persist();sfx('ding');updateHUD();
  if(!toHost({type:'go',route:n.route,nama:n.nama}))toast('Fitur: <b>'+esc(n.nama)+'</b> (buka lewat aplikasi DI SAPA)')}
 function advance(){if(!D)return;if(D.typing){D.ch=D.lines[D.i].length;endType()}else if(D.i<D.lines.length-1){D.i++;typeLine()}}
 function closeDialog(){if(window.SUARA)SUARA.henti();if(D){clearInterval(D.iv)}const n=D&&D.n;D=null;talking=false;talkNpc=null;$('#dlg').classList.add('hidden');setMode('play');return n}
@@ -841,9 +842,11 @@ function startGame(cont){
  persist();$('#title').classList.add('hidden');$('#hud').classList.remove('hidden');
  if(!SAVE.v2){delete SAVE.pos;SAVE.v2=1}
  if(cont&&SAVE.pos){player.x=SAVE.pos[0];player.y=SAVE.pos[1]}
- SAVE.scene=null;
+ SAVE.scene=null;const IND=cont&&SAVE.ind;SAVE.ind=null;
  if(blockedAt(player.x,player.y)||player.y<5*TS||RUMAH.some(h=>player.x>h.tx*TS-4&&player.x<h.tx*TS+HW+4&&player.y>BASE-100&&player.y<BASE+2)){const hh=RUMAH.find(h=>player.x>=h.tx*TS-4&&player.x<=h.tx*TS+HW+4);if(hh){player.x=doorX(hh);player.y=BASE+14}else{player.x=17*TS;player.y=14*TS}}
 
+ /* kembali dari fitur yang dibuka lewat NPC di dalam rumah: tetap di rumah itu, di tempat yang sama */
+ try{if(IND){const hh=RUMAH.find(h=>h.id===IND.id);if(hh){if(SCN[hh.id])useScene(SCN[hh.id]);else buildHouse(hh);let nx=clamp(IND.x,10,WW*TS-10),ny=clamp(IND.y,3*TS+6,WH*TS-2);if(blocked(nx,ny)){nx=SC.exit.x;ny=(WH-1)*TS-8}player.x=nx;player.y=ny;player.dir='down';SAVE.scene=hh.id;persist()}}}catch(e){}
  if(AC==null)beep(1,.01,'sine',.001);
  setMode('play');updateHUD();banner(DESA.nama,DESA.warna);sfx('unlock');setTimeout(()=>{try{toast('Jalan ke <b>pintu bercahaya</b> di tiap rumah untuk masuk')}catch(e){}},1800);
  setTimeout(()=>{if(!Object.keys(SAVE.done).length)toast('👋 Halo '+esc(SAVE.name)+'! Temui NPC, setiap NPC adalah satu fitur')},900)}
@@ -876,9 +879,9 @@ document.addEventListener('touchmove',e=>{if(mode==='play'||mode==='title')e.pre
  SAVE.char=SAVE.char||'ujang';SAVE.name=SAVE.name||'Teman';
  if(IDENT.key)setKey(IDENT.key);else if(PPX)setKey('');buildOutdoor();(()=>{const w=document.createElement('div');w.id='wxChip';w.style.cssText='position:fixed;right:10px;top:54px;z-index:9;background:rgba(30,20,50,.78);color:#fff;font:800 12px Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:999px;border:2px solid #ffd23f;pointer-events:none';document.body.appendChild(w);setWx(0,true)})();setupTitle();requestAnimationFrame(frame);
  startGame(true);
- window.__game={get colliders(){return colliders},blockedAt,MPP,KJP,TSP,ASP,get nearTS(){return nearTS},get nearAS(){return nearAS},get nearKJ(){return nearKJ},get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
+ window.__game={goFeature,get colliders(){return colliders},blockedAt,MPP,KJP,TSP,ASP,get nearTS(){return nearTS},get nearAS(){return nearAS},get nearKJ(){return nearKJ},get nearMP(){return nearMP},setWx,player,SAVE,get mode(){return mode},NPCS,get npcs(){return npcs},enterHouse,leaveHouse,RUMAH,get scene(){return SC.id},get mode(){return mode},startDialog,interact,goFeature}})();
 (()=>{/* video guru pemandu: tampil setiap desa dibuka (pojok kiri bawah), dicoba ulang sampai benar-benar jalan */
  let n=0,done=false;const iv=setInterval(()=>{if(done||++n>120){clearInterval(iv);return}
-  if(mode==='play'&&window.GuruTutorial&&document.visibilityState!=='hidden'){done=true;clearInterval(iv);setTimeout(()=>{try{if(mode==='play')GuruTutorial.mulai()}catch(e){}},900)}},500)})();
+  if(mode==='play'&&window.GuruTutorial&&document.visibilityState!=='hidden'){done=true;clearInterval(iv);let c=0;try{c=+localStorage.getItem('disapa_guru_desa_x')||0}catch(e){}try{if(sessionStorage.getItem('disapa_guru_desa_s')){return}sessionStorage.setItem('disapa_guru_desa_s','1')}catch(e){}if(c>=2)return;setTimeout(()=>{try{if(mode==='play'&&!window.__guruOtomatis){window.__guruOtomatis=1;try{localStorage.setItem('disapa_guru_desa_x',String(c+1))}catch(e){}GuruTutorial.mulai()}}catch(e){}},900)}},500)})();
  addEventListener('pagehide',()=>{try{if(SC&&!SC.indoor)SAVE.pos=[Math.round(player.x),Math.round(player.y)];localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}});
 })();

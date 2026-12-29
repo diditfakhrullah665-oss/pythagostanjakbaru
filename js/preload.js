@@ -239,6 +239,7 @@
   /* progres halus: angka yang tampil mengejar angka sebenarnya */
   let target = 0, shown = 0, raf = 0, finished = false;
   const tick = () => {
+    if (!isFinite(target)) target = 0; if (!isFinite(shown)) shown = 0;
     shown += (target - shown) * 0.1; if (target - shown < 0.12) shown = target;
     const p = Math.max(0, Math.min(100, shown));
     fill.style.width = p + '%'; run.style.left = p + '%'; pct.textContent = Math.round(p) + '%'; bar.setAttribute('aria-valuenow', String(Math.round(p)));
@@ -321,19 +322,7 @@
     let i = 0;
     const w = async () => { while (i < imgs.length) { const a = imgs[i++]; try { const im = new Image(); im.decoding = 'async'; im.src = enc(a[0]); await im.decode(); } catch (e) { } } };
     await Promise.all([w(), w(), w(), w()]);
-    /* panaskan Desa DI SAPA (layar utama): muat dunia/index.html di bingkai tersembunyi sampai siap, supaya saat dibuka tidak menunggu lagi */
-    try {
-      await new Promise(done => {
-        const f = D.createElement('iframe'); f.src = 'dunia/index.html'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
-        f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1280px;height:720px;border:0;visibility:hidden;pointer-events:none';
-        let fin = false; const end = () => { if (fin) return; fin = true; removeEventListener('message', on); setTimeout(() => f.remove(), 400); done(); };
-        const on = () => { };
-        const poll = setInterval(() => { try { const c = f.contentDocument.querySelector('canvas'); if (c && c.width) { const d = c.getContext('2d').getImageData(c.width / 2 | 0, c.height / 2 | 0, 1, 1).data; if (d[3] > 0) { clearInterval(poll); setTimeout(end, 500); } } } catch (e) { } }, 300);
-        setTimeout(() => { clearInterval(poll); end(); }, 14000);
-        D.body.appendChild(f);
-      });
-      await fetch('js/harvest_scene.js').catch(() => { });
-    } catch (e) { }
+    try { await fetch('js/harvest_scene.js').catch(() => { }); } catch (e) { }   // Desa tidak lagi dipanaskan di bingkai tersembunyi (dulu memutar video guru diam-diam)
     const t0 = Date.now(); while (!(window.PPOX && PPOX.list) && Date.now() - t0 < 3500) await new Promise(ok => setTimeout(ok, 100));
     try {
       const keys = [].concat(PPOX.list(false, 'semua') || [], PPOX.list(true, 'semua') || []).filter(k => typeof k === 'string');
@@ -347,38 +336,43 @@
     try { const r = await fetch('pp-assets.json', { cache: 'no-store' }); if (r.ok) list = await r.json(); } catch (e) { }
     if (!list) { await new Promise(ok => setTimeout(ok, 900)); whenApp(ready); return; }      // tanpa daftar: langsung siap
 
-    const all = (list.assets || []).concat(list.bgm || []);
-    /* PENTING (agar layar pertama langsung mulus) → dimuat paling dulu */
+    /* daftar aset: pastikan tiap entri berbentuk [path, ukuran] (beberapa entri lama hanya berupa teks → dulu menyebabkan NaN%) */
+    const all = (list.assets || []).concat(list.bgm || [])
+      .map(a => Array.isArray(a) ? [String(a[0]), +a[1] || 0] : [String(a), 0]).filter(a => a[0].length > 3);
+    /* TAHAP 1 (ditunggu): hanya yang dibutuhkan layar pertama: suara klik, musik utama, 3 video guru awal, avatar, logo (±9 MB).
+       TAHAP 2 (di latar belakang, tidak ditunggu): semua sisanya tetap ditarik & disimpan supaya fitur berikutnya langsung tampil. */
     const isA = p =>
-      /^assets\/audio\/sfx\//.test(p) || p === 'assets/audio/bgm/bgm_main_theme.mp3' || p === 'assets/video/bab3/opening_sinkron.mp4' ||
-      /^assets\/video\/tutor\/.+\.webm$/.test(p) ||
+      /^assets\/audio\/sfx\//.test(p) || p === 'assets/audio/bgm/bgm_main_theme.mp3' ||
+      /^assets\/video\/tutor\/tutor[123]\.webm$/.test(p) ||
       /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|disapa_lambang\.|disapa_logo|bg_disapa\.svg|bg_village\.svg)/.test(p);
     const cn0 = navigator.connection || {};
     const hemat = !!cn0.saveData || /^(slow-2g|2g)$/.test(cn0.effectiveType || '');
-    const rank = p => /^assets\/video\/bab3\//.test(p) ? -1 : /^assets\/audio\//.test(p) ? 0 : /^assets\/video\//.test(p) ? 1 : /^assets\/img\//.test(p) ? 2 : 3;
+    const rank = p => /^assets\/video\/tutor\//.test(p) ? -2 : /^assets\/video\/bab3\//.test(p) ? -1 : /^assets\/audio\//.test(p) ? 0 : /^assets\/video\//.test(p) ? 1 : /^assets\/img\//.test(p) ? 2 : 3;
     const A = all.filter(a => isA(a[0])).sort((x, y) => (x[1] || 0) - (y[1] || 0));
     const rest = all.filter(a => !isA(a[0])).sort((x, y) => rank(x[0]) - rank(y[0]));
-    const list2 = hemat ? A : A.concat(rest);                 // Hemat Data / 2G: hanya yang penting
-    const wait = hemat ? A : list2;
 
     await vidReady;                                          // video sambutan dapat jatah unduhan pertama
     const tot = {}, dn = {}; let total = 0, got = 0;
-    list2.forEach(a => { const k = kind(a[0]); tot[k] = (tot[k] || 0) + 1; dn[k] = 0; total += a[1] || 0; });
+    A.forEach(a => { const k = kind(a[0]); tot[k] = (tot[k] || 0) + 1; dn[k] = 0; total += a[1] || 0; });
     total = total || 1;
     Object.keys(tot).forEach(k => setChip(k, 'on'));
     setPhase('video');
     const onPhase = () => { const o = ['audio', 'video', 'img', 'misc'].find(k => tot[k] && dn[k] < tot[k]); if (o) setPhase(o); };
     onPhase();
-    /* 92% bar = unduhan, 8% terakhir = tahap Fitur */
-    const stall = setInterval(() => { if (Date.now() - lastByte > 25000) { clearInterval(stall); whenApp(ready); } }, 2000);   // koneksi macet: jangan terjebak
-    await runQueue(list2, 8, n => { got += n; target = Math.min(92, got / total * 92); },
+    const stall = setInterval(() => { if (Date.now() - lastByte > 12000) { clearInterval(stall); whenApp(ready); } }, 2000);   // koneksi macet: jangan terjebak
+    await runQueue(A, 8, n => { got += n; const t = got / total * 96; if (isFinite(t)) target = Math.max(target, Math.min(96, t)); },
       a => { const k = kind(a[0]); if (++dn[k] >= tot[k]) { setChip(k, 'ok'); } onPhase(); });
     clearInterval(stall);
-    setChip('warm', 'on'); setPhase('warm'); target = 93;
-    await warm(all);
-    target = 99; setChip('warm', 'ok');
     const w2 = MINMS - (Date.now() - t0); if (w2 > 0) await new Promise(ok => setTimeout(ok, w2));
     if (!appUp()) say('Menyiapkan petualangan…');
-    whenApp(ready);
+    whenApp(ready);                                          // tombol Mulai langsung aktif
+
+    /* TAHAP 2 di latar belakang (pelan, 3 unduhan sekaligus, tidak mengganggu permainan) */
+    if (!hemat) {
+      await new Promise(ok => setTimeout(ok, 1500));
+      await runQueue(rest, 3, () => { });
+      const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1500));
+      idle(() => { warm(all).catch(() => { }); });
+    }
   })().catch(() => whenApp(ready));
 })();
