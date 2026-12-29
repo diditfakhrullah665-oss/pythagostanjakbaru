@@ -156,6 +156,33 @@
     } catch (e) { }
   }, 1500);
 
+  /* ---------- 3b. Jelajah Dunia, Desa Teman-Temanku, Petualangan Bab 3 ---------- */
+  let tl = null, sigD = '', sigP = '';
+  setInterval(() => {
+    try {
+      if (!S() || !reg()) return;
+      const d = S().data, t = d.tally || { correct: 0, wrong: 0 };
+      /* Jelajah menulis ke tally langsung (tanpa tallyAnswer): hitung selisihnya selama layar Jelajah terbuka */
+      if (tl && cur && cur.id === 'jelajah') {
+        const dc = t.correct - tl.c, dw = t.wrong - tl.w;
+        if (dc > 0 || dw > 0) {
+          if (att.id !== 'jelajah') att = { id: 'jelajah', d: 0, b: 0 };
+          att.d += Math.max(0, dc) + Math.max(0, dw); att.b += Math.max(0, dc);
+          J.hasil('jelajah', cur.l, cur.g, { soal: att.d, dijawab: att.d, benar: att.b, skor: att.b / att.d * 100 });
+        }
+      }
+      tl = { c: t.correct, w: t.wrong };
+      const x = d.desa;
+      if (x && (x.total > 0 || x.benar > 0)) {
+        const sg = x.benar + '/' + x.total; if (sg !== sigD) { sigD = sg; const tt = Math.max(x.total | 0, x.benar | 0); J.hasil('desa', 'Desa Teman-Temanku', 'Petualangan', { soal: tt, dijawab: tt, benar: x.benar, skor: tt ? x.benar / tt * 100 : 0 }); }
+      }
+      const p = d.petualangan;
+      if (p && p.selesai > 0) {
+        const sg = p.selesai + '/' + p.bintang; if (sg !== sigP) { sigP = sg; J.hasil('petualangan', 'Petualangan Bab 3', 'Petualangan', { soal: 25, dijawab: p.selesai, benar: p.selesai, skor: Math.min(100, p.bintang | 0), sel: p.selesai >= 25 ? 1 : 0 }); }
+      }
+    } catch (e) { }
+  }, 2000);
+
   /* ---------- 4. pesan dari Desa ---------- */
   addEventListener('message', e => {
     try {
