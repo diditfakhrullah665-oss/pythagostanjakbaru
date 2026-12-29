@@ -12,7 +12,9 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const NAMA = { ujang: 'Ujang', bela: 'Bela', mario: 'Mario', marta: 'Marta', rizal: 'Rizal' };
   const SAY = ['Ayo baca bersamaku!', 'Aku siap mendengarkan!', 'Baca pelan-pelan ya!'];
-  const avatar = (k, o) => { try { const A = window.PPAvatar; return A.svg(Object.assign({}, A.CAST[k], o || {}), { alt: NAMA[k] }); } catch (e) { return '<span style="font-size:3rem">🧒</span>'; } };
+  /* tokoh memakai sprite NPC dari Desa (sama seperti yang berjalan di desa) */
+  const SPR = { ujang: 'kak_main', bela: 'dina_gambar', mario: 'mas_karya', marta: 'bu_baca', rizal: 'kak_cerita' };
+  const avatar = (k, o) => { const bicara = o && /sorak|baca|bicara|lambai/.test(o.aksi || '') && o.aksi !== 'lambai0'; return `<span class="npc-sp sm ${bicara ? 'bicara' : ''}" role="img" aria-label="${NAMA[k] || 'Tokoh'}" style="background-image:url(dunia/assets/npc_${SPR[k] || 'bu_baca'}_${bicara ? 'bicara' : 'diam'}.png)"></span>`; };
   const duck = on => { try { const A = window.PPAudio; if (A && 'duck' in A) { A.duck = on ? .08 : 1; A.applyVolumes && A.applyVolumes(); } } catch (e) { } };
 
   /* ---------- video lagu ---------- */
@@ -47,7 +49,7 @@
     const h = r.querySelector('h5'), p = r.querySelector('p'); if (!p) return;
     const txt = p.textContent, who = Object.keys(NAMA).find(k => txt.includes(NAMA[k])) || 'bela';
     const st = document.createElement('div'); st.className = 'lb-story'; st.style.animationDelay = (n * .08) + 's'; st.dataset.who = who;
-    st.innerHTML = `<div class="lb-who"><div class="lb-av">${avatar(who, { aksi: 'lambai', mood: 'senang' })}</div><div class="lb-bub">${SAY[n % SAY.length]}</div></div>
+    st.innerHTML = `<div class="lb-who"><div class="lb-av">${avatar(who, { aksi: 'diam' })}</div><div class="lb-bub">${SAY[n % SAY.length]}</div></div>
       <div class="lb-card">${h ? `<h5 class="lb-t">${esc(h.textContent)}</h5>` : ''}<p class="lb-p">${kal(txt).map(s => `<span class="lb-s">${esc(s)}</span> `).join('')}</p>
       <div class="lb-prog"><i></i></div>
       <div class="lb-bar">${'speechSynthesis' in window ? '<button type="button" class="lb-btn" data-lb="play">🔊 Dengarkan</button>' : ''}<button type="button" class="lb-btn alt" data-lb="step">👆 Baca bersama</button></div></div>`;

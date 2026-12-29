@@ -82,7 +82,7 @@
     return function () {
       let onMsg = null, bgm = null, ifr = null;
       return {
-        html: `<div class="dsa-wrap"><iframe class="dsa-frame" title="${esc(cfg.title)}" src="${cfg.url}" allow="autoplay; fullscreen" loading="eager"></iframe>
+        html: `<div class="dsa-wrap" data-ttl="${esc(cfg.title)}"><iframe class="dsa-frame" title="${esc(cfg.title)}" src="${cfg.url}" allow="autoplay; fullscreen" loading="eager"></iframe>
           <button class="dsa-back" id="dsaBack" type="button">← Kembali</button></div>`,
         mount(root) {
           ifr = root.querySelector('.dsa-frame');
@@ -168,9 +168,11 @@
   const css = document.createElement('style'); css.id = 'dsa-css';
   css.textContent = `
   .dsa-wrap{position:fixed;inset:0;z-index:900;background:#8fd16a}
-  .dsa-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#8fd16a}
-  .dsa-back{position:absolute;left:50%;transform:translate3d(-50%,0,0);top:calc(8px + env(safe-area-inset-top));z-index:2147483000;display:block!important;visibility:visible!important;opacity:1!important;will-change:transform;isolation:isolate;font:800 16px/1 inherit;min-height:44px;padding:0 16px;border-radius:14px;border:3px solid #2b1a12;background:#ffd23d;color:#2b1a12;box-shadow:0 3px 0 #2b1a12;cursor:pointer}
-  .dsa-back:active{transform:translate3d(-50%,2px,0);box-shadow:0 1px 0 #2b1a12}
+  .dsa-frame{position:absolute;left:0;right:0;bottom:0;top:calc(46px + env(safe-area-inset-top));width:100%;height:calc(100% - 46px - env(safe-area-inset-top));border:0;background:#8fd16a}
+  .dsa-wrap::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(46px + env(safe-area-inset-top));background:linear-gradient(#7a4a22,#5c3516);border-bottom:3px solid #2b1a12}
+  .dsa-wrap::after{content:attr(data-ttl);position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 15px);font:900 .82rem/1.2 Nunito,system-ui,sans-serif;color:#ffe9b0;pointer-events:none;padding:0 8px 0 118px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dsa-back{position:absolute;left:8px;transform:translate3d(0,0,0);top:calc(5px + env(safe-area-inset-top));z-index:2;z-index:2147483000;display:block!important;visibility:visible!important;opacity:1!important;will-change:transform;isolation:isolate;font:800 14px/1 inherit;min-height:36px;padding:0 12px;border-radius:12px;border:3px solid #2b1a12;background:#ffd23d;color:#2b1a12;box-shadow:0 3px 0 #2b1a12;cursor:pointer}
+  .dsa-back:active{transform:translate3d(0,2px,0);box-shadow:0 1px 0 #2b1a12}
   body.dsa-on #hud,body.dsa-on #dock,body.dsa-on #calcDock,body.dsa-on #jba-host,body.dsa-on #audioBtn,body.dsa-on #a11yRead,body.dsa-on #wm{display:none!important}
   body.dsa-on #app{position:fixed;inset:0;z-index:50}
   .dr-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
