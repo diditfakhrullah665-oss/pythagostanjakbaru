@@ -176,6 +176,11 @@
     #tutor .tbar .ttl{font-size:.72rem}#tutor .tbar .rec{display:none}
     #tutor .tstep{flex-direction:column;text-align:center}
     #tutor .tic{width:clamp(60px,14vh,110px);height:clamp(60px,14vh,110px)}
+    /* tombol hijau: kecil, di kiri, tidak menutup teks; kontrol ◀ ↻ ▶ tetap di kanan */
+    #tutor .tgo{left:10px;right:auto;transform:none;width:auto;max-width:calc(100vw - 150px);font-size:clamp(.8rem,3.5vw,.98rem);line-height:1.15;padding:7px 12px;text-align:center;white-space:normal;animation:tpulseP .9s ease-in-out infinite alternate}
+    @keyframes tpulseP{to{transform:scale(1.05)}}
+    #tutor .tctl{right:8px;gap:4px}#tutor .tctl .tbtn{padding:4px 9px;min-height:32px}
+    #tutor .tmain{padding-bottom:clamp(96px,20vh,140px)}
   }
   @media (prefers-reduced-motion:reduce){#tutor *{animation-duration:.01s!important}}`;
 

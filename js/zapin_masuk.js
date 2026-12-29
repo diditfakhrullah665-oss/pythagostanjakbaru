@@ -62,7 +62,21 @@
   #zpMasuk .zm-pl img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));position:relative;z-index:1}
   #zpMasuk .zm-pl.sm{--s:clamp(30px,6.4vh,50px)}
   @media (prefers-reduced-motion:reduce){#zpMasuk .zm-pl,#zpMasuk .zm-ic,#zpMasuk .zm-strip img{animation:none}}
-  @media (prefers-reduced-motion:reduce){#zpMasuk .zm-logo img,#zpMasuk .zm-fill{animation:none}}`;
+  @media (prefers-reduced-motion:reduce){#zpMasuk .zm-logo img,#zpMasuk .zm-fill{animation:none}}
+  /* HP tegak: semua isi muat lebar layar, tidak ada yang keluar */
+  @media (max-aspect-ratio:1/1),(max-width:700px){
+    #zpMasuk .zm-sheet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;overflow:hidden;padding:8px 12px}
+    #zpMasuk .zm-logo{height:auto}#zpMasuk .zm-logo img{max-height:15vh}
+    #zpMasuk .zm-txt{width:100%;box-sizing:border-box;min-width:0;overflow:hidden}
+    #zpMasuk .zm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    #zpMasuk .zm-c{min-width:0;gap:6px;padding:5px 7px;overflow:hidden}#zpMasuk .zm-c>div{min-width:0}
+    #zpMasuk .zm-c b{font-size:clamp(.7rem,3.2vw,.9rem);line-height:1.15;overflow-wrap:anywhere}
+    #zpMasuk .zm-c .zm-pl{--s:clamp(34px,10vw,48px)}
+    #zpMasuk .zm-strip{display:flex;flex-wrap:nowrap;gap:2px;padding:7px 0 3px}#zpMasuk .zm-msg{text-shadow:0 0 6px #fff,0 0 3px #fff}
+    #zpMasuk .zm-strip .zm-pl.sm{--s:auto;flex:1 1 0;min-width:0;width:auto;height:auto;aspect-ratio:1}
+    #zpMasuk .zm-strip .zm-pl.sm img{width:78%;height:78%}
+    #zpMasuk .zm-bar{width:100%}
+  }`;
   const SHIP = '<svg viewBox="0 0 64 46" aria-hidden="true"><path d="M30 3v26" stroke="#0E2F5A" stroke-width="3" stroke-linecap="round"/><path d="M33 5l18 22H33z" fill="#1B5FB0" stroke="#0E2F5A" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 31h52l-7 11H14z" fill="#FFC83D" stroke="#0E2F5A" stroke-width="3" stroke-linejoin="round"/></svg>';
   const HB = 'assets/pixel/hobi/', AG = 'assets/pixel/agama/';
   const KARTU = [

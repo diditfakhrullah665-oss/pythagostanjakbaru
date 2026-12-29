@@ -55,3 +55,15 @@ body.ek-on #hud, body.ek-on #dock, body.ek-on #npcFloat, body.ek-on #calcDock, b
 .op-sync { position: fixed; inset: 0; z-index: 99999; background: #000; }
 .op-sync video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
 .op-skip { position: absolute; right: 14px; bottom: 14px; height: auto; width: auto; border: 3px solid #2a1c2e; background: #ffd23f; color: #2a1c2e; font: bold 15px 'Trebuchet MS', sans-serif; border-radius: 10px; padding: 6px 14px; box-shadow: 0 3px 0 #2a1c2e; cursor: pointer; opacity: .9; z-index: 2; }
+
+/* petunjuk geser untuk deret fitur lain di HP */
+.mx-geser { display: none; }
+@media (max-width: 720px) {
+  .mx-extra { position: relative; }
+  .mx-extra::after { content: ''; position: absolute; right: 6px; top: 6px; bottom: 28px; width: 26px; border-radius: 0 12px 12px 0; pointer-events: none; background: linear-gradient(90deg, rgba(234,212,161,0), rgba(234,212,161,.95)); transition: opacity .3s; }
+  .mx-extra.sudah::after { opacity: 0; }
+  .mx-geser { display: block; margin: 2px 0 0; text-align: center; font: 900 .68rem Nunito, sans-serif; color: #5a3a1a; transition: opacity .3s; }
+  .mx-geser b { display: inline-block; animation: mxGeser 1s ease-in-out infinite alternate; }
+  .mx-extra.sudah .mx-geser { opacity: .0; height: 0; margin: 0; overflow: hidden; }
+  @keyframes mxGeser { to { transform: translateX(6px); } }
+}
