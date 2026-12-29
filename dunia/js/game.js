@@ -448,7 +448,7 @@ $('#tsX').onclick=()=>closeFrame('ts');$('#asX').onclick=()=>closeFrame('as');
   box.querySelector('.pn-x').onclick=tutupBox;box.querySelector('.pn-play').onclick=baca;
   baca();
  }
- document.addEventListener('guru-selesai',e=>{const d=e.detail||{};if(d.alasan==='akhir')setTimeout(tampil,500);else tutupBox()});
+ document.addEventListener('guru-selesai',e=>{const d=e.detail||{};if(d.alasan==='akhir'||d.alasan==='gagal')setTimeout(tampil,500);else tutupBox()});
  /* ikut tertutup bila pemain membuka game di Desa */
  setInterval(()=>{if(box&&mode!=='play')tutupBox()},500);
  window.__penilaian={tampil,tutup:tutupBox};

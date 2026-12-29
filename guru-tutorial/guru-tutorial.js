@@ -104,7 +104,12 @@
     document.body.appendChild(wadah);
 
     video.onended = function () { tutup(true, 'akhir'); };
-    video.onerror = function () { console.warn('Video guru tidak ditemukan di ' + folder); tutup(false); };
+    var coba = 0;
+    video.onerror = function () {
+      if (!aktif || aktif.video !== video) return;
+      if (coba++ < 1) { video.src = video.src.split('?')[0] + '?r=' + Date.now(); try { video.play(); } catch (e) { } return; }   // coba sekali lagi
+      console.warn('Video guru tidak ditemukan di ' + folder); tutup(false, 'gagal');
+    };
     function tombolSuara() {
       var b = buat('button', 'position:absolute;left:16px;top:calc(104px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;' +
         'font:bold 15px sans-serif;padding:8px 16px;border-radius:20px;border:3px solid #2b1b2e;background:#ffd23f;color:#2b1b2e');
@@ -122,7 +127,7 @@
       if (aktif && aktif.video === video) {
         video.muted = true;
         var j2 = video.play();
-        if (j2) j2.then(tombolSuara).catch(function () { tutup(false); }); else tombolSuara();
+        if (j2) j2.then(tombolSuara).catch(function () { tutup(false, 'gagal'); }); else tombolSuara();
       }
     });
   }
