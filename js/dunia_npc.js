@@ -42,6 +42,7 @@
           if (location.origin !== 'null' && e.origin !== location.origin) return;
           const m = e.data; if (!m || m.src !== 'dunia') return;
           if (m.type === 'ready') send();
+          else if (m.type === 'bgm') { try { window.PPBgmJeda && PPBgmJeda.hold(!!m.jeda); } catch (x) { } }
           else if (m.type === 'pilih') { if (window.PPOXPick) PPOXPick.open({ guru: teacher(), key: myKey(), nama: (S().data || {}).name }).then(r => { if (!r) return; S().data.avatar = r.key; try { S().save(); } catch (x) { } send(); }); }
           else if (m.type === 'keluar') { try { const b = document.querySelector('[data-act="exit-game"]'); if (b) b.click(); } catch (x) { } }
           else if (m.type === 'go') {

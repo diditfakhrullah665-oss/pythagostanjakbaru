@@ -154,6 +154,17 @@
   #tutor .tic .tsp1,#tutor .tic .tsp2{position:absolute;image-rendering:pixelated;width:22px;height:22px;background:url(assets/sw_bintang.png) 0 0/88px 22px no-repeat;animation:tsp .8s steps(4) infinite;--n:4;--end:-88px}
   #tutor .tic .tsp1{left:-12px;top:-10px}#tutor .tic .tsp2{right:-12px;bottom:-8px;animation-delay:-.4s}
   @keyframes tbob{from{transform:translateY(0) rotate(-5deg) scale(1)}to{transform:translateY(-9px) rotate(5deg) scale(1.06)}}
+  #tutor .tsub{display:none}
+  #tutor .tctl{bottom:max(2.4vh,14px)!important}
+  #tutor:not(.fin) .tctl .tbtn:last-child{background:linear-gradient(#7fe05f,#3fb12c)!important;color:#fff;animation:tdenyut 1s ease-in-out infinite}
+  @keyframes tdenyut{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(120,230,90,.8)}50%{transform:scale(1.12);box-shadow:0 0 0 9px rgba(120,230,90,0)}}
+  #tutor .tbub{position:relative;margin-top:10px;background:#fff;border:4px solid #3d2410;border-radius:18px;padding:12px 14px 10px;box-shadow:0 5px 0 #3d2410;text-align:left}
+  #tutor .tbub:before{content:'';position:absolute;left:22px;top:-15px;border:9px solid transparent;border-bottom:11px solid #3d2410;border-top:0}
+  #tutor .tbub:after{content:'';position:absolute;left:25px;top:-8px;border:6px solid transparent;border-bottom:8px solid #fff;border-top:0}
+  #tutor .tnm{position:absolute;top:-14px;right:14px;background:#2f8f4e;color:#fff;border:3px solid #3d2410;border-radius:10px;padding:0 9px;font-weight:900;font-size:clamp(.68rem,1.8vh,.88rem)}
+  #tutor .tbub .td{min-height:2.7em}
+  #tutor .td.ty:after{content:'▍';margin-left:1px;animation:tblink .6s steps(2) infinite}
+  @keyframes tblink{50%{opacity:0}}
   #tutor .tno{display:inline-block;background:#ff6b3d;color:#fff;font-weight:900;border:3px solid #3d2410;border-radius:999px;padding:1px 12px;font-size:clamp(.7rem,1.9vh,.95rem);box-shadow:0 3px 0 #3d2410}
   #tutor .tj{margin:6px 0 4px;font-weight:900;font-size:clamp(1.05rem,4.2vh,2.1rem);line-height:1.1;color:#8a2a0e}
   #tutor .td{margin:0;font-weight:800;font-size:clamp(.82rem,2.6vh,1.35rem);line-height:1.35}
@@ -180,7 +191,10 @@
     #tutor .tgo{left:10px;right:auto;transform:none;width:auto;max-width:calc(100vw - 150px);font-size:clamp(.8rem,3.5vw,.98rem);line-height:1.15;padding:7px 12px;text-align:center;white-space:normal;animation:tpulseP .9s ease-in-out infinite alternate}
     @keyframes tpulseP{to{transform:scale(1.05)}}
     #tutor .tctl{right:8px;gap:4px}#tutor .tctl .tbtn{padding:4px 9px;min-height:32px}
-    #tutor .tmain{padding-bottom:clamp(96px,20vh,140px)}
+    #tutor .tmain{padding-bottom:clamp(70px,12vh,100px)}
+    #tutor .tic{width:clamp(48px,9vh,84px)!important;height:clamp(48px,9vh,84px)!important}
+    #tutor .tj{font-size:clamp(1rem,3.4vh,1.5rem);margin:3px 0 2px}
+    #tutor .tbub{padding:9px 11px 7px;margin-top:8px}#tutor .tbub .td{font-size:clamp(.74rem,2.1vh,1.05rem);line-height:1.3;min-height:3.6em}
   }
   @media (prefers-reduced-motion:reduce){#tutor *{animation-duration:.01s!important}}`;
 
@@ -245,17 +259,17 @@
       clearTimeout(cur.timer); clearInterval(cur.iv); if (window.SUARA) SUARA.henti();
       i = Math.max(0, Math.min(N, i)); cur.i = i;
       prog.firstChild.style.width = Math.round(i / N * 100) + '%';
-      if (i >= N) { root.classList.add('fin'); npcBox.classList.add('diam'); scr.innerHTML = ''; const st = el('div', 'tstep'); const ic = el('div', 'tic', `<img src="assets/ikon_${npc.id}.png" alt=""><i class="tsp1"></i><i class="tsp2"></i>`); st.append(ic, el('div', '', `<span class="tno">Selesai ✔</span><h2 class="tj">Siap, ayo mulai!</h2><p class="td">Tekan tombol hijau untuk membuka ${esc(npc.nama)}. Kamu bisa kembali ke desa kapan saja.</p>`)); scr.append(st, dots(N)); const kata = `Itu dia ${npc.nama}. Tekan tombol hijau untuk membuka fiturnya. Selamat belajar!`; sub.textContent = kata; speak(kata, null); return; }
+      if (i >= N) { root.classList.add('fin'); npcBox.classList.add('diam'); scr.innerHTML = ''; const st = el('div', 'tstep'); const ic = el('div', 'tic', `<img src="assets/ikon_${npc.id}.png" alt=""><i class="tsp1"></i><i class="tsp2"></i>`); st.append(ic, el('div', '', `<span class="tno">Selesai ✔</span><h2 class="tj">Siap, ayo mulai!</h2><div class="tbub"><span class="tnm">Pemandu</span><p class="td">Tekan tombol hijau untuk membuka ${esc(npc.nama)}. Kamu bisa kembali ke desa kapan saja.</p></div>`)); scr.append(st, dots(N)); const kata = `Itu dia ${npc.nama}. Tekan tombol hijau untuk membuka fiturnya. Selamat belajar!`; sub.textContent = kata; speak(kata, null); return; }
       root.classList.remove('fin'); npcBox.classList.remove('diam');
       const s = T.langkah[i]; scr.innerHTML = '';
-      const st = el('div', 'tstep'); st.append(el('div', 'tic', `<img src="assets/${s.ic}.png" alt="" onerror="this.src='assets/ikon_${npc.id}.png'"><i class="tsp1"></i><i class="tsp2"></i>`), el('div', '', `<span class="tno">Langkah ${i + 1} dari ${N}</span><h2 class="tj">${esc(s.j)}</h2><p class="td">${esc(s.d)}</p>`)); scr.append(st, dots(N));
-      sub.textContent = ''; ketik(s.d);
+      const st = el('div', 'tstep'); st.append(el('div', 'tic', `<img src="assets/${s.ic}.png" alt="" onerror="this.src='assets/ikon_${npc.id}.png'"><i class="tsp1"></i><i class="tsp2"></i>`), el('div', '', `<span class="tno">Langkah ${i + 1} dari ${N}</span><h2 class="tj">${esc(s.j)}</h2><div class="tbub"><span class="tnm">Pemandu</span><p class="td"></p></div>`)); scr.append(st, dots(N));
+      sub.textContent = ''; ketik(i === 0 ? 'Halo, teman! ' + s.d : (['Nah, ', 'Lalu, ', 'Selanjutnya, ', 'Ingat ya, '][i % 4]) + s.d.charAt(0).toLowerCase() + s.d.slice(1));
       const hold = Math.max(4200, s.d.length * 62);
       speak(s.d, () => { cur.timer = setTimeout(() => cur && cur.i === i && show(i + 1), 900); });
       if (cur.mute) cur.timer = setTimeout(() => cur && cur.i === i && show(i + 1), hold);
     }
     function dots(n) { const d = el('div', 'tdots'); for (let k = 0; k < n; k++) d.append(el('i', k === cur.i ? 'on' : k < cur.i ? 'ok' : '')); return d; }
-    function ketik(t) { let c = 0; const iv = setInterval(() => { if (!cur || !root || !root.isConnected) return clearInterval(iv); c += 2; sub.textContent = t.slice(0, c); if (c >= t.length) clearInterval(iv); }, 34); cur.iv && clearInterval(cur.iv); cur.iv = iv; }
+    function ketik(t) { let c = 0; const td = scr.querySelector('.td'); if (td) td.classList.add('ty'); const iv = setInterval(() => { if (!cur || !root || !root.isConnected) return clearInterval(iv); c += 2; if (td) td.textContent = t.slice(0, c); if (c >= t.length) { clearInterval(iv); if (td) td.classList.remove('ty'); } }, 34); cur.iv && clearInterval(cur.iv); cur.iv = iv; }
     function speak(t, onend) { if (cur.mute) return; if (window.SUARA) { SUARA.aktif = true; SUARA.bicara(npc.id, t, { onend }); } else if (onend) onend(); }
     function selesaiKeluar(lanjut) {
       if (!cur) return; const c = cur; cur = null; clearTimeout(c.timer); clearInterval(c.iv); if (window.SUARA) SUARA.henti(); removeEventListener('resize', c.fit); removeEventListener('keydown', onKey, true);
