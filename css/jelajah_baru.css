@@ -3,12 +3,12 @@
    Terpasang oleh js/jelajah_baru.js. Dimuat PALING AKHIR di index.html.
    ========================================================= */
 .js-host.jb-host { display: block !important; overflow: hidden !important; padding: 0 !important;
-  background: url(../assets/img/bg_village.svg) center bottom / cover no-repeat, linear-gradient(#7fc6f2, #bde7a2 70%) !important; }
-.jb { --maroon: #8a1f3a; --maroon2: #5c1226; --gold: #ffd23f; --ink: #10181c; --paper: #fff6dc; --paper2: #f5dfa0;
+  background: url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat, linear-gradient(#7fc6f2, #bde7a2 70%) !important; }
+.jb { --maroon: #1f5fb5; --maroon2: #0f2f66; --gold: #ffd23f; --ink: #10181c; --paper: #fff6dc; --paper2: #f5dfa0;
   position: absolute; inset: 0; display: flex; flex-direction: column; font-family: Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #3a2418; }
 /* spanduk atas */
 .jb-top { position: relative; flex: none; display: flex; align-items: center; gap: 10px; padding: 8px clamp(10px, 2.4vw, 22px); overflow: hidden;
-  background: linear-gradient(90deg, #a8283f, var(--maroon) 55%, var(--maroon2)); border-bottom: 4px solid var(--gold); box-shadow: 0 4px 0 rgba(0,0,0,.22), 0 10px 22px rgba(0,0,0,.2); }
+  background: linear-gradient(90deg, #3b86e0, var(--maroon) 55%, var(--maroon2)); border-bottom: 4px solid var(--gold); box-shadow: 0 4px 0 rgba(0,0,0,.22), 0 10px 22px rgba(0,0,0,.2); }
 .jb-top::after { content: ''; position: absolute; top: 0; bottom: 0; width: 28%; left: -40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); animation: jbShine 5s ease-in-out infinite; pointer-events: none; }
 .jb-top h2 { flex: 1; margin: 0; text-align: center; color: #fff; font: 900 clamp(1.05rem, 3.4vw, 1.7rem) / 1.15 Nunito, system-ui, sans-serif; text-shadow: 0 2px 0 rgba(0,0,0,.4); white-space: nowrap; }
 .jb-top h2 span { color: #ffe27a; display: inline-block; margin: 0 .35em; font-size: .8em; animation: jbTw 2.4s ease-in-out infinite; } .jb-top h2 span:last-child { animation-delay: 1.2s; }
@@ -140,10 +140,10 @@
    ========================================================= */
 .xw .x-mis { padding: 7px 11px 8px; background: linear-gradient(#fff6dc, #f5dfa0); color: #3a2418; border: 3px solid #10181c; border-radius: 14px;
   box-shadow: 0 0 0 2px #ffd23f, 0 4px 0 rgba(90,50,20,.35), 0 8px 16px rgba(0,0,0,.2); }
-.xw .x-mis small { color: #8a1f3a; letter-spacing: .05em; } .xw .x-mis b { color: #3a2418; }
+.xw .x-mis small { color: #1f5fb5; letter-spacing: .05em; } .xw .x-mis b { color: #3a2418; }
 .xw .x-mis em { color: #5a3a24; }
 .xw .x-mis i, .xw .x-mis .bar { background: #3a2418; border-radius: 99px; }
-.xw .x-coin { background: linear-gradient(#8a1f3a, #5c1226); border: 3px solid #10181c; border-radius: 999px; color: #ffe27a; font-weight: 900; box-shadow: 0 0 0 2px #ffd23f, 0 4px 0 rgba(0,0,0,.3); }
+.xw .x-coin { background: linear-gradient(#1f5fb5, #0f2f66); border: 3px solid #10181c; border-radius: 999px; color: #ffe27a; font-weight: 900; box-shadow: 0 0 0 2px #ffd23f, 0 4px 0 rgba(0,0,0,.3); }
 .xw .x-side button, .xw .x-side > * { border: 3px solid #10181c; border-radius: 14px; box-shadow: 0 3px 0 rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.3); transition: transform .12s; }
 .xw .x-side button:hover { transform: translateY(-2px) scale(1.05); } .xw .x-side button:active { transform: translateY(2px); }
 .xw .x-say { background: linear-gradient(#fff6dc, #f5dfa0) !important; color: #3a2418 !important; border: 3px solid #10181c !important; border-radius: 16px !important; font-weight: 800;
@@ -156,9 +156,9 @@
 /* dialog soal warga */
 .xq-card { position: relative; border: 4px solid #10181c !important; border-radius: 20px !important; padding: 12px 14px 14px !important;
   background: linear-gradient(#fff6dc, #f5dfa0) !important; box-shadow: 0 0 0 3px #ffd23f, 0 8px 0 rgba(90,50,20,.35), 0 18px 34px rgba(0,0,0,.35) !important; animation: jbFlip .35s ease; }
-.xq-card .xq-head { padding-bottom: 6px; border-bottom: 3px dotted #d9a93f; margin-bottom: 6px; } .xq-card .xq-head b { color: #5c1226; font-weight: 900; }
+.xq-card .xq-head { padding-bottom: 6px; border-bottom: 3px dotted #d9a93f; margin-bottom: 6px; } .xq-card .xq-head b { color: #0f2f66; font-weight: 900; }
 .xq-tag { display: flex; gap: 6px; flex-wrap: wrap; } .xq-tag .pill { border: 2px solid #10181c; font-weight: 900; font-size: .72rem; }
-.xq-hi { margin: 6px 0 0; display: inline-block; padding: 2px 12px; border-radius: 999px; background: #8a1f3a; color: #ffe27a !important; font-weight: 800; font-size: .78rem; }
+.xq-hi { margin: 6px 0 0; display: inline-block; padding: 2px 12px; border-radius: 999px; background: #1f5fb5; color: #ffe27a !important; font-weight: 800; font-size: .78rem; }
 .xq-fig { margin: 8px auto 2px; padding: 8px; max-width: 360px; border: 3px solid #10181c; border-radius: 14px; background: #fffdf2; box-shadow: inset 0 3px 0 rgba(0,0,0,.06); }
 .xq-fig svg { width: 100%; height: auto; max-height: 22vh; display: block; }
 .xq-q { color: #3a2418 !important; font-weight: 900; }

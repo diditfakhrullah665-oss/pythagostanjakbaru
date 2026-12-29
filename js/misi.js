@@ -59,14 +59,14 @@
     { id: 'benar_pertama', t: 'Benar Pertama', d: 'Jawab satu soal Jelajah dengan benar.', img: 'benar_pertama', ok: () => cnt('benar') >= 1 },
     { id: 'warga_10', t: '10 Warga Terbantu', d: 'Bantu 10 warga di dunia Jelajah.', img: 'warga_10', ok: () => solved() >= 10 },
     { id: 'tiga_dunia', t: 'Penjelajah Tiga Dunia', d: 'Selesaikan dunia 1, 2, dan 3.', img: 'tiga_dunia', ok: () => done(0) && done(1) && done(2) },
-    { id: 'pemburu_tripel', t: 'Pemburu Tripel', d: 'Jawab benar 15 soal Jelajah.', img: 'pemburu_tripel', ok: () => cnt('benar') >= 15 },
+    { id: 'pemburu_tripel', t: 'Pemburu Pengetahuan', d: 'Jawab benar 15 soal Jelajah.', img: 'pemburu_tripel', ok: () => cnt('benar') >= 15 },
     { id: 'mandiri', t: 'Mandiri Tanpa Petunjuk', d: 'Jawab benar 10 soal tanpa petunjuk.', img: 'mandiri_tanpa_petunjuk', ok: () => cnt('mandiri') >= 10 },
     { id: 'streak5', t: 'Streak 5 Hari', d: 'Bermain 5 hari berturut-turut.', img: 'streak_5_hari', ok: () => L().streak.n >= 5 },
     { id: 'juara', t: 'Juara Kelas', d: 'Nilai akhir minimal 85.', img: 'juara_kelas', ok: () => S().finalScore() >= 85 },
     { id: 'kilat', t: 'Kilat', d: '5 jawaban benar berturut-turut.', img: 'kilat', ok: () => cnt('maxCombo') >= 5 },
-    { id: 'miring', t: 'Ahli Sisi Miring', d: 'Jawab benar 5 soal mencari sisi miring.', img: 'ahli_sisi_miring', ok: () => cnt('miring') >= 5 },
-    { id: 'tegak', t: 'Ahli Sisi Tegak', d: 'Jawab benar 5 soal mencari sisi siku-siku.', img: 'ahli_sisi_tegak', ok: () => cnt('tegak') >= 5 },
-    { id: 'pembuktian', t: 'Ilmuwan Pembuktian', d: 'Nilai kuis interaktif minimal 80.', img: 'ilmuwan_pembuktian', ok: () => { const q = S().data.quiz; return !!(q && q.best && q.best.score >= 80); } },
+    { id: 'miring', t: 'Ahli Hobi', d: 'Jawab benar 5 soal tentang hobi.', img: 'ahli_sisi_miring', ok: () => cnt('miring') >= 5 },
+    { id: 'tegak', t: 'Ahli Ciri Fisik', d: 'Jawab benar 5 soal tentang ciri-ciri fisik.', img: 'ahli_sisi_tegak', ok: () => cnt('tegak') >= 5 },
+    { id: 'pembuktian', t: 'Juara Kuis', d: 'Nilai kuis interaktif minimal 80.', img: 'ilmuwan_pembuktian', ok: () => { const q = S().data.quiz; return !!(q && q.best && q.best.score >= 80); } },
     { id: 'misi_tuntas', t: 'Misi Tuntas', d: 'Selesaikan ketiga misi harian dalam sehari.', img: 'misi_tuntas', ok: () => !!L().misi.bonus || !!L().badges.misi_tuntas },
     { id: 'kolektor', t: 'Kolektor Kostum', d: 'Miliki 5 kostum.', img: 'kolektor_kostum', ok: () => Object.keys(L().own).length >= 5 },
     { id: 'pembuat', t: 'Pembuat Soal', d: 'Buat 1 soal sendiri.', img: 'pembuat_soal', ok: () => cnt('buat') >= 1 },
@@ -85,7 +85,7 @@
       o = o || {}; touch(); roll(); const l = L(), c = l.cnt, mp = l.misi.prog, need = {}; POOL.forEach(p => { need[p.id] = p.need; });
       const set = (id, v) => { if (!M.today().some(x => x.id === id) || l.misi.done[id]) return; mp[id] = Math.min(need[id], v); if (mp[id] >= need[id]) doneMisi(POOL.find(p => p.id === id)); };
       if (name === 'benar') {
-        c.benar++; c.combo++; c.maxCombo = Math.max(c.maxCombo, c.combo); if (!o.hint) c.mandiri++; if (o.kind === 'miring') c.miring++; if (o.kind === 'tegak') c.tegak++;
+        c.benar++; c.combo++; c.maxCombo = Math.max(c.maxCombo, c.combo); if (!o.hint) c.mandiri++; if (o.kind === 'miring' || o.kind === 'hobi') c.miring++; if (o.kind === 'tegak' || o.kind === 'fisik') c.tegak++;
         set('benar5', (mp.benar5 | 0) + 1); set('beruntun3', c.combo); if (!o.hint) set('mandiri2', (mp.mandiri2 | 0) + 1); set('koin20', (mp.koin20 | 0) + (o.coins | 0));
       } else if (name === 'salah') { c.combo = 0; }
       else if (name === 'kasus') { c.kasus++; set('kasus1', (mp.kasus1 | 0) + 1); }
@@ -179,7 +179,7 @@
           PP.$$('[data-t]', box).forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
           PP.$$('[data-buy]', box).forEach(b => b.onclick = () => { const i = ITEMS.find(x => x.id === b.dataset.buy); if (coins() < i.p) { PP.ui.toast('Koin belum cukup. Jawab soal di Jelajah untuk dapat koin.'); sfx('wrong'); return; } addCoins(-i.p); l.own[i.id] = 1; l.worn[i.slot] = i.id; S().save(); P.pushMine(); sfx('star'); PP.ui.toast(i.n + ' dibeli dan dipakai!'); M.check(); draw(); });
           PP.$$('[data-wear]', box).forEach(b => b.onclick = () => { const i = ITEMS.find(x => x.id === b.dataset.wear); if (l.worn[i.slot] === i.id) delete l.worn[i.slot]; else l.worn[i.slot] = i.id; S().save(); P.pushMine(); sfx('tick'); draw(); });
-          cancelAnimationFrame(raf); const cv = PP.$('#tkC', box); if (!cv) return; const g = cv.getContext('2d'), me = PP.me(); const bi = new Image(); bi.src = 'assets/img/' + me.idle + '.png'; let bodyImg = null;
+          cancelAnimationFrame(raf); const cv = PP.$('#tkC', box); if (!cv) return; const g = cv.getContext('2d'), me = PP.me(); const bi = new Image(); bi.src = PP.imgSrc(me.idle); let bodyImg = null;
           const find = () => { try { const nm = PP.img(me.idle); const m = /src="([^"]+)"/.exec(nm); if (m) { bi.src = m[1]; } } catch (e) { } }; find();
           const loop = t => { ts = t / 1000; g.clearRect(0, 0, 180, 240); g.save(); g.translate(90, 226); g.imageSmoothingEnabled = false; const out = P.str(l.worn); P.layer(g, out, 200, 0, ts, true); if (bi.complete && bi.naturalWidth) { const h = 200, w = h * bi.naturalWidth / bi.naturalHeight; g.imageSmoothingEnabled = true; g.drawImage(bi, -w / 2, -h + Math.sin(ts * 2) * 1.5, w, h); g.imageSmoothingEnabled = false; } P.layer(g, out, 200, 0, ts, false); g.restore(); raf = requestAnimationFrame(loop); };
           raf = requestAnimationFrame(loop);

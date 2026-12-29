@@ -1,5 +1,5 @@
 /* =========================================================
-   DEKOR DUNIA ZAPIN — menghidupkan desa: rumah berasap, pohon bergoyang (hijau, sakura, musim gugur,
+   DEKOR DUNIA DI SAPA — menghidupkan desa: rumah berasap, pohon bergoyang (hijau, sakura, musim gugur,
    berbuah), bunga, pot, kebun sayur, lumbung jerami, orang-orangan sawah, lampu taman, bangku, sumur,
    hewan yang berkeliaran (ayam, sapi, kucing, bebek), kupu-kupu, lebah, ikan melompat, kelopak berguguran,
    lampion dan kembang api di Zona Hasil. Semua sprite hewan/properti digambar lewat kode (piksel), aset

@@ -1,4 +1,4 @@
-/* Absen Kehadiran: (1) absen manual ONLINE per kelas SMP (hanya guru yang mengubah, siswa membaca), (2) tautan ke absen milik guru.
+/* Absen Kehadiran: (1) absen manual ONLINE per kelas SD (Kelas 2) (hanya guru yang mengubah, siswa membaca), (2) tautan ke absen milik guru.
    Data online: rooms/{KODE}/absen/roster/{kelas}/{id} = {n, o}; rooms/{KODE}/absen/rec/{tanggal}/{kelas}/{id} = 'H'|'I'|'S'|'A'.
    Cadangan lokal: localStorage 'pp_absen_v1'. */
 (function () {
@@ -10,7 +10,7 @@
      Guru lain cukup menempel tautannya sendiri lalu Simpan; tautan itu hanya berlaku di perangkatnya. */
   const DEFAULT_LINK = 'https://script.google.com/macros/s/AKfycbxr2wZCcCBtZi5X40w2yT5Q9Q9GCQ_sxIc7nNkSDUFvFWggqR-tCzSrdVUmCSq_kfpH/exec';
   let D = { tab: 'manual', link: '', kelas: '', siswa: [], rekam: {} };
-  const KELAS = []; [7, 8, 9].forEach(g => 'ABCDEFGHIJ'.split('').forEach(r => KELAS.push(g + r)));
+  const KELAS = []; [2].forEach(g => 'ABCDEFGHIJ'.split('').forEach(r => KELAS.push(g + r)));
   const kelasLabel = k => k ? 'Kelas ' + k.slice(0, 1) + ' ' + k.slice(1) : 'Pilih kelas';
   try { Object.assign(D, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { PP.ui.toast('Penyimpanan penuh atau diblokir.'); } };
@@ -70,7 +70,7 @@
           wire(); if (mode === 'manual' || mode === 'face') startWatch();
           if (mode === 'face') mountFace();
         };
-        const kelasSel = () => `<label class="ab-f">Kelas SMP <select id="abKelas" aria-label="Pilih kelas SMP"><option value="">— pilih kelas —</option>${[7, 8, 9].map(g => `<optgroup label="Kelas ${g}">${KELAS.filter(k => k[0] == g).map(k => `<option value="${k}" ${k === D.kelas ? 'selected' : ''}>${kelasLabel(k)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+        const kelasSel = () => `<label class="ab-f">Kelas <select id="abKelas" aria-label="Pilih kelas"><option value="">— pilih kelas —</option>${[2].map(g => `<optgroup label="Kelas ${g}">${KELAS.filter(k => k[0] == g).map(k => `<option value="${k}" ${k === D.kelas ? 'selected' : ''}>${kelasLabel(k)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
         const manual = () => `<div class="ab-bar"><label class="ab-f">Tanggal <input type="date" id="abDate" value="${date}"></label>${kelasSel()}<span id="abTools" class="ab-tools"></span></div>
             <div class="ab-sum" id="abSum"></div>
             <div class="ab-list scrollbox" id="abList"></div>
@@ -83,7 +83,7 @@
           const L = PP.$('#abList', box); if (!L) return; const guru = GR();
           const r = D.rekam[date] || {}, sm = A.summary(date), m = me();
           const S = PP.$('#abSum', box); if (S) S.innerHTML = `<span class="pill ok">Hadir ${sm.H}</span><span class="pill">Izin ${sm.I}</span><span class="pill">Sakit ${sm.S}</span><span class="pill no">Alpa ${sm.A}</span><span class="pill">Belum ${sm.kosong}</span>`;
-          if (!D.kelas) { L.innerHTML = '<p class="small" style="text-align:center">Pilih kelas SMP dulu untuk melihat daftar hadir.</p>'; }
+          if (!D.kelas) { L.innerHTML = '<p class="small" style="text-align:center">Pilih kelas dulu untuk melihat daftar hadir.</p>'; }
           else L.innerHTML = D.siswa.length ? D.siswa.map((s, i) => `<div class="ab-row ${m && s.nama.trim().toLowerCase() === m ? 'me' : ''}" data-id="${s.id}"><span class="ab-n">${i + 1}</span><span class="ab-name" ${guru ? `title="Ketuk untuk mengubah nama" data-edit="${s.id}"` : ''}>${esc(s.nama)}${m && s.nama.trim().toLowerCase() === m ? ' <em class="ab-you">kamu</em>' : ''}</span>
               ${guru ? `<span class="ab-st">${Object.keys(ST).map(k => `<button class="ab-b ab-${k} ${r[s.id] === k ? 'on' : ''}" data-set="${k}" aria-label="${ST[k]}" aria-pressed="${r[s.id] === k}">${k}</button>`).join('')}</span><button class="ab-x" data-del="${s.id}" aria-label="Hapus ${esc(s.nama)}">×</button>`
               : `<span class="ab-ro ab-${r[s.id] || 'N'}">${r[s.id] ? ST[r[s.id]] : 'Belum'}</span>`}</div>`).join('') : `<p class="small" style="text-align:center">${guru ? 'Belum ada siswa. Tambahkan nama di bawah.' : 'Guru belum mengisi daftar siswa kelas ini.'}</p>`;
@@ -106,7 +106,7 @@
           <label class="ab-f col">Tautan absen saya<input id="abLink" type="url" inputmode="url" placeholder="https://..." value="${esc(eff())}" autocomplete="off" spellcheck="false"></label>
           <div class="row"><button class="btn green" id="abSaveLink">Simpan Tautan</button>${isDef() ? '' : '<button class="btn" id="abDelLink">Kembali ke tautan bawaan</button>'}</div>
           <div class="row center"><a class="btn gold xl" id="abOpen" href="${esc(eff())}" target="_blank" rel="noopener noreferrer">Buka Absen Saya</a></div>
-          <div class="row center"><button class="btn sm blue" id="abEmbed">Tampilkan di sini</button></div><div id="abFrame"></div>
+          <div id="abFrame"></div>
           <p class="small ab-note">Tautan milik Anda tersimpan di perangkat ini saja. Jika halaman absen tidak tampil di dalam game, gunakan tombol Buka Absen Saya.</p>`;
         const guruOnly = f => (...a) => { if (!GR()) return PPGuru.login(ok => ok && f(...a), 'mengabsen atau mengubah data siswa'); f(...a); };
         const dl = (name, text) => { const blob = new Blob(['﻿' + text], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
@@ -170,7 +170,7 @@
           } else if (view === 'link') {
             g('#abSaveLink').onclick = () => { const v = g('#abLink').value.trim(); if (!okUrl(v)) return PP.ui.toast('Tautan harus diawali https://'); D.link = v === DEFAULT_LINK ? '' : v; save(); PP.ui.toast(D.link ? 'Tautan Anda disimpan.' : 'Memakai tautan bawaan.'); draw(); };
             if (g('#abDelLink')) g('#abDelLink').onclick = () => PP.ui.confirm('Kembali memakai tautan absen bawaan aplikasi? Tautan milik Anda akan dihapus dari perangkat ini.', 'Ya, kembali', () => { D.link = ''; save(); PP.ui.toast('Memakai tautan bawaan.'); draw(); });
-            if (g('#abEmbed')) g('#abEmbed').onclick = () => { const f = document.createElement('iframe'); f.className = 'ab-frame'; f.src = eff(); f.title = 'Absen saya'; f.referrerPolicy = 'no-referrer'; f.setAttribute('sandbox', 'allow-scripts allow-forms allow-same-origin allow-popups'); g('#abFrame').replaceChildren(f); };
+            if (g('#abFrame') && okUrl(eff())) { const f = document.createElement('iframe'); f.className = 'ab-frame'; f.src = eff(); f.title = 'Absen saya'; f.referrerPolicy = 'no-referrer'; f.setAttribute('sandbox', 'allow-scripts allow-forms allow-same-origin allow-popups'); g('#abFrame').replaceChildren(f); }
           }
         };
         unC = PPGuru.onChange(() => { if (view === 'manual') { drawList(); drawTools(); } else if (view === 'face' && !GR()) { view = 'hub'; stops.forEach(f => f()); stops = []; draw(); } else if (view === 'hub') draw(); });

@@ -284,7 +284,7 @@
         <div class="sp-owl">${PP.img('owl_0', '', 'Burung hantu pemandu')}</div>
         <div class="sp-main">
           <h1 class="sp-logo"><span class="sr-only">Petualangan Pythagoras</span>${PP.img('logo', 'logo-img float', 'Petualangan Pythagoras')}</h1>
-          <p class="sp-sub">Matematika SMP/MTs · Teorema Pythagoras</p>
+          <p class="sp-sub">SD Kelas 2 · Pendidikan Pancasila</p>
           <div class="speech" id="spSpeech">Halo, petualang matematika!</div>
           ${PPNet.configured() ? `<div class="sp-room-box">
             <label class="sp-room-label">🏫 Kode Ruang Kelas</label>
@@ -466,8 +466,8 @@
         <form id="pfForm" autocomplete="off" novalidate>
           <div class="pf-grid">
             <label class="fld"><span>Nama lengkap <b class="req">*</b></span><input id="pfName" maxlength="40" value="${PP.esc(d.name)}" placeholder="Tulis namamu" required></label>
-            <label class="fld"><span>Kelas <b class="req">*</b></span><input id="pfKelas" maxlength="20" value="${PP.esc(d.kelas)}" placeholder="Contoh: VIII A" required></label>
-            <label class="fld pf-wide"><span>Sekolah <b class="req">*</b></span><input id="pfSekolah" maxlength="60" value="${PP.esc(d.sekolah || '')}" placeholder="Contoh: SMP Negeri 1 Pekanbaru" required></label>
+            <label class="fld"><span>Kelas <b class="req">*</b></span><input id="pfKelas" maxlength="20" value="${PP.esc(d.kelas)}" placeholder="Contoh: 2 A" required></label>
+            <label class="fld pf-wide"><span>Sekolah <b class="req">*</b></span><input id="pfSekolah" maxlength="60" value="${PP.esc(d.sekolah || '')}" placeholder="Contoh: SD IT Ibnu Qoyyim (Kelas 2)" required></label>
           </div>
           <fieldset class="avs avgrid"><legend>Pilih karakter <b class="req">*</b></legend>
             <p class="av-sec-label">🎒 Karakter Siswa</p>
@@ -557,7 +557,7 @@
         <form id="pfGForm" autocomplete="off" novalidate>
           <div class="pf-grid">
             <label class="fld"><span>Nama Guru <b class="req">*</b></span><input id="pfGNama" maxlength="40" value="${PP.esc(guruNm)}" placeholder="Nama lengkap guru" required></label>
-            <label class="fld pf-wide"><span>Sekolah <b class="req">*</b></span><input id="pfGSek" maxlength="60" value="${PP.esc(d.sekolah || '')}" placeholder="Contoh: SMP Negeri 1 Pekanbaru" required></label>
+            <label class="fld pf-wide"><span>Sekolah <b class="req">*</b></span><input id="pfGSek" maxlength="60" value="${PP.esc(d.sekolah || '')}" placeholder="Contoh: SD IT Ibnu Qoyyim (Kelas 2)" required></label>
           </div>
           <fieldset class="avs avgrid"><legend>Pilih karakter guru <b class="req">*</b></legend>
             ${PP.GURU_ORDER.map(k => {
@@ -996,7 +996,7 @@ Sisi miring segitiga 10, alas 6, tinggi?|8|7|6|9|A|8²+6²=100=10²</pre>
             <input id="pgtName" maxlength="40" value="${PP.esc(d.name)}" placeholder="Nama kamu">
           </label>
           <label class="fld"><span>Kelas</span>
-            <input id="pgtKelas" maxlength="20" value="${PP.esc(d.kelas)}" placeholder="Contoh: VIII A">
+            <input id="pgtKelas" maxlength="20" value="${PP.esc(d.kelas)}" placeholder="Contoh: 2 A">
           </label>
           <label class="fld"><span>Sekolah</span>
             <input id="pgtSekolah" maxlength="60" value="${PP.esc(d.sekolah || '')}" placeholder="Nama sekolah">

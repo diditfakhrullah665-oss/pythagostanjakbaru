@@ -17,6 +17,7 @@
     { id: 'kebun', e: '🌱', n: 'Berkebun', w: 'luar' }, { id: 'layang', e: '🪁', n: 'Bermain layangan', w: 'luar' },
     { id: 'masak', e: '🍳', n: 'Memasak', w: 'dalam' }, { id: 'puzzle', e: '🧩', n: 'Menyusun puzzle', w: 'dalam' }
   ];
+  const hi = h => `<img class="sdg-ic" src="assets/hobi/${h.id}.svg" alt="${h.n}" draggable="false">`;
   PP.SD_HOBI = HOBI;
 
   PP.SDGames = function (kit) {
@@ -37,7 +38,7 @@
         const items = pool.slice((round - 1) * PAIRS, round * PAIRS), names = shuffle(items);
         const tried = {}; let sel = null, left = items.length;
         box.innerHTML = `<p class="q-text">Pasangkan gambar dengan nama hobinya. Ketuk gambar, lalu ketuk namanya.</p>
-          <div class="sdg-match"><div class="sdg-col">${items.map(h => `<button type="button" class="sdg-card sdg-pic" data-id="${h.id}" aria-label="Gambar hobi">${h.e}</button>`).join('')}</div>
+          <div class="sdg-match"><div class="sdg-col">${items.map(h => `<button type="button" class="sdg-card sdg-pic" data-id="${h.id}" aria-label="Gambar hobi">${hi(h)}</button>`).join('')}</div>
           <div class="sdg-col">${names.map(h => `<button type="button" class="sdg-card sdg-name" data-id="${h.id}">${h.n}</button>`).join('')}</div></div>
           <div id="gfb"></div>`;
         const pics = $$('.sdg-pic', box), nms = $$('.sdg-name', box);
@@ -66,7 +67,7 @@
           if (i >= items.length) return done();
           const h = items[i++];
           box.innerHTML = `<p class="q-text">Hobi ini biasanya dilakukan di mana?</p>
-            <div class="sdg-one"><span class="sdg-big">${h.e}</span><b>${h.n}</b></div>
+            <div class="sdg-one"><span class="sdg-big">${hi(h)}</span><b>${h.n}</b></div>
             <div class="row center"><button class="btn blue" data-w="dalam">🏠 Di dalam ruangan</button><button class="btn gold" data-w="luar">🌳 Di luar ruangan</button></div><div id="gfb"></div>`;
           $$('[data-w]', box).forEach(b => b.onclick = () => {
             const ok = b.dataset.w === h.w; $$('[data-w]', box).forEach(x => x.disabled = true);
@@ -125,7 +126,7 @@
       const { box, info } = ctx, me = PP.me(), SC = shuffle(PP.SCENES_C), N = SC.length;
       let i = 0, built = 0, pts = 0, correct = 0, wrong = 0; const per = 100 / N;
       const planks = () => Array.from({ length: N }, (_, k) => `<i class="${k < built ? 'on' : ''}"></i>`).join('');
-      const hero = () => `<div class="sdg-bridge" aria-label="Jembatan: ${built} dari ${N} papan terpasang"><div class="sdg-planks">${planks()}</div><img class="sdg-hero" style="left:${(built / N * 86).toFixed(1)}%" src="assets/img/${me.idle}.png" alt=""></div>`;
+      const hero = () => `<div class="sdg-bridge" aria-label="Jembatan: ${built} dari ${N} papan terpasang"><div class="sdg-planks">${planks()}</div><img class="sdg-hero" style="left:${(built / N * 86).toFixed(1)}%" src="${PP.imgSrc(me.idle)}" alt=""></div>`;
       const next = () => {
         if (i >= N) return finishGame(ctx, { score: Math.round(pts), correct, wrong }, () => gameC(ctx, back));
         const sc = SC[i++]; info.textContent = `Rintangan ${i}/${N}`;

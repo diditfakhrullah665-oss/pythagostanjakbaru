@@ -1,17 +1,26 @@
-/* DUEL SIHIR — lawan hewan liar. Pilih sihir → jawab soal Pythagoras (tanpa batas waktu): benar = serangan kena, salah = gagal. */
+/* DUEL SIHIR — lawan hewan liar. Pilih sihir → jawab soal Bab 3 "Aku dan Teman-Temanku" (tanpa batas waktu): benar = selebrasi 2 detik + sinematik pukulan 3 detik, salah = gagal lalu hewan menyerang (sinematik 3 detik). Setel BLOOD=false untuk menghilangkan bercak darah. */
 (function () {
   const ENEMY = { rabbit: ['Kelinci', 60, 'rabbit'], deer: ['Rusa', 100, 'deer'], wolf: ['Serigala', 130, 'wolf'], tiger: ['Harimau', 150, 'tiger'], lion: ['Singa', 160, 'lion'], trex: ['Dinosaurus', 210, 'trex'] };
   const SPELL = [{ ic: '🔥', n: 'Api', t: 'fire', lv: 1, d: 45 }, { ic: '❄️', n: 'Es', t: 'ice', lv: 2, d: 65 }, { ic: '⚡', n: 'Petir', t: 'bolt', lv: 3, d: 90 }];
-  const TR = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 12, 15], [6, 8, 10], [12, 16, 20], [9, 40, 41]];
+  const BLOOD = true; /* false = ganti bercak darah dengan percikan kuning */
   const rnd = a => a[Math.floor(Math.random() * a.length)];
-  function opts(ans) { const s = new Set([ans]); while (s.size < 4) { const v = ans + rnd([-3, -2, -1, 1, 2, 3, 5, -5]); if (v > 0) s.add(v); } return [...s].sort(() => Math.random() - .5); }
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* Soal diambil dari materi Bab 3 (PP.QUIZ, PP.POOL_D, PP.SCENES_C), diacak, tidak berulang sampai semua habis */
+  const USED = new Set(), LVN = { Mudah: 1, Sedang: 2, Sulit: 3 };
+  function pool() {
+    const P = [], add = (x, lv) => { if (x && x.q && Array.isArray(x.o) && x.o.length > 1 && x.a != null) P.push({ t: x.q, o: x.o, a: x.a, lv }); };
+    (PP.QUIZ || []).forEach(x => add(x, LVN[x.lv] || 2));
+    (PP.POOL_D || []).forEach(x => add(x, 2));
+    (PP.SCENES_C || []).forEach(x => add({ q: x.story + ' ' + x.q, o: x.o, a: x.a }, 3));
+    return P;
+  }
   function soal(lv) {
-    const [a, b, c] = rnd(TR), sw = Math.random() < .5 ? [a, b] : [b, a];
-    if (lv === 1) return { t: `Segitiga siku-siku punya sisi siku ${sw[0]} dan ${sw[1]}. Berapa sisi miringnya?`, ans: c, o: opts(c) };
-    if (lv === 2) return Math.random() < .5 ? { t: `Sisi miring ${c} dan satu sisi siku ${sw[0]}. Berapa sisi siku yang lain?`, ans: sw[1], o: opts(sw[1]) }
-      : { t: `Pada segitiga siku-siku, a = ${a} dan b = ${b}. Berapa nilai a² + b²?`, ans: a * a + b * b, o: opts(a * a + b * b) };
-    const w = rnd([[`Tangga ${c} m bersandar di dinding. Kaki tangga ${a} m dari dinding. Berapa tinggi dinding yang dicapai?`, b], [`Layar berukuran ${a} × ${b}. Berapa panjang diagonalnya?`, c], [`Tiang setinggi ${b} m diikat kawat ke tanah sejauh ${a} m dari kakinya. Berapa panjang kawat?`, c]]);
-    return { t: w[0], ans: w[1], o: opts(w[1]) };
+    let P = pool(); if (!P.length) P = [{ t: 'Apa yang sebaiknya kita lakukan kepada teman yang berbeda dengan kita?', o: ['Menghargai dan tetap berteman', 'Mengejeknya', 'Menjauhinya', 'Memarahinya'], a: 0, lv }];
+    let c = P.filter(x => !USED.has(x.t) && x.lv === lv); if (!c.length) c = P.filter(x => !USED.has(x.t));
+    if (!c.length) { USED.clear(); c = P.filter(x => x.lv === lv); if (!c.length) c = P; }
+    const it = rnd(c); USED.add(it.t);
+    const idx = it.o.map((_, i) => i).sort(() => Math.random() - .5);
+    return { t: it.t, o: idx.map(i => it.o[i]), ans: idx.indexOf(it.a) };
   }
   const css = document.createElement('style');
   css.textContent = `#duel{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;font-family:Nunito,sans-serif;color:#fff;background:#7fd6ff;overflow:hidden}
@@ -32,7 +41,7 @@
   #duel button{font:inherit;font-weight:900;color:#fff;background:#3a7bd5;border:3px solid #fff;border-radius:12px;padding:7px 10px;min-width:70px}
   #duel .qt{max-width:640px;margin:0 auto 5px;text-align:center;font-weight:700;font-size:.95rem}#duel .tm{height:8px;max-width:640px;margin:0 auto 6px;background:#fff3;border-radius:6px;overflow:hidden}
   #duel .tm i{display:block;height:100%;width:100%;background:#ffd23f;transform-origin:left;animation:dTm 15s linear forwards}@keyframes dTm{to{transform:scaleX(0);background:#ff5a4d}}
-  #duel .op button{background:#fff;color:#222;border-color:#ffd23f;min-width:80px;font-size:1.05rem}#duel .op{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:640px;margin:0 auto}`;
+  #duel .op button{background:#fff;color:#222;border-color:#ffd23f;min-width:80px;font-size:1.05rem}#duel .op{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;max-width:640px;margin:0 auto}#duel .op button{font-size:.92rem;line-height:1.25;padding:8px 10px}#duel .dock{max-height:54vh;overflow:auto}`;
   document.head.appendChild(css);
   const c2 = document.createElement('style');
   c2.textContent = `#duel .u img{animation:dBr 2.2s ease-in-out infinite;transform-origin:50% 100%;max-width:38vw;object-fit:contain}
@@ -55,6 +64,22 @@
   @keyframes dBn{0%{transform:scale(3);opacity:0}15%{transform:scale(1);opacity:1}80%{transform:scale(1.04);opacity:1}100%{transform:scale(1.2);opacity:0}}`;
   document.head.appendChild(c2);
 
+  const c3 = document.createElement('style');
+  c3.textContent = `#duel .cin{position:absolute;inset:0;z-index:20;overflow:hidden;background:#200a14}
+  #duel .cb{position:absolute;inset:0;background:linear-gradient(#4a1838 0,#c4503a 42%,#ffb060 58%,#3f9a3f 58.4%,#1d5a28 100%)}
+  #duel .cb:after{content:'';position:absolute;inset:-50%;background:repeating-conic-gradient(#fff0 0 5deg,#ffffff22 5deg 6.5deg);animation:dSpin 6s linear infinite}@keyframes dSpin{to{transform:rotate(360deg)}}
+  #duel .cz{position:absolute;inset:0;transform-origin:50% 70%;animation:dZoom 3s ease-out forwards}@keyframes dZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+  #duel .cp{position:absolute;left:2%;bottom:6%;height:64%;max-width:42%;object-fit:contain;image-rendering:pixelated;transform-origin:50% 100%}
+  #duel .cc{position:absolute;inset:0;width:100%;height:100%}
+  #duel .ch{position:absolute;left:3%;right:3%;top:11%;display:flex;justify-content:space-between;gap:16px;z-index:5;pointer-events:none}
+  #duel .ch>div{width:42%;max-width:230px;font-weight:900;text-shadow:0 2px 0 #000a}#duel .ch>div:last-child{text-align:right}#duel .ch .hp{width:100%;margin:2px 0 0}
+  #duel .cvg{position:absolute;inset:0;box-shadow:inset 0 0 14vmin 4vmin #000c;pointer-events:none;z-index:4}
+  #duel .lb{position:absolute;left:0;right:0;height:9%;background:#000;z-index:6}#duel .lb.t{top:0}#duel .lb.b{bottom:0}
+  #duel .cw{position:absolute;z-index:8;font-weight:900;font-size:clamp(2rem,9vw,4.2rem);color:#fff;-webkit-text-stroke:3px #b3121c;text-shadow:0 5px 0 #5a0a10;transform:translate(-50%,-50%);animation:dCw .65s ease-out forwards;pointer-events:none}
+  @keyframes dCw{0%{scale:.2;opacity:0}20%{scale:1.3;opacity:1}100%{scale:1;opacity:0;translate:0 -34px}}
+  #duel .bn.cel{animation-duration:2s}#duel .bn.cel b{color:#fff35c}`;
+  document.head.appendChild(c3);
+
   const SZ = { rabbit: .4, deer: 1, wolf: .85, tiger: .85, lion: .95, trex: 1.5 };
   window.PPDuel = { ENEMY, start(o) {
     const E = ENEMY[o.kind]; if (!E || document.getElementById('duel')) return;
@@ -62,7 +87,7 @@
     const el = document.createElement('div'); el.id = 'duel'; if (!o.peaceful) el.classList.add('hostile'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Duel sihir');
     el.innerHTML = `<div class="ar"><i class="sun"></i><i class="cl" style="top:12%;animation-delay:-8s"></i><i class="cl" style="top:24%;animation-delay:-26s;transform:scale(.7)"></i><i class="hl"></i><div class="gr"></div>
       <img class="dc" style="left:3%" src="assets/img/d3/bush_1.png" alt=""><img class="dc" style="right:2%;height:8vmin" src="assets/img/d3/flower_1.png" alt=""><img class="dc" style="left:42%;bottom:24%;height:6vmin" src="assets/img/d3/flower_3.png" alt="">
-      <div class="u me"><div class="nm">${PP.nm()}</div><div class="hp"><i id="dh1"></i></div><div class="mv"><i class="sh"></i><div class="fig"><img src="assets/img/${me.idle}.png" alt=""></div></div></div>
+      <div class="u me"><div class="nm">${PP.nm()}</div><div class="hp"><i id="dh1"></i></div><div class="mv"><i class="sh"></i><div class="fig"><img src="${PP.imgSrc(me.idle)}" alt=""></div></div></div>
       <div class="u en"><div class="nm">${E[0]}</div><div class="hp"><i id="dh2"></i></div><div class="mv"><i class="sh"></i><div class="fig"><canvas class="ei" id="ec"></canvas></div></div></div></div>
       <div class="dock"><div class="msg" id="dm"></div><div id="dp"></div></div>`;
     document.body.appendChild(el);
@@ -188,35 +213,121 @@
       PPSfx.hit(T); setTimeout(() => PPSfx.hurt(o.kind), 70); onHit && onHit(); arenaShake(1.3); hurtEnemy(T);
       await wait(650);
     }
+    /* ---------- selebrasi 2 detik saat jawaban benar ---------- */
+    async function celebrate() {
+      const ar = $('.ar'), bn = document.createElement('div'); bn.className = 'bn cel';
+      bn.innerHTML = '<b>🎉 BENAR! 🎉</b><small>Hebat, ' + esc(PP.nm()) + '!</small>'; ar.appendChild(bn); setTimeout(() => bn.remove(), 2000);
+      try { PPSfx.cheer(); } catch (x) { }
+      const cols = ['#ff4d6d', '#ffd23f', '#3ad07a', '#4dabff', '#c77dff', '#fff'], cf = [];
+      for (let i = 0; i < 110; i++) cf.push({ x: Math.random() * FW, y: -20 - Math.random() * FH * .6, vx: (Math.random() - .5) * 70, vy: 130 + Math.random() * 200, r: Math.random() * TAU, vr: (Math.random() - .5) * 12, c: rnd(cols), w: 6 + Math.random() * 6, h: 10 + Math.random() * 8 });
+      run(2, (g, k, dt) => { g.globalAlpha = k > .85 ? (1 - k) / .15 : 1; for (const p of cf) { p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); } });
+      const a = at('me', .5, .5), b = at('me', .5, .2); burst(a[0], a[1], 28, ['#ffd23f', '#ffffff', '#ff8ad1'], 260, .9, 4, 240); ring(b[0], b[1], 90, '#ffe066', .7);
+      anim($('.me .fig'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-42px)', offset: .4 }, { transform: 'translateY(0)' }], { duration: 500, iterations: 4 });
+      await wait(2000);
+    }
+    const chunk = tot => { const a = Math.round(tot * .25), b = Math.round(tot * .3); return i => i === 0 ? a : i === 1 ? b : tot - a - b; };
+    /* ---------- sinematik 3 detik: close-up pukulan (who='me': pemain memukul hewan, who='en': hewan menyerang pemain) ---------- */
+    async function cinematic(who, kind, onHit) {
+      const ar = $('.ar'), cn = document.createElement('div'); cn.className = 'cin';
+      cn.innerHTML = '<div class="cb"></div><div class="cz"><img class="cp" alt="" src="' + PP.imgSrc(me.idle) + '"><canvas class="cc"></canvas></div><div class="ch"><div><span>' + esc(PP.nm()) + '</span><div class="hp"><i class="a1"></i></div></div><div><span>' + esc(E[0]) + '</span><div class="hp"><i class="a2"></i></div></div></div><div class="cvg"></div><i class="lb t"></i><i class="lb b"></i>';
+      ar.appendChild(cn);
+      const cz = cn.querySelector('.cz'), cp = cn.querySelector('.cp'), cc = cn.querySelector('.cc'), g = cc.getContext('2d'), a1 = cn.querySelector('.a1'), a2 = cn.querySelector('.a2');
+      try { await cp.decode(); } catch (x) { }
+      const W = cn.clientWidth || 600, H = cn.clientHeight || 340; cc.width = W * dpr; cc.height = H * dpr;
+      const px = cp.offsetLeft, py = cp.offsetTop, pw = cp.offsetWidth, ph = cp.offsetHeight;
+      const ex = W * .74, ey = H * .93, hT = H * .62 * Math.min(1, .7 + (SZ[o.kind] || .9) * .3); let eu = hT / (SPc.H + 12); if (SPc.W * eu > W * .46) eu = W * .46 / SPc.W;
+      const est = { m: 'idle', p: 0, k: 0 }, HITS = [900, 1700, 2450], KF = [1, 1.2, 1.8];
+      const splats = [], parts = [], rings = [], slashes = [], dirx = who === 'me' ? 1 : -1;
+      const C = BLOOD ? { main: '#b3121c', dark: '#6e0810', hi: '#ff6a6a' } : { main: '#ffd23f', dark: '#ff9a1a', hi: '#ffffff' };
+      const KC = { fire: '#ff9a3a', ice: '#7fe1ff', bolt: '#ffe86a' }[kind] || '#ffffff';
+      const WORDS = who === 'me' ? ['BUK!', 'DUAK!', 'HANTAM!'] : ['GRAAA!', 'CRAKK!', 'BRAK!'];
+      let shake = 0, hi = 0, lastHit = -9999, fo = false;
+      const pul = (t, th) => t < th - 260 ? 0 : t < th ? Math.pow((t - th + 260) / 260, 2) : t < th + 380 ? 1 - (t - th) / 380 : 0;
+      const rec = (t, th) => t >= th && t < th + 420 ? Math.sin((t - th) / 420 * Math.PI) : 0;
+      function addSplat(x, y, own, k) {
+        const R = H * .045 * k, bl = [{ dx: 0, dy: 0, r: R }], dr = [];
+        for (let i = 0; i < 11; i++) { const a = Math.random() * TAU, d = R * (1 + Math.random() * 2.3); bl.push({ dx: Math.cos(a) * d, dy: Math.sin(a) * d, r: R * (.12 + Math.random() * .34) }); }
+        for (let i = 0; i < 3; i++) dr.push({ dx: (Math.random() - .5) * R * 1.8, len: R * (1 + Math.random() * 2.6), w: R * (.14 + Math.random() * .1) });
+        splats.push({ x, y, own, t: 0, bl, dr });
+        for (let i = 0, n = Math.round(24 * k); i < n; i++) parts.push({ x, y, vx: dirx * (60 + Math.random() * 460) + (Math.random() - .5) * 140, vy: -Math.random() * 380, l: .55 + Math.random() * .5, a: 0, r: 2 + Math.random() * 4 * k });
+      }
+      function impact(i) {
+        const big = i === 2, tg = who === 'me' ? { x: ex - eu * SPc.W * .2, y: ey - eu * SPc.H * .55, own: 'en' } : { x: px + pw * .55, y: py + ph * .4, own: 'me' };
+        addSplat(tg.x, tg.y, tg.own, big ? 1.5 : 1); rings.push({ x: tg.x, y: tg.y, t: 0, c: who === 'me' ? KC : '#ffffff', R: big ? 150 : 95 });
+        if (who === 'en') slashes.push({ x: tg.x, y: tg.y, t: 0 });
+        lastHit = performance.now() - t0; shake = big ? 18 : 10;
+        try { PPSfx.smash(big); setTimeout(() => PPSfx.splat(), 60); if (who === 'me') { setTimeout(() => PPSfx.hurt(o.kind), 70); if (big) PPSfx.hit(kind); } else { PPSfx.claw(); setTimeout(() => PPSfx.hurt('me'), 80); if (o.kind === 'trex' || o.kind === 'lion') PPSfx.thud(); } } catch (x) { }
+        const v = onHit ? onHit(i) : 0;
+        const w = document.createElement('div'); w.className = 'cw'; w.textContent = WORDS[i]; w.style.left = tg.x + 'px'; w.style.top = (tg.y - H * .16) + 'px'; w.style.rotate = (Math.random() * 16 - 8) + 'deg'; cz.appendChild(w); setTimeout(() => w.remove(), 700);
+        if (v) { const d = document.createElement('div'); d.className = 'dn'; d.textContent = '−' + v; d.style.left = tg.x + 'px'; d.style.top = tg.y + 'px'; cz.appendChild(d); setTimeout(() => d.remove(), 1000); }
+      }
+      anim(cn, [{ opacity: 0 }, { opacity: 1 }], { duration: 150 });
+      try { PPSfx.swoosh(); } catch (x) { }
+      const t0 = performance.now(); let last = t0, sw = 0;
+      await new Promise(res => {
+        const frame = now => {
+          if (!el.isConnected) return res(); const t = now - t0, dt = Math.min(.05, (now - last) / 1000); last = now;
+          while (hi < 3 && t >= HITS[hi]) impact(hi++);
+          if (sw < 3 && t >= HITS[sw] - 260) { try { PPSfx.swoosh(); } catch (x) { } sw++; }
+          let A = 0, R = 0; HITS.forEach((th, i) => { A = Math.max(A, pul(t, th) * (i === 2 ? 1.25 : 1)); R = Math.max(R, rec(t, th) * KF[i]); });
+          shake *= Math.pow(.002, dt); cn.style.transform = shake > .4 ? 'translate(' + ((Math.random() - .5) * shake) + 'px,' + ((Math.random() - .5) * shake) + 'px) scale(1.03)' : '';
+          const br = Math.sin(t / 260) * 3;
+          if (who === 'me') { cp.style.transform = 'translate(' + (A * W * .2) + 'px,' + br + 'px) rotate(' + (A * 7) + 'deg)'; cp.style.filter = ''; }
+          else { cp.style.transform = 'translate(' + (-R * W * .05) + 'px,' + br + 'px) rotate(' + (-R * 5) + 'deg)'; cp.style.filter = R > .08 ? 'sepia(1) saturate(5) hue-rotate(-30deg) brightness(' + (1 + R * .6) + ')' : ''; }
+          const offx = who === 'me' ? R * W * .06 : -A * W * .22, offy = who === 'en' ? -Math.sin(Math.min(1, A) * Math.PI) * H * .03 : 0;
+          if (who === 'en') { est.m = 'attack'; est.k = Math.min(1, A); } else if (R > .02 && t - lastHit < 450) { est.m = 'hurt'; est.k = Math.min(1, (t - lastHit) / 450); } else { est.m = 'idle'; est.p = (est.p + dt * .45) % 1; }
+          g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+          g.save(); g.fillStyle = '#0006'; g.beginPath(); g.ellipse(ex + offx, ey, SPc.W * eu * .4, H * .02, 0, 0, TAU); g.fill();
+          g.translate(ex + offx, ey + offy); g.scale(-eu, eu); if (who === 'me' && R > .08) g.filter = 'brightness(' + (1 + R) + ') sepia(.6) saturate(3) hue-rotate(-25deg)'; PPAnimal.draw(g, E[2], est); g.restore();
+          const po = { en: offx, me: who === 'en' ? -R * W * .05 : A * W * .2 };
+          for (const s of splats) { s.t += dt; const gk = Math.min(1, s.t / .12), ox = po[s.own] || 0;
+            g.fillStyle = C.dark; for (const b of s.bl) { g.beginPath(); g.arc(s.x + ox + b.dx * gk, s.y + b.dy * gk, b.r * (.4 + .6 * gk) * 1.18, 0, TAU); g.fill(); }
+            g.fillStyle = C.main; for (const b of s.bl) { g.beginPath(); g.arc(s.x + ox + b.dx * gk, s.y + b.dy * gk, b.r * (.4 + .6 * gk), 0, TAU); g.fill(); }
+            g.strokeStyle = C.main; g.lineCap = 'round'; for (const d of s.dr) { g.lineWidth = d.w * 2; g.beginPath(); g.moveTo(s.x + ox + d.dx, s.y); g.lineTo(s.x + ox + d.dx, s.y + d.len * Math.min(1, s.t / 1.1)); g.stroke(); }
+            g.fillStyle = C.hi; g.globalAlpha = .55; g.beginPath(); g.arc(s.x + ox - s.bl[0].r * .3, s.y - s.bl[0].r * .3, s.bl[0].r * .28 * gk, 0, TAU); g.fill(); g.globalAlpha = 1; }
+          for (const p of parts) { p.a += dt; if (p.a > p.l) continue; p.vy += 1100 * dt; p.x += p.vx * dt; p.y += p.vy * dt; g.globalAlpha = 1 - p.a / p.l; g.fillStyle = C.main; g.beginPath(); g.arc(p.x, p.y, p.r, 0, TAU); g.fill(); } g.globalAlpha = 1;
+          for (const r of rings) { r.t += dt; const k = Math.min(1, r.t / .4); if (k >= 1) continue; g.globalAlpha = 1 - k; g.strokeStyle = r.c; g.lineWidth = 9 * (1 - k) + 1; g.shadowColor = r.c; g.shadowBlur = 16; g.beginPath(); g.arc(r.x, r.y, r.R * (.2 + k * .8), 0, TAU); g.stroke(); g.shadowBlur = 0;
+            if (k < .25) { const gr = g.createRadialGradient(r.x, r.y, 0, r.x, r.y, r.R * .7); gr.addColorStop(0, r.c); gr.addColorStop(1, '#0000'); g.globalAlpha = (1 - k / .25) * .8; g.fillStyle = gr; g.fillRect(r.x - r.R, r.y - r.R, r.R * 2, r.R * 2); } } g.globalAlpha = 1;
+          for (const s of slashes) { s.t += dt; const k = Math.min(1, s.t / .3); if (k >= 1) continue; g.globalAlpha = k > .6 ? (1 - k) / .4 : 1; g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const q = Math.min(1, k * 2.5), x0 = s.x - 48 + i * 26, y0 = s.y - 70, x1 = x0 + 60 * q, y1 = y0 + 140 * q; g.strokeStyle = '#ff3a3a'; g.lineWidth = 12 * (1 - k * .5); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); } } g.globalAlpha = 1;
+          a1.style.width = Math.max(0, hp) + '%'; a2.style.width = Math.max(0, eh / E[1] * 100) + '%';
+          if (t >= 2850 && !fo) { fo = true; anim(cn, [{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' }); }
+          if (t >= 3000) return res(); requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      });
+      cn.remove(); bars();
+    }
     /* musuh menyerang: berlari menerjang pemain, rahang terbuka, cakar menebas */
     async function enemyAttack(onHit) {
-      const A = $('.en .mv'), FA = $('.en .fig'), T = $('.me .mv'), FT = $('.me .fig'), dx = (mid(T) - mid(A)) * .86;
+      const A = $('.en .mv'), FA = $('.en .fig'), T = $('.me .mv'), dx = (mid(T) - mid(A)) * .86;
       st.m = 'idle'; await anim(A, [{ transform: 'translateX(0)' }, { transform: 'translateX(22px)' }], { duration: 220, fill: 'forwards' });
       PPSfx.swoosh(); st.m = 'run'; anim(FA, [{ transform: 'translateY(0)' }, { transform: 'translateY(-22px)', offset: .6 }, { transform: 'translateY(0)' }], { duration: 440 });
       await anim(A, [{ transform: 'translateX(22px)' }, { transform: `translateX(${dx}px)` }], { duration: 400, easing: 'cubic-bezier(.45,0,.9,.6)', fill: 'forwards' });
-      const atk = tween('attack', 520); await wait(160);
-      const P0 = at('me', .5, .5); claws(P0); PPSfx.claw(); if (o.kind === 'trex' || o.kind === 'lion') PPSfx.thud(); setTimeout(() => PPSfx.hurt('me'), 90);
-      screen('#d01818', .45, .5); arenaShake(1.5); onHit && onHit();
-      anim(FT, [{ transform: 'translateX(0) rotate(0)', filter: 'none' }, { transform: 'translateX(-36px) rotate(-9deg)', filter: 'brightness(2) sepia(1) saturate(5) hue-rotate(-30deg)', offset: .3 }, { transform: 'translateX(-14px)', offset: .6 }, { transform: 'translateX(0) rotate(0)', filter: 'none' }], { duration: 620 });
-      await atk; st.m = 'run'; st.k = 0;
+      st.m = 'idle'; await wait(120);
+      await cinematic('en', null, onHit);
+      st.m = 'run'; st.k = 0;
       await anim(A, [{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0)' }], { duration: 420, easing: 'ease-in-out', fill: 'forwards' });
       A.getAnimations().forEach(x => x.cancel()); st.m = 'idle';
     }
     const fall = side => { const F = $('.' + side + ' .fig'); if (side === 'en') { st.m = 'hurt'; st.k = 1; } return anim(F, [{ transform: 'rotate(0) translateY(0)', opacity: 1 }, { transform: `rotate(${side === 'en' ? 84 : -84}deg) translateY(14px)`, opacity: 0 }], { duration: 1000, fill: 'forwards' }); };
     async function enemyTurn() {
-      await wait(450); const d = 8 + Math.floor(Math.random() * 7);
-      await enemyAttack(() => { hp -= d; M(E[0] + ' menyerang! −' + d + ' nyawamu'); pop('me', '−' + d, 'dn'); bars(); });
+      await wait(450); const d = 8 + Math.floor(Math.random() * 7), ch = chunk(d);
+      await enemyAttack(i => { const v = ch(i); hp -= v; M(E[0] + ' menyerang!'); bars(); return v; });
+      M(E[0] + ' menyerang! −' + d + ' nyawamu');
       if (hp <= 0) { M('Kamu kalah… belajar lagi, lalu coba lagi!'); await fall('me'); return end(false); } await wait(350); menu();
     }
     async function result(ok, s) {
       clearTimeout(tm); $('#dp').innerHTML = '';
       try { window.PPEvl && PPEvl.jawab(ok); } catch (x) { }
+      if (ok) await celebrate();
       if (friendly) { M(ok ? 'Benar! ' + E[0] + ' jadi temanmu 🌿 +' + (o.reward || 5) + ' koin' : 'Belum tepat. Coba lagi nanti ya.'); return end(ok); }
       if (!ok) { M('Jawaban salah — sihirmu meleset! 💨'); await cast(s, null, true); return enemyTurn(); }
-      M('Benar! ' + s.ic + ' ' + s.n + ' melesat ke ' + E[0] + '!');
-      await cast(s, () => { eh -= s.d; M(s.n + ' mengenai ' + E[0] + '! −' + s.d); pop('en', '−' + s.d, 'dn'); bars(); });
+      M('Benar! ' + s.ic + ' ' + s.n + ' menghantam ' + E[0] + '!');
+      const ch = chunk(s.d);
+      await cinematic('me', s.t, i => { const v = ch(i); eh -= v; bars(); return v; });
+      M(s.n + ' mengenai ' + E[0] + '! −' + s.d); hurtEnemy(s.t); bars();
       if (eh <= 0) { M('Kamu menang! +' + (o.reward || 10) + ' koin 🎉'); PPSfx.hurt(o.kind); await fall('en'); return end(true); }
-      await wait(250); enemyTurn();
+      await wait(450); enemyTurn();
     }
     async function intro() {
       const ar = $('.ar'), me = $('.me .mv'), en = $('.en .mv');
@@ -230,7 +341,7 @@
     }
     function tanya(s) {
       busy = true; const q = soal(s.lv); if (window.__PPTEST) window.__PPTEST.ans = q.ans;
-      $('#dp').innerHTML = `<div class="qt">${q.t}</div><div class="op">${q.o.map(v => `<button data-a="${v}">${v}</button>`).join('')}</div>`;
+      $('#dp').innerHTML = `<div class="qt">${esc(q.t)}</div><div class="op">${q.o.map((v, i) => `<button data-a="${i}">${esc(v)}</button>`).join('')}</div>`;
       M(s.ic + ' ' + s.n + ': jawab dengan benar agar mengenai!');
       $('#dp').onclick = e => { const b = e.target.closest('[data-a]'); if (!b || busy !== true) return; busy = 'x'; $('#dp').onclick = null; result(+b.dataset.a === q.ans, s); };
     }

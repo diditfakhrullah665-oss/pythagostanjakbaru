@@ -1,0 +1,24 @@
+/* BERANDA bertema anak — mengikuti warna Buku Siswa Bab 3: pasir, krem, tosca, koral, hijau */
+body[data-screen="splash"] .sp-tag { gap: 5px; text-shadow: none; }
+body[data-screen="splash"] .sp-tag b { display: inline-block; padding: 3px 22px 4px; border-radius: 999px; background: linear-gradient(#ff8f95, #f2646e); color: #fff; -webkit-text-stroke: 0; font-family: 'Nunito', system-ui, sans-serif; font-weight: 900; letter-spacing: .5px; text-shadow: 0 2px 0 rgba(150,40,50,.55); border: 3px solid #fff; box-shadow: 0 4px 0 #b8434c, 0 0 0 2px #f2646e, 0 8px 14px rgba(0,0,0,.18); position: relative; }
+body[data-screen="splash"] .sp-tag b::after { content: ""; position: absolute; inset: 3px; border: 2px dashed rgba(255,255,255,.75); border-radius: 999px; pointer-events: none; }
+body[data-screen="splash"] .sp-jawi { color: #6a3b22; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+body[data-screen="splash"] .sp-t2 { display: inline-block; margin-top: 2px; padding: 4px 16px; border-radius: 14px; background: rgba(255,248,230,.92); color: #5b2a20; border: 2px solid #d4ad6c; font-weight: 800; text-shadow: none; box-shadow: 0 3px 0 rgba(150,110,50,.45); }
+body[data-screen="splash"] .sp-kur { display: inline-block; align-self: center; padding: 3px 14px; border-radius: 999px; background: rgba(255,248,230,.9); color: #6a3b22; text-shadow: none; font-weight: 800; border: 2px dashed #d4ad6c; }
+body[data-screen="splash"] .sp-sub { display: none; }
+body[data-screen="splash"] .speech { background: #fff8e6; border: 3px solid #5b2a20; color: #5b2a20; border-radius: 18px; }
+/* tombol utama */
+body[data-screen="splash"] .sp-btns .btn.xl { background: linear-gradient(#ffe27a, #ffc42e 55%, #f0a500); color: #5b2a20; border: 4px solid #5b2a20; border-radius: 999px; box-shadow: 0 6px 0 #8a5a12, 0 0 0 4px #fff7d6, 0 10px 18px rgba(0,0,0,.22); text-shadow: 0 1px 0 rgba(255,255,255,.6); position: relative; }
+body[data-screen="splash"] .sp-btns .btn.xl::after { content: ""; position: absolute; inset: 5px; border: 2px dashed rgba(91,42,32,.45); border-radius: 999px; pointer-events: none; }
+/* tombol kecil: pil warna-warni, seperti label bagian pada buku */
+body[data-screen="splash"] .sp-mini .btn { border: 3px solid #fff; border-radius: 999px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.28); box-shadow: 0 4px 0 rgba(60,30,20,.45), 0 0 0 2px var(--pc, #4aa3ff), 0 6px 10px rgba(0,0,0,.15); position: relative; background: linear-gradient(var(--pc2, #7dbdff), var(--pc, #3b8ee8)); }
+body[data-screen="splash"] .sp-mini .btn::after { content: ""; position: absolute; inset: 3px; border: 2px dashed rgba(255,255,255,.55); border-radius: 999px; pointer-events: none; }
+body[data-screen="splash"] .sp-mini .btn.blue { --pc: #3b8ee8; --pc2: #7dbdff; }
+body[data-screen="splash"] .sp-mini .btn.purple { --pc: #e0586e; --pc2: #ff8f9d; }
+body[data-screen="splash"] .sp-mini .btn.gold { --pc: #e79a00; --pc2: #ffd04a; color: #5b2a20; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+body[data-screen="splash"] .sp-mini .btn.teal { --pc: #1fa89a; --pc2: #55d6c3; }
+body[data-screen="splash"] .sp-mini .btn.red { --pc: #8a63d2; --pc2: #b79cf0; }
+body[data-screen="splash"] .sp-mini .btn.zp-about { --pc: #4aa84a; --pc2: #86d46f; }
+body[data-screen="splash"] .sp-exit { background: linear-gradient(#fff8e6, #ead9b8); color: #5b2a20; border: 3px solid #5b2a20; border-radius: 999px; box-shadow: 0 4px 0 #8a6a3a; }
+body[data-screen="splash"] .sp-owl { filter: drop-shadow(0 4px 4px rgba(0,0,0,.2)); }
+body[data-screen="splash"] .sp-watermark, body[data-screen="splash"] .sp-hello { color: #5b2a20; text-shadow: 0 1px 0 rgba(255,255,255,.7); }

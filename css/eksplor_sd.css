@@ -1,0 +1,53 @@
+/* Eksplorasi Sahabat (Bab 3): gaya tambahan; tata letak utama tetap dari puzzle_baru.css */
+.es-fig{width:100%;height:auto;max-height:46vh;display:block;border-radius:12px}
+.es-sl{display:grid;grid-template-columns:110px 1fr 104px;align-items:center;gap:8px}
+.es-val{font-weight:800;font-size:.85rem;text-align:right;color:#5a3a12}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.es-dot-h{background:#2b1b10}.es-dot-b{background:#ff8a3c}
+.es-cloud{animation:esCl 14s ease-in-out infinite alternate}
+@keyframes esCl{to{transform:translateX(26px)}}
+.es-heart{transform-origin:180px 90px;animation:esHb 1.2s ease-in-out infinite}
+@keyframes esHb{50%{transform:scale(1.18)}}
+.es-hop{animation:esHop .6s ease}
+@keyframes esHop{35%{transform:translateY(-14px)}70%{transform:translateY(0)}85%{transform:translateY(-4px)}}
+.es-wave{animation:esWv 3s ease-in-out infinite alternate}
+@keyframes esWv{to{transform:translateX(14px)}}
+.es-plank.on{animation:esPl .5s ease both}
+@keyframes esPl{from{transform:translateY(-16px);opacity:0}}
+.es-walk{transition:transform .4s}
+.es-story{display:flex;flex-direction:column;gap:6px}
+.es-no{font-size:.72rem;font-weight:800;color:#8a5a1c;text-transform:uppercase;letter-spacing:.05em}
+.es-h{margin:2px 0;font-size:1.05rem}.es-p{margin:4px 0;line-height:1.45;font-size:.92rem}.es-q{margin:6px 0 2px;font-size:.95rem}
+.es-opts{display:grid;gap:6px;margin:6px 0}
+/* puzzle seret */
+.es-board{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.es-zones{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:8px}
+.es-zone{background:rgba(255,255,255,.65);border:3px dashed #b88a4a;border-radius:12px;padding:6px;transition:transform .12s,background .12s;min-height:96px}
+.es-zone.hot{background:#fff3c4;transform:scale(1.03);border-style:solid}
+.es-zh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--c,#5ec4ff);border:2px solid #3b2412;border-radius:9px;padding:3px 8px;font-size:.84rem}
+.es-zh i{font-style:normal;font-size:1.2rem}.es-zh small{width:100%;opacity:.75;font-size:.68rem}
+.es-slot{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;min-height:34px}
+.es-pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px;background:rgba(255,255,255,.5);border-radius:12px;border:2px solid #d9b77a}
+.es-card{display:flex;align-items:center;gap:6px;padding:6px 10px;min-height:44px;background:#fffdf4;border:3px solid #8a5a1c;border-radius:10px;box-shadow:0 3px 0 #5a3a12;font-weight:800;font-size:.86rem;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.es-card i{font-style:normal;font-size:1.3rem}
+.es-card.sel{background:#cfe3ff;border-color:#2a74d0;transform:translateY(-2px)}
+.es-card.lift{opacity:.35}
+.es-card.placed{pointer-events:none;background:#c9f2b2;border-color:#2c7a2c;box-shadow:none;cursor:default;min-height:32px;padding:3px 8px;font-size:.78rem}
+.es-card.placed i{font-size:1rem}
+.es-card.shake{animation:shake .4s}
+.es-ghost{position:fixed;z-index:99999;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.es-pos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.es-p6{display:flex;flex-direction:column;gap:2px;background:#fffdf4;border:3px solid #8a5a1c;border-radius:12px;padding:8px;font-size:.82rem;animation:qzin .4s ease-out both}
+.es-p6 i{font-style:normal;font-size:1.6rem}.es-p6 span{opacity:.8}.es-p6 em{font-style:normal;font-weight:800}
+.es-p6.done{background:#e3f8d6;border-color:#2c7a2c}.es-p6.lock{opacity:.6;filter:grayscale(.5)}
+@media(max-width:560px){.es-sl{grid-template-columns:86px 1fr 84px}.es-zones{grid-template-columns:1fr 1fr!important}}
+@media(prefers-reduced-motion:reduce){.es-cloud,.es-heart,.es-wave,.es-hop,.es-plank.on{animation:none}}
+/* tata letak puzzle seret di dalam kerangka puzzle_baru */
+.x3-edu-host .pz-host > .es-pz{display:flex!important;flex-direction:column;gap:6px;overflow:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 6px}
+.x3-edu-host .pz-host .es-pz .pz-top{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;grid-column:auto!important;grid-row:auto!important;flex:none}
+.x3-edu-host .pz-host .es-pz .pz-top .pz-rafi{width:44px!important;flex:none}
+.x3-edu-host .pz-host .es-pz .pz-say{flex:1;font-size:.84rem}
+.x3-edu-host .pz-host .es-pz .es-board{flex:1 0 auto}
+.x3-edu-host .pz-host .es-pz .pz-prog{flex:none;grid-row:auto!important;margin-top:auto}
+.x3-edu-host .pz-host .es-pz .es-zone{min-height:84px}
+@media(max-width:700px){.x3-edu-host .pz-host .es-pz .es-zones{grid-template-columns:1fr 1fr!important}.es-card{font-size:.8rem;padding:5px 8px}}

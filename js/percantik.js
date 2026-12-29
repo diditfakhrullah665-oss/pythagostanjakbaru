@@ -3,7 +3,7 @@
    Untuk membatalkan: hapus <script> ini dari index.html. */
 (function () {
   'use strict';
-  const isKelas = s => { const v = [...s.options].map(o => o.value).filter(Boolean); return v.length >= 10 && v.every(x => /^[789][A-J]$/.test(x)); };
+  const isKelas = s => { const v = [...s.options].map(o => o.value).filter(Boolean); return v.length >= 10 && v.every(x => /^[2-9][A-J]$/.test(x)); };
   function enhance(sel) {
     if (sel.dataset.ppPick) return; sel.dataset.ppPick = '1'; sel.classList.add('pp-hide');
     const b = document.createElement('button'); b.type = 'button'; b.className = 'pp-pick'; b.setAttribute('aria-haspopup', 'dialog');
@@ -15,7 +15,7 @@
   }
   function open(sel, sync) {
     const opts = [...sel.options].filter(o => o.value), cur = sel.value, grades = [...new Set(opts.map(o => o.value[0]))];
-    let g = cur ? cur[0] : grades.includes('8') ? '8' : grades[0];
+    let g = cur ? cur[0] : grades.includes('2') ? '2' : grades[0];
     const ov = document.createElement('div'); ov.className = 'pp-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Pilih Kelas');
     ov.innerHTML = '<div class="pp-card"><div class="pp-h"><b>Pilih Kelas</b><button type="button" class="pp-x" aria-label="Tutup">✕</button></div><div class="pp-tabs"></div><div class="pp-grid"></div><div class="pp-f"><button type="button" class="pp-clear">Kosongkan pilihan</button></div></div>';
     document.body.appendChild(ov);

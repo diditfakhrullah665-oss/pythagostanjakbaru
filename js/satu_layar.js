@@ -58,7 +58,7 @@
 
   function start() {
     const root = app(); if (!root) return setTimeout(start, 300);
-    new MutationObserver(m => { if (busy) return; if (m.some(x => x.type === 'childList')) { later(120); setTimeout(fit, 700); setTimeout(fit, 1800); } }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(m => { if (busy) return; if (m.some(x => x.type === 'childList' && !(x.target.closest && x.target.closest('#xw') && !x.target.closest('#xQ')))) { later(120); setTimeout(fit, 700); setTimeout(fit, 1800); } }).observe(root, { childList: true, subtree: true });
     addEventListener('resize', () => later(150)); addEventListener('orientationchange', () => later(400));
     addEventListener('hashchange', () => { later(200); setTimeout(fit, 900); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => later(50));

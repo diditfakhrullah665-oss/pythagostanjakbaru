@@ -2,7 +2,7 @@
 body[data-screen="tujuan"] { --tj-line:#3a2012; --tj-wood1:#b87636; --tj-wood2:#8b5224; --tj-cream1:#f9e8b9; --tj-cream2:#efd398; }
 
 /* ---- 1. latar desa pixel ---- */
-body[data-screen="tujuan"] #app.scr-tujuan { background: url(../assets/ui/bg_desa.png) center bottom / cover no-repeat, #6cc04a !important; image-rendering: pixelated; }
+body[data-screen="tujuan"] #app.scr-tujuan { background: url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat, #6cc04a !important; image-rendering: pixelated; }
 
 /* ---- 2. HUD kayu ---- */
 body[data-screen="tujuan"] #hud { background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,.05) 2px 4px), linear-gradient(#c68240, #8f5426) !important;

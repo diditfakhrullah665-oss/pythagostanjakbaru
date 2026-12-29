@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Dunia ZAPIN</title>
+<title>Dunia DI SAPA</title>
 <link rel="stylesheet" href="css/style.css"><style>#title .tbox>:not(h1):not(.sub):not(.load){display:none!important}</style></head>
 <body data-mode="title">
 <canvas id="c"></canvas>
@@ -9,6 +9,7 @@
  <div class="chip" id="faseChip"><img id="faseIco" class="px" width="24" height="24"><span id="faseNm"></span></div>
  <div class="chip" id="prog"><div id="progBar"><i></i></div><span id="progTx"></span></div>
  <div class="chip" id="starChip"><img class="px" src="assets/ui_bintang.png" width="18" height="18"> <b id="starN">0</b></div>
+ <button class="chip" id="guruBtn" type="button" title="Penjelasan Guru">🎓 <span>Guru</span></button>
  <button class="chip" id="menuBtn">☰</button>
 </div>
 <div id="quest" class="hidden"></div>
@@ -17,10 +18,17 @@
 <button id="prompt" class="hidden"><kbd>F</kbd> ▸ Bicara</button>
 <div id="joy"><div id="knob"></div></div>
 <button id="act"><span>F</span><small>Bicara</small></button>
+<div id="fade"></div>
+<div id="mp" class="hidden"><iframe id="mpF" title="Monopoli Sahabat" allow="autoplay"></iframe><button id="mpX" type="button">✕ Tutup Monopoli</button></div>
+<div id="ts" class="hidden"><iframe id="tsF" title="Tebak Siapa Aku" allow="autoplay; fullscreen"></iframe><button id="tsX" type="button">✕ Tutup Tebak Siapa Aku</button></div>
+<div id="as" class="hidden"><iframe id="asF" title="Asesmen Sumatif" allow="autoplay; fullscreen"></iframe><button id="asX" type="button">✕ Tutup Asesmen</button></div>
+<div id="ibd" class="hidden"><iframe id="ibdF" title="Rumah ibadah" allow="autoplay"></iframe><div id="ibdL" class="hidden"><div id="ibdLi">🕌</div><div id="ibdLt">Memasuki…</div></div><button id="ibdX" type="button">✕ Keluar gedung</button></div>
+<div id="kj" class="hidden"><iframe id="kjF" title="Kartu Jawab Gambar" allow="camera; autoplay; fullscreen"></iframe><button id="kjX" type="button">✕ Tutup Kartu Jawab</button></div>
+<div id="tv" class="hidden"><video id="tvVid" preload="metadata" playsinline controls controlsList="nodownload"></video><div id="tvMsg" class="hidden"><div style="font-size:54px">📺</div><b>Video pembelajaran segera hadir</b><small>Taruh videonya di assets/video/tv_belajar.mp4</small></div><button id="tvX" type="button">✕ Tutup TV</button></div>
 <div id="toast" class="hidden"></div>
 
 <div id="dlg" class="hidden"><div id="dbox">
- <canvas id="dport" width="64" height="100"></canvas>
+ <canvas id="dport" width="128" height="200"></canvas>
  <div id="dmain"><div id="dname"></div><div id="dtext"></div><div id="dchoices"></div></div>
  <div id="dnext">▼</div></div></div>
 
@@ -36,7 +44,7 @@
 
 <div id="title" class="screen"><div class="tbox">
  <img class="px" src="assets/fase_inti.png" width="64" height="64">
- <h1>Dunia ZAPIN</h1>
+ <h1>Dunia DI SAPA</h1>
  <p class="sub">Memuat desa…</p>
  <div id="chars"></div>
  <input id="pname" maxlength="14" placeholder="Tulis namamu" autocomplete="off">
@@ -58,5 +66,10 @@
 <script src="js/dekor.js"></script>
 <script src="js/suara.js"></script>
 <script src="js/tutor.js"></script>
+<script src="../guru-tutorial/guru-tutorial.js"></script>
+<script src="js/ibadah.js"></script>
+<script src="js/desa_ext.js"></script>
 <script src="js/game.js"></script>
+<script>/* fokus keyboard otomatis ke fitur yang baru dibuka (tanpa harus klik halaman) */
+addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IFRAME'){setTimeout(function(){try{t.focus();t.contentWindow&&t.contentWindow.focus()}catch(x){}},50)}},true);</script>
 </body></html>

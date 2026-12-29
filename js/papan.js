@@ -5,7 +5,7 @@
 (function () {
   const N = window.PPNet;
   PP.screens.papan = function () {
-    let timer = 0, alive = true, busy = false;
+    let timer = 0, alive = true, busy = false, adm = false, last = [];
     const html = `<div class="wrap"><div class="panel fill pad lb">
       <div class="lb-top"><h2 class="h-title" style="margin:0">Papan Peringkat</h2>
         <div class="lb-room" id="lbRoom" hidden><span>Ruangan</span><b id="lbCode"></b><button class="btn sm nosfx" id="lbCopy" aria-label="Salin tautan ruangan">Salin</button></div></div>
@@ -14,7 +14,8 @@
       <ol class="lb-list" id="lbList" hidden></ol>
       <div class="lb-msg" id="lbMsg" hidden></div>
       <div class="lb-me" id="lbMe" hidden></div>
-      <div class="row center lb-act"><button class="btn green sm" id="lbRef">Perbarui</button><button class="btn sm" data-go="profil" id="lbEdit">Ubah Ruangan</button><button class="btn sm" data-go="menu">Menu</button></div>
+      <div class="row center lb-act"><button class="btn green sm" id="lbRef">Perbarui</button><button class="btn sm" data-go="profil" id="lbEdit">Ubah Ruangan</button><button class="btn sm" id="lbMng">🗑️ Kelola</button><button class="btn sm" data-go="menu">Menu</button></div>
+      <div class="lb-adm" id="lbAdm" hidden><span>Mode guru: ketuk 🗑️ pada nama untuk menghapus.</span><button class="btn red sm" id="lbAll">Hapus Semua</button><button class="btn sm" id="lbDone">Selesai</button></div>
     </div></div>`;
     return {
       html,
@@ -28,14 +29,15 @@
         };
         const medal = r => r === 1 ? 'star_gold' : r === 2 ? 'star_silver' : r === 3 ? 'star_bronze' : '';
         function draw(rows) {
+          last = rows;
           $('lbMsg').hidden = true;
           if (!rows.length) { showMsg('Belum ada pemain', 'Bagikan kode ruangan ke teman sekelas. Nama muncul di sini setelah mereka menyimpan profil.'); return; }
-          $('lbHead').hidden = false; const ul = $('lbList'); ul.hidden = false;
+          $('lbHead').hidden = false; $('lbHead').classList.toggle('adm', adm); const ul = $('lbList'); ul.hidden = false;
           ul.innerHTML = rows.map(p => {
             const av = (PP.AV[p.avatar] || PP.AV.boy).idle;
-            return `<li class="lb-row ${p.isMe ? 'me' : ''} ${p.rank <= 3 && p.hasQuiz ? 'top' : ''}"><span class="lb-r">${medal(p.rank) && p.hasQuiz ? PP.img(medal(p.rank), 'lb-medal') : p.rank}</span>
+            return `<li class="lb-row ${adm ? 'adm ' : ''}${p.isMe ? 'me' : ''} ${p.rank <= 3 && p.hasQuiz ? 'top' : ''}"><span class="lb-r">${medal(p.rank) && p.hasQuiz ? PP.img(medal(p.rank), 'lb-medal') : p.rank}</span>
               <span class="lb-p">${PP.img(av, 'lb-av')}<span class="lb-n"><b>${PP.esc(p.name)}</b>${p.kelas ? `<small>${PP.esc(p.kelas)}</small>` : ''}</span></span>
-              <span class="lb-s">${p.hasQuiz ? p.quiz : '–'}</span><span class="lb-s sub">${p.f}</span></li>`;
+              <span class="lb-s">${p.hasQuiz ? p.quiz : '–'}</span><span class="lb-s sub">${p.f}</span>${adm ? `<button class="lb-del" data-del="${PP.esc(p.id)}" aria-label="Hapus ${PP.esc(p.name)}">🗑️</button>` : ''}</li>`;
           }).join('');
           const me = rows.find(p => p.isMe);
           const mb = $('lbMe'); mb.hidden = false;
@@ -68,6 +70,29 @@
           }
           busy = false;
         }
+        const ask = (judul, isi, ok) => new Promise(res => {
+          const d = document.createElement('div'); d.className = 'lb-dlg';
+          d.innerHTML = `<div class="lb-box"><b>${judul}</b><p>${isi}</p>${ok === 'kode' ? '<input id="lbKode" type="password" inputmode="numeric" autocomplete="off" placeholder="Kode guru">' : ''}<div class="row center"><button class="btn sm" data-r="0">Batal</button><button class="btn red sm" data-r="1">${ok === 'kode' ? 'Buka' : 'Ya, hapus'}</button></div></div>`;
+          d.onclick = e => { const b = e.target.closest('[data-r]'); if (!b && e.target !== d) return; const v = b && b.dataset.r === '1' ? (ok === 'kode' ? d.querySelector('#lbKode').value.trim() : true) : null; d.remove(); res(v); };
+          root.appendChild(d); const i = d.querySelector('input'); if (i) i.focus();
+        });
+        const setAdm = v => { adm = v; $('lbAdm').hidden = !v; $('lbMng').hidden = v; draw(last); };
+        $('lbMng').onclick = async () => {
+          const k = await ask('Kelola Papan Peringkat', 'Masukkan kode guru untuk menghapus nama.', 'kode');
+          if (k === null) return;
+          if (k === '230297' || (window.PPGuru && PPGuru.cek && PPGuru.cek(k))) setAdm(true); else PP.ui.toast('Kode salah.');
+        };
+        $('lbDone').onclick = () => setAdm(false);
+        $('lbList').addEventListener('click', async e => {
+          const b = e.target.closest('[data-del]'); if (!b) return;
+          const row = last.find(p => p.id === b.dataset.del); if (!row) return;
+          if (!await ask('Hapus nama ini?', `<b>${PP.esc(row.name)}</b> akan dihapus dari papan peringkat.`)) return;
+          try { await N.remove(row.id); PP.ui.toast('Nama dihapus.'); load(true); } catch (er) { PP.ui.toast('Gagal menghapus. Periksa internet / aturan Firebase.'); }
+        });
+        $('lbAll').onclick = async () => {
+          if (!await ask('Hapus SEMUA nama?', `Seluruh ${last.length} pemain di ruangan <b>${PP.esc(N.room())}</b> akan dihapus. Tidak bisa dibatalkan.`)) return;
+          try { await N.removeAll(); PP.ui.toast('Semua nama dihapus.'); load(true); } catch (er) { PP.ui.toast('Gagal menghapus. Periksa internet / aturan Firebase.'); }
+        };
         $('lbRef').onclick = () => load(true);
         $('lbCopy').onclick = () => {
           const url = N.shareLink(), done = () => PP.ui.toast('Tautan ruangan disalin.');

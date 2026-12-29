@@ -226,7 +226,7 @@
   function csv() {
     const { d, q, score, pr } = data(), rows = [];
     const add = (...c) => rows.push(c.map(x => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"').join(','));
-    add('Laporan Hasil Belajar - ZAPIN'); add('Nama', d.name || '-'); add('Kelas', d.kelas || '-'); add('Tanggal cetak', new Date().toLocaleString('id-ID')); add();
+    add('Laporan Hasil Belajar - DI SAPA'); add('Nama', d.name || '-'); add('Kelas', d.kelas || '-'); add('Tanggal cetak', new Date().toLocaleString('id-ID')); add();
     add('Ringkasan'); add('Progres misi', S.doneCount() + ' dari 6'); add('Level', S.level()); add('XP', d.xp); add('Total bintang', S.totalStars() + ' dari ' + S.maxStars());
     add('Nilai akhir', score); add('Predikat', pr.t); add('Jawaban benar (semua aktivitas)', d.tally.correct); add('Jawaban salah (semua aktivitas)', d.tally.wrong); add();
     add('Misi', 'Status', 'Bintang');
@@ -275,7 +275,7 @@
     const names = Object.keys(panes);
     return {
       html: `<div class="wrap"><div class="panel fill pad report" id="report">
-        <div class="rp-head"><div class="rp-av">${PP.img(PP.me().idle)}</div><div><h2 class="h-title" style="margin:0">Program Penilaian</h2><p style="margin:0"><b>${PP.esc(d.name || 'Belum mengisi nama')}</b>${d.kelas ? ' · Kelas ' + PP.esc(d.kelas) : ''}</p><p class="small muted" style="margin:0">ZAPIN · Aku dan Teman-Temanku · ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</p></div></div>
+        <div class="rp-head"><div class="rp-av">${PP.img(PP.me().idle)}</div><div><h2 class="h-title" style="margin:0">Program Penilaian</h2><p style="margin:0"><b>${PP.esc(d.name || 'Belum mengisi nama')}</b>${d.kelas ? ' · Kelas ' + PP.esc(d.kelas) : ''}</p><p class="small muted" style="margin:0">DI SAPA · Aku dan Teman-Temanku · ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</p></div></div>
         ${d.name ? '' : '<p class="err" style="margin:2px 0">Nama belum diisi. <button class="btn sm" data-go="profil">Isi Profil</button></p>'}
         <div class="fin-stats"><div><b>${score}</b><span>Nilai Akhir</span></div><div><b>${S.totalStars()}/${S.maxStars()}</b><span>Bintang</span></div><div><b>Lv ${S.level()}</b><span>${d.xp} XP</span></div><div><b>${d.tally.correct}/${d.tally.wrong}</b><span>Benar/Salah</span></div></div>
         <nav class="tabs no-print">${names.map((n, i) => `<button class="tab ${i ? '' : 'on'}" data-rp="${i}">${n}</button>`).join('')}</nav>

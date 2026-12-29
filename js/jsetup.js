@@ -200,7 +200,7 @@
 /* =========================================================
    URUTAN KARTU MENU UTAMA (Beranda).
    Urutan belajar: Kegiatan Pendahuluan -> Absen -> Tujuan Pembelajaran ->
-   Video Animasi -> Materi Pembelajaran -> Buku Digital -> Eksplorasi Pythagoras ->
+   Video Animasi -> Materi Pembelajaran -> Buku Digital -> Eksplorasi Sahabat ->
    Peta Petualangan -> (sisanya tetap: Game, Kuis, Refleksi, Penilaian, dst).
    Kartu lain yang tidak ada di daftar ini tetap di belakang dengan urutan aslinya,
    jadi tidak ada fitur yang hilang. Cara kerja: kartu disusun ulang di layar
@@ -250,7 +250,7 @@
   const LANGKAH = [
     ['pendahuluan', 'Kegiatan Pendahuluan'], ['absen', 'Absen Kehadiran'], ['tujuan', 'Tujuan Pembelajaran'],
     ['video', 'Video Animasi'], ['materi_hub', 'Materi Pembelajaran'], ['buku', 'Buku Digital'],
-    ['eksplorasi', 'Eksplorasi Pythagoras'], ['peta', 'Peta Petualangan']
+    ['eksplorasi', 'Eksplorasi Sahabat'], ['peta', 'Peta Petualangan']
   ];
   const LATIHAN = ['games', 'kuis', 'refleksi', 'nilai'];
   const RUTE = LANGKAH.map(x => x[0]);
@@ -337,7 +337,7 @@
         if (!m || !m.hidden || document.body.dataset.screen !== 'menu') return;
         const esc = (window.PP && PP.esc) ? PP.esc : (s => s);
         PP.ui.modal('<div style="text-align:center;padding:6px 0">' +
-          '<div style="width:84px;margin:0 auto 6px">' + PP.img('owl_2', '', 'Hoo-Pytha') + '</div>' +
+          '<div style="width:84px;margin:0 auto 6px">' + PP.img('owl_2', '', 'Hoo-Bijak') + '</div>' +
           '<h3 style="margin:0 0 8px">Selamat datang, ' + esc(PP.nm()) + '!</h3>' +
           '<p class="modal-text">Ikuti kartu <b>berurutan</b>. Mulai dari kartu yang <b>bersinar</b>. Setelah dibuka, sinarnya pindah ke langkah berikutnya.</p>' +
           '<p class="modal-text small">Kamu tetap boleh membuka fitur lain kapan saja.</p>' +

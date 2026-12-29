@@ -1,4 +1,4 @@
-/* ZAPIN — layar "Capaian Pembelajaran": cerita sinematik bergambar (Didit + Hoot) lalu ringkasan & cek diri.
+/* DI SAPA — layar "Capaian Pembelajaran": cerita sinematik bergambar (Didit + Hoot) lalu ringkasan & cek diri.
    Memakai mesin PP.csKit (cerita_sinema.js). Hanya menambah layar baru. Dimuat setelah cp_profil.js. */
 (function () {
   'use strict';

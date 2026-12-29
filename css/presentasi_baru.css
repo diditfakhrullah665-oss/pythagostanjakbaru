@@ -1,6 +1,6 @@
 /* Presentasi Kelas: menu, layar persiapan, dan slide pembuka dengan tema desa pixel. Hanya CSS. */
 body:is([data-screen="presentasi"],[data-screen="presentasi_kelas"]) { --pb-line:#3a2012; --pb-dia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 L19 10 L10 19 L1 10 Z' fill='%23ffd9a8' stroke='%23e8956a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 6 L14 10 L10 14 L6 10 Z' fill='%23fff4de'/%3E%3C/svg%3E"); }
-body:is([data-screen="presentasi"],[data-screen="presentasi_kelas"]) #app { background: url(../assets/ui/bg_desa.png) center bottom / cover no-repeat, #6cc04a !important; }
+body:is([data-screen="presentasi"],[data-screen="presentasi_kelas"]) #app { background: url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat, #6cc04a !important; }
 
 /* ---------- 1. MENU PRESENTASI ---------- */
 body[data-screen="presentasi"] .ph-wrap { max-width: 980px !important; padding-bottom: 14px !important; }
@@ -47,7 +47,7 @@ body[data-screen="presentasi_kelas"] .ppx-card:hover { border-color: #ffb300 !im
 body[data-screen="presentasi_kelas"] .ppx-empty { color: #8f5426 !important; }
 
 /* ---------- 3. SLIDE PEMBUKA (judul, agenda, penyaji, penutup) ---------- */
-#ppp .ppp-sl:has(.ppp-center) { background: linear-gradient(rgba(42,23,10,.35), rgba(42,23,10,.15)), url(../assets/ui/bg_desa.png) center bottom / cover no-repeat, #6cc04a; }
+#ppp .ppp-sl:has(.ppp-center) { background: linear-gradient(rgba(42,23,10,.35), rgba(42,23,10,.15)), url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat, #6cc04a; }
 #ppp .ppp-sl:has(.ppp-center) .ppp-bg, #ppp .ppp-sl:has(.ppp-center) .ppp-blur, #ppp .ppp-sl:has(.ppp-center) .ppp-orb { display: none !important; }
 #ppp .ppp-sl:has(.ppp-center) .ppp-center { position: relative; padding: clamp(14px, 3vh, 30px) clamp(18px, 4vw, 54px) clamp(16px, 3vh, 32px); border: 5px solid #8a521f; border-radius: 16px; color: #3a2012; width: auto; max-width: min(100%, 980px);
   background: radial-gradient(ellipse at 50% 0, rgba(255,255,255,.6), transparent 60%), linear-gradient(45deg, rgba(214,160,60,.14) 25%, transparent 25% 75%, rgba(214,160,60,.14) 75%) 0 0 / 30px 30px, linear-gradient(45deg, rgba(214,160,60,.14) 25%, transparent 25% 75%, rgba(214,160,60,.14) 75%) 15px 15px / 30px 30px, linear-gradient(#fdeeb9, #f1d58f);
@@ -66,7 +66,7 @@ body[data-screen="presentasi_kelas"] .ppx-empty { color: #8f5426 !important; }
 @media (prefers-reduced-motion: reduce) { body[data-screen="presentasi"] .ph-ic, body[data-screen="presentasi"] .ph-mic { animation: none !important; } }
 
 /* ---- slide materi (foto/video) ---- */
-#ppp .ppp-sl:has(.ppp-info) { background: linear-gradient(rgba(42,23,10,.35), rgba(42,23,10,.12)), url(../assets/ui/bg_desa.png) center bottom / cover no-repeat, #6cc04a; }
+#ppp .ppp-sl:has(.ppp-info) { background: linear-gradient(rgba(42,23,10,.35), rgba(42,23,10,.12)), url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat, #6cc04a; }
 #ppp .ppp-sl:has(.ppp-info) .ppp-bg, #ppp .ppp-sl:has(.ppp-info) .ppp-blur, #ppp .ppp-sl:has(.ppp-info) .ppp-orb { display: none !important; }
 #ppp .ppp-sl .ppp-info { position: relative; color: #3a2012 !important; border: 5px solid #8a521f !important; border-radius: 16px !important; backdrop-filter: none !important;
   background: radial-gradient(ellipse at 50% 0, rgba(255,255,255,.6), transparent 60%), linear-gradient(45deg, rgba(214,160,60,.14) 25%, transparent 25% 75%, rgba(214,160,60,.14) 75%) 0 0 / 28px 28px, linear-gradient(#fdeeb9, #f1d58f) !important;
@@ -78,6 +78,6 @@ body[data-screen="presentasi_kelas"] .ppx-empty { color: #8f5426 !important; }
 #ppp .ppp-sl:has(.ppp-info) .ppp-fr { border: 5px solid #8a521f !important; border-radius: 12px !important; background: #3a2012 !important; box-shadow: 0 0 0 3px #3a2012, inset 0 0 0 3px #fff4cf, 0 8px 0 3px #3a2012, 0 18px 30px rgba(0,0,0,.35) !important; }
 
 /* ---- layar LKPD Detektif (host) ---- */
-body[data-screen="lkpd_detektif"] #app { background: url(../assets/ui/bg_desa.png) center bottom / cover no-repeat, #6cc04a !important; }
+body[data-screen="lkpd_detektif"] #app { background: url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat, #6cc04a !important; }
 body[data-screen="lkpd_detektif"] #ldBack { border: 3px solid #3a2012 !important; border-radius: 10px !important; background: linear-gradient(#c8863e, #8f5426) !important; color: #fff !important; font-family: 'Pixelify Sans', sans-serif !important; text-shadow: 0 2px 0 rgba(0,0,0,.45); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 3px 0 #3a2012 !important; transition: transform .12s; }
 body[data-screen="lkpd_detektif"] #ldBack:hover { transform: translateY(-2px); }

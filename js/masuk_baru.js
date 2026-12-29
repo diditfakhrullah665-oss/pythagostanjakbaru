@@ -109,6 +109,19 @@
       const lp = document.querySelector('.login-pilih'); if (!lp || lp.dataset.mk) return r; lp.dataset.mk = 1;
       lp.classList.add('mk-lp'); const h = lp.querySelector('.h-title'); if (h) { h.textContent = 'Masuk sebagai…'; h.classList.add('mk-lpt'); }
       const g = lp.querySelector('#lpGuru'), s = lp.querySelector('#lpSiswa');
+      /* ikon Guru/Siswa: karakter vektor baru yang berjalan di tempat (bukan sprite lama) */
+      try {
+        const gk = (PP.GURU_ORDER || [])[0], sk = PP.AVORDER && (PP.AVORDER.indexOf('ox_sd_L') >= 0 ? 'ox_sd_L' : PP.AVORDER[0]);
+        [[g, gk], [s, sk]].forEach(([b, k]) => {
+          if (!b || !k || !window.PPOX) return;
+          const box = b.querySelector('.lp-av'); if (!box) return;
+          const c = document.createElement('canvas'); c.width = 180; c.height = 220; c.className = 'mk-cv'; c.style.cssText = 'width:100%;height:100%;display:block';
+          box.innerHTML = ''; box.appendChild(c);
+          const x = c.getContext('2d'), t0 = performance.now();
+          const tick = () => { if (!document.body.contains(c)) return; x.clearRect(0, 0, 180, 220); try { PPOX.draw(x, k, 90, 212, 2.25, (performance.now() - t0) / 1000, { jalan: true, arah: 'bawah' }); } catch (e) { } requestAnimationFrame(tick); };
+          tick();
+        });
+      } catch (e) { }
       if (g) { const sm = g.querySelector('small'); if (sm) sm.textContent = 'Kelola kelas & materi'; g.insertAdjacentHTML('beforeend', '<span class="mk-go">Masuk ▶</span>'); }
       if (s) { const sm = s.querySelector('small'); if (sm) sm.textContent = 'Belajar & berpetualang'; s.insertAdjacentHTML('beforeend', '<span class="mk-go">Masuk ▶</span>'); }
       const d = document.createElement('p'); d.className = 'mk-lpp'; d.innerHTML = '“' + PANTUN.siswa[0].slice(2).map(esc).join(' ') + '”'; lp.appendChild(d);

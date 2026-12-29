@@ -1,89 +1,71 @@
 /* =========================================================
-   BANGUN DATAR di dunia Jelajah — gambar di tanah, ukuran bertanda, info rumus.
-   PP.Shapes.prep(s)      -> hitung bentuk & jari-jari sentuh (s.R)
-   PP.Shapes.draw(g, s)   -> gambar ke kanvas tanah (satuan dunia)
-   PP.Shapes.info(s)      -> {title, html} isi kartu penjelasan
-   Tipe: persegi, pp (persegi panjang), sku (segitiga siku-siku), ss (sama sisi),
-         lingk, jajar, trap (trapesium siku-siku), belah (belah ketupat)
-   k = satuan dunia per meter (skala gambar).
+   KARTU MATERI di dunia Jelajah (Pendidikan Pancasila Kelas II, Bab 3 "Aku dan Teman-Temanku").
+   Di tanah tergambar lambang bulat bergambar. Bila didekati, tombol LIHAT membuka kartu materi singkat.
+   Isinya merujuk ke buku (hobi, ciri-ciri fisik, agama dan simbolnya). Lagu, pantun, dan puisi tidak disalin.
+   PP.Shapes.prep(s)   -> hitung titik pusat & jari-jari sentuh (s.R)
+   PP.Shapes.draw(g,s) -> gambar ke kanvas tanah (satuan dunia)
+   PP.Shapes.info(s)   -> {title, html} isi kartu materi
+   s = { t: kunciMateri, x, y }
    ========================================================= */
 (function () {
-  const fmt = n => String(Math.round(n * 100) / 100).replace('.', ',');
-  const COL = { persegi: '#ff8a80', pp: '#ffd54f', sku: '#80d8ff', ss: '#b9f6ca', lingk: '#ea80fc', jajar: '#ffab91', trap: '#a5d6a7', belah: '#ce93d8' };
-  const NAME = { persegi: 'Persegi', pp: 'Persegi Panjang', sku: 'Segitiga Siku-siku', ss: 'Segitiga Sama Sisi', lingk: 'Lingkaran', jajar: 'Jajargenjang', trap: 'Trapesium Siku-siku', belah: 'Belah Ketupat' };
-  const hyp = (a, b) => Math.sqrt(a * a + b * b);
+  const M = {
+    hobi: { n: 'Apa Itu Hobi?', e: '🎨', c: '#ffb74d', p: 'Hobi adalah kegiatan yang kita sukai dan sering kita lakukan saat senggang.',
+      l: ['Hobi boleh dilakukan di rumah atau di luar rumah.', 'Hobi setiap orang berbeda-beda.', 'Ada juga teman yang hobinya sama denganmu.'], t: 'Sebutkan satu hobimu!' },
+    hobi_rumah: { n: 'Hobi di Rumah', e: '🚲', c: '#81d4fa', p: 'Hobi di rumah bermacam-macam, misalnya bersepeda, bermain kelereng, atau membaca buku.',
+      l: ['Ada hobi yang dilakukan di dalam rumah.', 'Ada juga hobi yang dilakukan di luar rumah.', 'Lakukan hobi sesuai waktu dan tempatnya.'], t: 'Mengapa bernyanyi tidak boleh terlalu malam?' },
+    hobi_sekolah: { n: 'Hobi di Sekolah', e: '🏫', c: '#a5d6a7', p: 'Di sekolah kita juga punya hobi, misalnya membaca buku, bernyanyi, menggambar, dan menari.',
+      l: ['Hobi di sekolah dilakukan saat istirahat atau saat tidak belajar.', 'Ada yang dilakukan di dalam ruangan.', 'Ada yang dilakukan di luar ruangan.'], t: 'Apa hobimu di sekolah?' },
+    hobi_beda: { n: 'Hobi Boleh Berbeda', e: '🤝', c: '#f48fb1', p: 'Rizal suka bermain bola, Ujang suka menggambar, dan Marta suka bermain karet. Hobi mereka berbeda.',
+      l: ['Kita boleh mengajak teman, tetapi tidak boleh memaksa.', 'Hargai hobi teman walaupun berbeda.', 'Hobi yang sama bisa dilakukan bersama-sama.'], t: 'Apa yang terjadi jika teman dipaksa?' },
+    hobi_prestasi: { n: 'Hobi Jadi Prestasi', e: '🏆', c: '#ffd54f', p: 'Hobi dapat meningkatkan kecerdasan dan menambah keterampilan.',
+      l: ['Hobi juga bisa menjadi prestasi.', 'Contohnya juara bernyanyi, juara catur, dan juara sepak bola.', 'Berlatih dengan rajin membuat hobi semakin bagus.'], t: 'Dapatkah kamu memberi contoh lain?' },
+    hobi_aman: { n: 'Hobi yang Aman', e: '🛡️', c: '#ce93d8', p: 'Hobi yang baik harus aman dari bahaya dan tidak mengganggu orang lain.',
+      l: ['Membaca buku di tempat yang terang.', 'Bersepeda pada siang hari di luar rumah.', 'Menari di tempat yang cukup luas.'], t: 'Dapatkah kamu memberi contoh yang lain?' },
 
-  function geom(s) {
-    const k = s.k, o = { pts: [], lab: [], dash: [], rm: [], sq: [] };
-    switch (s.t) {
-      case 'persegi': { const S = s.s * k; o.pts = [[-S / 2, -S / 2], [S / 2, -S / 2], [S / 2, S / 2], [-S / 2, S / 2]];
-        o.lab = [[0, S / 2 + 9, s.s + ' m'], [S / 2 + 14, 3, s.s + ' m']]; o.rm = [[-S / 2, S / 2, 1, -1]]; break; }
-      case 'pp': { const P = s.p * k, L = s.l * k; o.pts = [[-P / 2, -L / 2], [P / 2, -L / 2], [P / 2, L / 2], [-P / 2, L / 2]];
-        o.lab = [[0, L / 2 + 9, s.p + ' m'], [P / 2 + 14, 3, s.l + ' m'], [0, -3, 'd = ' + fmt(hyp(s.p, s.l)) + ' m']]; o.dash = [[-P / 2, -L / 2, P / 2, L / 2]]; o.rm = [[-P / 2, L / 2, 1, -1]]; break; }
-      case 'sku': { const Wd = s.b * k, Ht = s.a * k; o.pts = [[-Wd / 2, Ht / 2], [Wd / 2, Ht / 2], [-Wd / 2, -Ht / 2]]; o.rm = [[-Wd / 2, Ht / 2, 1, -1]];
-        const c = hyp(s.a, s.b);
-        if (s.sq) {
-          o.sq = [
-            { pts: [[-Wd / 2, Ht / 2], [Wd / 2, Ht / 2], [Wd / 2, Ht / 2 + Wd], [-Wd / 2, Ht / 2 + Wd]], txt: s.b + '² = ' + s.b * s.b },
-            { pts: [[-Wd / 2, -Ht / 2], [-Wd / 2, Ht / 2], [-Wd / 2 - Ht, Ht / 2], [-Wd / 2 - Ht, -Ht / 2]], txt: s.a + '² = ' + s.a * s.a },
-            { pts: [[Wd / 2, Ht / 2], [-Wd / 2, -Ht / 2], [-Wd / 2 + Ht, -Ht / 2 - Wd], [Wd / 2 + Ht, Ht / 2 - Wd]], txt: fmt(c) + '² = ' + fmt(c * c) }
-          ];
-        } else o.lab = [[-Wd / 2 - 14, 3, 'a = ' + s.a], [0, Ht / 2 + 9, 'b = ' + s.b + ' m'], [16, -8, 'c = ' + fmt(c)]];
-        break; }
-      case 'ss': { const w = s.s * k, h = w * Math.sqrt(3) / 2; o.pts = [[0, -h / 2], [-w / 2, h / 2], [w / 2, h / 2]];
-        o.lab = [[0, h / 2 + 9, s.s + ' m'], [w / 4 + 16, -2, s.s + ' m'], [5, 4, 't = ' + fmt(s.s * Math.sqrt(3) / 2)]]; o.dash = [[0, -h / 2, 0, h / 2]]; break; }
-      case 'lingk': { o.circle = s.r * k; o.dash = [[0, 0, o.circle, 0]]; o.lab = [[o.circle / 2, -4, 'r = ' + s.r + ' m']]; break; }
-      case 'jajar': { const w = s.alas * k, h = s.t2 * k, sh = Math.sqrt(s.sisi * s.sisi - s.t2 * s.t2) * k;
-        o.pts = [[-w / 2 - sh / 2, h / 2], [w / 2 - sh / 2, h / 2], [w / 2 + sh / 2, -h / 2], [-w / 2 + sh / 2, -h / 2]];
-        o.lab = [[-sh / 2, h / 2 + 9, s.alas + ' m'], [w / 2 + 20, 3, s.sisi + ' m'], [-w / 2 + sh / 2 + 15, 3, 't = ' + s.t2]]; o.dash = [[-w / 2 + sh / 2, -h / 2, -w / 2 + sh / 2, h / 2]]; o.rm = [[-w / 2 + sh / 2, h / 2, 1, -1]]; break; }
-      case 'trap': { const A = s.a * k, B = s.b * k, T = s.t2 * k, c = hyp(s.t2, s.b - s.a);
-        o.pts = [[-B / 2, T / 2], [B / 2, T / 2], [-B / 2 + A, -T / 2], [-B / 2, -T / 2]];
-        o.lab = [[-B / 2 + A / 2, -T / 2 - 5, s.a + ' m'], [0, T / 2 + 9, s.b + ' m'], [-B / 2 - 14, 3, s.t2 + ' m'], [A / 2 + 6 + (B - A) / 4 + 14, 3, 'c = ' + fmt(c)]]; o.rm = [[-B / 2, T / 2, 1, -1], [-B / 2, -T / 2, 1, 1]]; break; }
-      case 'belah': { const D1 = s.d1 * k, D2 = s.d2 * k; o.pts = [[0, -D2 / 2], [D1 / 2, 0], [0, D2 / 2], [-D1 / 2, 0]];
-        o.dash = [[-D1 / 2, 0, D1 / 2, 0], [0, -D2 / 2, 0, D2 / 2]]; o.rm = [[0, 0, 1, -1]];
-        o.lab = [[D1 / 4 + 4, -4, 'd₁ = ' + s.d1], [3, D2 / 4, 'd₂ = ' + s.d2], [D1 / 4 + 20, -D2 / 4 - 6, 's = ' + fmt(hyp(s.d1 / 2, s.d2 / 2))]]; break; }
-    }
-    // kotak pembatas
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const add = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
-    o.pts.forEach(p => add(p[0], p[1])); o.sq.forEach(q => q.pts.forEach(p => add(p[0], p[1])));
-    if (o.circle) { add(-o.circle, -o.circle); add(o.circle, o.circle); }
-    o.box = [x0 - 16, y0 - 8, x1 + 16, y1 + 12];
-    return o;
-  }
+    fisik: { n: 'Apa Itu Ciri Fisik?', e: '🧍', c: '#ffcc80', p: 'Fisik adalah badan atau tubuh. Fisik dapat dilihat dan dibedakan.',
+      l: ['Ciri-ciri fisik setiap orang berbeda-beda.', 'Ada juga yang cirinya sama.', 'Contoh: bentuk wajah, rambut, mata, hidung, telinga, kulit, dan ukuran tubuh.'], t: 'Ceritakan ciri fisikmu!' },
+    fisik_rambut: { n: 'Rambut dan Kulit', e: '💇', c: '#bcaaa4', p: 'Rambut dan kulit juga punya ciri yang beragam.',
+      l: ['Bentuk rambut: lurus, ikal, bergelombang, dan keriting.', 'Warna kulit: putih, kuning langsat, cokelat, dan gelap kehitaman.', 'Perbedaan warna kulit adalah kekayaan bangsa kita.'], t: 'Rambutmu termasuk yang mana?' },
+    fisik_wajah: { n: 'Wajah dan Hidung', e: '👃', c: '#ef9a9a', p: 'Wajah kita punya bentuk, mata, hidung, dan telinga yang berbeda dari orang lain.',
+      l: ['Bentuk wajah: bulat, lonjong atau oval, dan kotak.', 'Bentuk hidung: mancung, pesek, dan bengkok.', 'Bentuk dan warna mata juga berbeda-beda.'], t: 'Amati ciri wajah temanmu dengan sopan.' },
+    fisik_tubuh: { n: 'Ukuran Tubuh', e: '📏', c: '#80cbc4', p: 'Ukuran tubuh ada yang tinggi, sedang, dan kecil. Bentuk tubuh juga berbeda-beda.',
+      l: ['Tubuh kita adalah anugerah dari Tuhan.', 'Jaga tubuh agar sehat dan kuat.', 'Tidak boleh mengejek ukuran tubuh teman.'], t: 'Bagaimana perasaan anak yang diejek?' },
+    fisik_suku: { n: 'Asal Suku dan Keturunan', e: '🗺️', c: '#ffe082', p: 'Ciri fisik dipengaruhi oleh asal suku dan juga oleh keturunan.',
+      l: ['Contoh suku: Sunda, Aceh, Minahasa, Ternate, dan Sumba.', 'Contoh keturunan: Arab, Tionghoa, dan India.', 'Dahulu rakyat Indonesia berbeda ciri fisik, tetapi bersatu melawan penjajah.'], t: 'Kamu termasuk suku mana?' },
+    fisik_hargai: { n: 'Berbeda Tetap Bersama', e: '💛', c: '#f8bbd0', p: 'Sekolah adalah tempat yang ramah, aman, dan nyaman untuk semua anak.',
+      l: ['Tetap bersama walau berbeda.', 'Saling menghormati, menghargai, dan mengasihi.', 'Tidak mengejek teman yang fisiknya berbeda.'], t: 'Apa yang kamu lakukan jika ada teman diejek?' },
 
+    agama: { n: 'Enam Agama di Indonesia', e: '🕌', c: '#80deea', p: 'Ada enam agama yang diakui di Indonesia: Islam, Kristen, Katolik, Hindu, Buddha, dan Khonghucu.',
+      l: ['Kepercayaan-kepercayaan juga dilindungi oleh negara.', 'Setiap orang memeluk satu agama atau kepercayaan.', 'Pemeluk menjalankan ajaran agamanya.'], t: 'Apa agama atau kepercayaan keluargamu?' },
+    agama_tempat: { n: 'Tempat Ibadah', e: '⛪', c: '#b39ddb', p: 'Setiap agama punya tempat ibadah.',
+      l: ['Islam: masjid.', 'Kristen dan Katolik: gereja.', 'Hindu: pura.', 'Buddha: vihara.', 'Khonghucu: kelenteng.'], t: 'Tempat ibadah apa yang ada di dekat rumahmu?' },
+    agama_kitab: { n: 'Kitab Suci', e: '📖', c: '#a5d6a7', p: 'Kitab suci adalah salah satu simbol agama.',
+      l: ['Islam: Al-Qur\'an.', 'Kristen dan Katolik: Alkitab.', 'Hindu: Weda.', 'Buddha: Tripitaka.', 'Khonghucu: Si Shu Wu Jing.'], t: 'Mengapa kitab suci perlu dihormati?' },
+    agama_hari: { n: 'Hari Raya', e: '🎉', c: '#ffab91', p: 'Setiap agama punya hari raya.',
+      l: ['Islam: Idulfitri dan Iduladha.', 'Kristen dan Katolik: Natal dan Paskah.', 'Hindu: Nyepi, Galungan, dan Kuningan.', 'Buddha: Waisak dan Kathina.', 'Khonghucu: Imlek dan Ceng Beng.'], t: 'Saat teman merayakan hari raya, apa yang kamu lakukan?' },
+    agama_salam: { n: 'Salam Setiap Agama', e: '👋', c: '#90caf9', p: 'Setiap agama punya ucapan salam sendiri.',
+      l: ['Islam: Assalamualaikum Warahmatullahi Wabarakatuh.', 'Kristen: Shalom.', 'Katolik: Salve atau Berkah Dalem.', 'Hindu: Om Swastiastu.', 'Buddha: Namo Buddhaya.', 'Khonghucu: Salam kebajikan.'], t: 'Cobalah menyapa temanmu dengan salamnya!' },
+    agama_hormat: { n: 'Saling Menghormati', e: '🕊️', c: '#fff59d', p: 'Perbedaan agama dan kepercayaan adalah anugerah. Kita hidup berdampingan dengan damai.',
+      l: ['Tidak memaksakan agama kepada orang lain.', 'Tidak mengganggu teman yang sedang beribadah atau merayakan hari raya.', 'Bicara sopan dan berbuat baik kepada semua teman.'], t: 'Bagaimana sikapmu pada teman yang berbeda agama?' }
+  };
+  const TAU = Math.PI * 2;
   const Sh = {
-    NAME,
-    prep(s) { s._g = geom(s); const b = s._g.box; s.R = Math.max(b[2] - b[0], b[3] - b[1]) / 2 + 22; s.cx = s.x + (b[0] + b[2]) / 2; s.cy = s.y + (b[1] + b[3]) / 2; s.title = NAME[s.t]; return s; },
+    NAME: Object.keys(M).reduce((o, k) => (o[k] = M[k].n, o), {}),
+    prep(s) { const m = M[s.t] || M.hobi; s.R = 66; s.cx = s.x; s.cy = s.y; s.title = m.n; return s; },
     draw(g, s) {
-      const o = s._g || geom(s), col = COL[s.t];
-      g.save(); g.translate(s.x, s.y); g.lineJoin = 'round'; g.lineCap = 'round';
-      const poly = (pts, fill, stroke) => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill(); g.strokeStyle = stroke; g.lineWidth = 1.6; g.stroke(); };
-      const text = (t, x, y, sz, c) => { g.font = '800 ' + (sz || 9.5) + 'px Nunito, sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.92)'; g.strokeText(t, x, y); g.fillStyle = c || '#3a2312'; g.fillText(t, x, y); };
-      o.sq.forEach((q, i) => { poly(q.pts, ['rgba(255,213,79,.55)', 'rgba(255,138,128,.55)', 'rgba(129,199,132,.6)'][i], 'rgba(58,35,18,.7)'); const cx = q.pts.reduce((a, p) => a + p[0], 0) / 4, cy = q.pts.reduce((a, p) => a + p[1], 0) / 4; text(q.txt, cx, cy + 3, 9.5); });
-      if (o.circle) { g.beginPath(); g.arc(0, 0, o.circle, 0, 7); g.fillStyle = col + 'cc'; g.fill(); g.strokeStyle = '#3a2312'; g.lineWidth = 1.8; g.stroke(); }
-      if (o.pts.length) poly(o.pts, col + 'cc', '#3a2312');
-      g.setLineDash([3, 3]); g.strokeStyle = 'rgba(58,35,18,.85)'; g.lineWidth = 1.2; o.dash.forEach(d => { g.beginPath(); g.moveTo(d[0], d[1]); g.lineTo(d[2], d[3]); g.stroke(); }); g.setLineDash([]);
-      g.strokeStyle = '#3a2312'; g.lineWidth = 1.2; o.rm.forEach(m => { const z = 6; g.beginPath(); g.moveTo(m[0] + m[2] * z, m[1]); g.lineTo(m[0] + m[2] * z, m[1] + m[3] * z); g.lineTo(m[0], m[1] + m[3] * z); g.stroke(); });
-      o.lab.forEach(l => text(l[2], l[0], l[1], 9.5));
-      text(NAME[s.t], (o.box[0] + o.box[2]) / 2, o.box[3] + 7, 11.5, '#5e3716');
+      const m = M[s.t] || M.hobi, r = 46;
+      g.save(); g.translate(s.x, s.y); g.lineJoin = 'round';
+      g.fillStyle = 'rgba(58,35,18,.22)'; g.beginPath(); g.ellipse(2, 8, r + 8, r * .78, 0, 0, TAU); g.fill();
+      g.fillStyle = m.c; g.beginPath(); g.arc(0, 0, r + 6, 0, TAU); g.fill(); g.strokeStyle = '#3a2312'; g.lineWidth = 2.4; g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(0, 0, r - 4, 0, TAU); g.fill(); g.strokeStyle = 'rgba(58,35,18,.55)'; g.lineWidth = 1.4; g.stroke();
+      g.setLineDash([3, 4]); g.strokeStyle = 'rgba(58,35,18,.5)'; g.beginPath(); g.arc(0, 0, r + 14, 0, TAU); g.stroke(); g.setLineDash([]);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '40px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.fillStyle = '#3a2312'; g.fillText(m.e, 0, 2);
+      g.textBaseline = 'alphabetic'; g.font = '800 11px Nunito, sans-serif'; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.95)'; g.strokeText(m.n, 0, r + 26); g.fillStyle = '#5e3716'; g.fillText(m.n, 0, r + 26);
       g.restore();
     },
     info(s) {
-      const L = [], R = (a, b) => L.push(`<li><b>${a}</b> ${b}</li>`);
-      let sizes = '';
-      switch (s.t) {
-        case 'persegi': sizes = `sisi = ${s.s} m`; R('Luas', `s × s = ${s.s} × ${s.s} = <b>${fmt(s.s * s.s)} m²</b>`); R('Keliling', `4 × s = 4 × ${s.s} = <b>${4 * s.s} m</b>`); R('Diagonal', `s√2 ≈ <b>${fmt(s.s * Math.SQRT2)} m</b>`); break;
-        case 'pp': { const d = hyp(s.p, s.l); sizes = `panjang = ${s.p} m, lebar = ${s.l} m`; R('Luas', `p × l = ${s.p} × ${s.l} = <b>${fmt(s.p * s.l)} m²</b>`); R('Keliling', `2 × (p + l) = <b>${2 * (s.p + s.l)} m</b>`); R('Diagonal (Pythagoras)', `d² = ${s.p}² + ${s.l}² = ${s.p * s.p + s.l * s.l}, jadi d = <b>${fmt(d)} m</b>`); break; }
-        case 'sku': { const c = hyp(s.a, s.b); sizes = `sisi tegak a = ${s.a} m, alas b = ${s.b} m`; R('Sisi miring (Pythagoras)', `c² = a² + b² = ${s.a}² + ${s.b}² = ${s.a * s.a} + ${s.b * s.b} = ${s.a * s.a + s.b * s.b}, jadi c = <b>${fmt(c)} m</b>`);
-          R('Luas', `½ × a × b = ½ × ${s.a} × ${s.b} = <b>${fmt(s.a * s.b / 2)} m²</b>`); R('Keliling', `a + b + c = <b>${fmt(s.a + s.b + c)} m</b>`);
-          if (s.sq) R('Luas persegi pada sisi', `${s.a * s.a} + ${s.b * s.b} = ${fmt(c * c)}. Luas persegi sisi miring = jumlah luas dua persegi lainnya.`); break; }
-        case 'ss': { const h = s.s * Math.sqrt(3) / 2; sizes = `sisi = ${s.s} m`; R('Tinggi', `s√3 ÷ 2 ≈ <b>${fmt(h)} m</b> (dari Pythagoras: t² = ${s.s}² − ${s.s / 2}²)`); R('Luas', `½ × alas × tinggi ≈ <b>${fmt(s.s * h / 2)} m²</b>`); R('Keliling', `3 × s = <b>${3 * s.s} m</b>`); break; }
-        case 'lingk': sizes = `jari-jari r = ${s.r} m`; R('Diameter', `2r = <b>${2 * s.r} m</b>`); R('Luas', `π × r² = 3,14 × ${s.r}² = <b>${fmt(3.14 * s.r * s.r)} m²</b>`); R('Keliling', `2 × π × r = <b>${fmt(2 * 3.14 * s.r)} m</b>`); break;
-        case 'jajar': sizes = `alas = ${s.alas} m, tinggi = ${s.t2} m, sisi miring = ${s.sisi} m`; R('Luas', `alas × tinggi = ${s.alas} × ${s.t2} = <b>${fmt(s.alas * s.t2)} m²</b>`); R('Keliling', `2 × (alas + sisi miring) = <b>${2 * (s.alas + s.sisi)} m</b>`); R('Geseran puncak (Pythagoras)', `√(${s.sisi}² − ${s.t2}²) = <b>${fmt(Math.sqrt(s.sisi * s.sisi - s.t2 * s.t2))} m</b>`); break;
-        case 'trap': { const c = hyp(s.t2, s.b - s.a); sizes = `sisi sejajar ${s.a} m dan ${s.b} m, tinggi = ${s.t2} m`; R('Sisi miring (Pythagoras)', `c² = ${s.t2}² + (${s.b} − ${s.a})² = ${s.t2 * s.t2 + (s.b - s.a) ** 2}, jadi c = <b>${fmt(c)} m</b>`); R('Luas', `½ × (${s.a} + ${s.b}) × ${s.t2} = <b>${fmt((s.a + s.b) * s.t2 / 2)} m²</b>`); R('Keliling', `${s.a} + ${s.b} + ${s.t2} + ${fmt(c)} = <b>${fmt(s.a + s.b + s.t2 + c)} m</b>`); break; }
-        case 'belah': { const c = hyp(s.d1 / 2, s.d2 / 2); sizes = `diagonal d₁ = ${s.d1} m, d₂ = ${s.d2} m`; R('Sisi (Pythagoras)', `s² = ${s.d1 / 2}² + ${s.d2 / 2}² = ${(s.d1 / 2) ** 2 + (s.d2 / 2) ** 2}, jadi s = <b>${fmt(c)} m</b>`); R('Luas', `½ × d₁ × d₂ = <b>${fmt(s.d1 * s.d2 / 2)} m²</b>`); R('Keliling', `4 × s = <b>${fmt(4 * c)} m</b>`); break; }
-      }
-      return { title: NAME[s.t], html: `<h2 class="h-title">${NAME[s.t]}</h2><p class="small" style="margin:0 0 4px"><b>Ukuran:</b> ${sizes}</p><ul class="x-how sh-info">${L.join('')}</ul>` };
+      const m = M[s.t] || M.hobi;
+      return { title: m.n, html: `<h2 class="h-title">${m.e} ${m.n}</h2><p style="margin:0 0 6px">${m.p}</p><ul class="x-how sh-info">${m.l.map(x => `<li>${x}</li>`).join('')}</ul><p class="small" style="margin:6px 0 0"><b>Coba pikirkan:</b> ${m.t}</p><p class="small muted" style="margin:6px 0 0">Bahan: Buku Pendidikan Pancasila SD/MI Kelas II, Bab 3.</p>` };
     }
   };
   window.PP = window.PP || {}; PP.Shapes = Sh;

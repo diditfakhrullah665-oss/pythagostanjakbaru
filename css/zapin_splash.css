@@ -73,7 +73,7 @@
 
 /* tulisan kepanjangan di atas logo layar awal */
 .sp-tag { margin: 0 0 4px; max-width: min(92vw, 680px); display: flex; flex-direction: column; align-items: center; gap: 1px; text-align: center; font-family: Nunito, system-ui, sans-serif; text-shadow: 0 2px 0 rgba(0,0,0,.55), 0 0 10px rgba(0,0,0,.4); }
-.sp-tag b { font-weight: 900; font-size: clamp(1.15rem, 3.6vh, 1.8rem); letter-spacing: .4px; color: #FFD34D; -webkit-text-stroke: .6px #4A0A18; text-shadow: 0 3px 0 #7a0f24, 0 0 14px rgba(255,200,61,.55); }
+.sp-tag b { font-weight: 900; font-size: clamp(1.15rem, 3.6vh, 1.8rem); letter-spacing: .4px; color: #FFD34D; -webkit-text-stroke: .6px #0E2F5A; text-shadow: 0 3px 0 #1B5FB0, 0 0 14px rgba(255,200,61,.55); }
 .sp-jawi { font-family: 'Noto Naskh Arabic', 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif; font-weight: 700; font-size: clamp(1rem, 2.7vh, 1.35rem); line-height: 1.3; color: #fff3c0; text-shadow: 0 2px 0 rgba(74,10,24,.8); }
 .sp-t2 { font-weight: 800; font-size: clamp(.7rem, 1.8vh, .95rem); line-height: 1.3; color: #fff; }
 @media (max-height: 430px) { .sp-tag { display: none; } }
@@ -86,5 +86,19 @@ body .sp-main .sp-sub { display: none !important; } /* sudah ada .sp-tag di atas
 @media (prefers-reduced-motion: reduce) { .sp-owl img { animation: none; } }
 
 /* keterangan kecil di bawah logo */
-.sp-kur { display: block !important; margin: 2px auto 0; max-width: 94vw; text-align: center; font: 800 clamp(.5rem, 1.5vh, .72rem)/1.2 Nunito, system-ui, sans-serif; letter-spacing: .3px; color: #fff; text-shadow: 0 1px 0 #4A0A18, 0 0 6px rgba(0,0,0,.55); text-wrap: balance; }
+.sp-kur { display: block !important; margin: 2px auto 0; max-width: 94vw; text-align: center; font: 800 clamp(.5rem, 1.5vh, .72rem)/1.2 Nunito, system-ui, sans-serif; letter-spacing: .3px; color: #fff; text-shadow: 0 1px 0 #0E2F5A, 0 0 6px rgba(0,0,0,.55); text-wrap: balance; }
 @media (max-width: 420px) { .sp-kur { font-size: .54rem; } }
+
+/* DI SAPA: logo lengkap (lambang + tulisan + pita + semboyan) di layar awal, melayang pelan (tidak miring agar tulisan tetap terbaca) */
+.logo-img.zp-emblem.zp-full { width: min(84vw, 430px, 41vh * 1.045) !important; margin: -4% 0 -3%; transform-origin: 50% 50%; animation: zpFloat 4.6s ease-in-out infinite !important; }
+@keyframes zpFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (max-height: 520px) { .logo-img.zp-emblem.zp-full { width: min(48vw, 250px, 46vh * 1.045) !important; } }
+@media (prefers-reduced-motion: reduce) { .logo-img.zp-emblem.zp-full { animation: none !important; } }
+
+/* ===== latar baru DI SAPA: sekolah, pelangi, anak-anak bergandengan (animasi di dalam SVG) ===== */
+.splash .sp-bg { background-image: url(../assets/img/bg_disapa.svg); background-position: center bottom; background-size: cover; }
+.splash .d-mill, .splash .d-house { display: none !important; }
+
+/* layar awal: rumah kecil, pohon & teman berjalan (lapisan tema) tampil di atas latar baru */
+body[data-screen=splash] #ppTemaBg .sk { background: url(../assets/img/bg_disapa.svg) center bottom / cover no-repeat !important; }
+body[data-screen=splash] #ppTemaBg .hl, body[data-screen=splash] #ppTemaBg .gr, body[data-screen=splash] #ppTemaBg .cl { display: none !important; }

@@ -1,18 +1,17 @@
 /* =========================================================
-   LAYAR LOADING — ZAPIN
+   LAYAR LOADING — DI SAPA
    ---------------------------------------------------------
    Tujuan: sebelum masuk aplikasi, semua suara, musik, dan video tutor sudah
    dimuat (dan disimpan di cache), jadi tidak ada lagi lag saat diputar.
 
    Cara kerja:
    1. Membaca daftar aset dari pp-assets.json.
-   2. TAHAP A (wajib, ditunggu): efek suara, musik utama, semua video tutor, gambar karakter.
-   3. Setelah tahap A selesai muncul tombol "Mulai Petualangan". Ketukan itu juga membuka
-      kunci suara di browser, sehingga video tutor bisa langsung berbunyi.
-   4. TAHAP B (latar belakang, tanpa menunggu): sisa musik, video, dan gambar.
-      Dilewati bila pengguna menyalakan Penghemat Data atau koneksinya lambat (2G/3G).
-   5. Berkas yang sudah tersimpan tidak diunduh lagi, jadi kunjungan berikutnya cepat.
-   Tombol "Lewati loading" muncul setelah beberapa detik agar tidak pernah terjebak.
+   2. Memuat SEMUA aset (suara, video, gambar, model 3D, dokumen) ke cache, yang penting dulu.
+   3. Tahap "Fitur": gambar kecil didekode & avatar digambar lebih dulu supaya layar langsung mulus.
+   4. Setelah semua siap muncul tombol "Mulai Belajar". Ketukan itu juga membuka kunci suara.
+      Hemat Data / 2G: hanya aset penting yang ditunggu.
+   5. Berkas yang sudah tersimpan tidak diunduh lagi, jadi kunjungan berikutnya sangat cepat.
+   Tombol "Lewati loading" muncul setelah beberapa detik; sisa aset tetap dimuat di latar belakang.
 
    Sinyal ke bagian lain:
      window.PPLoadActive   true selama layar loading tampil
@@ -25,190 +24,233 @@
   window.PPLoadActive = true;
 
   const MEDIA = 'pp-media';                       // nama gudang yang sama dengan sw.js
-  const MSG = [
-    'Menghamparkan layar songket…', 'Menyalakan lampu Lancang Kuning…', 'Mengajak teman bermain…', 'Menyapa teman-teman baru…',
-    'Membuka gerbang hobi…', 'Menyiapkan papan tulis digital…', 'Belajar menghargai perbedaan…', 'Memanggil para penjelajah…'
+  const MSG = {
+    start: ['Menyalakan matahari…', 'Mengundang teman-teman…', 'Membuka gerbang sekolah…'],
+    audio: ['Menyetel musik & suara riang…', 'Menyiapkan tepuk tangan…'],
+    video: ['Memanggil Pak Guru di layar…', 'Menyiapkan video belajar…', 'Memutar film pembuka…'],
+    img: ['Mewarnai gambar-gambar…', 'Merapikan taman bunga…', 'Menggambar teman-teman baru…'],
+    misc: ['Menyiapkan model 3D…', 'Menjilid buku & lembar kerja…'],
+    warm: ['Menyisir rambut para karakter…', 'Memanaskan semua fitur…', 'Sedikit lagi, hampir selesai!']
+  };
+  const TIPS = [
+    'Tahukah kamu? Di Indonesia ada enam agama, dan kita belajar saling menghormati.',
+    'Setiap teman punya ciri fisik yang berbeda, dan semuanya sama berharga.',
+    'Teman yang berbeda hobi bisa saling belajar hal baru.',
+    'Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu.',
+    'Belajar Bersama, Berteman Tanpa Membeda-bedakan!',
+    'Hobi setiap orang boleh berbeda, dan itu tidak apa-apa!'
   ];
 
   /* ---------- tampilan ---------- */
-  let css = `
-  #ppLoad{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
-    background:#7ec8f0 url(assets/img/bg_village.svg) center bottom/cover no-repeat;font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);transition:opacity .5s ease}
-  #ppLoad.pl-out{opacity:0;pointer-events:none}
-  .pl-scene{position:absolute;inset:0}
-.pl-track{position:relative;width:100%;margin-top:34px}
-  .pl-ship{position:absolute;top:-33px;left:3%;width:58px;transform:translateX(-55%);pointer-events:none;z-index:2}
-  .pl-ship i{display:block;animation:plBob 1.6s ease-in-out infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.28)) drop-shadow(0 0 10px rgba(255,214,70,.85))}
-  .pl-ship svg{display:block;width:100%;height:auto}
-  @keyframes plBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
-  .pl-tip{margin:2px 0 0;max-width:min(88vw,560px);min-height:2.3em;padding:4px 12px;border-radius:12px;background:rgba(42,11,20,.5);color:#fff3c4;font-weight:700;font-size:.76rem;line-height:1.3;text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.4);transition:opacity .35s}
-  .pl-band{position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='26' viewBox='0 0 44 26'%3E%3Crect width='44' height='26' fill='%236d0f26'/%3E%3Cpath d='M0 26 L11 6 L22 26 M22 26 L33 6 L44 26Z' fill='%23ffd23f'/%3E%3Cpath d='M11 26 L11 14 M33 26 L33 14' stroke='%236d0f26' stroke-width='3'/%3E%3Ccircle cx='22' cy='5' r='2.4' fill='%2325b79c'/%3E%3Crect y='0' width='44' height='3' fill='%23ffd23f'/%3E%3C/svg%3E") repeat-x;background-size:44px 26px;box-shadow:0 3px 0 #2a0b14}
-  .pl-band.t{top:0}.pl-band.b{bottom:0;transform:scaleY(-1);box-shadow:0 -3px 0 #2a0b14}
-  #ppLoad::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,rgba(0,0,0,0) 40%,rgba(20,12,40,.38) 100%)}
-  .pl-box{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(86vw,560px);text-align:center}
-  .pl-logo{width:min(60vw,300px,27vh * .917);height:auto;filter:drop-shadow(0 0 20px rgba(255,214,70,.65)) drop-shadow(0 6px 0 rgba(0,0,0,.22));animation:plSway 4.6s ease-in-out infinite;transform-origin:50% 88%}
-  .pl-bar{position:relative;width:100%;height:26px;padding:3px;border-radius:15px;background:#4a0c1c;border:3px solid #2a0b14;box-shadow:0 4px 0 rgba(0,0,0,.32);overflow:hidden;box-sizing:border-box}
-  .pl-fill{display:block;height:100%;width:0;border-radius:11px;background:linear-gradient(90deg,#f2a900,#ffe27a,#f2a900,#ffe27a,#f2a900);background-size:200% 100%;animation:plFlow 3.5s linear infinite;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14);position:relative;overflow:hidden}
-  .pl-fill::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:plShine 1.5s linear infinite}
-  .pl-msg{margin:0;min-height:1.7em;padding:3px 16px;border-radius:999px;background:rgba(20,16,60,.34);color:#fff;font-weight:800;font-size:clamp(.9rem,2.2vw,1.1rem);text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.45)}
-  .pl-pct{margin:-6px 0 0;color:#fff;font-weight:800;font-size:.85rem;opacity:.9;text-shadow:0 1px 0 rgba(0,0,0,.5)}
-  .pl-go{display:none;margin-top:4px;padding:13px 30px;border:4px solid #2a0b14;border-radius:18px;cursor:pointer;color:#4a0c1c;font:900 clamp(1.1rem,3.4vw,1.45rem) Nunito,system-ui,sans-serif;
-    background:linear-gradient(#fff0a6,#ffd23f 45%,#e79a00);box-shadow:0 6px 0 #2a0b14,0 10px 18px rgba(0,0,0,.3);text-shadow:0 1px 0 rgba(255,255,255,.55);animation:plPulse 1.3s ease-in-out infinite}
-  .pl-go:active{transform:translateY(3px);box-shadow:0 3px 0 #2a0b14}
-  .pl-skip{display:none;padding:6px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:rgba(58,36,24,.78);color:#fff;font:800 .85rem Nunito,system-ui,sans-serif;cursor:pointer}
-  #ppLoad.pl-ready .pl-go{display:inline-block}
-  #ppLoad.pl-ready .pl-skip{display:none!important}
-  #ppLoad.pl-canskip:not(.pl-ready) .pl-skip{display:inline-block}
-  @keyframes plFlow{to{background-position:200% 0}}
-  @keyframes plBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  @keyframes plShine{to{left:110%}}
+  const css = `
+  @property --pa{syntax:'<angle>';initial-value:0deg;inherits:false}
+  #ppLoad{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:#4aa8f0 url(assets/img/bg_disapa.svg) center bottom/cover no-repeat;font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);transition:opacity .55s ease,transform .55s ease}
+  #ppLoad.pl-out{opacity:0;transform:scale(1.04);pointer-events:none}
+  #ppLoad::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.28),rgba(10,40,110,.30) 100%)}
+  .pl-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .pl-band{position:absolute;left:0;right:0;height:18px;z-index:3;pointer-events:none;background:url(assets/img/pita_disapa.svg) repeat-x left center/auto 100%}
+  .pl-band.t{top:0}.pl-band.b{bottom:0;transform:scaleY(-1)}
+  /* balon naik */
+  .pl-bl{position:absolute;bottom:-90px;width:34px;height:42px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff9 0 12%,transparent 13%),var(--c);box-shadow:inset -5px -6px 0 rgba(0,0,0,.14);animation:plBl var(--d) linear infinite;animation-delay:var(--de)}
+  .pl-bl::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:36px;margin-left:-1px;background:rgba(255,255,255,.7)}
+  .pl-bl::before{content:"";position:absolute;left:50%;top:97%;width:10px;height:8px;margin-left:-5px;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  @keyframes plBl{0%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(18px,-28vh) rotate(5deg)}50%{transform:translate(-14px,-58vh) rotate(-5deg)}75%{transform:translate(16px,-88vh) rotate(4deg)}100%{transform:translate(0,-125vh) rotate(-3deg)}}
+  /* ikon melayang */
+  .pl-ic{position:absolute;bottom:-50px;font-size:clamp(20px,4vh,34px);filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));animation:plIc var(--d) ease-in infinite;animation-delay:var(--de);opacity:0}
+  @keyframes plIc{0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}12%{opacity:1}100%{transform:translateY(-112vh) rotate(var(--r)) scale(1.15);opacity:.9}}
+  /* confetti saat siap */
+  .pl-cf{position:absolute;top:-14px;width:9px;height:14px;background:var(--c);animation:plCf var(--d) linear forwards}
+  @keyframes plCf{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+  /* kartu */
+  .pl-box{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px);width:min(92vw,600px);text-align:center;
+    padding:clamp(10px,2vh,20px) clamp(14px,3vw,30px) clamp(12px,2.2vh,22px);border-radius:30px;border:4px solid transparent;
+    background:linear-gradient(165deg,rgba(255,255,255,.93),rgba(222,243,255,.9)) padding-box,conic-gradient(from var(--pa),#ff5252,#ffb02e,#ffe14d,#5fd068,#38b6ff,#7b61d9,#ff5ca8,#ff5252) border-box;
+    animation:plSpin 5s linear infinite;box-shadow:0 18px 50px rgba(8,36,100,.45),0 0 60px rgba(255,214,80,.35)}
+  @keyframes plSpin{to{--pa:360deg}}
+  /* logo + orbit ikon */
+  .pl-orb{position:relative;margin:clamp(8px,2vh,16px) 0 clamp(2px,.8vh,8px);width:var(--orb);height:var(--orb);flex:none}
+  .pl-logo{position:absolute;inset:19%;width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(14,47,90,.35));animation:plBeat 2.4s ease-in-out infinite;z-index:2}
+  @keyframes plBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .pl-glow{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,#fff6b0,rgba(255,224,90,0) 70%);animation:plBeat 2.4s ease-in-out infinite reverse}
+  .pl-ring{position:absolute;inset:0;border-radius:50%;border:3px dashed rgba(27,95,176,.35);animation:plRot 22s linear infinite}
+  .pl-ring i{position:absolute;left:50%;top:50%;width:17%;height:17%;margin:-8.5% 0 0 -8.5%;display:flex;align-items:center;justify-content:center;border-radius:50%;
+    font-style:normal;font-size:clamp(14px,3.1vh,24px);background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.2),inset 0 -3px 0 rgba(0,0,0,.12);transform:rotate(var(--a)) translateY(calc(var(--orb) / -2)) rotate(calc(var(--a) * -1))}
+  .pl-ring i b{font-weight:400;display:block;animation:plRotR 22s linear infinite}
+  @keyframes plRot{to{transform:rotate(360deg)}}@keyframes plRotR{to{transform:rotate(-360deg)}}
+  /* judul */
+  .pl-tag{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .pl-title{display:flex;gap:2px;align-items:center;font-weight:900;font-size:clamp(1.5rem,5.2vh,2.5rem);line-height:1;letter-spacing:1px}
+  .pl-title span{display:inline-block;color:var(--c);-webkit-text-stroke:2px #fff;paint-order:stroke fill;text-shadow:0 4px 0 rgba(14,47,90,.28);animation:plWave 1.8s ease-in-out infinite;animation-delay:var(--de)}
+  .pl-title .gap{width:.28em}
+  @keyframes plWave{0%,100%{transform:translateY(0)}35%{transform:translateY(-.22em) rotate(-4deg)}70%{transform:translateY(0)}}
+  .pl-t2{font-weight:800;font-size:clamp(.68rem,1.7vh,.9rem);line-height:1.3;color:#0E2F5A}
+  /* bar + anak berlari */
+  .pl-track{position:relative;width:100%;margin-top:clamp(36px,7.4vh,58px)}
+  .pl-bar{position:relative;width:100%;height:clamp(16px,3vh,24px);padding:3px;border-radius:99px;background:rgba(27,95,176,.16);border:3px solid #1B5FB0;box-sizing:border-box;box-shadow:inset 0 2px 4px rgba(14,47,90,.3)}
+  .pl-fill{position:relative;display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff5252,#ffb02e,#ffe14d,#5fd068,#38b6ff,#7b61d9,#ff5ca8,#ff5252);background-size:300% 100%;animation:plFlow 3s linear infinite;box-shadow:0 0 14px rgba(255,190,60,.8);overflow:hidden}
+  .pl-fill::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:plShine 1.4s linear infinite}
+  @keyframes plFlow{to{background-position:300% 0}}@keyframes plShine{to{left:110%}}
+  .pl-run{position:absolute;left:0;bottom:calc(100% - 8px);height:clamp(34px,7.4vh,54px);display:flex;align-items:flex-end;gap:0;transform:translateX(-86%);pointer-events:none;z-index:2;will-change:left}
+  .pl-run svg{height:100%;width:auto;margin-left:-5px;overflow:visible;animation:plHop .46s ease-in-out infinite;animation-delay:var(--de)}
+  .pl-run svg .lg1{transform-box:fill-box;transform-origin:50% 0;animation:plLeg .46s ease-in-out infinite alternate}.pl-run svg .lg2{transform-box:fill-box;transform-origin:50% 0;animation:plLeg .46s ease-in-out infinite alternate-reverse}
+  @keyframes plHop{50%{transform:translateY(-14%)}}@keyframes plLeg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+  .pl-pct{position:absolute;right:0;top:calc(100% + 3px);font-weight:900;font-size:.8rem;color:#1B5FB0;letter-spacing:1px}
+  /* chip tahap */
+  .pl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}
+  .pl-chip{display:flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:99px;font-weight:800;font-size:clamp(.66rem,1.6vh,.8rem);color:#0E2F5A;background:#fff;border:2px solid var(--c);opacity:.6;transition:all .35s}
+  .pl-chip em{font-style:normal;font-size:1.15em}
+  .pl-chip.on{opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent);animation:plPulse 1s ease-in-out infinite}
+  .pl-chip.ok{opacity:1;background:var(--c);color:#fff}
+  .pl-chip.ok::after{content:"✓";font-weight:900}
+  .pl-msg{margin:0;min-height:1.5em;font-weight:900;font-size:clamp(.86rem,2.1vw,1.05rem);color:#0E2F5A}
+  .pl-tip{margin:0;max-width:92%;min-height:2.2em;font-weight:700;font-size:clamp(.66rem,1.55vh,.78rem);line-height:1.3;color:#2a4a7a;transition:opacity .35s}
+  .pl-go{display:none;position:relative;overflow:hidden;margin-top:2px;padding:12px 34px;border:3px solid #0E2F5A;border-radius:99px;cursor:pointer;color:#0E2F5A;font:900 clamp(1rem,2.8vh,1.3rem) Nunito,system-ui,sans-serif;
+    background:linear-gradient(#FFF0A0,#FFD23F 55%,#F2A900);box-shadow:0 6px 0 #0E2F5A,0 0 28px rgba(255,200,60,.8);animation:plPulse 1.1s ease-in-out infinite}
+  .pl-go::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:plShine 1.8s linear infinite}
+  .pl-go:active{transform:translateY(3px);box-shadow:0 3px 0 #0E2F5A}
   @keyframes plPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-  .pl-tag{margin:0;max-width:min(92vw,680px);display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;font-family:Nunito,system-ui,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.4)}
-  .pl-tag b{font-weight:900;font-size:clamp(1.25rem,4.2vh,2rem);letter-spacing:.4px;color:#FFD34D;-webkit-text-stroke:.6px #4A0A18;text-shadow:0 3px 0 #7a0f24,0 0 14px rgba(255,200,61,.55)}
-  .pl-jawi{font-family:'Noto Naskh Arabic','Amiri','Scheherazade New','Traditional Arabic',serif;font-weight:700;font-size:clamp(1.05rem,3vh,1.5rem);line-height:1.3;color:#fff3c0;text-shadow:0 2px 0 rgba(74,10,24,.8)}
-  .pl-t2{font-weight:800;font-size:clamp(.72rem,1.9vh,.98rem);line-height:1.3;color:#fff}
-  .pl-tag b{color:#ffd34d;font-weight:900}
-  .pl-hal{position:absolute;z-index:2;width:clamp(80px,14vw,190px);height:auto;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
-  .pl-hal.a{left:8px;bottom:30px}.pl-hal.c{right:8px;top:30px;transform:rotate(180deg)}
-  @keyframes plSway{0%,100%{transform:rotate(-2.4deg) translateY(0)}25%,75%{transform:rotate(0) translateY(-4px)}50%{transform:rotate(2.4deg) translateY(0)}}
-  @media (max-height:480px),(max-width:560px){.pl-hal{width:64px}.pl-tag{font-size:.7rem}}
-  @media (max-height:480px){.pl-tip{display:none}.pl-track{margin-top:26px}.pl-ship{width:46px;top:-26px}.pl-pct{display:none}.pl-box{gap:7px}.pl-msg{font-size:.95rem}.pl-go{padding:9px 24px}}
-  @media (prefers-reduced-motion:reduce){.pl-ship i,.pl-logo,.pl-fill,.pl-fill::after,.pl-go{animation:none}#ppLoad{transition:none}}`;
+  .pl-skip{display:none;padding:5px 14px;border-radius:999px;border:2px solid #fff;background:rgba(14,47,90,.82);color:#fff;font:800 .8rem Nunito,system-ui,sans-serif;cursor:pointer}
+  #ppLoad.pl-ready .pl-go{display:inline-block}
+  #ppLoad.pl-ready .pl-skip,#ppLoad.pl-ready .pl-track,#ppLoad.pl-ready .pl-chips{display:none!important}
+  #ppLoad.pl-canskip:not(.pl-ready) .pl-skip{display:inline-block}
+  @media (max-height:520px){.pl-tip{display:none}.pl-orb{width:var(--orb);height:var(--orb)}.pl-ring i{transform:rotate(var(--a)) translateY(calc(var(--orb) / -2)) rotate(calc(var(--a) * -1))}.pl-box{flex-direction:row;flex-wrap:wrap;justify-content:center;width:min(94vw,720px);gap:4px 14px}.pl-tag{flex:1 1 55%}.pl-track,.pl-chips,.pl-msg{flex:1 1 100%}.pl-track{margin-top:44px}}
 
-  const css2 = `
-  #ppLoad{background:#1b0b2e}
-  #ppLoad::after{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 45%,rgba(14,4,24,.55) 100%)}
-  .pl-scene{overflow:hidden}
-  .pl-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .pl-svg .tw{animation:plTw 3.4s ease-in-out infinite}
-  @keyframes plTw{0%,100%{opacity:.25}50%{opacity:1}}
-  .pl-svg .rays{transform-origin:1250px 585px;animation:plRay 90s linear infinite}
-  @keyframes plRay{to{transform:rotate(360deg)}}
-  .pl-svg .cl1{animation:plDrift 70s linear infinite alternate}.pl-svg .cl2{animation:plDrift 95s linear infinite alternate-reverse}
-  @keyframes plDrift{from{transform:translateX(-70px)}to{transform:translateX(90px)}}
-  .pl-svg .w1{animation:plWave 9s ease-in-out infinite alternate}.pl-svg .w2{animation:plWave 6.5s ease-in-out infinite alternate-reverse}.pl-svg .w3{animation:plWave 5s ease-in-out infinite alternate}
-  @keyframes plWave{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
-  .pl-svg .boat{animation:plBoat 7s ease-in-out infinite alternate;transform-origin:1180px 640px}
-  @keyframes plBoat{from{transform:translate(-26px,2px) rotate(-.7deg)}to{transform:translate(22px,-3px) rotate(.8deg)}}
-  .pl-svg .glint rect{animation:plGl 2.6s ease-in-out infinite alternate}
-  .pl-svg .glint rect:nth-child(2n){animation-duration:3.3s;animation-delay:-1s}.pl-svg .glint rect:nth-child(3n){animation-duration:4s;animation-delay:-2s}
-  @keyframes plGl{from{opacity:.25;transform:scaleX(.55)}to{opacity:.95;transform:scaleX(1.1)}}
-  .pl-spark{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-  .pl-spark i{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffc93c 55%,rgba(255,201,60,0) 72%);opacity:0;animation:plUp linear infinite}
-  @keyframes plUp{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-105vh) translateX(var(--dx));opacity:0}}
-  .pl-band{height:14px;opacity:.9}
-  .pl-hal{display:none}
-  .pl-box{width:min(88vw,520px);gap:9px;padding:clamp(10px,2.2vh,20px) clamp(14px,3vw,26px) clamp(10px,2vh,18px);border-radius:24px;background:linear-gradient(160deg,rgba(40,10,40,.52),rgba(20,6,30,.62));border:1.5px solid rgba(255,214,110,.42);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-  .pl-logo{width:min(46vw,210px,21vh * .917)}
-  .pl-tag b{font-size:clamp(1.05rem,3.4vh,1.5rem);letter-spacing:.8px;-webkit-text-stroke:0;text-shadow:0 2px 10px rgba(255,190,50,.45)}
-  .pl-jawi{font-size:clamp(.95rem,2.6vh,1.25rem)}
-  .pl-t2{font-size:clamp(.66rem,1.6vh,.84rem);opacity:.9;letter-spacing:.3px}
-  .pl-bar{height:12px;padding:2px;border-radius:99px;background:rgba(10,3,16,.6);border:1.5px solid rgba(255,214,110,.55);box-shadow:inset 0 1px 3px rgba(0,0,0,.6),0 0 14px rgba(255,190,50,.25)}
-  .pl-fill{border-radius:99px;box-shadow:0 0 12px rgba(255,200,60,.7)}
-  .pl-track{margin-top:30px}
-  .pl-msg{background:none;padding:0;font-size:clamp(.8rem,1.9vw,.95rem);font-weight:700;letter-spacing:.3px;color:#fff1c6;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-  .pl-tip{background:none;color:rgba(255,243,196,.78);font-weight:600;font-size:.72rem;padding:0 6px}
-  .pl-pct{margin:-4px 0 0;font-size:.74rem;letter-spacing:1.5px;color:#ffd96b}
-  .pl-go{margin-top:2px;padding:8px 26px;border:2px solid #fff3b0;border-radius:99px;font:900 clamp(.86rem,2.1vw,1rem) Nunito,system-ui,sans-serif;letter-spacing:.6px;color:#3a0a16;
-    background:linear-gradient(#ffe98a,#ffc42e 55%,#f0a000);box-shadow:0 4px 0 #8a5200,0 0 22px rgba(255,200,60,.55);animation:plPulse2 1.8s ease-in-out infinite}
-  .pl-go:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5200}
-  @keyframes plPulse2{0%,100%{box-shadow:0 4px 0 #8a5200,0 0 14px rgba(255,200,60,.35)}50%{box-shadow:0 4px 0 #8a5200,0 0 30px rgba(255,200,60,.8)}}
-  @media (max-height:480px){.pl-logo{width:min(30vw,120px)}.pl-box{padding:8px 16px;gap:5px}.pl-go{padding:6px 20px}}
-  @media (prefers-reduced-motion:reduce){.pl-svg *,.pl-spark i{animation:none!important}}`;
-  css += css2;
+  /* video sambutan: kecil di pojok kiri bawah (latar transparan, tidak menutupi fitur lain) */
+  #ppLoad{--vh:min(27vh,215px);--orb:min(24vh,170px)}
+  .pl-vid{position:absolute;z-index:4;bottom:16px;left:calc(14px - var(--vh) * .187);height:var(--vh);width:calc(var(--vh) * 16 / 9);object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(8,36,100,.35));opacity:0;transition:opacity .6s}
+  .pl-vid.on{opacity:1}
+  .pl-vid.mp4{left:12px;width:min(34vw,220px);height:auto;aspect-ratio:16/9;border-radius:14px;border:3px solid #fff;object-fit:cover}
+  .pl-box{margin-bottom:clamp(44px,8vh,64px)}
+  @media (max-aspect-ratio:1/1){#ppLoad{--vh:min(18vh,150px);--orb:min(22vh,160px)}.pl-box{margin-bottom:calc(var(--vh) + 8px)}.pl-cap{left:auto!important;right:8px;transform:none!important;width:calc(100vw - var(--vh) * .85 - 52px)!important;text-align:left;bottom:22px!important}.pl-cap div{padding:5px 9px}.pl-cap b{font-size:.7rem!important}.pl-cap i{font-size:.6rem!important}}
+  @media (max-height:520px){#ppLoad{--vh:28vh;--orb:min(30vh,120px)}.pl-box{margin-bottom:8px;width:min(640px,calc(100vw - var(--vh) * 3.1 - 48px))}.pl-cap{left:auto!important;right:8px;transform:none!important;width:calc(100vw - var(--vh) * .9 - 50px)!important;bottom:20px!important}.pl-cap div{padding:4px 10px}.pl-cap i{display:none!important}.pl-cap b{font-size:.74rem!important}}
+  .pl-cap{position:absolute;z-index:6;left:50%;bottom:clamp(24px,4.6vh,40px);transform:translateX(-50%);width:min(94vw,560px);text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
+  .pl-cap.on{opacity:1}
+  .pl-cap div{display:inline-block;max-width:100%;padding:7px 16px 8px;border-radius:14px;background:rgba(14,47,90,.88);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .pl-cap b{display:block;font-weight:800;font-size:clamp(.78rem,2.1vh,1.02rem);line-height:1.3;color:#fff}
+  .pl-cap i{display:block;margin-top:2px;font-size:clamp(.66rem,1.7vh,.84rem);line-height:1.25;color:#ffe27a}
+  .pl-snd{position:absolute;z-index:6;left:10px;bottom:calc(var(--vh) + 24px);display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:2px solid #fff;background:#ff7043;color:#fff;font:900 .8rem Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);animation:plPulse 1.1s ease-in-out infinite}
+  .pl-snd.show{display:flex}
+
+  /* bar bergaya 3D (tabung kaca) */
+  .pl-bar{border:0;background:linear-gradient(#8fb6de,#dff0ff 55%,#b7d3ee);box-shadow:inset 0 5px 7px rgba(14,47,90,.5),inset 0 -3px 4px rgba(255,255,255,.9),0 0 0 3px #1B5FB0,0 7px 0 3px #0E2F5A,0 14px 16px rgba(8,36,100,.4)}
+  .pl-fill{box-shadow:inset 0 -6px 7px rgba(0,0,0,.28),inset 0 3px 3px rgba(255,255,255,.55),0 0 12px rgba(255,190,60,.8)}
+  .pl-fill::before{content:"";position:absolute;left:4px;right:4px;top:2px;height:42%;border-radius:99px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.08))}
+  .pl-box{box-shadow:inset 0 3px 0 #fff,inset 0 -4px 0 rgba(27,95,176,.18),0 9px 0 rgba(14,47,90,.38),0 24px 38px rgba(8,36,100,.45)}
+  .pl-go{box-shadow:0 7px 0 #0E2F5A,0 12px 20px rgba(8,36,100,.4),inset 0 3px 0 rgba(255,255,255,.7)}
+  .pl-box{margin-top:clamp(50px,9vh,64px);margin-bottom:clamp(26px,4.5vh,40px)}
+  .pl-pct{top:calc(100% + 13px)}
+  @media (max-aspect-ratio:1/1){#ppLoad{--orb:min(17vh,125px)}.pl-box{margin-top:64px;margin-bottom:calc(var(--vh) + 8px)}.pl-cap i{display:none!important}}
+  /* transkrip di atas layar, tidak menutupi kartu */
+  .pl-cap{top:30px!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(92vw,620px)!important;text-align:center!important}
+  .pl-cap div{padding:5px 14px 6px}
+  .pl-cap b{font-size:clamp(.7rem,1.9vh,.9rem)!important}.pl-cap i{font-size:clamp(.6rem,1.5vh,.76rem)!important}
+  .pl-snd{left:10px!important;bottom:calc(var(--vh) + 24px)!important}
+  @media (max-aspect-ratio:1/1){.pl-cap{top:26px!important}}
+  @media (max-height:520px){.pl-cap i{display:none!important}.pl-chips,.pl-tip{display:none!important}.pl-box{margin-top:50px}.pl-t2{font-size:.62rem}}
+  @media (prefers-reduced-motion:reduce){#ppLoad *{animation:none!important}}`;
   const st = D.createElement('style'); st.id = 'pp-load-css'; st.textContent = css; D.head.appendChild(st);
 
-
-  /* ---------- latar baru: senja di Sungai Siak, Lancang Kuning berlayar (vektor, sinematik) ---------- */
-  function sceneSVG() {
-    let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    let stars = ''; for (let i = 0; i < 70; i++) { const y = r() * 360; stars += `<circle class="tw" cx="${(r() * 1600) | 0}" cy="${y | 0}" r="${(0.6 + r() * 1.5).toFixed(1)}" fill="#fff6dc" style="animation-delay:${(r() * 3.4).toFixed(2)}s"/>`; }
-    let rays = ''; for (let i = 0; i < 28; i++) rays += `<path d="M1250 585 L${(1250 - 30).toFixed(0)} -900 L${(1250 + 30).toFixed(0)} -900Z" transform="rotate(${i * 360 / 28} 1250 585)"/>`;
-    let glint = ''; for (let i = 0; i < 16; i++) { const w = 220 - i * 11; glint += `<rect x="${1250 - w / 2}" y="${618 + i * 15}" width="${w}" height="4" rx="2" fill="#ffe08a" style="transform-origin:1250px ${620 + i * 15}px"/>`; }
-    const wave = (y, a, f) => { let d = `M-120 ${y}`; for (let x = -120; x <= 1720; x += f) d += ` q${f / 4} ${-a} ${f / 2} 0 t${f / 2} 0`; return d + ` V920 H-120Z`; };
-    return `<svg class="pl-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="plSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a2c"/><stop offset=".34" stop-color="#4a1346"/><stop offset=".56" stop-color="#b53a45"/><stop offset=".7" stop-color="#f08a3c"/><stop offset=".78" stop-color="#ffd27a"/></linearGradient>
-      <radialGradient id="plSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="plGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/><stop offset=".5" stop-color="#ff9a4a" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a3a" stop-opacity="0"/></radialGradient>
-      <linearGradient id="plWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a3c"/><stop offset=".18" stop-color="#8f2e4a"/><stop offset=".6" stop-color="#3a1240"/><stop offset="1" stop-color="#170a28"/></linearGradient>
-      <linearGradient id="plCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc58a" stop-opacity=".75"/><stop offset="1" stop-color="#e0507a" stop-opacity="0"/></linearGradient>
-    </defs>
-    <rect width="1600" height="900" fill="url(#plSky)"/>
-    ${stars}
-    <g class="rays" fill="#ffe3a0" opacity=".07">${rays}</g>
-    <circle cx="1250" cy="585" r="430" fill="url(#plGlow)"/>
-    <circle cx="1250" cy="585" r="96" fill="url(#plSun)"/>
-    <g class="cl1"><ellipse cx="300" cy="300" rx="260" ry="22" fill="url(#plCloud)"/><ellipse cx="460" cy="334" rx="190" ry="14" fill="url(#plCloud)"/></g>
-    <g class="cl2"><ellipse cx="1260" cy="250" rx="300" ry="24" fill="url(#plCloud)"/><ellipse cx="1120" cy="290" rx="200" ry="14" fill="url(#plCloud)"/></g>
-    <path d="M-10 610 L0 566 Q120 520 240 560 T470 548 T700 590 V630 H-10Z" fill="#5a1a46" opacity=".85"/>
-    <path d="M900 620 Q1060 540 1210 575 T1460 552 T1610 580 V640 H900Z" fill="#4a1440" opacity=".9"/>
-    <g fill="#240a26">
-      <path d="M110 612 h4 v-22 h-4z M168 612 h4 v-22 h-4z M226 612 h4 v-22 h-4z M105 590 h130 l-16 -22 h-98z M132 568 q35 -34 70 0z"/>
-      <path d="M1330 618 h4 v-22 h-4z M1388 618 h4 v-22 h-4z M1446 618 h4 v-22 h-4z M1322 596 h140 l-18 -24 h-104z M1352 572 q35 -36 70 0z"/>
-      <path d="M520 600 q22 -58 44 0z M541 556 v-22 M541 534 q0 -10 6 -14 q-8 -2 -12 4z" />
-    </g>
-    <rect x="0" y="606" width="1600" height="300" fill="url(#plWater)"/>
-    <g class="glint">${glint}</g>
-    <g transform="translate(-935 0)"><g class="boat">
-      <g fill="#150616" stroke="#ffd27a" stroke-width="1.6" stroke-linejoin="round">
-        <path d="M980 648 Q1010 664 1100 666 L1280 666 Q1360 662 1392 640 Q1368 650 1346 646 L1318 618 L1306 646 L1010 646 L996 616 L990 640 Q984 646 980 648Z"/>
-        <path d="M1150 646 V556 M1230 646 V570" stroke="#150616" stroke-width="5" fill="none"/>
-        <path d="M1154 560 Q1214 588 1154 640Z M1234 574 Q1288 600 1234 640Z" fill="#a3193a" stroke="#ffd27a"/>
-        <path d="M1150 556 l22 -10 l-22 -2z" fill="#ffd23f" stroke="none"/>
-      </g>
-      <path d="M996 612 q-6 -16 10 -24 M1318 614 q6 -16 -10 -24" stroke="#ffd27a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M1020 654 H1300" stroke="#ffd27a" stroke-width="2" opacity=".7"/>
-      <ellipse cx="1180" cy="692" rx="200" ry="8" fill="#ffd27a" opacity=".13"/>
-    </g></g>
-    <path class="w1" d="${wave(668, 9, 160)}" fill="#3a1240" opacity=".55"/>
-    <path class="w2" d="${wave(720, 12, 190)}" fill="#2a0e38" opacity=".7"/>
-    <path class="w3" d="${wave(790, 14, 220)}" fill="#190a2a" opacity=".85"/>
-  </svg>`;
+  /* ---------- bagian-bagian tampilan ---------- */
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const COL = ['#ff5252', '#ffb02e', '#ffe14d', '#5fd068', '#38b6ff', '#7b61d9', '#ff5ca8'];
+  function fxHTML() {
+    let h = '<div class="pl-fx" aria-hidden="true">';
+    for (let i = 0; i < 9; i++) h += `<i class="pl-bl" style="left:${(4 + i * 11 + rnd(-3, 3)).toFixed(1)}%;--c:${COL[i % 7]};--d:${rnd(14, 24).toFixed(1)}s;--de:-${rnd(0, 18).toFixed(1)}s;transform:scale(${rnd(.8, 1.3).toFixed(2)})"></i>`;
+    const IC = ['📚', '✏️', '🌈', '❤️', '⭐', '🤝', '🎨', '🌍', '🎵', '🧩', '🔔', '🌻'];
+    for (let i = 0; i < 12; i++) h += `<i class="pl-ic" style="left:${(3 + i * 8 + rnd(-2, 2)).toFixed(1)}%;--d:${rnd(9, 15).toFixed(1)}s;--de:-${rnd(0, 12).toFixed(1)}s;--r:${rnd(-40, 40) | 0}deg">${IC[i]}</i>`;
+    return h + '</div>';
   }
-  function sparkHTML() { let h = '<div class="pl-spark" aria-hidden="true">'; for (let i = 0; i < 18; i++) { const l = (Math.random() * 100).toFixed(1), d = (7 + Math.random() * 8).toFixed(1), de = (-Math.random() * 14).toFixed(1), dx = ((Math.random() - .5) * 120).toFixed(0), z = (3 + Math.random() * 5).toFixed(1); h += `<i style="left:${l}%;animation-duration:${d}s;animation-delay:${de}s;--dx:${dx}px;width:${z}px;height:${z}px"></i>`; } return h + '</div>'; }
+  function kid(skin, hair, shirt, pants, hijab, de) {
+    const top = hijab
+      ? `<path d="M7 20 Q7 4 20 4 Q33 4 33 20 Q33 32 27 34 L13 34 Q7 32 7 20Z" fill="${hijab}"/><ellipse cx="20" cy="19" rx="9.5" ry="10.5" fill="${skin}"/>`
+      : `<circle cx="20" cy="19" r="10.5" fill="${skin}"/><path d="M9 18 Q10 6 20 6 Q31 6 31 18 Q26 11 20 12 Q14 11 9 18Z" fill="${hair}"/>`;
+    return `<svg viewBox="0 0 40 62" style="--de:${de}s"><g class="lg1"><rect x="12" y="46" width="7" height="14" rx="3.5" fill="${pants}"/></g><g class="lg2"><rect x="21" y="46" width="7" height="14" rx="3.5" fill="${pants}"/></g><rect x="9" y="31" width="22" height="19" rx="8" fill="${shirt}"/>${top}<circle cx="16.5" cy="20" r="1.6" fill="#222"/><circle cx="23.5" cy="20" r="1.6" fill="#222"/><path d="M16 24.5 Q20 28 24 24.5" fill="none" stroke="#a33" stroke-width="1.6" stroke-linecap="round"/><circle cx="13" cy="24" r="2" fill="#ff8a8a" opacity=".5"/><circle cx="27" cy="24" r="2" fill="#ff8a8a" opacity=".5"/></svg>`;
+  }
+  const KIDS = kid('#f2c9a0', '#2b1a10', '#e53935', '#2d3a7a', 0, 0) + kid('#8d5524', '#1a1a1a', '#2f6fd0', '#444', 0, -.1) + kid('#e0ac69', '#7a4a24', '#ffd23f', '#2d3a7a', '#e91e8c', -.2) + kid('#6b4226', '#111', '#3dbe6a', '#2d3a7a', 0, -.3) + kid('#c68642', '#2b1a10', '#7b61d9', '#444', '#fff', -.4);
+  const ORB = [['📚', '#ff8a65'], ['✏️', '#ffd54f'], ['❤️', '#f06292'], ['🌍', '#4fc3f7'], ['🤝', '#81c784'], ['⭐', '#ba68c8']]
+    .map((o, i) => `<i style="--a:${i * 60}deg;--c:${o[1]}"><b>${o[0]}</b></i>`).join('');
+  const TITLE = [['D', '#1B5FB0'], ['I', '#1B5FB0'], [' ', ''], ['S', '#e53935'], ['A', '#ff9800'], ['P', '#3dbe6a'], ['A', '#2f8fe0']]
+    .map((c, i) => c[1] ? `<span style="--c:${c[1]};--de:${(i * .12).toFixed(2)}s">${c[0]}</span>` : '<span class="gap"></span>').join('');
+  const CHIPS = [['audio', '🔊', 'Suara', '#ff7043'], ['video', '🎬', 'Video', '#7b61d9'], ['img', '🖼️', 'Gambar', '#29b6f6'], ['misc', '📘', 'Buku & 3D', '#43a047'], ['warm', '🧩', 'Fitur', '#ec407a']]
+    .map(c => `<span class="pl-chip" data-k="${c[0]}" style="--c:${c[3]}"><em>${c[1]}</em>${c[2]}</span>`).join('');
+
   const ov = D.createElement('div');
   ov.id = 'ppLoad'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Memuat aplikasi');
-  ov.innerHTML = `<div class="pl-scene">${sceneSVG()}${sparkHTML()}</div><div class="pl-band t"></div><div class="pl-band b"></div><div class="pl-box">
-    <img class="pl-logo" src="assets/img/zapin_lambang.svg" alt="ZAPIN — Zona Belajar Mandiri Pancasila" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'">
-    <p class="pl-tag"><b>Zona Belajar Mandiri</b><span class="pl-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="pl-t2">Aplikasi Digital Pendidikan Pancasila<br>Interaktif</span></p>
-    <div class="pl-track"><div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-fill"></span></div><span class="pl-ship" aria-hidden="true"><i><svg viewBox="0 0 64 46" aria-hidden="true"><g stroke="#10181c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3V28" fill="none"/><path d="M19 6V27H49Z" fill="#a3193a"/><path d="M17 3Q24 0 30 3Q24 6 17 6Z" fill="#e63950" stroke-width="2.2"/><path d="M5 28Q3 21 8 17Q8 25 15 28H52Q57 26 59 19Q63 30 53 37Q47 41 40 41H21Q10 41 5 28Z" fill="#ffd23f"/><path d="M13 31H55" fill="none" stroke="#a3193a" stroke-width="3.4"/></g><path d="M27 21l4-4 4 4-4 4z" fill="#ffd23f"/><path d="M36 22l3-3 3 3-3 3z" fill="#ffd23f"/><circle cx="9" cy="24" r="3.2" fill="#fff6c0" stroke="#10181c" stroke-width="1.8"/></svg></i></span></div>
+  ov.innerHTML = `${fxHTML()}<div class="pl-band t"></div><div class="pl-band b"></div><div class="pl-cap" aria-live="off"><div><b></b><i></i></div></div><button type="button" class="pl-snd">🔊 Nyalakan suara</button><div class="pl-box">
+    <div class="pl-orb"><div class="pl-glow"></div><div class="pl-ring">${ORB}</div>
+      <img class="pl-logo" src="assets/img/disapa_lambang.svg" alt="DI SAPA" draggable="false" onerror="this.onerror=null;this.src='assets/img/disapa_lambang.png'"></div>
+    <p class="pl-tag"><span class="pl-title">${TITLE}</span><span class="pl-t2">Digital Interaktif Sahabat Pancasila<br>Belajar Bersama, Berteman Tanpa Membeda-bedakan!</span></p>
+    <div class="pl-track"><div class="pl-run" aria-hidden="true">${KIDS}</div><div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-fill"></span></div><span class="pl-pct">0%</span></div>
+    <div class="pl-chips">${CHIPS}</div>
     <p class="pl-msg" aria-live="polite"></p><p class="pl-tip" aria-live="off"></p>
-    <p class="pl-pct">0%</p>
     <button type="button" class="pl-go">▶ Mulai Belajar</button>
     <button type="button" class="pl-skip">Lewati loading</button>
   </div>`;
   D.body.appendChild(ov);
   const $ = s => ov.querySelector(s);
-  /* latar sudah digambar sendiri (sceneSVG) */      // latar bergambar & beranimasi (suasana mengikuti jam)
-  const ship = $('.pl-ship'), tipEl = $('.pl-tip'), fill = $('.pl-fill'), bar = $('.pl-bar'), msg = $('.pl-msg'), pct = $('.pl-pct'), go = $('.pl-go'), skip = $('.pl-skip');
+  const run = $('.pl-run'), tipEl = $('.pl-tip'), fill = $('.pl-fill'), bar = $('.pl-bar'), msg = $('.pl-msg'), pct = $('.pl-pct'), go = $('.pl-go'), skip = $('.pl-skip');
+  const chip = k => ov.querySelector('.pl-chip[data-k="' + k + '"]');
+  const setChip = (k, s) => { const c = chip(k); if (c) { c.classList.toggle('on', s === 'on'); c.classList.toggle('ok', s === 'ok'); } };
 
-  /* pesan berganti-ganti (tanpa mengulang berturut-turut) */
-  let mi = Math.floor(Math.random() * MSG.length), msgTimer = 0;
+
+  /* ---------- video sambutan (langsung diputar, latar transparan) ---------- */
+  const CUES = [[2.37, 7.9399999999999995, "Halo teman-teman, selamat datang. Hari ini kita akan menjelajahi pengalaman belajar yang seru bersama DI SAPA.", "Hello friends, welcome! Today we will explore a fun learning experience together with DI SAPA."], [8.55, 12.74, "DI SAPA adalah singkatan dari Digital Interaktif Sahabat Pancasila.", "DI SAPA stands for Digital Interaktif Sahabat Pancasila (Interactive Digital Friend of Pancasila)."], [13.13, 15.78, "Teman belajar digital yang siap menemani kalian.", "A digital learning buddy ready to keep you company."], [16.07, 20.6, "Di dalamnya, kalian bisa menemukan materi pembelajaran, video menarik,", "Inside, you can find learning materials, engaging videos,"], [20.71, 23.9, "permainan interaktif, dan berbagai aktivitas seru.", "interactive games, and all kinds of fun activities."], [24.74, 26.95, "Kalian tinggal memilih menu yang tersedia.", "Just choose from the menu."], [27.27, 31.53, "Lalu mulai menjelajahi berbagai kegiatan belajar yang sudah disiapkan.", "Then start exploring the learning activities prepared for you."], [32.07, 35.81, "Melalui DI SAPA, kita juga akan belajar mengenal nilai-nilai Pancasila,", "Through DI SAPA, we will also learn about the values of Pancasila,"], [36.04, 40.0, "menghargai perbedaan, dan membiasakan sikap baik dalam kehidupan sehari-hari.", "respect differences, and build good habits in everyday life."]];
+  const vidSafari = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android|CriOS|FxiOS|Edg/.test(navigator.userAgent));
+  const vid = D.createElement('video');
+  vid.className = 'pl-vid' + (vidSafari ? ' mp4' : ''); vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('webkit-playsinline', ''); vid.preload = 'auto'; vid.loop = true; vid.disablePictureInPicture = true;
+  vid.setAttribute('aria-label', 'Pak Guru menyambut: selamat datang di DI SAPA');
+  vid.src = vidSafari ? 'assets/video/disapa/disapa_sambutan.mp4' : 'assets/video/disapa/disapa_sambutan.webm';
+  ov.insertBefore(vid, ov.querySelector('.pl-box'));
+  const cap = $('.pl-cap'), capId = cap.querySelector('b'), capEn = cap.querySelector('i'), snd = $('.pl-snd');
+  let capI = -2;
+  vid.addEventListener('timeupdate', () => {
+    if (vidSafari) return;                                   // mp4 sudah memuat teks sendiri
+    const t = vid.currentTime; let k = -1;
+    for (let i = 0; i < CUES.length; i++) if (t >= CUES[i][0] && t <= CUES[i][1]) { k = i; break; }
+    if (k === capI) return; capI = k;
+    if (k < 0) { cap.classList.remove('on'); return; }
+    capId.textContent = CUES[k][2]; capEn.textContent = CUES[k][3]; cap.classList.add('on');
+  });
+  let vidOk = false; const vidReady = new Promise(ok => { vid.addEventListener('canplay', () => ok(), { once: true }); setTimeout(ok, 3500); });
+  const showVid = () => { if (vidOk) return; vidOk = true; vid.classList.add('on'); };
+  vid.addEventListener('playing', showVid);
+  vid.addEventListener('error', () => { vid.remove(); cap.remove(); snd.remove(); });
+  /* coba langsung dengan suara; bila diblokir peramban → jalan tanpa suara + tombol "Nyalakan suara" (atau sentuh layar) */
+  const unmute = () => { try { vid.muted = false; vid.volume = 1; if (vid.paused) vid.play().catch(() => { }); } catch (e) { } snd.classList.remove('show'); };
+  const startVid = () => {
+    vid.muted = false;
+    const pr = vid.play();
+    if (pr && pr.catch) pr.catch(() => { vid.muted = true; vid.play().then(() => { snd.classList.add('show'); }).catch(() => { }); });
+  };
+  snd.addEventListener('click', e => { e.stopPropagation(); unmute(); });
+  addEventListener('pointerdown', function h() { if (!D.body.contains(vid)) { removeEventListener('pointerdown', h, true); return; } if (vid.muted && !vid.paused) unmute(); else if (vid.paused) startVid(); }, true);
+  startVid();
+
+  /* pesan sesuai tahap yang sedang berjalan */
+  let phase = 'start', pi = 0, msgTimer = 0;
   const say = t => { msg.textContent = t; };
-  say(MSG[mi]);
-  msgTimer = setInterval(() => { mi = (mi + 1 + Math.floor(Math.random() * (MSG.length - 1))) % MSG.length; say(MSG[mi]); }, 2300);
+  const nextMsg = () => { const a = MSG[phase] || MSG.start; say(a[pi++ % a.length]); };
+  const setPhase = p => { if (phase !== p) { phase = p; pi = Math.floor(Math.random() * 3); nextMsg(); } };
+  nextMsg(); msgTimer = setInterval(nextMsg, 2400);
+  { let ti = Math.floor(Math.random() * TIPS.length); tipEl.textContent = TIPS[ti]; const tid = setInterval(() => { if (!D.body.contains(tipEl)) { clearInterval(tid); return; } tipEl.style.opacity = 0; setTimeout(() => { ti = (ti + 1) % TIPS.length; tipEl.textContent = TIPS[ti]; tipEl.style.opacity = 1; }, 350); }, 5200); }
 
-  const TIPS = [
-    'Tahukah kamu? Di Indonesia ada enam agama, dan kita belajar saling menghormati.',
-    'Songket adalah kain tenun Melayu bertabur benang emas atau perak.',
-    'Pucuk rebung: motif segitiga khas Melayu yang melambangkan pertumbuhan.',
-    'Lancang Kuning: perahu legenda dari cerita rakyat dan lagu daerah Riau.',
-    'Zapin: tari tradisional Melayu yang diiringi gambus dan marwas.',
-    'Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu.',
-    'Hobi setiap orang boleh berbeda, dan itu tidak apa-apa!'
-  ];
-  { let ti = Math.floor(Math.random() * TIPS.length); const showTip = () => { if (!document.body.contains(tipEl)) { clearInterval(tid); return; } tipEl.style.opacity = 0; setTimeout(() => { tipEl.textContent = TIPS[ti]; tipEl.style.opacity = 1; ti = (ti + 1) % TIPS.length; }, 300); }; const tid = setInterval(showTip, 4200); tipEl.textContent = TIPS[ti]; ti = (ti + 1) % TIPS.length; }
   /* progres halus: angka yang tampil mengejar angka sebenarnya */
   let target = 0, shown = 0, raf = 0, finished = false;
   const tick = () => {
-    shown += (target - shown) * 0.12; if (target - shown < 0.15) shown = target;
+    shown += (target - shown) * 0.1; if (target - shown < 0.12) shown = target;
     const p = Math.max(0, Math.min(100, shown));
-    fill.style.width = p + '%'; ship.style.left = (3 + 0.94 * p) + '%'; pct.textContent = Math.round(p) + '%'; bar.setAttribute('aria-valuenow', String(Math.round(p)));
+    fill.style.width = p + '%'; run.style.left = p + '%'; pct.textContent = Math.round(p) + '%'; bar.setAttribute('aria-valuenow', String(Math.round(p)));
     if (!finished || shown < 100) raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
+
+  function confetti() {
+    const f = D.createElement('div'); f.className = 'pl-fx'; f.style.zIndex = 4;
+    for (let i = 0; i < 70; i++) f.insertAdjacentHTML('beforeend', `<i class="pl-cf" style="left:${rnd(0, 100).toFixed(1)}%;--c:${COL[i % 7]};--d:${rnd(2.2, 4.2).toFixed(1)}s;--x:${rnd(-120, 120) | 0}px;animation-delay:${rnd(0, .9).toFixed(2)}s"></i>`);
+    ov.appendChild(f); setTimeout(() => f.remove(), 5500);
+  }
 
   /* ---------- selesai → tombol Mulai ---------- */
   let entered = false;
@@ -218,39 +260,39 @@
     const t0 = Date.now();
     (function chk() { if (appUp() || Date.now() - t0 > 8000) fn(); else setTimeout(chk, 80); })();
   }
-  let skipWait = false;
-  let forced = false;
+  let skipWait = false, forced = false;
   function enter() {
     if (entered) return;
     if (!appUp() && !forced) {                      // jangan buka layar kosong: tunggu aplikasi selesai dimuat
-      if (skipWait) return; skipWait = true; { clearInterval(msgTimer); say('Menyiapkan petualangan…'); }
+      if (skipWait) return; skipWait = true; say('Menyiapkan petualangan…');
       whenApp(() => { skipWait = false; enter(); }); setTimeout(() => { forced = true; skipWait = false; enter(); }, 6000); return;
     }
     entered = true;
     clearInterval(msgTimer); finished = true; target = 100;
     try { window.PPAudio && PPAudio.unlock && PPAudio.unlock(); } catch (e) { }   // ketukan ini membuka kunci suara
     try { const el = D.documentElement; if (!D.fullscreenElement && el.requestFullscreen && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches)) el.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { }
+    try { vid.pause(); vid.muted = true; } catch (e) { }
     ov.classList.add('pl-out');
     window.PPLoadActive = false;
     try { D.dispatchEvent(new Event('pp-ready')); } catch (e) { }
-    setTimeout(() => { cancelAnimationFrame(raf); ov.remove(); st.remove(); }, 600);
-    startBackground();
+    setTimeout(() => { cancelAnimationFrame(raf); ov.remove(); st.remove(); }, 650);
   }
   function ready() {
     if (entered || ov.classList.contains('pl-ready')) return;
     clearInterval(msgTimer); say('Siap berpetualang! 🎉');
+    ['audio', 'video', 'img', 'misc', 'warm'].forEach(k => setChip(k, 'ok'));
     target = 100; shown = 100; finished = true; cancelAnimationFrame(raf); tick();      // bar langsung penuh
-    ov.classList.add('pl-ready'); try { go.focus({ preventScroll: true }); } catch (e) { }
+    ov.classList.add('pl-ready'); confetti(); try { go.focus({ preventScroll: true }); } catch (e) { }
   }
   go.addEventListener('click', enter);
   skip.addEventListener('click', enter);
-  setTimeout(() => ov.classList.add('pl-canskip'), 6000);
+  setTimeout(() => ov.classList.add('pl-canskip'), 8000);
 
   /* ---------- daftar aset ---------- */
   const enc = p => encodeURI(p);
   let cacheP = null;
   const openCache = () => cacheP || (cacheP = (window.caches ? caches.open(MEDIA).catch(() => null) : Promise.resolve(null)));
-  let tierB = [];
+  let lastByte = Date.now();
 
   /* unduh satu berkas → simpan ke gudang 'pp-media'; kembalikan jumlah byte yang diterima */
   async function getOne(p, size, onBytes) {
@@ -266,39 +308,77 @@
       if (put) await put;
     } catch (e) { onBytes(size || 0); }      // gagal satu berkas tidak menghentikan yang lain
   }
-  async function runQueue(list, conc, onBytes) {
+  async function runQueue(list, conc, onBytes, onDone) {
     let i = 0;
-    const worker = async () => { while (i < list.length) { const a = list[i++]; await getOne(a[0], a[1], onBytes); } };
+    const worker = async () => { while (i < list.length) { const a = list[i++]; await getOne(a[0], a[1], n => { lastByte = Date.now(); onBytes(n, a); }); if (onDone) onDone(a); } };
     await Promise.all(Array.from({ length: conc }, worker));
   }
-  function startBackground() {
-    const cn = navigator.connection || {};
-    if (cn.saveData || /^(slow-2g|2g|3g)$/.test(cn.effectiveType || '') || !tierB.length) return;
-    const go2 = () => runQueue(tierB, 2, () => { });
-    if (window.requestIdleCallback) requestIdleCallback(go2, { timeout: 4000 }); else setTimeout(go2, 1500);
+  const kind = p => /^assets\/audio\//.test(p) || /\.(mp3|wav|ogg|m4a)$/i.test(p) ? 'audio' : /\.(mp4|webm)$/i.test(p) ? 'video' : /\.(png|jpe?g|webp|svg|gif)$/i.test(p) ? 'img' : 'misc';
+
+  /* tahap "Fitur": dekode gambar kecil & gambar avatar lebih dulu supaya layar berikutnya langsung mulus */
+  async function warm(all) {
+    const imgs = all.filter(a => kind(a[0]) === 'img' && (a[1] || 0) <= 350000 && !/\.gif$/i.test(a[0])).slice(0, 260);
+    let i = 0;
+    const w = async () => { while (i < imgs.length) { const a = imgs[i++]; try { const im = new Image(); im.decoding = 'async'; im.src = enc(a[0]); await im.decode(); } catch (e) { } } };
+    await Promise.all([w(), w(), w(), w()]);
+    /* panaskan Desa DI SAPA (layar utama): muat dunia/index.html di bingkai tersembunyi sampai siap, supaya saat dibuka tidak menunggu lagi */
+    try {
+      await new Promise(done => {
+        const f = D.createElement('iframe'); f.src = 'dunia/index.html'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+        f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1280px;height:720px;border:0;visibility:hidden;pointer-events:none';
+        let fin = false; const end = () => { if (fin) return; fin = true; removeEventListener('message', on); setTimeout(() => f.remove(), 400); done(); };
+        const on = () => { };
+        const poll = setInterval(() => { try { const c = f.contentDocument.querySelector('canvas'); if (c && c.width) { const d = c.getContext('2d').getImageData(c.width / 2 | 0, c.height / 2 | 0, 1, 1).data; if (d[3] > 0) { clearInterval(poll); setTimeout(end, 500); } } } catch (e) { } }, 300);
+        setTimeout(() => { clearInterval(poll); end(); }, 14000);
+        D.body.appendChild(f);
+      });
+      await fetch('js/harvest_scene.js').catch(() => { });
+    } catch (e) { }
+    const t0 = Date.now(); while (!(window.PPOX && PPOX.list) && Date.now() - t0 < 3500) await new Promise(ok => setTimeout(ok, 100));
+    try {
+      const keys = [].concat(PPOX.list(false, 'semua') || [], PPOX.list(true, 'semua') || []).filter(k => typeof k === 'string');
+      for (let j = 0; j < keys.length; j++) { try { PPOX.url(keys[j]); } catch (e) { } if (j % 4 === 3) await new Promise(ok => setTimeout(ok, 0)); }
+    } catch (e) { }
   }
 
   (async function main() {
-    const t0 = Date.now(), MINMS = 1200;
+    const t0 = Date.now(), MINMS = 1800;
     let list = null;
     try { const r = await fetch('pp-assets.json', { cache: 'no-store' }); if (r.ok) list = await r.json(); } catch (e) { }
-    if (!list) { await new Promise(ok => setTimeout(ok, 600)); whenApp(ready); return; }      // tanpa daftar: langsung siap
+    if (!list) { await new Promise(ok => setTimeout(ok, 900)); whenApp(ready); return; }      // tanpa daftar: langsung siap
 
     const all = (list.assets || []).concat(list.bgm || []);
+    /* PENTING (agar layar pertama langsung mulus) → dimuat paling dulu */
     const isA = p =>
-      /^assets\/audio\/sfx\//.test(p) || p === 'assets/audio/bgm/bgm_main_theme.mp3' ||
+      /^assets\/audio\/sfx\//.test(p) || p === 'assets/audio/bgm/bgm_main_theme.mp3' || p === 'assets/video/bab3/opening_sinkron.mp4' ||
       /^assets\/video\/tutor\/.+\.webm$/.test(p) ||
-      /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|zapin_lambang\.|motif_songket_siku\.svg|bg_village\.svg)/.test(p);
-    const A = all.filter(a => isA(a[0]));
-    const rest = all.filter(a => !isA(a[0]));
-    const rank = p => /^assets\/audio\//.test(p) ? 0 : /^assets\/video\//.test(p) ? 1 : /^assets\/img\//.test(p) ? 2 : 3;
-    tierB = rest.slice().sort((x, y) => rank(x[0]) - rank(y[0]));
+      /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|disapa_lambang\.|disapa_logo|bg_disapa\.svg|bg_village\.svg)/.test(p);
+    const cn0 = navigator.connection || {};
+    const hemat = !!cn0.saveData || /^(slow-2g|2g)$/.test(cn0.effectiveType || '');
+    const rank = p => /^assets\/video\/bab3\//.test(p) ? -1 : /^assets\/audio\//.test(p) ? 0 : /^assets\/video\//.test(p) ? 1 : /^assets\/img\//.test(p) ? 2 : 3;
+    const A = all.filter(a => isA(a[0])).sort((x, y) => (x[1] || 0) - (y[1] || 0));
+    const rest = all.filter(a => !isA(a[0])).sort((x, y) => rank(x[0]) - rank(y[0]));
+    const list2 = hemat ? A : A.concat(rest);                 // Hemat Data / 2G: hanya yang penting
+    const wait = hemat ? A : list2;
 
-    const total = A.reduce((s, a) => s + (a[1] || 0), 0) || 1;
-    let got = 0;
-    await runQueue(A, 4, n => { got += n; target = Math.min(99, got / total * 100); });
-    const wait = MINMS - (Date.now() - t0); if (wait > 0) await new Promise(ok => setTimeout(ok, wait));
-    if (!appUp()) { { clearInterval(msgTimer); say('Menyiapkan petualangan…'); } target = 99; }
+    await vidReady;                                          // video sambutan dapat jatah unduhan pertama
+    const tot = {}, dn = {}; let total = 0, got = 0;
+    list2.forEach(a => { const k = kind(a[0]); tot[k] = (tot[k] || 0) + 1; dn[k] = 0; total += a[1] || 0; });
+    total = total || 1;
+    Object.keys(tot).forEach(k => setChip(k, 'on'));
+    setPhase('video');
+    const onPhase = () => { const o = ['audio', 'video', 'img', 'misc'].find(k => tot[k] && dn[k] < tot[k]); if (o) setPhase(o); };
+    onPhase();
+    /* 92% bar = unduhan, 8% terakhir = tahap Fitur */
+    const stall = setInterval(() => { if (Date.now() - lastByte > 25000) { clearInterval(stall); whenApp(ready); } }, 2000);   // koneksi macet: jangan terjebak
+    await runQueue(list2, 8, n => { got += n; target = Math.min(92, got / total * 92); },
+      a => { const k = kind(a[0]); if (++dn[k] >= tot[k]) { setChip(k, 'ok'); } onPhase(); });
+    clearInterval(stall);
+    setChip('warm', 'on'); setPhase('warm'); target = 93;
+    await warm(all);
+    target = 99; setChip('warm', 'ok');
+    const w2 = MINMS - (Date.now() - t0); if (w2 > 0) await new Promise(ok => setTimeout(ok, w2));
+    if (!appUp()) say('Menyiapkan petualangan…');
     whenApp(ready);
   })().catch(() => whenApp(ready));
 })();

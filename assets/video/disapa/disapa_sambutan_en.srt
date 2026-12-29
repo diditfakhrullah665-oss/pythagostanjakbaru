@@ -1,0 +1,36 @@
+1
+00:00:02,370 --> 00:00:07,940
+Hello friends, welcome! Today we will explore a fun learning experience together with DI SAPA.
+
+2
+00:00:08,550 --> 00:00:12,740
+DI SAPA stands for Digital Interaktif Sahabat Pancasila (Interactive Digital Friend of Pancasila).
+
+3
+00:00:13,130 --> 00:00:15,780
+A digital learning buddy ready to keep you company.
+
+4
+00:00:16,070 --> 00:00:20,600
+Inside, you can find learning materials, engaging videos,
+
+5
+00:00:20,710 --> 00:00:23,900
+interactive games, and all kinds of fun activities.
+
+6
+00:00:24,740 --> 00:00:26,950
+Just choose from the menu.
+
+7
+00:00:27,270 --> 00:00:31,530
+Then start exploring the learning activities prepared for you.
+
+8
+00:00:32,070 --> 00:00:35,810
+Through DI SAPA, we will also learn about the values of Pancasila,
+
+9
+00:00:36,040 --> 00:00:40,000
+respect differences, and build good habits in everyday life.
+

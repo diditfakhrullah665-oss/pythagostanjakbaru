@@ -169,7 +169,8 @@
   .scan-ov{position:fixed;inset:0;z-index:100000;background:#0b0b0f;color:#fff;display:flex;flex-direction:column;font-family:inherit}
   .scan-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}.scan-top b{font-size:1.2rem}
   .scan-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000}.scan-stage video{width:100%;height:100%;object-fit:cover}
-  .scan-frame{position:absolute;width:min(72vw,56vh,440px);aspect-ratio:1;border:4px solid #7ed36b;border-radius:20px;box-shadow:0 0 0 9999px rgba(0,0,0,.5);pointer-events:none}
+  .scan-frame{position:absolute;width:min(88vw,66vh,600px);aspect-ratio:1;border:4px solid #7ed36b;border-radius:20px;box-shadow:0 0 0 9999px rgba(0,0,0,.5);pointer-events:none}
+  .scan-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}.scan-seg{display:inline-flex;gap:0;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.35)}.scan-seg .scan-btn{border-radius:0;border:0;margin:0}.scan-btn.on{background:#2f7d2f;color:#fff;box-shadow:inset 0 0 0 2px #7ed36b}.scan-sel{max-width:min(60vw,260px);padding:10px 8px;border-radius:12px;background:#22212b;color:#fff;border:2px solid rgba(255,255,255,.35);font:inherit;font-weight:700}
   .scan-msg{position:absolute;left:12px;right:12px;bottom:14px;text-align:center;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.6);font-weight:700;line-height:1.35}
   .scan-res{padding:12px 14px;background:#1b1a22;border-top:3px solid #ffd34d;max-height:46vh;overflow:auto}.scan-lab{margin:0 0 4px;color:#ffd34d;font-weight:800}
   .scan-txt{background:#0b0b0f;border-radius:12px;padding:10px 12px;word-break:break-all;font-size:1.05rem;line-height:1.4;user-select:text}
@@ -178,6 +179,7 @@
   .scan-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:800;cursor:pointer}
   .scan-btn:active{transform:translateY(2px)}.scan-go{background:#2e8b3a;border-color:#7ed36b}
   @media (max-width:640px){.scan-row .scan-btn,.scan-bar .scan-btn{flex:1 1 44%}}
+  @media (max-width:640px){.scan-seg{flex:1 1 100%}.scan-seg .scan-btn{flex:1 1 50%}.scan-sel{flex:1 1 100%;max-width:none}}
   @media (min-width:1400px){.scan-btn{min-height:68px;font-size:1.3rem;padding:0 28px}.scan-top b{font-size:1.8rem}.scan-msg{font-size:1.3rem}.scan-txt{font-size:1.4rem}}
   `;
   document.head.appendChild(st2);
@@ -845,7 +847,7 @@
   };
   const scanUrl = t => { try { const u = new URL(String(t).trim()); return /^https?:$/.test(u.protocol) ? u : null; } catch (e) { return null; } };
 
-  const Scan = { el: null, stream: null, raf: 0, facing: 'environment', busy: false, last: 0, found: false, key: null };
+  const Scan = { el: null, stream: null, raf: 0, facing: 'environment', devId: null, tried: [], busy: false, last: 0, found: false, key: null };
   const scanQ = s => Scan.el && Scan.el.querySelector(s);
   const scanMsg = (t, err) => { const m = scanQ('#scMsg'); if (m) { m.textContent = t; m.style.background = err ? 'rgba(160,30,30,.9)' : 'rgba(0,0,0,.6)'; } };
   const scanStopStream = () => { try { if (Scan.stream) Scan.stream.getTracks().forEach(t => t.stop()); } catch (e) { } Scan.stream = null; const v = scanQ('#scVideo'); if (v) { try { v.pause(); } catch (e) { } v.srcObject = null; } };
@@ -883,19 +885,65 @@
     }
     Scan.raf = scanRaf(scanLoop);
   };
-  const scanStart = async () => {
+  const scanFacingOf = (tr, fallback) => {
+    try { const f = tr.getSettings && tr.getSettings().facingMode; if (f === 'user' || f === 'environment') return f; } catch (e) { }
+    const l = String((tr && tr.label) || ''); if (/front|user|depan|facetime|selfie/i.test(l)) return 'user'; if (/back|rear|environment|belakang/i.test(l)) return 'environment'; return fallback;
+  };
+  const scanMark = () => { ['environment', 'user'].forEach(k => { const b = scanQ('[data-sc="f-' + k + '"]'); if (b) { b.classList.toggle('on', Scan.facing === k); b.setAttribute('aria-pressed', Scan.facing === k ? 'true' : 'false'); } }); };
+  const scanDevices = async (tr) => {
+    const sel = scanQ('#scCam'); if (!sel) return;
+    try {
+      const all = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'), cur = tr && tr.getSettings ? tr.getSettings().deviceId : '';
+      sel.innerHTML = ''; all.forEach((d, n) => { const o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || ('Kamera ' + (n + 1)); if (d.deviceId === cur) o.selected = true; sel.appendChild(o); });
+      sel.hidden = all.length < 2; Scan.devs = all.map(d => d.deviceId);
+    } catch (e) { sel.hidden = true; }
+  };
+  /* tunggu sampai kamera benar-benar mengirim gambar; kembalikan 'ok' | 'hitam' | 'kosong' */
+  const scanWaitFrame = async (v, ms) => {
+    const t0 = Date.now(); let cv = null, lum = 0, got = false;
+    while (Date.now() - t0 < ms && Scan.el && Scan.stream) {
+      if (v.videoWidth > 0 && v.readyState >= 2) {
+        got = true;
+        try { cv = cv || document.createElement('canvas'); cv.width = 24; cv.height = 24; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(v, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let m = 0; for (let k = 0; k < d.length; k += 4) m += d[k] + d[k + 1] + d[k + 2]; lum = Math.max(lum, m / (d.length / 4 * 3)); if (lum > 4) return 'ok'; } catch (e) { return 'ok'; }
+      }
+      await new Promise(r => setTimeout(r, 160));
+    }
+    return got ? 'hitam' : 'kosong';
+  };
+  const scanStart = async (auto) => {
     try { window.PPAR && PPAR.hide(); } catch (e) { }
     scanStopStream(); Scan.found = false; const res = scanQ('#scRes'); if (res) res.hidden = true; const f = scanQ('#scFrame'); if (f) f.style.borderColor = '#7ed36b';
+    const rb0 = scanQ('[data-sc="retry"]'); if (rb0) rb0.hidden = true;
     const md = navigator.mediaDevices;
     if (!md || !md.getUserMedia) { scanMsg('Kamera tidak tersedia di tampilan ini (butuh https). Pakai tombol Pilih foto.', true); return; }
-    scanMsg('Membuka kamera…');
+    if (!auto) Scan.tried = [];
+    scanMsg('Membuka kamera…'); scanMark();
+    const HD = { width: { ideal: 1280 }, height: { ideal: 720 } }, tries = [];
+    if (Scan.devId) tries.push({ video: Object.assign({ deviceId: { exact: Scan.devId } }, HD) });
+    tries.push({ video: Object.assign({ facingMode: { exact: Scan.facing } }, HD) }, { video: Object.assign({ facingMode: { ideal: Scan.facing } }, HD) }, { video: { facingMode: { ideal: Scan.facing } } }, { video: true });
     try {
-      const st = await md.getUserMedia({ audio: false, video: { facingMode: { ideal: Scan.facing }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+      let st = null, err = null;
+      for (const c of tries) {
+        try { st = await md.getUserMedia(Object.assign({ audio: false }, c)); break; }
+        catch (e) { err = e; const n = e && e.name; if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'NotReadableError') break; }
+      }
+      if (!st) throw err || new Error('kamera');
       if (!Scan.el) { st.getTracks().forEach(t => t.stop()); return; }
-      Scan.stream = st; const v = scanQ('#scVideo'); v.srcObject = st; v.setAttribute('playsinline', ''); v.muted = true;
+      Scan.stream = st; const v = scanQ('#scVideo'); v.srcObject = st; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.muted = true; v.autoplay = true;
       try { await v.play(); } catch (e) { }
       const tr = st.getVideoTracks()[0], cap = tr && tr.getCapabilities ? tr.getCapabilities() : null, tb = scanQ('[data-sc="torch"]'); if (tb) tb.hidden = !(cap && cap.torch);
-      scanMsg('Arahkan kamera ke kode QR'); Scan.raf = scanRaf(scanLoop);
+      const real = scanFacingOf(tr, Scan.facing); if (!Scan.devId) Scan.facing = real; scanMark();
+      await scanDevices(tr);
+      const did = tr && tr.getSettings ? tr.getSettings().deviceId : ''; if (did && Scan.tried.indexOf(did) < 0) Scan.tried.push(did);
+      const cond = await scanWaitFrame(v, 3200);
+      if (!Scan.el || Scan.stream !== st) return;
+      if (cond !== 'ok') {
+        const next = (Scan.devs || []).find(d => Scan.tried.indexOf(d) < 0);
+        if (next) { Scan.devId = next; scanMsg('Gambar kamera hitam, mencoba kamera lain…'); return scanStart(true); }
+        scanMsg((cond === 'kosong' ? 'Kamera belum mengirim gambar. ' : 'Gambar kamera masih hitam. ') + 'Pastikan penutup kamera terbuka dan kamera tidak dipakai aplikasi atau tab lain, lalu tekan Coba lagi. Kamu juga bisa memakai Pilih foto.', true);
+        const rb = scanQ('[data-sc="retry"]'); if (rb) rb.hidden = false; Scan.raf = scanRaf(scanLoop); return;
+      }
+      scanMsg((Scan.facing === 'user' ? 'Kamera depan aktif. ' : 'Kamera belakang aktif. ') + 'Arahkan ke kode QR'); Scan.raf = scanRaf(scanLoop);
     } catch (e) {
       const n = e && e.name;
       scanMsg(n === 'NotAllowedError' || n === 'SecurityError' ? 'Izin kamera ditolak. Ketuk ikon gembok di kolom alamat, izinkan Kamera, lalu tekan Coba lagi.' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'Kamera tidak ditemukan. Pakai tombol Pilih foto.' : n === 'NotReadableError' ? 'Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu lalu tekan Coba lagi.' : 'Kamera tidak bisa dibuka. Pakai tombol Pilih foto.', true);
@@ -913,7 +961,8 @@
   const scanAct = async a => {
     if (a === 'close') return scanClose();
     if (a === 'retry' || a === 'again') { const rb = scanQ('[data-sc="retry"]'); if (rb) rb.hidden = true; return scanStart(); }
-    if (a === 'flip') { Scan.facing = Scan.facing === 'environment' ? 'user' : 'environment'; return scanStart(); }
+    if (a === 'flip') { Scan.facing = Scan.facing === 'environment' ? 'user' : 'environment'; Scan.devId = null; return scanStart(); }
+    if (a === 'f-environment' || a === 'f-user') { Scan.facing = a.slice(2); Scan.devId = null; return scanStart(); }
     if (a === 'torch') { try { const tr = Scan.stream && Scan.stream.getVideoTracks()[0]; Scan.torch = !Scan.torch; await tr.applyConstraints({ advanced: [{ torch: Scan.torch }] }); } catch (e) { scanMsg('Senter tidak didukung di perangkat ini.', true); } return; }
     if (a === 'copy') { try { await navigator.clipboard.writeText(Scan.text || ''); PP.ui.toast('Teks disalin.'); } catch (e) { const t = scanQ('#scTxt'); if (t) { const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } PP.ui.toast('Tekan lama teks untuk menyalin.'); } return; }
     if (a === 'go') {
@@ -927,10 +976,11 @@
     el.innerHTML = '<div class="scan-top"><b>📷 Scan QR</b><button type="button" class="scan-btn" data-sc="close">✕ Tutup</button></div>' +
       '<div class="scan-stage"><video id="scVideo" playsinline muted autoplay></video><div id="scFrame" class="scan-frame"></div><div id="scMsg" class="scan-msg" aria-live="polite">Membuka kamera…</div></div>' +
       '<div id="scRes" class="scan-res" hidden></div>' +
-      '<div class="scan-bar"><button type="button" class="scan-btn" data-sc="retry" hidden>↻ Coba lagi</button><button type="button" class="scan-btn" data-sc="flip">🔄 Ganti kamera</button><button type="button" class="scan-btn" data-sc="torch" hidden>🔦 Senter</button>' +
+      '<div class="scan-bar"><button type="button" class="scan-btn" data-sc="retry" hidden>↻ Coba lagi</button><span class="scan-seg" role="group" aria-label="Pilih kamera"><button type="button" class="scan-btn on" data-sc="f-environment" aria-pressed="true">📷 Belakang</button><button type="button" class="scan-btn" data-sc="f-user" aria-pressed="false">🤳 Depan</button></span><select id="scCam" class="scan-sel" aria-label="Daftar kamera" hidden></select><button type="button" class="scan-btn" data-sc="torch" hidden>🔦 Senter</button>' +
       '<label class="scan-btn" for="scFile">🖼 Pilih foto</label><input type="file" id="scFile" accept="image/*" capture="environment" hidden></div>';
     document.body.appendChild(el); Scan.el = el; Scan.torch = false;
     el.addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) scanAct(b.dataset.sc); });
+    el.querySelector('#scCam').addEventListener('change', e => { Scan.devId = e.target.value || null; Scan.tried = []; scanStart(true); });
     el.querySelector('#scFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; scanPhoto(f); });
     Scan.key = e => { if (e.key === 'Escape') { e.stopPropagation(); scanClose(); } }; document.addEventListener('keydown', Scan.key, true);
     const c = el.querySelector('[data-sc="close"]'); if (c) c.focus();

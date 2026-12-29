@@ -17,24 +17,21 @@
       npcs: [['Pak Budi', 'teacher_0', 410, 790], ['Bu Sari', 'girl_0', 560, 700], ['Si Dodo', 'boy_0', 700, 650], ['Pak Tani', 'teacher_1', 860, 610], ['Aisyah', 'hijab_0', 1000, 540],
         ['Kak Rani', 'girl_3', 1120, 450], ['Pak Eko', 'teacher_2', 1190, 580], ['Dimas', 'boy_5', 1130, 730], ['Bu Wati', 'hijab_1', 1000, 860], ['Pak Joko', 'teacher_3', 1190, 960]],
       build: [['new/cottage', 480, 520, 150], ['new/m_barn', 930, 400, 150], ['new/market', 1300, 700, 120], ['new/well', 780, 480, 44], ['school', 320, 620, 140]],
-      shapes: [{ t: 'persegi', x: 700, y: 250, s: 6, k: 11 }, { t: 'pp', x: 860, y: 200, p: 10, l: 6, k: 9 }, { t: 'sku', x: 1220, y: 230, a: 3, b: 4, k: 12, sq: true },
-        { t: 'ss', x: 570, y: 300, s: 8, k: 10 }, { t: 'lingk', x: 160, y: 490, r: 5, k: 8 }, { t: 'jajar', x: 700, y: 1000, alas: 8, t2: 5, sisi: 7, k: 10 }],
-      portals: [{ x: 1360, y: 980, to: 1 }], birds: 4, butterflies: 9, animals: { kelinci: 3 }, welcome: 'Selamat datang di Desa Hobi! Temui warga yang bertanda ! dan pelajari bangun datar di tanah.' },
+      shapes: [{ t: 'hobi', x: 700, y: 250 }, { t: 'hobi_rumah', x: 860, y: 200 }, { t: 'hobi_sekolah', x: 1220, y: 230 }, { t: 'hobi_beda', x: 570, y: 300 }, { t: 'hobi_prestasi', x: 160, y: 490 }, { t: 'hobi_aman', x: 700, y: 1000 }],
+      portals: [{ x: 1360, y: 980, to: 1 }], birds: 4, butterflies: 9, animals: { kelinci: 3 }, welcome: 'Selamat datang di Desa Hobi! Temui warga yang bertanda ! dan pelajari kartu materi di tanah.' },
     { name: 'Hutan Ciri Fisik', short: 'Hutan', kind: 'forest', base: '#4f9b47', alt: '#438a3d', spawn: [150, 950], q: [5, 6, 7, 8, 9, 10, 102, 104, 107, 110, 111],
       trees: ['new/pine', 'new/tree_m', 'new/pine', 'new/tree_orange', 'new/tree_a', 'new/tree_b'], pond: [1120, 790, 280, 170],
-      npcs: [['Ranger Rimba', 'teacher_2', 320, 830], ['Bu Ratih', 'hijab_0', 460, 730], ['Kak Dimas', 'boy_0', 620, 800], ['Nenek Tuti', 'teacher_3', 780, 700], ['Hoo-Pytha', 'owl_0', 900, 830],
-        ['Pak Anton', 'teacher_0', 980, 650], ['Didit', 'boy_6', 1100, 560], ['Mbak Nisa', 'hijab_1', 1220, 450], ['Tika', 'girl_3', 1100, 340], ['Kak Lina', 'girl_0', 960, 230], ['Hoo-Sigma', 'owl_1', 1230, 200]],
+      npcs: [['Ranger Rimba', 'teacher_2', 320, 830], ['Bu Ratih', 'hijab_0', 460, 730], ['Kak Dimas', 'boy_0', 620, 800], ['Nenek Tuti', 'teacher_3', 780, 700], ['Hoo-Bijak', 'owl_0', 900, 830],
+        ['Pak Anton', 'teacher_0', 980, 650], ['Didit', 'boy_6', 1100, 560], ['Mbak Nisa', 'hijab_1', 1220, 450], ['Tika', 'girl_3', 1100, 340], ['Kak Lina', 'girl_0', 960, 230], ['Hoo-Pintar', 'owl_1', 1230, 200]],
       build: [['new/cottage', 260, 520, 120], ['new/well', 700, 560, 40], ['new/sign', 220, 900, 34]],
-      shapes: [{ t: 'sku', x: 560, y: 250, a: 5, b: 12, k: 9 }, { t: 'trap', x: 780, y: 330, a: 6, b: 10, t2: 5, k: 9 }, { t: 'belah', x: 300, y: 330, d1: 10, d2: 6, k: 9 },
-        { t: 'sku', x: 520, y: 1000, a: 8, b: 15, k: 6 }, { t: 'pp', x: 770, y: 1010, p: 12, l: 5, k: 8 }, { t: 'lingk', x: 1000, y: 1000, r: 4, k: 9 }],
+      shapes: [{ t: 'fisik', x: 560, y: 250 }, { t: 'fisik_rambut', x: 780, y: 330 }, { t: 'fisik_wajah', x: 300, y: 330 }, { t: 'fisik_tubuh', x: 520, y: 1000 }, { t: 'fisik_suku', x: 770, y: 1010 }, { t: 'fisik_hargai', x: 1000, y: 1000 }],
       portals: [{ x: 1350, y: 150, to: 2 }, { x: 70, y: 1040, to: 0 }], birds: 8, butterflies: 7, animals: { monyet: 4, kijang: 3, singa: 1, harimau: 1, gajah: 1, kelinci: 3 }, welcome: 'Hutan Ciri Fisik! Ada monyet, kijang, singa, harimau, dan gajah di sini. Mereka ramah, tapi jangan terlalu dekat.' },
     { name: 'Kota Beragam', short: 'Kota', kind: 'zipcity', W: 2560, H: 2176, PH: 96, base: '#cdbf9a', alt: '#bfb08a', spawn: [330, 482], q: [11, 12, 13, 14, 105, 108, 112, 113], birds: 0,
       trees: [], pond: null,
-      npcs: [['Pak Polisi', 'zip:polisi', 2330, 756], ['Bu Guru Maya', 'girl_0', 520, 800], ['Pak Haji', 'teacher_1', 346, 1648], ['Hoo-Pytha', 'owl_0', 1096, 1008], ['Kak Fikri', 'boy_5', 1304, 244],
+      npcs: [['Pak Polisi', 'zip:polisi', 2330, 756], ['Bu Guru Maya', 'girl_0', 520, 800], ['Pak Haji', 'teacher_1', 346, 1648], ['Hoo-Bijak', 'owl_0', 1096, 1008], ['Kak Fikri', 'boy_5', 1304, 244],
         ['Bu Dewi', 'hijab_0', 1086, 1640], ['Arsitek Bima', 'teacher_2', 1180, 910], ['Nadia', 'girl_3', 2300, 1600]],
       build: [],
-      shapes: [{ t: 'sku', x: 1376, y: 1528, a: 3, b: 4, k: 12, sq: true }, { t: 'persegi', x: 194, y: 786, s: 10, k: 7 }, { t: 'pp', x: 370, y: 770, p: 12, l: 6, k: 7 },
-        { t: 'ss', x: 1584, y: 132, s: 10, k: 8 }, { t: 'lingk', x: 2300, y: 1496, r: 5, k: 7 }, { t: 'trap', x: 212, y: 100, a: 6, b: 10, t2: 5, k: 8 }],
+      shapes: [{ t: 'agama', x: 1376, y: 1528 }, { t: 'agama_tempat', x: 194, y: 786 }, { t: 'agama_kitab', x: 370, y: 770 }, { t: 'agama_hari', x: 1584, y: 132 }, { t: 'agama_salam', x: 2300, y: 1496 }, { t: 'agama_hormat', x: 212, y: 100 }],
       portals: [{ x: 70, y: 1180, to: 1, label: 'Kembali ke Hutan' }, { x: 2490, y: 1180, to: 0, label: 'Kembali ke Desa' }, { x: 2490, y: 1560, to: 3, label: 'Ke Laut' }], welcome: 'Selamat datang di Kota Beragam! Perhatikan lampu lalu lintas, lalu seberangi jalan lewat zebra cross.' },
     { name: 'Penjelajah Laut', short: 'Laut', kind: 'sea', W: 1920, H: 1080, PH: 60, base: '#3a9be0', alt: '#2f8ad0', spawn: [150, 190], q: [200, 201, 202, 203, 205], extra: [204], birds: 0, trees: [], pond: null, build: [], shapes: [],
       npcs: [['Penjaga Pantai', 'laut:penjaga_pantai', 255, 262], ['Pak Polisi Laut', 'laut:polisi_lalu_lintas', 780, 318], ['Kapten Ferry', 'laut:kapal_ferry', 1270, 332], ['Kru Banana Boat', 'laut:pelampung_donat', 1000, 640], ['Peti Harta', 'laut:peti_harta', 1480, 700]],
@@ -82,7 +79,7 @@
   const IM = {};
   function load(name) {
     if (IM[name]) return IM[name];
-    const p = IM[name] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'assets/img/' + name + '.png'; });
+    const p = IM[name] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = (/^oxg?_/.test(name) && PP.imgSrc) ? PP.imgSrc(name) : 'assets/img/' + name + '.png'; });
     return p;
   }
   const ALL = ['new/tree_a', 'new/tree_b', 'new/tree_pink', 'new/tree_orange', 'new/tree_m', 'new/pine', 'new/bush_b', 'new/cottage', 'new/m_barn', 'new/market', 'new/well', 'new/mosque', 'new/windmill', 'new/sign', 'new/lamp', 'new/flowers', 'new/m_coin', 'school', 'castle', 'portal', 'crown', 'sparkles', 'rock_a', 'owl_0', 'owl_1', 'owl_2', 'boy_5', 'boy_6', 'girl_3', 'hijab_2',
@@ -203,7 +200,7 @@
         <button class="x-b nosfx" id="xWorld" aria-label="Ganti dunia">${PP.ico('map')}</button>
         <button class="x-b nosfx" id="xMisBtn" aria-label="Misi">${PP.ico('task')}</button>
         <button class="x-b nosfx x-on" id="xOn" aria-label="Pemain online">${PP.ico('chat')}<b class="x-cnt" id="xOnN">1</b></button>
-        <button class="x-b nosfx" id="xWard" aria-label="Lemari gaya"><span class="x-av"><img id="xWardImg" src="assets/img/${PP.me().idle}.png" alt=""></span></button>
+        <button class="x-b nosfx" id="xWard" aria-label="Lemari gaya"><span class="x-av"><img id="xWardImg" src="${PP.imgSrc(PP.me().idle)}" alt=""></span></button>
       </div>
       <div class="x-say" id="xSay" hidden></div>
       <button class="x-hint nosfx" id="xHint" hidden></button>
@@ -235,7 +232,7 @@
         const hud = () => {
           $('xCoin').textContent = ex.coins;
           const n = ids(wi).length, k = solvedIn(wi);
-          $('xMis').innerHTML = `<small>MISI AKTIF · ${PP.esc(D.name)}</small><b>${ex.done[wi] ? 'Misi selesai! Cari portal' : 'Jawab pertanyaan warga'}</b><span class="x-mbar"><i style="width:${k / n * 100}%"></i></span><em>${k}/${n} ${wi === 3 || wi === 4 ? 'pos selesai' : 'warga terbantu'}${(D.shapes || []).length ? ` · ${Object.keys(ex.seen).filter(x => x.startsWith(wi + '_')).length}/${D.shapes.length} bentuk` : ''}</em>`;
+          $('xMis').innerHTML = `<small>MISI AKTIF · ${PP.esc(D.name)}</small><b>${ex.done[wi] ? 'Misi selesai! Cari portal' : 'Jawab pertanyaan warga'}</b><span class="x-mbar"><i style="width:${k / n * 100}%"></i></span><em>${k}/${n} ${wi === 3 || wi === 4 ? 'pos selesai' : 'warga terbantu'}${(D.shapes || []).length ? ` · ${Object.keys(ex.seen).filter(x => x.startsWith(wi + '_')).length}/${D.shapes.length} kartu materi` : ''}</em>`;
         };
         hud();
 
@@ -372,7 +369,7 @@
           if (window.PPMisi) PPMisi.ev('kasus', { name: sh.title });
           const info = PP.Shapes.info(sh), key = wi + '_' + D.shapes.indexOf(sh), first = !ex.seen[key];
           if (first) { ex.seen[key] = 1; ex.coins += 3; S.save(); hud(); A.sfx('point_now'); floats.push({ x: P.x, y: P.y - PH - 8, t: 0, txt: '+3', col: '#ffe066' }); }
-          PP.ui.modal(info.html + `<p class="small muted">${first ? 'Bentuk baru dipelajari! +3 koin. ' : ''}Bentuk dipelajari di dunia ini: ${Object.keys(ex.seen).filter(x => x.startsWith(wi + '_')).length}/${D.shapes.length}</p><div class="row center"><button class="btn green" data-close>Mengerti</button></div>`);
+          PP.ui.modal(info.html + `<p class="small muted">${first ? 'Materi baru dipelajari! +3 koin. ' : ''}Kartu materi dipelajari di dunia ini: ${Object.keys(ex.seen).filter(x => x.startsWith(wi + '_')).length}/${D.shapes.length}</p><div class="row center"><button class="btn green" data-close>Mengerti</button></div>`);
         }
 
         /* --- menu jeda, dunia, misi, lemari --- */
@@ -406,7 +403,7 @@
               ${guruAvs.length ? `<p class="small muted" style="margin:8px 0 0">👩‍🏫 Karakter Guru</p><div class="x-ward">${guruAvs.map(k => `<button class="x-it ${S.data.avatar === k ? 'on' : ''}" data-av="${k}">${PP.img(PP.AV_GURU[k].idle)}<span>${PP.AV_GURU[k].name}</span></button>`).join('')}</div>` : ''}
               <p class="small muted" style="margin:8px 0 0">✨ Aksesori</p><div class="x-ward">${ITEMS.map(it => { const own = ex.owned[it.id], on = ex.equip[it.id]; return `<button class="x-it ${on ? 'on' : ''}" data-it="${it.id}">${PP.img(it.img)}<span>${it.name}</span><em>${own ? (on ? 'Dipakai' : 'Pakai') : it.price + ' koin'}</em></button>`; }).join('')}</div>
               <div class="row center"><button class="btn green" data-close>Selesai</button></div>`);
-            PP.$$('[data-av]').forEach(b => b.onclick = () => { S.data.avatar = b.dataset.av; S.save(); A.sfx('tick'); $('xWardImg').src = `assets/img/${PP.me().idle}.png`; draw(); });
+            PP.$$('[data-av]').forEach(b => b.onclick = () => { S.data.avatar = b.dataset.av; S.save(); A.sfx('tick'); $('xWardImg').src = PP.imgSrc(PP.me().idle); draw(); });
             PP.$$('[data-it]').forEach(b => b.onclick = () => {
               const it = ITEMS.find(x => x.id === b.dataset.it);
               if (!ex.owned[it.id]) { if (ex.coins < it.price) { PP.ui.toast('Koin belum cukup.', 'x'); A.sfx('wrong'); return; } ex.coins -= it.price; ex.owned[it.id] = 1; ex.equip[it.id] = 1; A.sfx('star'); hud(); }

@@ -95,13 +95,13 @@
   PP.nm = () => S.data.name || 'Petualang';
   PP.walk = function (img, frames, ms) {            // animasi jalan sederhana; return fungsi stop
     let i = 0;
-    const t = setInterval(() => { i = (i + 1) % frames.length; img.src = `assets/img/${frames[i]}.png`; }, ms || 140);
-    return () => { clearInterval(t); img.src = `assets/img/${PP.me().idle}.png`; };
+    const t = setInterval(() => { i = (i + 1) % frames.length; img.src = PP.imgSrc(frames[i]); }, ms || 140);
+    return () => { clearInterval(t); img.src = PP.imgSrc(PP.me().idle); };
   };
   PP.guide = (text, who) => {
     const owl = who === 'owl';
     return `<div class="guide hide-short ${owl ? 'is-owl' : ''}"><div class="guide-pic">${PP.img(owl ? 'owl_0' : 'teacher_0', 'bob')}</div>
-      <div class="panel guide-bubble"><b class="guide-name">${owl ? 'Hoo-Pytha' : 'Pak Guru'}</b><p>${text}</p></div></div>`;
+      <div class="panel guide-bubble"><b class="guide-name">${owl ? 'Hoo-Bijak' : 'Pak Guru'}</b><p>${text}</p></div></div>`;
   };
   PP.stars = (n, max) => { max = max || 3; let h = '<span class="stars" aria-label="' + n + ' dari ' + max + ' bintang">'; for (let i = 0; i < max; i++) h += PP.img(i < n ? 'star_gold' : 'star_silver', 'st' + (i < n ? '' : ' off')); return h + '</span>'; };
   PP.fmt = n => (Math.round(n * 100) / 100).toString().replace('.', ',');
@@ -178,7 +178,7 @@
     while (prev && /^(splash|)$/.test(prev)) prev = navTrail.pop();
     PP.go(prev || 'menu');
   };
-  const TITLES = { 'profil-guru': 'Profil Guru', integrasi: 'Integrasi Platform', offline: 'Mode Offline', lkpd: 'LKPD Proyek', buku: 'Buku Digital', ebook: 'E-Book Materi', rekap: 'Rekap Nilai', lomba: 'Rekap dan Upload', game_pesawat: 'Pesawat Pemburu', game_tetris: 'Tetris Pythagoras', rangka3d: 'Rangka Atap 3D', materi_hub: 'Materi Pembelajaran', misi: 'Misi Harian', toko: 'Toko Kostum', lencana: 'Koleksi Lencana', buatsoal: 'Buat Soal', laporan: 'Sertifikat & Rapor', pendahuluan: 'Kegiatan Pendahuluan', absen: 'Absen Kehadiran', planning: 'Planning Pembelajaran', jalur: 'Jalur Belajar', menu: 'Menu Utama', tujuan: 'Tujuan Pembelajaran', capaian: 'Capaian Pembelajaran', peta: 'Peta Petualangan', materi: 'Materi Pembelajaran', video: 'Video Animasi', eksplorasi: 'Eksplorasi Pythagoras',
+  const TITLES = { 'profil-guru': 'Profil Guru', integrasi: 'Integrasi Platform', offline: 'Mode Offline', lkpd: 'LKPD Proyek', buku: 'Buku Digital', ebook: 'E-Book Materi', rekap: 'Rekap Nilai', lomba: 'Rekap dan Upload', game_pesawat: 'Pesawat Pemburu', game_tetris: 'Tetris Pythagoras', rangka3d: 'Rangka Atap 3D', materi_hub: 'Materi Pembelajaran', misi: 'Misi Harian', toko: 'Toko Kostum', lencana: 'Koleksi Lencana', buatsoal: 'Buat Soal', laporan: 'Sertifikat & Rapor', pendahuluan: 'Kegiatan Pendahuluan', absen: 'Absen Kehadiran', planning: 'Planning Pembelajaran', jalur: 'Jalur Belajar', menu: 'Menu Utama', tujuan: 'Tujuan Pembelajaran', capaian: 'Capaian Pembelajaran', peta: 'Peta Petualangan', materi: 'Materi Pembelajaran', video: 'Video Animasi', eksplorasi: 'Eksplorasi Sahabat',
     games: 'Game dan Tantangan', jelajah: 'Jelajah Dunia', papan: 'Papan Peringkat', game: 'Game', kuis: 'Kuis Interaktif', refleksi: 'Refleksi', nilai: 'Program Penilaian', petunjuk: 'Petunjuk', profil: 'Profil', pos: 'Pos Petualangan', finish: 'FINISH',
     'upload-soal': 'Upload Soal', pengaturan: 'Pengaturan Akun', presentasi: 'Presentasi Kelas' };
 
@@ -230,7 +230,8 @@
   }
   function updateHud() {
     const me = PP.me(), scr = document.body.dataset.screen, splash = scr === 'splash';
-    PP.$('#hudPlayer').innerHTML = `<span class="hud-av">${PP.img(me.idle)}</span><span class="hud-name">${PP.esc(PP.nm())}</span>`;
+    const belum = !S.data.registered;   // karakter belum dipilih: tampilkan siluet "?", bukan karakter bawaan
+    PP.$('#hudPlayer').innerHTML = `<span class="hud-av${belum ? ' hud-av-kosong' : ''}">${belum ? '<b aria-label="Karakter belum dipilih">?</b>' : PP.img(me.idle)}</span><span class="hud-name">${PP.esc(PP.nm())}</span>`;
     PP.$('#hudLv').textContent = 'Lv ' + S.level();
     PP.$('#hudXp').style.width = (S.xpInLevel() / S.XP_PER_LEVEL * 100) + '%';
     PP.$('#hudStars').textContent = S.totalStars();
@@ -323,10 +324,10 @@
         <div class="sparks">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 73) % 100}%;animation-delay:${(i * 0.27) % 4}s"></i>`).join('')}</div>
         <div class="sp-owl"><img src="assets/img/burung_hantu.svg" alt="Burung hantu pemandu" draggable="false"></div>
         <div class="sp-main">
-          <p class="sp-tag"><b>Zona Belajar Mandiri</b><span class="sp-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="sp-t2">Aplikasi Digital Pendidikan Pancasila Interaktif<br>berbasis Navigasi Stasiun Rotasi</span></p>
-          <h1 class="sp-logo"><span class="sr-only">ZAPIN — Zona Belajar Mandiri, Aplikasi Digital Pendidikan Pancasila Interaktif</span><img class="logo-img zp-emblem" src="assets/img/zapin_lambang.svg" alt="ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"></h1>
+          <p class="sp-tag"><span class="sp-t2">Bab 3 · Aku dan Teman-Temanku</span></p>
+          <h1 class="sp-logo"><span class="sr-only">DI SAPA — Digital Interaktif Sahabat Pancasila. Belajar Bersama, Berteman Tanpa Membeda-bedakan!</span><img class="logo-img zp-emblem zp-full" src="assets/img/disapa_logo_lengkap.svg" alt="DI SAPA — Digital Interaktif Sahabat Pancasila" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"></h1>
           <p class="sp-kur">Pendidikan Pancasila · Kurikulum Merdeka · Fase A · Kelas 2 · Bab 3</p>
-          <p class="sp-sub">Zona Belajar Mandiri · Aplikasi Digital Pendidikan Pancasila Interaktif</p>
+          <p class="sp-sub">Digital Interaktif Sahabat Pancasila</p>
           <div class="speech" id="spSpeech">Selamat datang, Ananda! 👋</div>
 
           <div class="sp-btns">
@@ -617,7 +618,7 @@
       ['buku', 'Buku Digital', 'Baca seperti buku asli.', 'buku_digital', 'c14'],
       ['ebook', 'E-Book Materi', 'Baca e-book materi interaktif.', 'buku_digital', 'c14'],
       ['video', 'Video Animasi', 'Tonton penjelasan bergerak.', 'video', 'c4'],
-      ['eksplorasi', 'Eksplorasi Pythagoras', 'Ubah sisi, lihat luas persegi.', 'eksplorasi', 'c5'],
+      ['eksplorasi', 'Eksplorasi Sahabat', 'Kenali teman, hobi, dan simbol agama.', 'eksplorasi', 'c5'],
       ['games', 'Game dan Tantangan', 'Empat permainan seru.', 'games', 'c6'],
       ['desa', 'Desa Teman-Temanku', 'Jelajahi desa, temui 10 teman.', 'm_desa', 'c4'],
       ['petualangan', 'Petualangan Bab 3', 'Temui 25 tokoh dan buka lembaran buku.', 'm_petualangan', 'c5'],
@@ -633,7 +634,7 @@
       ['pengaturan', 'Pengaturan Akun', 'Ubah nama, kata sandi, kode guru.', 'pengaturan', 'c19']
     ];
     // LKPD Proyek & Integrasi Platform disembunyikan dari menu utama (bukan dihapus): rute #lkpd tetap hidup dan dibuka lewat Presentasi Kelas.
-    const HIDDEN_CARDS = ['lkpd', 'integrasi', 'buku', 'ebook', 'eksplorasi', 'video', 'scan_ar'];
+    const HIDDEN_CARDS = ['lkpd', 'integrasi', 'buku', 'ebook', 'video', 'scan_ar'];
     // Planning Pembelajaran khusus akun/karakter guru: siswa tidak melihat kartunya.
     const GURU_ONLY = ['planning', 'desa_rekap'];
     const teacherNow = PP.isTeacher();

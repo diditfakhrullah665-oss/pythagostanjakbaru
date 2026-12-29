@@ -196,33 +196,117 @@
   const whoOf = d => ({ name: nameOf(d), kelas: kelasOf(d), role: roleOf(d), school: d.sekolah || '' });
   /* ---------- layar masuk ---------- */
   const css = document.createElement('style');
-  css.textContent = '.akun .ak-ask{background:#fff3c4;border:3px solid #e0a23a;border-radius:14px;padding:10px;margin:8px 0;text-align:center}.akun .ak-net{margin-top:8px;font-size:.85rem;opacity:.85;text-align:center}.akun .ak-ok{color:#1c7a34;font-weight:800}.akun .ak-off{color:#9a5a10;font-weight:800}.pp-akdel{border:3px solid #d5442f !important}';
+  css.textContent = '.akun .ak-ask{background:#fff3c4;border:3px solid #e0a23a;border-radius:14px;padding:10px;margin:8px 0;text-align:center}.akun .ak-net{margin-top:8px;font-size:.85rem;opacity:.85;text-align:center}.akun .ak-ok{color:#1c7a34;font-weight:800}.akun .ak-off{color:#9a5a10;font-weight:800}.pp-akdel{border:3px solid #d5442f !important}.akun .ak-juri{background:#e8f6ff;border:3px dashed #2a9dc0;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:.88rem;color:#17475c}.akun .ak-juri ul{margin:4px 0 4px 18px;padding:0}.akun .ak-juri li{margin:2px 0}.akun .ak-juri small{opacity:.8}';
   document.head.appendChild(css);
+  { const c2 = document.createElement('style'); c2.id = 'ak2-css'; c2.textContent = `
+  .akun .ak2-head{text-align:center;margin:0 0 6px}.akun .ak2-head .h-title{margin:0}.akun .ak2-head p{margin:2px 0 0;font-weight:700;color:#7a4a1f;font-size:clamp(.78rem,1.9vh,.95rem)}
+  .akun .ak2-juri{margin:6px auto 8px;padding:5px 12px;max-width:560px;font-size:clamp(.74rem,1.8vh,.88rem);background:#eaf7ff;border:2px dashed #3aa6c8;border-radius:12px;color:#17475c}
+  .akun .ak2-juri summary{cursor:pointer;font-weight:800;list-style:none}.akun .ak2-juri summary::-webkit-details-marker{display:none}.akun .ak2-juri p{margin:4px 0 0}
+  .akun .ak2-grid{display:grid;grid-template-columns:minmax(190px,.9fr) 1.3fr;gap:clamp(8px,2vw,18px);align-items:start}
+  .akun .ak2-pick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:18px;border:3px solid #e0a23a;background:linear-gradient(#fff9e6,#ffe9b0);box-shadow:inset 0 2px 0 #fff,0 3px 0 rgba(120,70,20,.25)}
+  .akun .ak2-stage{position:relative;width:100%;height:clamp(84px,19vh,150px);display:flex;align-items:flex-end;justify-content:center;border-radius:14px;background:radial-gradient(circle at 50% 70%,#fff 0,#cdeeff 42%,#8fd0f0 100%);overflow:hidden}
+  .akun .ak2-pl{position:absolute;bottom:4px;left:50%;width:56%;height:12px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.3),transparent 70%)}
+  .akun .ak2-big{position:relative;z-index:2;height:88%;display:flex;align-items:flex-end;animation:ak2Bob 2.6s ease-in-out infinite}
+  .akun .ak2-big img{height:100%;width:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2))}.akun .ak2-big.pop{animation:ak2Pop .5s cubic-bezier(.2,1.5,.4,1),ak2Bob 2.6s .5s ease-in-out infinite}
+  .akun .ak2-q{font:900 clamp(2rem,8vh,3.4rem) Nunito,system-ui,sans-serif;color:#5aa7c9;align-self:center;animation:ak2Bob 2s ease-in-out infinite}
+  .akun .ak2-sp{position:absolute;color:#ffd23d;font-style:normal;font-size:14px;animation:ak2Tw 2s ease-in-out infinite;z-index:1}.akun .s1{left:14%;top:16%}.akun .s2{right:14%;top:26%;animation-delay:.7s}.akun .s3{left:22%;top:52%;animation-delay:1.3s;color:#ff8fab}
+  .akun .ak2-nm{font:900 clamp(.85rem,2.2vh,1.05rem) Nunito,system-ui,sans-serif;color:#7a2a12}
+  .akun .ak2-pickbtn{margin-top:6px;font-weight:900}
+  .akun .ak2-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+  .akun .ak2-chip{width:clamp(34px,7.6vh,46px);height:clamp(34px,7.6vh,46px);padding:2px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 25%,#fff,#bfe3f5);box-shadow:0 0 0 2px #6a9db8,0 3px 0 rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transition:transform .15s}
+  .akun .ak2-chip img{height:112%;width:auto;image-rendering:pixelated;margin-bottom:-4px}.akun .ak2-chip:hover{transform:translateY(-2px) scale(1.08)}
+  .akun .ak2-chip.on{box-shadow:0 0 0 3px #ff8a1f,0 0 10px 2px rgba(255,160,40,.8);transform:scale(1.12);background:radial-gradient(circle at 35% 25%,#fffbe0,#ffd36e)}
+  .akun .ak2-fields .fld{margin:0 0 7px}.akun .ak2-fields .fld>span{font-size:clamp(.8rem,2vh,.95rem)}.akun .ak2-fields input{padding:clamp(6px,1.4vh,10px) 12px}
+  .akun .ak2-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.akun .ak2-two:has(label:only-child){grid-template-columns:1fr}.akun .ak2-fields small{font-weight:600;opacity:.7;margin-left:4px}
+  .akun .ak2-go{min-width:130px;font-size:1.05rem}
+  @keyframes ak2Bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes ak2Pop{0%{transform:scale(.4) translateY(10px)}100%{transform:none}}@keyframes ak2Tw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+  @media (max-width:640px){.akun .ak2-grid{grid-template-columns:1fr}.akun .ak2-stage{height:clamp(80px,16vh,120px)}}
+  @media (prefers-reduced-motion:reduce){.akun .ak2-big,.akun .ak2-sp,.akun .ak2-q{animation:none!important}}`; document.head.appendChild(c2); }
+  function stopTutor() { try { window.PPTutor && PPTutor.stop(); } catch (e) { } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } try { window.PPA11y && PPA11y.stop && PPA11y.stop(); } catch (e) { } }
+
+  const AK3CSS = `
+  .akun .ak2-head{position:relative;text-align:center;padding:2px 0 6px}.akun .ak2-head p{margin:0}.akun .ak2-fields .fld>span{display:block;white-space:nowrap}.akun .ak2-fields .fld>span small{display:inline!important}
+  .akun .ak3-ttl{margin:2px 0 4px;color:#1B5FB0!important;-webkit-text-fill-color:#1B5FB0;background:none!important;-webkit-text-stroke:0;text-shadow:0 2px 0 #fff,0 4px 0 rgba(255,159,28,.55),0 6px 10px rgba(14,47,90,.3);animation:ak3Tt 3s ease-in-out infinite}
+  @keyframes ak3Tt{50%{transform:scale(1.04)}}
+  @keyframes ak3Sh{to{background-position:250% 0}}
+  .akun .ak3-fl{position:absolute;font-style:normal;font-size:clamp(16px,3.4vh,26px);animation:ak3Fl 4s ease-in-out infinite;opacity:.9;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+  .akun .ak3-fl.f1{left:4%;top:0}.akun .ak3-fl.f2{right:4%;top:2px;animation-delay:-1s}.akun .ak3-fl.f3{left:3%;top:46%;animation-delay:-2s}.akun .ak3-fl.f4{right:3%;top:48%;animation-delay:-3s}
+  @keyframes ak3Fl{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(10deg)}}
+  .akun .ak2-pick{animation:ak3In .6s cubic-bezier(.2,1.3,.4,1) both}.akun .ak2-fields .fld{animation:ak3In .5s ease both}.akun .ak2-fields .fld:nth-child(2){animation-delay:.08s}.akun .ak2-fields .fld:nth-child(3){animation-delay:.16s}
+  @keyframes akShake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}.ak-shake{animation:akShake .6s ease 1;outline:3px solid #ff5a5a;outline-offset:3px}
+@keyframes ak3In{from{transform:translateY(14px) scale(.97)}to{transform:none}}
+  .akun .ak3-i{font-style:normal;margin-right:5px;display:inline-block;animation:ak3Pop 3s ease-in-out infinite}
+  @keyframes ak3Pop{0%,90%,100%{transform:scale(1)}95%{transform:scale(1.3) rotate(-8deg)}}
+  .akun .ak2-fields input{border-radius:14px;transition:box-shadow .25s,transform .25s,border-color .25s}
+  .akun .ak2-fields input:focus{outline:0;border-color:#ff9f1c;box-shadow:0 0 0 4px rgba(255,159,28,.28),0 6px 14px rgba(27,95,176,.18);transform:translateY(-1px)}
+  .akun .ak3-guide{margin-top:8px;padding:9px 12px 10px;border-radius:16px;border:2px solid #7cc4f5;background:linear-gradient(160deg,#eaf6ff,#fff7d6);box-shadow:inset 0 2px 0 #fff,0 4px 0 rgba(27,95,176,.2);animation:ak3In .6s .25s ease both}
+  .akun .ak3-gh{display:flex;align-items:center;gap:7px;color:#0E2F5A;font-size:clamp(.82rem,2vh,.98rem)}
+  .akun .ak3-bulb{font-size:1.25em;animation:ak3Bulb 1.8s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffd23f)}@keyframes ak3Bulb{50%{transform:scale(1.2) rotate(8deg);filter:drop-shadow(0 0 12px #ffb02e)}}
+  .akun .ak3-badge{margin-left:auto;padding:2px 9px;border-radius:99px;background:#43a047;color:#fff;font-size:.68rem;font-weight:900;box-shadow:0 2px 0 #2d7a31}
+  .akun .ak3-guide ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+  .akun .ak3-guide li{display:flex;gap:8px;align-items:flex-start;font-size:clamp(.72rem,1.75vh,.84rem);line-height:1.35;color:#23406b}
+  .akun .ak3-guide li em{font-style:normal;flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(27,95,176,.25);font-size:.95rem}
+  .akun .ak3-guide li.rec em{background:#ffe27a;animation:ak3Bulb 2s ease-in-out infinite}
+  .akun .ak3-juri{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;padding:6px 8px 6px 10px;border-radius:12px;background:#fff;border:2px dashed #ff9f1c;font-size:clamp(.72rem,1.75vh,.84rem);color:#0E2F5A}
+  .akun .ak3-juri code{padding:1px 7px;border-radius:7px;background:#0E2F5A;color:#ffe27a;font-weight:900;letter-spacing:1px}
+  .akun .ak3-fill{position:relative;overflow:hidden;padding:5px 12px;border-radius:99px;border:2px solid #fff;cursor:pointer;color:#fff;font:900 .78rem Nunito,system-ui,sans-serif;background:linear-gradient(#ff9a4d,#f2570c);box-shadow:0 3px 0 #a8380a;animation:ak3Pu 1.6s ease-in-out infinite}
+  .akun .ak3-fill::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:ak3Sw 2.2s linear infinite}
+  .akun .ak3-fill.done{background:linear-gradient(#5fd068,#2f9a3c);box-shadow:0 3px 0 #1e6e28;animation:none}
+  @keyframes ak3Pu{50%{transform:scale(1.07)}}@keyframes ak3Sw{to{left:120%}}
+  .akun .ak2-go{box-shadow:0 5px 0 #1e6e28,0 10px 16px rgba(30,110,40,.35),inset 0 3px 0 rgba(255,255,255,.45);transition:transform .15s}.akun .ak2-go:hover{transform:translateY(-2px) scale(1.04)}
+  @media (prefers-reduced-motion:reduce){.akun .ak3-ttl,.akun .ak3-fl,.akun .ak3-i,.akun .ak3-bulb,.akun .ak3-fill,.akun .ak3-guide li.rec em{animation:none!important}}`;
   function loginScreen(role) {
     const guru = role === 'guru';
     return {
       html: `<div class="wrap narrow"><div class="panel fill pad scrollbox reg akun">
-        <h2 class="h-title">Masuk Akun ${guru ? 'Guru' : 'Penjelajah'}</h2>
-        ${PP.guide('Isi nama dan sekolah. Huruf besar atau kecil bebas. Kalau kamu sudah pernah terdaftar, akun lamamu langsung dipakai, tanpa memilih karakter lagi.')}
+        <div class="ak2-head"><i class="ak3-fl f1">⭐</i><i class="ak3-fl f2">📚</i><i class="ak3-fl f3">🌈</i><i class="ak3-fl f4">✏️</i><h2 class="h-title ak3-ttl">${guru ? '🎓' : '🧭'} Masuk ${guru ? 'Guru' : 'Penjelajah'}</h2><p>Isi nama &amp; sekolah, pilih karakter, lalu masuk.</p></div>
+
         <form id="akForm" autocomplete="off" novalidate>
-          <label class="fld"><span>${guru ? 'Nama guru' : 'Nama lengkap'} <b class="req">*</b></span><input id="akNama" maxlength="40" placeholder="Tulis namamu" required></label>
-          ${guru ? '' : '<label class="fld"><span>Kelas <b class="req">*</b></span><input id="akKelas" maxlength="12" placeholder="Contoh: 8A atau VIII A" required></label>'}
-          <label class="fld"><span>Nama sekolah <b class="req">*</b></span><input id="akSek" maxlength="60" placeholder="Contoh: SMP Negeri 1 Pekanbaru" required></label>
-          <label class="fld"><span>PIN akun (4–8 angka) <small>— kosongkan kalau tidak pakai PIN</small></span><input id="akPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Opsional. Akun baru: buat PIN agar datamu terkunci"></label>
-          ${window.PPNet && PPNet.configured() ? `<label class="fld"><span>Kode Ruang Kelas <small>— dari gurumu, kosongkan untuk server umum</small></span><input id="akRoom" maxlength="10" value="${esc(PPNet.room() !== PPNet.defaultRoom() && PPNet.room() || PPNet.fromUrl())}" placeholder="Contoh: KELAS8A" autocapitalize="characters" spellcheck="false"></label>` : ''}
+         <div class="ak2-grid">
+          <div class="ak2-pick" id="akPick">
+            <div class="ak2-stage"><i class="ak2-sp s1">✦</i><i class="ak2-sp s2">✦</i><i class="ak2-sp s3">★</i><div class="ak2-big" id="akBig"><span class="ak2-q">?</span></div><div class="ak2-pl"></div></div>
+            <div class="ak2-nm" id="akNm">Pilih karakter</div>
+            <button type="button" class="btn ak2-pickbtn" id="akPickBtn">🎭 Pilih Karakter</button>
+          </div>
+          <div class="ak2-fields">
+          <label class="fld"><span><em class="ak3-i">👤</em>${guru ? 'Nama guru' : 'Nama lengkap'} <b class="req">*</b></span><input id="akNama" maxlength="40" placeholder="Tulis namamu" required></label>
+          ${guru ? '' : '<label class="fld"><span><em class="ak3-i">🎒</em>Kelas <b class="req">*</b></span><input id="akKelas" maxlength="12" placeholder="Contoh: 2A" required></label>'}
+          <label class="fld"><span><em class="ak3-i">🏫</em>Nama sekolah <b class="req">*</b></span><input id="akSek" maxlength="60" placeholder="Contoh: SD Negeri 1 Pekanbaru" required></label>
+          <div class="ak2-two">
+          <label class="fld"><span><em class="ak3-i">🔐</em>PIN <small>opsional</small></span><input id="akPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4–8 angka"></label>
+          ${window.PPNet && PPNet.configured() ? `<label class="fld"><span><em class="ak3-i">🚪</em>Kode ruang <small>opsional</small></span><input id="akRoom" maxlength="10" value="${esc(PPNet.room() !== PPNet.defaultRoom() && PPNet.room() || PPNet.fromUrl())}" placeholder="Kosong = umum" autocapitalize="characters" spellcheck="false"></label>` : ''}
+          </div>
+          <div class="ak3-guide" id="akGuide">
+            <div class="ak3-gh"><span class="ak3-bulb">💡</span><b>Panduan singkat</b><span class="ak3-badge">Boleh dikosongkan</span></div>
+            <ul>
+              <li><em>🔐</em><span><b>PIN</b> mengunci akunmu supaya aman. Tidak diisi pun <b>tetap bisa masuk</b>.</span></li>
+              <li><em>🚪</em><span><b>Kode ruang</b> menyatukan satu kelas secara online. Yang kodenya sama <b>saling terhubung</b> (papan peringkat, tugas, dan lain-lain). Kosong = ruang umum.</span></li>
+              <li class="rec"><em>⭐</em><span><b>Disarankan</b> mengisi kode ruang agar terhubung ke server online dengan teman satu kelas.</span></li>
+            </ul>
+            <div class="ak3-juri"><span>🎓 <b>Juri &amp; pengunjung:</b> PIN dan kode ruang <code>230297</code></span><button type="button" class="ak3-fill" id="akFill">✨ Isi otomatis</button></div>
+          </div>
+          </div></div>
           <p class="err" id="akErr" hidden></p><div class="ak-ask" id="akAsk" hidden></div>
-          <div class="row center"><button class="btn green" type="submit" id="akGo">Masuk</button><button class="btn" type="button" data-go="splash">Kembali</button></div>
+          <div class="row center"><button class="btn green ak2-go" type="submit" id="akGo">Masuk ▶</button><button class="btn" type="button" data-go="splash">Kembali</button></div>
           <p class="ak-net" id="akNet"></p>
         </form></div></div>`,
       mount(root) {
         const $ = s => root.querySelector(s), err = m => { const e = $('#akErr'); e.textContent = m; e.hidden = !m; };
         $('#akNet').innerHTML = online() ? '<span class="ak-ok">☁ Terhubung ke server. Akunmu tersimpan aman di sana.</span>' : '<span class="ak-off">📴 Server belum aktif. Akun disimpan di perangkat ini.</span>';
+        { const f = $('#akFill'); if (f) f.addEventListener('click', () => { $('#akPin').value = '230297'; const r = $('#akRoom'); if (r) r.value = '230297'; try { PPAudio.sfx('tick'); } catch (x) { } PP.ui.toast('PIN & kode ruang 230297 terisi ✓'); f.classList.add('done'); f.textContent = '✓ Terisi'; }); }
+        if (!document.getElementById('ak3css')) { const c3 = document.createElement('style'); c3.id = 'ak3css'; c3.textContent = AK3CSS; document.head.appendChild(c3); }
+        let pilih = '';   // karakter yang dipilih di formulir ini
+        const AVS = guru ? PP.AV_GURU : PP.AV, big = $('#akBig'), nmEl = $('#akNm');
+        const setAv = k => { pilih = k;           big.innerHTML = PP.img(AVS[k].idle); $('#akPickBtn').textContent = '🎭 Ganti Karakter'; big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); nmEl.textContent = AVS[k].name; try { PPAudio.sfx('tick'); } catch (e) { } };
+        const bukaPilih = async () => { if (!window.PPOXPick) return; const r = await PPOXPick.open({ guru, key: pilih || '', nama: $('#akNama').value }); if (!r) return; if (r.nama) { $('#akNama').value = r.nama; } setAv(r.key); };
+        $('#akPickBtn').addEventListener('click', bukaPilih); big.style.cursor = 'pointer'; big.addEventListener('click', bukaPilih);
+        { const cur = S.data.avatar; if (cur && AVS[cur] && !(/^(ox_|oxg_)/.test(cur) === false && false)) { setAv(cur); } }
         const rm = $('#akRoom'); if (rm) rm.addEventListener('input', e => { e.target.value = PPNet.normRoom(e.target.value); });
         const pakaiRuang = () => { if (rm) PPNet.setRoom(PPNet.normRoom(rm.value) || PPNet.defaultRoom()); try { window.PPServer && PPServer.join(); } catch (x) { } };   // dipakai setelah masuk / sebelum mendaftar
         const next = () => { const n = PP.ctx.afterProfile; PP.ctx.afterProfile = null; PP.go(n || 'menu'); };
         const enter = async (r, key, sk, who) => {
           const pin = $('#akPin').value.trim(), res = await adopt(r, key, sk, pin);
-          if (res === true) { PP.ui.toast('Selamat datang kembali, ' + PP.nm() + '!'); S.data._akun.l = Date.now(); pakaiRuang(); logEvent('masuk', whoOf(S.data)); rosterPut(true); next(); }
+          if (res === true) { if (pilih && AVS[pilih]) { S.data.avatar = pilih; try { S.save(); } catch (x) { } } PP.ui.toast('Selamat datang kembali, ' + PP.nm() + '!'); S.data._akun.l = Date.now(); pakaiRuang(); logEvent('masuk', whoOf(S.data)); rosterPut(true); next(); }
           else if (res === 'pin') { err('Akun ini dilindungi PIN. Isi PIN-nya dulu.'); $('#akPin').focus(); }
           else if (res === 'salah') { logEvent('pin_salah', who || {}); err('PIN salah, atau data akun dipalsukan. Coba lagi.'); $('#akPin').select(); }
           else err('Data akun rusak. Daftar baru saja.');
@@ -231,11 +315,11 @@
           e.preventDefault(); const nm = $('#akNama').value.trim(), sk0 = $('#akSek').value.trim(), kl = guru ? '' : ($('#akKelas').value.trim());
           if (!nm) { err('Nama belum diisi.'); $('#akNama').focus(); return; } if (!guru && !kl) { err('Kelas belum diisi.'); $('#akKelas').focus(); return; } if (!sk0) { err('Nama sekolah belum diisi.'); $('#akSek').focus(); return; }
           if (rm && rm.value && !PPNet.validRoom(PPNet.normRoom(rm.value))) { err('Kode ruangan harus 3–10 huruf atau angka.'); rm.focus(); return; }
-          err(''); $('#akAsk').hidden = true; const go = $('#akGo'); go.disabled = true; go.textContent = 'Memeriksa…';
+          err(''); $('#akAsk').hidden = true; const go = $('#akGo'); go.disabled = true; go.textContent = 'Memeriksa…'; stopTutor();
           let res; try { res = await find(role, nm, sk0, kl); } catch (x) { res = null; }
-          go.disabled = false; go.textContent = 'Masuk'; if (!res) { err('Gagal memeriksa akun. Coba lagi.'); return; }
+          go.disabled = false; go.textContent = 'Masuk ▶'; if (!res) { err('Gagal memeriksa akun. Coba lagi.'); return; }
           const pin0 = $('#akPin').value.trim();
-          const register = () => { if (pin0 && !validPin(pin0)) { err('PIN harus 4 sampai 8 angka.'); $('#akPin').focus(); return; } PP.ctx.akunStage = { role, name: nm, school: sk0, kelas: kl, pin: pin0 }; pakaiRuang(); PP.go(guru ? 'profil-guru' : 'profil'); };
+          const register = () => { if (!pilih || !AVS[pilih]) { err('Pilih karakter dulu, ya. Tekan tombol “Pilih Karakter”, baru bisa masuk.'); try { const pb = $('#akPickBtn'); pb.scrollIntoView({ block: 'center', behavior: 'smooth' }); pb.classList.remove('ak-shake'); void pb.offsetWidth; pb.classList.add('ak-shake'); setTimeout(() => pb.classList.remove('ak-shake'), 900); pb.focus(); } catch (x) { } return; } if (pin0 && !validPin(pin0)) { err('PIN harus 4 sampai 8 angka.'); $('#akPin').focus(); return; } PP.ctx.akunStage = { role, name: nm, school: sk0, kelas: kl, pin: pin0, av: pilih }; pakaiRuang(); PP.go(guru ? 'profil-guru' : 'profil'); };
           if (res.exact) {
             if (MODE() === 'tolak' && !res.rec.e && !res.local) {        // akun sudah ada & bukan dari perangkat ini → pendaftaran ganda ditolak
               logEvent('ditolak', { name: nm, kelas: kl, role, school: sk0 }); err('Akun dengan nama' + (guru ? '' : ' dan kelas') + ' ini sudah ada, jadi pendaftaran ganda ditolak. Kalau itu akunmu, masuk dari perangkat yang dulu dipakai, atau minta guru menghapus akun lama.'); return;
@@ -260,7 +344,15 @@
         if (!st || st.role !== role) return loginScreen(role);
         S.data.name = st.name; S.data.sekolah = st.school; if (role === 'guru') S.data.guruNama = st.name; else if (st.kelas) S.data.kelas = st.kelas;       // isi otomatis di formulir pendaftaran
       }
-      return o.apply(this, arguments);
+      const av0 = PP.ctx.akunStage && PP.ctx.akunStage.av; if (PP.ctx.akunStage) PP.ctx.akunStage.av = '';
+      const r = o.apply(this, arguments);
+      if (av0 && r && typeof r === 'object') { const om = r.mount; r.mount = function (root) {
+        const out = om ? om.apply(this, arguments) : undefined;
+        setTimeout(() => { try { const rad = root.querySelector('input[name=' + (role === 'guru' ? 'avG' : 'av') + '][value="' + av0 + '"]'); if (!rad) return;
+          rad.checked = true; rad.dispatchEvent(new Event('change', { bubbles: true }));
+          const f = root.querySelector(role === 'guru' ? '#pfGForm' : '#pfForm'); if (f && f.requestSubmit) f.requestSubmit(); } catch (e) { } }, 80);
+        return out; }; }
+      return r;
     };
   }
   wrapProfile('profil', 'siswa'); wrapProfile('profil-guru', 'guru');

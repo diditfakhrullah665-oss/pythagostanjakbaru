@@ -4,7 +4,8 @@
 (function () {
   const S = PPStore, A = PPAudio;
   PP.screens = PP.screens || {};
-  const N = () => PP.QUIZ.length;
+  const QZ = () => PP.QUIZ_CAMPUR || PP.QUIZ;
+  const N = () => QZ().length;
 
   function predikat(score) { return S.predikat(score); }
   function mmss(s) { s = Math.max(0, s); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
@@ -18,13 +19,13 @@
     inst.html = '<div class="wrap narrowish"><div class="panel fill pad" id="qz"></div></div>';
     inst.mount = function (root) {
       const box = PP.$('#qz', root); const q = S.data.quiz;
-      const draft = q.draft;
-      const lv = PP.QUIZ.reduce((o, x) => (o[x.lv] = (o[x.lv] || 0) + 1, o), {});
+      const draft = q.draft && q.draft.ans && q.draft.ans.length === N() ? q.draft : null;
+      const lv = QZ().reduce((o, x) => (o[x.lv] = (o[x.lv] || 0) + 1, o), {});
 
       const intro = () => {
         const best = q.best;
         box.innerHTML = `<div class="qz-intro"><h2 class="h-title">Kuis Interaktif</h2>
-          <p style="margin:0">${N()} soal pilihan ganda: ${Object.keys(lv).map(k => lv[k] + ' ' + k.toLowerCase()).join(', ')}. Satu soal tampil pada satu waktu, jawaban tersimpan otomatis, pembahasan muncul setelah selesai.</p>
+          <p style="margin:0">${N()} soal campuran (teks, gambar, dan puzzle): ${Object.keys(lv).map(k => lv[k] + ' ' + k.toLowerCase()).join(', ')}. Satu soal tampil pada satu waktu, jawaban tersimpan otomatis, pembahasan muncul setelah selesai.</p>
           ${best ? `<p class="pill big">Nilai terbaik: ${best.score} · ${predikat(best.score).t}</p>` : ''}
           <div class="live-box" id="qLive" hidden></div>
           <label class="fld">Waktu pengerjaan
@@ -64,17 +65,18 @@
           result(res, auto, net);
         };
         const draw = () => {
-          const it = PP.QUIZ[st.idx], sel = st.ans[st.idx], answered = st.ans.filter(a => a != null).length;
+          const it = QZ()[st.idx], sel = st.ans[st.idx], answered = st.ans.filter(a => a != null).length;
           try { window.PPServer && PPServer.quizProgress(st.idx + 1, N(), answered); } catch (e) {}
           box.innerHTML = `<div class="qz-top"><span class="pill">Soal ${st.idx + 1}/${N()}</span><span class="pill lv-${it.lv}">${it.lv}</span><span class="pill">Terjawab ${answered}/${N()}</span>${st.end ? `<span class="pill timer" id="qTimer">${mmss(Math.ceil((st.end - Date.now()) / 1000))}</span>` : '<span class="pill">Tanpa timer</span>'}</div>
             <div class="bar"><i style="width:${answered / N() * 100}%"></i></div>
             ${askHTML(it)}
-            <div class="opts grid2 qz-opts">${it.o.map((o, k) => `<button class="opt nosfx ${sel === k ? 'sel' : ''}" style="--d:${k * 70}ms" data-k="${k}"><span class="ol">${'ABCD'[k]}</span>${o}</button>`).join('')}</div></div></div>
+            ${window.PPSoal && PPSoal.isPuzzle(it) ? '<div class="qz-pz" id="qPz"></div>' : window.PPSoal ? PPSoal.optsHTML(it, sel, 'ABCD') : ''}</div></div>
             <nav class="qnav" aria-label="Nomor soal">${st.ans.map((a, k) => `<button class="qn nosfx ${k === st.idx ? 'cur' : ''} ${a != null ? 'done' : ''}" data-i="${k}" aria-label="Soal ${k + 1}${a != null ? ' sudah dijawab' : ''}">${k + 1}</button>`).join('')}</nav>
             <div class="row between"><button class="btn" id="qPrev" ${st.idx === 0 ? 'disabled' : ''}>◀ Sebelumnya</button><button class="btn sm gold" id="qDone2">Selesai</button>
               ${st.idx < N() - 1 ? '<button class="btn green" id="qNext">Berikutnya ▶</button>' : '<button class="btn blue" id="qDone">Kirim</button>'}</div>
 `;
           rafiTalk(box);
+          if (window.PPSoal && PPSoal.isPuzzle(it)) PPSoal.mountPuzzle(PP.$('#qPz', box), it, sel === it.a, () => { st.ans[st.idx] = it.a; persist(); PP.ui.confetti && PP.ui.confetti(14); });
           PP.$$('.opt', box).forEach(b => b.onclick = () => { st.ans[st.idx] = +b.dataset.k; persist(); A.sfx('quizSelect'); draw(); });
           PP.$$('.qn', box).forEach(b => b.onclick = () => { st.idx = +b.dataset.i; persist(); A.sfx('tick'); draw(); });
           const go = d => () => { st.idx = Math.max(0, Math.min(N() - 1, st.idx + d)); persist(); draw(); };
@@ -98,17 +100,18 @@
       };
 
       const practice = mode => {
-        const POOL = mode === 'bank' && window.PPBank ? PPBank.pool().sort(() => Math.random() - .5).slice(0, 15) : mode === 'auto' && window.PPGen ? PPGen.batch(10, Math.floor(Math.random() * 4e9)) : PP.QUIZ, PN = () => POOL.length;
+        const POOL = mode === 'bank' && window.PPBank ? PPBank.pool().sort(() => Math.random() - .5).slice(0, 15) : mode === 'auto' && window.PPGen ? PPGen.batch(10, Math.floor(Math.random() * 4e9)) : QZ(), PN = () => POOL.length;
         if (!POOL.length) { PP.ui.toast('Belum ada soal untuk latihan ini.'); return intro(); }
         let i = 0, ok = 0, checked = false, pick = null;
         const draw = () => {
           const it = POOL[i]; checked = false; pick = null;
           box.innerHTML = `<div class="qz-top"><span class="pill">Latihan ${i + 1}/${PN()}</span><span class="pill lv-${it.lv}">${it.lv}</span><span class="pill">Benar ${ok}</span></div>
             <div class="bar"><i style="width:${i / PN() * 100}%"></i></div>${askHTML(it)}
-            <div class="opts grid2 qz-opts">${it.o.map((o, k) => `<button class="opt nosfx" style="--d:${k * 70}ms" data-k="${k}"><span class="ol">${'ABCDE'[k]}</span>${o}</button>`).join('')}</div>
+            ${window.PPSoal && PPSoal.isPuzzle(it) ? '<div class="qz-pz" id="qPz"></div>' : window.PPSoal ? PPSoal.optsHTML(it, -1, 'ABCDE') : ''}
             <div class="qz-fb" id="pFb" aria-live="polite">${OPEN[i % OPEN.length]}</div></div></div>
             <div class="row between"><button class="btn sm" id="pExit">Keluar</button><button class="btn blue" id="pCheck" disabled>Periksa</button></div>`;
           rafiTalk(box);
+          if (window.PPSoal && PPSoal.isPuzzle(it)) PPSoal.mountPuzzle(PP.$('#qPz', box), it, false, () => { pick = it.a; PP.$('#pCheck').disabled = false; PP.$('#pCheck').click(); });
           if (window.PPHint) PPHint.attach(box, it, { id: 'p' + i, free: true, opts: () => PP.$$('.opt', box), after: () => PP.$('.qz-opts', box) });
           PP.$$('.opt', box).forEach(b => b.onclick = () => { if (checked || b.disabled) return; pick = +b.dataset.k; PP.$$('.opt', box).forEach(x => x.classList.toggle('sel', x === b)); PP.$('#pCheck').disabled = false; A.sfx('quizSelect'); });
           PP.$('#pExit').onclick = intro;
@@ -127,7 +130,7 @@
 
       const grade = st => {
         let correct = 0, wrong = 0, blank = 0;
-        st.ans.forEach((a, i) => { if (a == null) blank++; else if (a === PP.QUIZ[i].a) correct++; else wrong++; });
+        st.ans.forEach((a, i) => { if (a == null) blank++; else if (a === QZ()[i].a) correct++; else wrong++; });
         return { score: Math.round(correct / N() * 100), correct, wrong, blank, total: N(), ans: st.ans.slice(), date: Date.now() };
       };
 
@@ -143,7 +146,7 @@
           <div class="review scrollbox" id="rvBox" style="flex:1"></div>
           <div class="row between" style="margin:4px 0 0"><button class="btn sm" id="rvPrev">◀</button><button class="btn green sm" id="qAgain">Ulangi Kuis</button><button class="btn sm" data-go="${PPNet.configured() ? 'papan' : 'nilai'}">${PPNet.configured() ? 'Peringkat' : 'Penilaian'}</button><button class="btn sm" id="rvNext">▶</button></div></div>`;
         const drawRv = () => {
-          const it = PP.QUIZ[ri], a = res.ans[ri], ok = a === it.a;
+          const it = QZ()[ri], a = res.ans[ri], ok = a === it.a;
           PP.$('#rvPos').textContent = (ri + 1) + ' / ' + N();
           PP.$('#rvBox').innerHTML = `<article class="rv ${a == null ? 'blank' : ok ? 'ok' : 'no'}"><h4>${ri + 1}. ${it.q} <span class="pill lv-${it.lv}">${it.lv}</span></h4>
             <p class="small">Jawabanmu: <b>${a == null ? 'tidak dijawab' : 'ABCD'[a] + '. ' + it.o[a]}</b> ${ok ? '✓' : ''}</p>

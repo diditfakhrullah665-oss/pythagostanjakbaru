@@ -120,7 +120,7 @@
     function renderDaftar() {
       stopCam();
       const body = $('#fcBody'); if (!body) return;
-      if (!api.kelas()) { body.innerHTML = '<p class="small" style="text-align:center">Pilih kelas SMP dulu.</p>'; return; }
+      if (!api.kelas()) { body.innerHTML = '<p class="small" style="text-align:center">Pilih kelas dulu.</p>'; return; }
       const sis = api.siswa();
       if (!sis.length) { body.innerHTML = '<p class="small" style="text-align:center">Daftar siswa kelas ini masih kosong. Tambahkan nama di <b>Absen Manual</b> (atau impor dari pemain) lebih dulu.</p>'; return; }
       rosterSig = sis.map(x => x.id + x.nama).join('|');
@@ -167,7 +167,7 @@
     /* ---------- tampilan: PINDAI ---------- */
     function renderScan() {
       const body = $('#fcBody'); if (!body) return;
-      if (!api.kelas()) { body.innerHTML = '<p class="small" style="text-align:center">Pilih kelas SMP dulu.</p>'; return; }
+      if (!api.kelas()) { body.innerHTML = '<p class="small" style="text-align:center">Pilih kelas dulu.</p>'; return; }
       const sis = api.siswa();
       if (!sis.length) { body.innerHTML = '<p class="small" style="text-align:center">Daftar siswa kelas ini masih kosong. Tambahkan di <b>Absen Manual</b> lebih dulu.</p>'; return; }
       body.innerHTML = `${enrolled().length ? '' : '<div class="fc-tip warn">Belum ada wajah terdaftar untuk kelas ini. Buka tab <b>Daftarkan Wajah</b> dulu.</div>'}

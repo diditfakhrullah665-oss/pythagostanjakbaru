@@ -1,5 +1,5 @@
-/* DATA DUNIA ZAPIN - setiap NPC memegang satu fitur aplikasi. Bicara dengan NPC lalu pilih "Ya, ke sana!"
-   untuk membuka fitur aslinya di ZAPIN. Ubah nama, teks, atau posisi (x,y dalam tile) di daftar NPCS. */
+/* DATA DUNIA DI SAPA - setiap NPC memegang satu fitur aplikasi. Bicara dengan NPC lalu pilih "Ya, ke sana!"
+   untuk membuka fitur aslinya di DI SAPA. Ubah nama, teks, atau posisi (x,y dalam tile) di daftar NPCS. */
 const FASE={
  pendahuluan:{nama:'Zona Mulai',warna:'#2f8fd8',gelap:'#1f5f94'},
  inti:{nama:'Zona Belajar dan Main',warna:'#38b24a',gelap:'#25782f'},
@@ -35,8 +35,8 @@ const NPCS=[
   dialog:["Halo, {nama}! Aku penjaga Kuis Interaktif.","Lima belas soal dengan pembahasan. Mau ke sana sekarang?"],pages:[]},
  {id:"kak_nada",nama:"Station Rotation",fase:"inti",bagian:"Belajar berputar dari stasiun ke stasiun.",x:12,y:51,head:false,route:"stasiun_hub",guru:false,
   dialog:["Halo, {nama}! Aku penjaga Station Rotation.","Belajar berputar dari stasiun ke stasiun. Mau ke sana sekarang?"],pages:[]},
- {id:"mbak_puisi",nama:"Stasiun 1, 8, dan 9",fase:"inti",bagian:"Kegiatan stasiun kelompok.",x:18,y:51,head:false,route:"stasiun",guru:false,
-  dialog:["Halo, {nama}! Aku penjaga Stasiun 1, 8, dan 9.","Kegiatan stasiun kelompok. Mau ke sana sekarang?"],pages:[]},
+ {id:"mbak_puisi",nama:"Stasiun Saya",fase:"inti",bagian:"Lihat stasiun 1, 2, dan 3 untuk kelompokmu.",x:18,y:51,head:false,route:"stasiun",guru:false,
+  dialog:["Halo, {nama}! Aku penjaga Stasiun Saya.","Lihat stasiun 1, 2, dan 3 untuk kelompokmu. Mau ke sana sekarang?"],pages:[]},
  {id:"pak_pantun",nama:"Scan Kamera AR",fase:"inti",bagian:"Pindai kode dan lihat kejutannya.",x:24,y:51,head:false,route:"scan_ar",guru:false,
   dialog:["Halo, {nama}! Aku penjaga Scan Kamera AR.","Pindai kode dan lihat kejutannya. Mau ke sana sekarang?"],pages:[]},
  {id:"kak_main",nama:"Presentasi Kelas",fase:"inti",bagian:"Unggah foto, video, dan dokumen karyamu.",x:7,y:45,head:false,route:"presentasi",guru:false,
@@ -52,3 +52,19 @@ const NPCS=[
  {id:"pak_jawab",nama:"Rekap Desa Teman",fase:"penutup",bagian:"Progres siswa di Desa Teman-Temanku (guru).",x:22,y:17,head:false,route:"desa_rekap",guru:true,
   dialog:["Halo, {nama}! Aku penjaga Rekap Desa Teman.","Progres siswa di Desa Teman-Temanku (guru). Mau ke sana sekarang?"],pages:[]},
 ];
+
+/* RUMAH: tiap rumah berisi NPC (fitur) yang sejenis. tx = posisi rumah di desa (tile). Guru-only otomatis tersaring. */
+const RUMAH=[
+ {id:'pendahuluan',nama:'Rumah Kegiatan Pendahuluan',pendek:'Pendahuluan',fase:'pendahuluan',tx:2,ids:['bu_sapa','pak_tuju','ceka_cek','kiki_kunci','bu_profil','dina_gambar']},
+ {id:'inti1',nama:'Rumah Belajar dan Petualangan',pendek:'Belajar',fase:'inti',tx:10,ids:['pak_cerdas','pak_paham','kak_cerita','bu_baca','pak_amat','mas_karya']},
+ {id:'inti2',nama:'Rumah Stasiun dan Karya',pendek:'Stasiun',fase:'inti',tx:18,ids:['pasti_pasang','kak_nada','mbak_puisi','pak_pantun','kak_main','dik_simak']},
+ {id:'penutup',nama:'Rumah Kegiatan Penutup',pendek:'Penutup',fase:'penutup',tx:26,ids:['bu_tuntas','bu_refleksi','kak_latih','pak_jawab']}];
+/* penampilan tiap NPC: [pakaian, jenis kelamin] (dari karakter_baru.js di aplikasi induk) */
+const LOOK={bu_sapa:['gjilbab','P'],pak_tuju:['gpeci','L'],ceka_cek:['sunda','P'],kiki_kunci:['bali','P'],bu_profil:['gbatik','P'],dina_gambar:['papua','P'],
+ pak_cerdas:['gbatik','L'],pak_paham:['minang','L'],kak_cerita:['jawa','P'],bu_baca:['islam','P'],pak_amat:['batak','L'],mas_karya:['bugis','L'],
+ pasti_pasang:['kristen','L'],kak_nada:['konghucu','P'],mbak_puisi:['hindu','P'],pak_pantun:['buddha','L'],kak_main:['sdpeci','L'],dik_simak:['sdkacamata','L'],
+ bu_tuntas:['gpns','P'],bu_refleksi:['katolik','P'],kak_latih:['sd','P'],pak_jawab:['gpns','L']};
+
+/* TELEVISI di desa: taruh video pembelajaran di sini (relatif terhadap dunia/index.html). Boleh lebih dari satu: urut diputar bergantian. */
+const TV_JUDUL='TV Belajar';
+const TV_SRC=['../assets/video/tv_belajar.mp4'];

@@ -3,7 +3,7 @@
   'use strict';
   if (!window.PP) return;
   const NS = 'http://www.w3.org/2000/svg';
-  const TAB = { geser: ['📐', 'Geser Sisi', 'Eksplor'], persegi: ['🟦', 'Bukti Persegi', 'Puzzle'], bukti: ['🧩', 'Puzzle Bukti', 'Puzzle'], cari: ['🔍', 'Cari Hipotenusa', 'Game'], latihan: ['📝', 'Latihan', 'Soal buku'], jalur: ['🗺️', 'Jalur Belajar', '6 pos'] };
+  const TAB = { geser: ['🧒', 'Ciri Teman', 'Eksplor'], persegi: ['⚽', 'Pasangkan Hobi', 'Puzzle'], bukti: ['🕌', 'Puzzle Simbol', 'Puzzle'], cari: ['🤝', 'Sikap Baik', 'Game'], latihan: ['📝', 'Latihan', 'Soal Bab 3'], jalur: ['🗺️', 'Jalur Belajar', '6 pos'] };
   const NUM = { geser: 1, persegi: 2, bukti: 3, cari: 4, latihan: 5, jalur: 6 };
   const DEPTH = .2;
 

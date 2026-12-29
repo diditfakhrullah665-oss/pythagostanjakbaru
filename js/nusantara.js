@@ -72,7 +72,7 @@
     ],
     studi: CASES.map(k => ({ title: k.t, cx: k.ox, cy: k.oy + 16, R: Math.max(70, k.ow * 0.55), html: studiHtml(k) })),
     shapes: [], portals: [{ x: 70, y: 1040, to: 2, label: 'Kembali ke Kota' }], birds: 6, butterflies: 8, animals: {},
-    welcome: 'Selamat datang di Nusantara! Temui warga berpakaian daerah dan pelajari bangunan tradisional lewat Teorema Pythagoras.'
+    welcome: 'Selamat datang di Nusantara! Temui warga berpakaian daerah dan kenali budaya dan keberagaman bangsa kita.'
   };
   /* verifikasi seluruh soal dan kartu saat dimuat */
   function verify() {

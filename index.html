@@ -9,13 +9,17 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ZAPIN">
+<meta name="apple-mobile-web-app-title" content="DI SAPA">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
-<title>ZAPIN — Zona Belajar Mandiri Pancasila</title>
+<title>DI SAPA — Digital Interaktif Sahabat Pancasila</title>
+<meta name="application-name" content="DI SAPA">
+<meta name="description" content="DI SAPA (Digital Interaktif Sahabat Pancasila): Belajar Bersama, Berteman Tanpa Membeda-bedakan! Game edukasi Pendidikan Pancasila SD Kelas II, Bab 3 Aku dan Teman-Temanku.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Pixelify+Sans:wght@500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/avatar3d.css">
+<link rel="stylesheet" href="css/papan_kelola.css">
 <link rel="stylesheet" href="css/menu_ringkas.css">
 <link rel="stylesheet" href="css/menu_pindah.css">
 <link rel="stylesheet" href="css/tema_desa.css">
@@ -26,6 +30,7 @@
 <link rel="stylesheet" href="css/dock_seragam.css">
 <link rel="stylesheet" href="css/peta_baru.css">
 <link rel="stylesheet" href="css/zapin_splash.css">
+<link rel="stylesheet" href="css/dunia_load.css">
 <link rel="stylesheet" href="css/zapin_about.css">
 <link rel="stylesheet" href="css/presentasi_baru.css">
 <link rel="stylesheet" href="css/presentasi_foto_besar.css">
@@ -49,6 +54,7 @@
 <link rel="stylesheet" href="css/cerita_sinema.css">
 <link rel="stylesheet" href="css/memuat_hias.css">
 <link rel="stylesheet" href="css/puzzle_baru.css">
+<link rel="stylesheet" href="css/eksplor_sd.css">
 <link rel="stylesheet" href="css/presentasi_stabil.css">
 <link rel="stylesheet" href="css/ikon_jelajah.css">
 <link rel="stylesheet" href="css/hp_mendatar.css">
@@ -255,6 +261,7 @@
 <script>window.ZAPIN_LOADER_SELECTOR='#ppLoad'</script>
 <script src="js/musik_zapin.js"></script>
 <script src="js/scenery.js"></script>
+<script src="js/latar_buku.js"></script>
 <script src="js/latar_tema.js"></script>
 <script src="js/preload.js"></script>
 <div id="fxSprite" hidden aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -325,7 +332,7 @@
     <span class="hud-stars"><img src="assets/img/new/m_star.png" alt="Bintang"><b id="hudStars">0</b></span>
     <button class="hud-btn hud-exit nosfx" data-act="exit-game" aria-label="Keluar dari game" title="Keluar dari game"><svg class="ex-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10 3H5.5A1.5 1.5 0 0 0 4 4.5v15A1.5 1.5 0 0 0 5.5 21H10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7.5 20.5 12 16 16.5M20.5 12H9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Keluar</span></button>
   </header>
-  <main id="app" tabindex="-1"><p class="loading">Memuat petualangan…</p></main>
+  <main id="app" tabindex="-1"></main>
   <nav id="dock" aria-label="Navigasi utama" hidden></nav>
 </div>
 <div id="wm" aria-hidden="true">Made by Didit Fakhrullah</div>
@@ -1020,6 +1027,12 @@
 </script>
 <script src="js/sd_games.js"></script>
 <script src="js/games.js"></script>
+<script src="js/materi_avatar.js"></script>
+<script src="js/orang.js"></script>
+<script src="js/orang_gambar.js"></script>
+<script src="js/karakter_baru.js"></script>
+<script src="js/pilih_karakter.js"></script>
+<script src="js/soal_campur.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/report.js"></script>
 <script src="js/shapes.js"></script>
@@ -1580,6 +1593,9 @@
 <script src="js/stasiun_cantik.js"></script>
 <script src="js/ikon_jelajah.js"></script>
 <script src="js/alur_evaluasi.js"></script>
+<script src="js/hasil_ext.js"></script>
+<script src="js/rekap_pro.js"></script>
+<script src="js/jejak.js"></script>
 <script src="js/karakter_kreator.js"></script>
 <script src="js/ui_polish.js"></script>
 <script src="js/denyut_guru.js"></script>
@@ -1592,6 +1608,7 @@
 <script src="js/cerita_sinema.js"></script>
 <script src="js/panduan_cerita.js"></script>
 <script src="js/puzzle_baru.js"></script>
+<script src="js/eksplor_sd.js"></script>
 <script src="js/scan_ar.js"></script>
 <script src="js/menu_pindah.js"></script>
 <script src="js/ebook.js"></script>
@@ -1625,10 +1642,17 @@
 <link rel="stylesheet" href="css/materi_kartu.css">
 <link rel="stylesheet" href="css/paket_ekstra.css">
 <link rel="stylesheet" href="css/kelas2.css">
-<script src="js/materi_avatar.js"></script>
+<link rel="stylesheet" href="css/beranda_anak.css">
+<link rel="stylesheet" href="css/soal_campur.css">
+<link rel="stylesheet" href="css/game_anak.css">
 <script src="js/materi_kartu.js"></script>
+<link rel="stylesheet" href="css/lagu_baca.css">
+<script src="js/lagu_baca.js"></script>
 <script src="js/paket_ekstra.js"></script>
+<script src="js/puzzle_bab_app.js"></script>
 <script src="js/kelas2.js"></script>
 <script src="js/satu_layar.js"></script>
+<script>/* fokus keyboard otomatis ke fitur yang baru dibuka (tanpa harus klik halaman) */
+addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IFRAME'){setTimeout(function(){try{t.focus();t.contentWindow&&t.contentWindow.focus()}catch(x){}},50)}},true);</script>
 </body>
 </html>

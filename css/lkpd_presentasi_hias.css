@@ -1,5 +1,5 @@
 /* Presentasi LKPD Detektif — lapisan hiasan (dimuat SETELAH lkpd_presentasi.css): latar desa pixel, ornamen, ikon vektor, kerlip. */
-.ov{background:linear-gradient(rgba(58,32,18,.55),rgba(36,18,8,.82)),url(../assets/ui/bg_desa.png) center bottom/cover no-repeat,#241208 !important}
+.ov{background:linear-gradient(rgba(58,32,18,.55),rgba(36,18,8,.82)),url(../assets/img/bg_disapa.svg) center bottom/cover no-repeat,#241208 !important}
 .ov .cu{opacity:.4}
 .sl{border-color:#3a2012 !important;outline:4px solid #f5c04a;outline-offset:-1px}
 .sl::before,.sl::after{content:"" !important;position:absolute !important;width:24px !important;height:24px !important;top:8px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 L19 10 L10 19 L1 10 Z' fill='%23f5c04a' stroke='%233a2012' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}

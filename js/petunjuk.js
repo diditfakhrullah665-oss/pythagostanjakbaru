@@ -16,31 +16,20 @@
   /* pembangkit petunjuk berbasis jenis soal */
   H.gen = function (it) {
     if (it.hint1 && it.hint2) return { h1: it.hint1, h2: it.hint2, kind: 'data' };
-    const t = plain(it.q).toLowerCase(), n = nums(plain(it.q)).filter(x => x > 0);
-    const hasMiring = /sisi miring|hipotenusa/.test(t), cari = /(panjang|tentukan|hitung|berapa)/.test(t);
-    const given = (m => m ? m : null);
-    let h1, h2, kind = 'umum';
-    if (/apakah|tripel|merupakan segitiga siku|termasuk segitiga siku|jenis segitiga|segitiga (lancip|tumpul)/.test(t)) {
-      kind = 'cek'; h1 = 'Untuk memeriksa segitiga siku-siku, bandingkan kuadrat sisi terpanjang dengan jumlah kuadrat dua sisi lainnya. Bila sama, segitiga itu siku-siku.';
-      h2 = 'Langkah awal: urutkan sisi, tentukan yang terpanjang (calon c), kuadratkan ketiga sisi, lalu bandingkan c² dengan a² + b².' + (n.length >= 3 ? ' Mulai dari ' + sq(Math.max.apply(null, n.slice(0, 3))) + '.' : '');
-    } else if (/(cm|m|km|meter|sentimeter)\b.*\b(ke|menjadi)\b.*(cm|m|km)|satuan/.test(t) || /\b\d+\s*(m|meter)\b.*\b\d+\s*(cm|sentimeter)\b/.test(t)) {
-      kind = 'satuan'; h1 = 'Samakan dulu satuan semua sisi (misalnya semua dalam meter atau semua dalam cm) sebelum memakai rumus Pythagoras.';
-      h2 = 'Langkah awal: ubah satuan yang berbeda, lalu tentukan mana sisi miring (c) dan mana sisi siku-siku, kemudian pilih rumus yang sesuai.';
-    } else if (/luas (sebuah )?persegi|persegi pada sisi|luas persegi/.test(t)) {
-      kind = 'persegi'; h1 = 'Luas persegi = sisi × sisi. Pada Teorema Pythagoras, luas persegi di sisi miring sama dengan jumlah luas persegi di dua sisi lainnya.';
-      h2 = 'Langkah awal: hitung luas persegi yang sisinya diketahui' + (n.length ? ' (mis. ' + sq(n[0]) + ')' : '') + ', lalu jumlahkan atau kurangkan sesuai yang dicari.';
-    } else if (hasMiring && cari && /(siku-siku|tegak|alas)/.test(t) && n.length >= 2 && /sisi miring[^.,;]*(=|adalah|sebesar|panjang)?\s*\d|miring\s*\(?c\)?\s*=\s*\d|miring[^0-9]{0,30}\d/.test(t) && /(sisi siku-siku|sisi tegak|alas|tinggi)[^.]*\?|panjang sisi (siku-siku|tegak|alas)|sisi (a|b|p|q|siku-siku) adalah/.test(t)) {
-      kind = 'tegak'; h1 = 'Mencari sisi siku-siku: kuadrat sisi miring dikurangi kuadrat sisi siku-siku yang diketahui. Rumusnya a² = c² − b².';
-      h2 = 'Langkah awal: tentukan dulu mana sisi miring (c), lalu hitung kuadratnya' + (n.length ? ' (mis. ' + sq(Math.max.apply(null, n.slice(0, 2))) + ')' : '') + ' dan kuadrat sisi yang lain, kemudian kurangkan. Setelah itu tarik akar.';
-    } else if (cari && /(sisi miring|hipotenusa|jarak|panjang tangga|tali|kawat|diagonal)/.test(t) && n.length >= 2) {
-      kind = 'miring'; h1 = 'Mencari sisi miring: jumlahkan kuadrat kedua sisi siku-siku, lalu akar hasilnya. Rumusnya c² = a² + b².';
-      h2 = 'Langkah awal: hitung ' + sq(n[0]) + ' dan ' + sq(n[1]) + ', jumlahkan keduanya, lalu tarik akarnya.';
-    } else if (/(tegak|alas|tinggi|siku-siku)/.test(t) && cari && n.length >= 2) {
-      kind = 'tegak'; h1 = 'Bila yang dicari sisi siku-siku, pakai a² = c² − b² (kuadrat sisi miring dikurangi kuadrat sisi siku-siku lain).';
-      h2 = 'Langkah awal: tentukan dulu mana sisi miring (c). Sisi miring selalu yang terpanjang dan berhadapan dengan sudut siku-siku.';
+    const t = plain(it.q + ' ' + (it.hi || '')).toLowerCase();
+    let kind = 'umum', h1, h2;
+    if (/hobi|kegemaran|kesukaan|bersepeda|bernyanyi|menggambar|bermain|membaca|menari|istirahat|juara|prestasi/.test(t) && !/agama|ibadah|hari raya/.test(t)) {
+      kind = 'hobi'; h1 = 'Ingat: hobi adalah kegiatan yang kita sukai. Hobi setiap orang boleh berbeda, harus aman, dan dilakukan sesuai waktu dan tempatnya.';
+      h2 = 'Langkah awal: baca soal pelan-pelan. Tanyakan pada dirimu, mana jawaban yang aman, sopan, dan menghargai teman?';
+    } else if (/agama|ibadah|masjid|gereja|pura|vihara|kelenteng|kitab|hari raya|salam|natal|nyepi|waisak|imlek|idulfitri|lebaran|kepercayaan|beragama|khonghucu|hindu|buddha|katolik|kristen|islam/.test(t)) {
+      kind = 'agama'; h1 = 'Ingat: ada enam agama yang diakui di Indonesia. Setiap agama punya simbol, yaitu kitab suci, tempat ibadah, dan hari raya.';
+      h2 = 'Langkah awal: tentukan dulu agama yang disebut di soal. Lalu ingat tempat ibadah, kitab suci, atau hari rayanya. Sikap terbaik: menghormati dan tidak memaksa.';
+    } else if (/fisik|rambut|kulit|hidung|mata|wajah|telinga|tubuh|tinggi|pendek|suku|keturunan|mancung|pesek|keriting|ikal|lurus/.test(t)) {
+      kind = 'fisik'; h1 = 'Ingat: ciri-ciri fisik bisa dilihat, misalnya rambut, kulit, wajah, hidung, mata, dan ukuran tubuh. Setiap orang berbeda-beda.';
+      h2 = 'Langkah awal: cari kata kunci di soal, misalnya rambut, kulit, atau hidung. Ingat juga bahwa perbedaan fisik tidak boleh diejek.';
     } else {
-      h1 = 'Ingat Teorema Pythagoras: pada segitiga siku-siku, c² = a² + b², dengan c sisi miring (sisi terpanjang).';
-      h2 = 'Langkah awal: temukan sudut siku-siku. Sisi di depannya adalah sisi miring. Lalu pilih rumus yang cocok dengan yang ditanyakan.';
+      h1 = 'Ingat pesan Bab 3: kita berbeda-beda, tetapi tetap bersama. Kita saling menghormati, menghargai, dan mengasihi.';
+      h2 = 'Langkah awal: baca soal pelan-pelan. Pilih jawaban yang sopan, baik hati, dan tidak memaksa atau mengejek teman.';
     }
     return { h1, h2, kind };
   };
