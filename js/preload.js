@@ -343,7 +343,8 @@
        TAHAP 2 (di latar belakang, tidak ditunggu): semua sisanya tetap ditarik & disimpan supaya fitur berikutnya langsung tampil. */
     const isA = p =>
       /^assets\/audio\/sfx\//.test(p) || p === 'assets/audio/bgm/bgm_main_theme.mp3' ||
-      /^assets\/video\/tutor\/tutor[123]\.webm$/.test(p) ||
+      /^assets\/video\/tutor\/tutor1\.webm$/.test(p) ||
+      /^dunia\/assets\//.test(p) || /^ibadah\/.+\.(png|jpg|webp|svg)$/.test(p) ||     // gambar Desa (±0,1 MB): layar setelah tombol Mulai langsung tampil
       /^assets\/img\/(boy\d?_|girl\d?_|hijab\d?_|guru_|logo\.png|disapa_lambang\.|disapa_logo|bg_disapa\.svg|bg_village\.svg)/.test(p);
     const cn0 = navigator.connection || {};
     const hemat = !!cn0.saveData || /^(slow-2g|2g)$/.test(cn0.effectiveType || '');
@@ -367,10 +368,14 @@
     if (!appUp()) say('Menyiapkan petualangan…');
     whenApp(ready);                                          // tombol Mulai langsung aktif
 
+    /* video guru berikutnya (tutor2, tutor3): langsung ditarik begitu tahap 1 selesai, supaya siap sebelum diputar */
+    runQueue(rest.filter(a => /^assets\/video\/tutor\/tutor[23]\.webm$/.test(a[0])), 2, () => { }).catch(() => { });
     /* TAHAP 2 di latar belakang (pelan, 3 unduhan sekaligus, tidak mengganggu permainan) */
     if (!hemat) {
-      await new Promise(ok => setTimeout(ok, 1500));
-      await runQueue(rest, 3, () => { });
+      /* jangan berebut jaringan dengan layar Desa yang sedang dibuka: mulai sekitar 10 detik SETELAH pemain menekan Mulai */
+      await new Promise(ok => { if (entered) return ok(); D.addEventListener('pp-ready', ok, { once: true }); setTimeout(ok, 90000); });
+      await new Promise(ok => setTimeout(ok, 10000));
+      await runQueue(rest, 2, () => { });
       const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1500));
       idle(() => { warm(all).catch(() => { }); });
     }
