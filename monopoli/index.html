@@ -1920,5 +1920,7 @@ document.addEventListener('click',e=>{
 });
 gambarAwal();
 </script>
+<script>/* pp-progres: kirim kemajuan tiap soal ke aplikasi (untuk Rekap, termasuk yang belum selesai) */
+(function(){var last='';setInterval(function(){try{if(window.parent===window)return;var d=(function(){if(typeof S==='undefined'||!S||!S.rapor||!S.rapor.length)return null;var t=S.rapor.length,b=S.rapor.filter(function(x){return x.benar}).length;return {soal:t,dijawab:t,benar:b,skor:Math.round(100*b/t)}})();if(!d)return;var j=JSON.stringify(d);if(j===last)return;last=j;window.parent.postMessage({type:'pp-progres',d:d},'*')}catch(e){}},900)})();</script>
 </body>
 </html>

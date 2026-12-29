@@ -3890,4 +3890,6 @@ window.KartuJawab._uji={get SK(){return SK;},S:S,get Q(){return Q;},bacaKartu:ba
 })();
 </script>
 
+<script>/* pp-progres: kirim kemajuan tiap soal ke aplikasi (untuk Rekap, termasuk yang belum selesai) */
+(function(){var last='';setInterval(function(){try{if(window.parent===window)return;var d=(function(){if(typeof Q==='undefined'||!Q||!Q.list||!Q.list.length)return null;var d=(Q.b|0)+(Q.s|0)+(Q.k|0);if(!d)return null;return {soal:Q.list.length,dijawab:d,benar:Q.b|0,skor:Math.min(100,Math.round(Q.pt||0))}})();if(!d)return;var j=JSON.stringify(d);if(j===last)return;last=j;window.parent.postMessage({type:'pp-progres',d:d},'*')}catch(e){}},900)})();</script>
 </body></html>

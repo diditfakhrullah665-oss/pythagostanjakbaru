@@ -132,7 +132,7 @@ $('#teman').onclick=function(e){var b=e.target.closest('.t');if(!b||Q.kunci||b.c
   if(Q.salah>=2)return hasil(false);
   $('#pesan').textContent='Belum tepat. Coba sekali lagi! 💪';if(Q.buka<3){Q.buka++;ciri();ucap('lagi',D[Q.urut[Q.i]][0]+(Q.buka-1))}else ucap('lagi')};
 function hasil(ok){Q.kunci=true;var k=Q.urut[Q.i],t=D[k],n=ok?Math.max(1,4-Q.buka):0;
-  Q.hasil.push(ok);Q.bintang+=n;if(ok)Q.benar++;
+  Q.hasil.push(ok);Q.bintang+=n;if(ok)Q.benar++;try{if(window.parent!==window)window.parent.postMessage({type:'pp-progres',d:{soal:10,dijawab:Q.hasil.length,benar:Q.benar,skor:Math.round(Q.bintang/30*100)}},'*')}catch(e){}
   var el=$('#tirai');el.innerHTML='<div class="hasil" style="'+(ok?'':'--c:#8a55d6;--m:#f3ecff')+'"><h2>'+(ok?'Hebat, benar!':'Ini jawabannya')+'</h2><div class="foto'+(ok?' siu':'')+'"><img src="'+IM[t[0]]+'" alt="'+t[1]+'"></div><h2>Ini Aku, '+t[1]+'!</h2><div class="bintang3">'+'★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n)+'</div><p>'+t[2].join(' ')+'</p><br><button class="besar" id="lanjut">'+(Q.i<9?'Lanjut ▶':'Lihat nilai 🏆')+'</button></div>';el.hidden=false;pas();
   if(ok){konfeti();[523,659,784,1047].forEach(function(f,i){nada(f,i*.1,.3)});
     var s=document.createElement('div');s.className='teriak';s.textContent='SIUUUU!';document.body.appendChild(s);setTimeout(function(){s.remove()},1900);

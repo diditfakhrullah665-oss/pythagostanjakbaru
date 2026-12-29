@@ -40,7 +40,7 @@
     if (line) g.drawImage(line, W / 2 - 360, 330, 720, 42);
     g.fillStyle = '#5a3a1a'; g.font = `400 34px ${F}`; g.fillText('diberikan kepada', W / 2, 425);
     const nm = (d.name || 'Pemain').toString(); g.fillStyle = tier.col === '#7d8794' ? '#3a4452' : '#8a4a0a'; fit(nm, 900, 110, s => `700 ${s}px ${F}`); g.fillText(nm, W / 2, 545);
-    g.fillStyle = '#3b2412'; g.font = `400 36px ${F}`; g.fillText([d.kelas ? 'Kelas ' + d.kelas : '', cert.sekolah || d.sekolah || ''].filter(Boolean).join(' · ') || 'Siswa SMP', W / 2, 610);
+    g.fillStyle = '#3b2412'; g.font = `400 36px ${F}`; g.fillText([d.kelas ? 'Kelas ' + d.kelas : '', cert.sekolah || d.sekolah || ''].filter(Boolean).join(' · ') || 'Siswa SD Kelas 2', W / 2, 610);
     g.fillStyle = '#5a3a1a'; fit('atas keberhasilannya menyelesaikan petualangan belajar Aku dan Teman-Temanku', 960, 30, s => `400 ${s}px ${F}`); g.fillText('atas keberhasilannya menyelesaikan petualangan belajar Aku dan Teman-Temanku', W / 2, 675);
     // karakter pilihan (sprite diperbesar, tajam)
     const av = (PP.AV[d.avatar] || PP.AV.boy), im = await load(((/src="([^"]+)"/.exec(PP.img(av.idle)) || [])[1]) || '');

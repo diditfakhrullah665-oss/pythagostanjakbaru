@@ -5,6 +5,13 @@
  if(AC&&!window.__sfPasang){window.__sfPasang=1;
   var Baru=function(a,b){var o=new AC(a,b);daftar.push(o);return o};
   Baru.prototype=AC.prototype;window.AudioContext=Baru;if(window.webkitAudioContext)window.webkitAudioContext=Baru}
+ /* Suara nyanyian/narasi (speechSynthesis): di dalam iframe sering ditahan browser; lewatkan ke jendela utama (satu asal) */
+ try{var T=window.top;if(T&&T!==window&&T.speechSynthesis&&T.SpeechSynthesisUtterance&&window.speechSynthesis&&!window.__sfTTS){window.__sfTTS=1;
+  var ss=window.speechSynthesis,asli=ss.speak.bind(ss),batal=ss.cancel.bind(ss);
+  ss.speak=function(u){try{var v=new T.SpeechSynthesisUtterance(u.text);v.lang=u.lang||'id-ID';v.pitch=u.pitch;v.rate=u.rate;v.volume=u.volume;
+    v.onend=function(){try{u.onend&&u.onend({})}catch(e){}};v.onerror=function(){try{u.onerror&&u.onerror({})}catch(e){}};
+    try{T.speechSynthesis.resume()}catch(e){}T.speechSynthesis.speak(v)}catch(e){asli(u)}};
+  ss.cancel=function(){try{T.speechSynthesis.cancel()}catch(e){}try{batal()}catch(e){}}}}catch(e){}
  function nyala(){var ok=true;daftar.forEach(function(a){try{if(a.state==='suspended'){a.resume();ok=false}else if(a.state!=='running')ok=false}catch(e){}});
   try{window.speechSynthesis&&speechSynthesis.resume()}catch(e){}return ok}
  var tip=null;

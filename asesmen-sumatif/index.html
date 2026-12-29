@@ -306,4 +306,7 @@ ASLI=JSON.stringify(BANK);
 var lokal=baca('am_soal',null);if(lokal)pakaiBank(lokal);
 beranda();
 if(adaGAS())google.script.run.withSuccessHandler(function(d){if(!d)return;tulis('am_soal',d);pakaiBank(d);if(!S&&$('#bR'))beranda()}).withFailureHandler(function(){}).amAmbilSoal();
-</script></body></html>
+</script>
+<script>/* pp-progres: kirim kemajuan tiap soal ke aplikasi (untuk Rekap, termasuk yang belum selesai) */
+(function(){var last='';setInterval(function(){try{if(window.parent===window)return;var d=(function(){if(typeof S==='undefined'||!S||!S.list)return null;var n=S.list.length,d=0,b=0;S.list.forEach(function(a){var x=a.x;if(!x)return;var filled=x.o?(a.jawab!==null&&a.jawab!==undefined):(String(a.jawab||'').trim().length>0);if(filled){d++;if(x.o&&a.jawab===x.k)b++}});if(!d)return null;return {paket:S.paket,soal:n,dijawab:d,benar:b,skor:Math.round(b/n*100)}})();if(!d)return;var j=JSON.stringify(d);if(j===last)return;last=j;window.parent.postMessage({type:'pp-progres',d:d},'*')}catch(e){}},900)})();</script>
+</body></html>

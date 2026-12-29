@@ -175,7 +175,7 @@
     run(k, false);
   }
   (function restoreGrade() {
-    try { const s = JSON.parse(localStorage.getItem('pp_absen_v1') || '{}'); if (window.PPAbsen && /^[789]$/.test(String(s.kelas || ''))) PPAbsen.data().kelas = s.kelas; } catch (e) { }
+    try { const s = JSON.parse(localStorage.getItem('pp_absen_v1') || '{}'); if (window.PPAbsen && /^[2]$/.test(String(s.kelas || ''))) PPAbsen.data().kelas = s.kelas; } catch (e) { }
   })();
   setInterval(tick, 2000);
 
@@ -184,7 +184,7 @@
      ===================================================== */
   const ST = { H: 'Hadir', I: 'Izin', S: 'Sakit', A: 'Alpa' };
   const tglId = d => { try { return new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
-  const myKelas = () => { const m = normKelas((window.PPStore && PPStore.data && PPStore.data.kelas) || '').match(/^([789])([A-J])$/); return m ? m[1] + m[2] : ''; };
+  const myKelas = () => { const m = normKelas((window.PPStore && PPStore.data && PPStore.data.kelas) || '').match(/^([2])([A-J])$/); return m ? m[1] + m[2] : ''; };
 
   async function findHistory(name, keys, rooms) {
     const target = normName(name), hist = [], found = [], seen = new Set();

@@ -133,7 +133,7 @@
         const box = root.querySelector('#rkSw');
         try {
           const r = Object.assign({ id: PPNet.id() }, PPRapor.mine());
-          const rows = PPRapor.HEAD.map(c => '<tr><th scope="row">' + esc(c[1]) + '</th><td>' + esc(PPRapor.cell(r, c[0])) + '</td></tr>').join('');
+          const rows = (window.PPRekapX ? PPRekapX.cols([r]) : PPRapor.HEAD).map(c => '<tr><th scope="row">' + esc(c[1]) + '</th><td>' + esc(PPRapor.cell(r, c[0])) + '</td></tr>').join('');
           box.innerHTML = '<div class="rk-scroll"><table class="rk-tbl"><tbody>' + rows + '</tbody></table></div><p class="small ab-note">Data ini hanya milikmu. Rekap seluruh kelas hanya bisa dibuka oleh guru.</p>';
         } catch (e) {
           box.innerHTML = '<p class="small">Riwayat nilai belum bisa ditampilkan. Coba lagi nanti.</p>';

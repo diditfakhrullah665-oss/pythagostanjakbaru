@@ -29,7 +29,7 @@ function sfx(k){if(k==='click')beep(640,.06);else if(k==='blip')beep(900+Math.ra
 const cv=$('#c'),ctx=cv.getContext('2d');
 let S=3,VW=0,VH=0,dpr=1,camX=0,camY=0,T=0,mode='title';
 const refokus=()=>{try{const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur();window.focus();try{parent.postMessage({src:'desa',type:'refocus'},'*')}catch(e){}}catch(e){}};
-const setMode=m=>{mode=m;document.body.dataset.mode=m;if(m==='play'){refokus();setTimeout(refokus,120);setTimeout(refokus,500)}};
+const setMode=m=>{mode=m;document.body.dataset.mode=m;if(m==='kj'||m==='mp'||m==='ts'||m==='as'||m==='tv'){try{toHost({type:'jejak',k:'akses',id:m})}catch(e){}}if(m==='play'){refokus();setTimeout(refokus,120);setTimeout(refokus,500)}};
 const player={x:17*TS,y:30*TS-6,dir:'up',anim:0,moving:false};
 let colliders=[],objs=[],npcs=[];const gates=[],ponds=[],fx=[];
 let ground,g,SC=null,WW=34,WH=32;const SCN={};
@@ -398,11 +398,18 @@ $('#tsX').onclick=()=>closeFrame('ts');$('#asX').onclick=()=>closeFrame('as');
   let ok=false;try{if(window.parent!==window&&parent.PPHasil)ok=parent.PPHasil.catat(j,d)}catch(e){}
   if(!ok){try{const q=JSON.parse(localStorage.getItem(Q)||'[]');q.push({j,d});localStorage.setItem(Q,JSON.stringify(q.slice(-50)))}catch(e){}}
   try{toast('✅ Nilaimu tersimpan di Rekap Nilai')}catch(e){}
+  try{let h=null;
+   if(j==='kj')h={soal:d.jumlah,dijawab:(d.jumlah||0)-(d.kosong||0),benar:d.benar,skor:d.nilai,sel:1};
+   else if(j==='tb')h={soal:d.jumlah||10,dijawab:d.jumlah||10,benar:d.benar,skor:d.nilai,sel:1};
+   else if(j==='asm')h={paket:d.paket,skor:d.nilai,sel:1};
+   else if(j==='ms')h={soal:d.soal,dijawab:d.soal,benar:d.benar,skor:d.nilai,sel:1};
+   if(h)toHost({type:'jejak',k:'hasil',id:j,d:h})}catch(e){}
  }
  addEventListener('message',e=>{
   const m=e.data;if(!m||typeof m!=='object')return;
   for(const id in W){const f=document.getElementById(id);if(f&&f.contentWindow&&e.source===f.contentWindow){
    const j=W[id];
+   if(m.type==='pp-progres'){try{toHost({type:'jejak',k:'hasil',id:j,d:m.d||{}})}catch(e){}return}
    if(j==='kj'&&m.tipe==='kartu-jawab-selesai'&&m.hasil)teruskan('kj',m.hasil);
    else if(j==='tb'&&m.type==='tsa-nilai')teruskan('tb',m);
    else if(j==='asm'&&m.type==='asesmen-nilai')teruskan('asm',m);

@@ -61,11 +61,11 @@
 
   PP.screens.rekap = function () {
     let tab = 'kelas', sel = new Set(), rows = [], ab = {}, kf = '', sortK = 'k', sortD = 1, q = '', loading = false, unG = null, stop = null;
-    const COL = PPRapor.HEAD;
+    let COL = PPRapor.HEAD;
     return {
       html: `<div class="wrap"><div class="panel fill pad rk"><div class="rk-head"><span class="rk-ic"><img src="assets/lomba/ikon/ikon_rapor.png" alt="" class="px"></span><div><h2 class="h-title" style="margin:0">Rekap Nilai</h2><p class="small" style="margin:0">Semua kategori nilai dalam game, siap dicetak atau diunduh.</p></div></div>
         <div class="gr-bar" id="rkGr"></div>
-        <div class="ab-tabs"><button class="ab-tab on" data-rk="kelas">Rekap Kelas (Guru)</button><button class="ab-tab" data-rk="saya">Data Saya</button></div>
+        <div class="ab-tabs"><button class="ab-tab on" data-rk="kelas">Rekap Kelas (Guru)</button><button class="ab-tab" data-rk="rinci">Rincian Fitur</button><button class="ab-tab" data-rk="saya">Data Saya</button></div>
         <div class="rk-body" id="rkBody"></div></div></div>`,
       unmount() { unG && unG(); },
       mount(root) {
@@ -81,7 +81,7 @@
         };
         const mkRows = src => [['No'].concat(COL.map(c => c[1]))].concat(src.map((r, i) => [i + 1].concat(COL.map(c => PPRapor.cell(r, c[0])))));
         const title = () => 'Rekap Nilai DI SAPA' + (tab === 'kelas' && kf ? ' · Kelas ' + kf.slice(0, 1) + ' ' + kf.slice(1) : '');
-        const sub = () => 'SMP · ruangan ' + PPCloud.room() + ' · ' + tgl();
+        const sub = () => 'SD Kelas 2 · ruangan ' + PPCloud.room() + ' · ' + tgl();
         const absRows = () => {                          // lembar kedua: matriks kehadiran
           const rec = ab.rec || {}, ros = ab.roster || {}, dates = Object.keys(rec).sort(), out = [['Kelas', 'Nama'].concat(dates, ['Hadir', 'Izin', 'Sakit', 'Alpa'])];
           Object.keys(ros).sort().filter(k => !kf || k === kf).forEach(k => Object.keys(ros[k]).map(id => ({ id, n: ros[k][id].n, o: ros[k][id].o || 0 })).sort((a, b) => a.o - b.o).forEach(s => { const v = dates.map(d => (rec[d] && rec[d][k] && rec[d][k][s.id]) || ''); out.push([k.slice(0, 1) + ' ' + k.slice(1), s.n].concat(v, ['H', 'I', 'S', 'A'].map(c => v.filter(x => x === c).length))); }));
@@ -90,7 +90,11 @@
         const draw = () => {
           PP.$$('[data-rk]', root).forEach(b => b.classList.toggle('on', b.dataset.rk === tab));
           if (tab === 'kelas' && !PPGuru.isGuru()) { body.innerHTML = `<div class="rk-lock"><img class="px" src="assets/lomba/ikon/ikon_pin_guru.png" alt=""><h3>Khusus Guru</h3><p class="small">Rekap seluruh kelas memuat data semua siswa, jadi hanya bisa dibuka dengan akun guru.</p><button class="btn green" data-rkin>Masuk Guru</button></div>`; PP.$('[data-rkin]', body).onclick = () => PPGuru.login(ok => ok && load()); return; }
-          const src = view(), tbl = mkRows(src);
+          if (tab === 'rinci') {
+            const gr = PPGuru.isGuru();
+            return PPRekapX.drawRinci(body, { guru: gr, rows: gr ? rows : [myRow()], sub: sub(), reload: load, host: body });
+          }
+          const src = view(); COL = window.PPRekapX ? PPRekapX.cols(src) : PPRapor.HEAD; const tbl = mkRows(src);
           body.innerHTML = `${tab === 'kelas' ? `<div class="ab-bar"><label class="ab-f">Kelas<select id="rkK"><option value="">Semua kelas</option>${PPAbsen.KELAS.map(k => `<option value="${k}" ${k === kf ? 'selected' : ''}>${PPAbsen.kelasLabel(k)}</option>`).join('')}</select></label><label class="ab-f">Cari nama<input id="rkQ" value="${esc(q)}" placeholder="nama siswa"></label><button class="btn sm" id="rkRef">${loading ? 'Memuat…' : 'Muat ulang'}</button></div>` : '<p class="small" style="margin:0">Ini data milikmu di perangkat ini. Kirim ke guru atau cetak untuk laporan.</p>'}
             <div class="rk-sum small">${src.length} siswa${tab === 'kelas' && !PPCloud.online() ? ' · mode lokal (Firebase belum diisi: hanya data di perangkat ini)' : ''}</div>
             <div class="rk-scroll"><table class="rk-tbl" id="rkT"><thead><tr>${tab === 'kelas' ? '<th class="rk-ck"><input type="checkbox" id="rkAll" aria-label="Pilih semua yang tampil"></th>' : ''}<th>No</th>${COL.map(c => `<th data-s="${c[0]}" class="${c[0] === sortK ? 'on' : ''}" title="Urutkan">${esc(c[1])}${c[0] === sortK ? (sortD > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>${tbl.slice(1).map((r, ri) => `<tr${tab === 'kelas' && sel.has(src[ri].id) ? ' class="rk-on"' : ''}>${tab === 'kelas' ? `<td class="rk-ck"><input type="checkbox" data-ck="${esc(src[ri].id)}" ${sel.has(src[ri].id) ? 'checked' : ''} aria-label="Pilih ${esc(src[ri].n)}"></td>` : ''}${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${COL.length + 1}" class="small">Belum ada data siswa di ruangan ini.</td></tr>`}</tbody></table></div>
@@ -101,20 +105,20 @@
           const qq = PP.$('#rkQ', body); if (qq) qq.oninput = e => { q = e.target.value.trim().toLowerCase(); const p = e.target.selectionStart; draw(); const n = PP.$('#rkQ', body); n.focus(); try { n.setSelectionRange(p, p); } catch (x) { } };
           const rf = PP.$('#rkRef', body); if (rf) rf.onclick = load;
           PP.$$('th[data-s]', body).forEach(th => th.onclick = () => { if (sortK === th.dataset.s) sortD = -sortD; else { sortK = th.dataset.s; sortD = 1; } draw(); });
-          PP.$$('[data-x]', body).forEach(b => b.onclick = () => exp(b.dataset.x, tbl));
+          PP.$$('[data-x]', body).forEach(b => b.onclick = () => exp(b.dataset.x, tbl, src));
           const ids = src.map(r => r.id);
           PP.$$('[data-ck]', body).forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.ck) : sel.delete(c.dataset.ck); draw(); });
           const all = PP.$('#rkAll', body); if (all) { all.checked = ids.length > 0 && ids.every(i => sel.has(i)); all.onchange = () => { ids.forEach(i => all.checked ? sel.add(i) : sel.delete(i)); draw(); }; }
           PP.$$('[data-rkact]', body).forEach(b => b.onclick = () => manage(b.dataset.rkact));
         };
-        const exp = (kind, tbl) => {
+        const exp = (kind, tbl, src) => {
           const base = 'rekap_nilai_' + (tab === 'kelas' ? (kf || 'semua') : 'saya') + '_' + new Date().toISOString().slice(0, 10);
           if (!tbl.length || tbl.length < 2) return PP.ui.toast('Belum ada data untuk diekspor.');
           try {
             if (kind === 'copy') { const t = tsv(tbl); const fb = () => PP.ui.modal(`<h3>Salin tabel</h3><p class="modal-text small">Pilih semua, salin, lalu tempel ke Excel atau Google Sheets.</p><textarea class="csvbox" readonly rows="10">${esc(t)}</textarea><div class="row end"><button class="btn" data-close>Tutup</button></div>`); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => PP.ui.toast('Tabel disalin. Tempel di Excel/Sheets.'), fb); else fb(); }
             else if (IN_VIEWER && kind !== 'pdf') return PP.ui.toast('Unduhan tidak tersedia di pratinjau. Pakai Salin tabel.');
             else if (kind === 'csv') save(new Blob([csvText(tbl)], { type: 'text/csv;charset=utf-8' }), base + '.csv');
-            else if (kind === 'xlsx') { const sh = [{ name: 'Nilai', rows: tbl }]; if (tab === 'kelas') { const a = absRows(); if (a.length > 1) sh.push({ name: 'Absensi', rows: a }); } save(xlsx(sh), base + '.xlsx'); }
+            else if (kind === 'xlsx') { const sh = [{ name: 'Nilai', rows: tbl }]; if (tab === 'kelas') { const a = absRows(); if (a.length > 1) sh.push({ name: 'Absensi', rows: a }); } save(window.PPRekapX ? PPRekapX.exportXlsx({ title: title(), sub: sub(), tbl, rows: src, abs: tab === 'kelas' ? absRows() : null }) : xlsx(sh), base + '.xlsx'); }
             else if (kind === 'doc') save(new Blob(['﻿' + docHtml(title(), sub(), tbl)], { type: 'application/msword' }), base + '.doc');
             else if (kind === 'pdf') printRows(title(), sub(), tbl);
           } catch (e) { console.error(e); PP.ui.toast('Ekspor gagal: ' + (e.message || e)); }
@@ -158,11 +162,11 @@
           };
         };
         const load = async () => {
-          if (tab !== 'kelas' || !PPGuru.isGuru()) return draw(); loading = true; draw();
+          if ((tab !== 'kelas' && tab !== 'rinci') || !PPGuru.isGuru()) return draw(); loading = true; draw();
           try { const r = await PPRapor.all(); rows = r.rows; ab = r.ab; } catch (e) { PP.ui.toast('Data belum bisa diambil. Periksa koneksi.'); }
           loading = false; draw();
         };
-        PP.$$('[data-rk]', root).forEach(b => b.onclick = () => { tab = b.dataset.rk; tab === 'kelas' ? load() : draw(); });
+        PP.$$('[data-rk]', root).forEach(b => b.onclick = () => { tab = b.dataset.rk; (tab === 'kelas' || tab === 'rinci') ? load() : draw(); });
         const off = PPGuru.onChange(() => load()); const prev = unG; unG = () => { prev && prev(); off(); };
         PPRapor.push(true); load();
       }
