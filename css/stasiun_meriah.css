@@ -1,0 +1,54 @@
+/* Stasiun Saya, Stasiun 1 (Video, Scan AR, Materi), Stasiun 2 (Puzzle Seru): hiasan dan animasi.
+   Hanya tampilan (CSS); tidak mengubah isi atau logika. */
+body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]{--sm1:#e8a23a;--sm2:#c0392b}
+body[data-screen="misi_mandiri"]{--sm1:#2a74d0;--sm2:#1b4f9c}
+body[data-screen="puzzle_stasiun"]{--sm1:#2a9d8f;--sm2:#17695f}
+body[data-screen="stasiun"]{--sm1:#e8812a;--sm2:#a8480f}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .panel{position:relative;overflow-x:hidden}
+/* bintang dan ikon melayang di latar panel */
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .panel::after{content:"✨";position:absolute;right:14px;bottom:56px;font-size:20px;pointer-events:none;opacity:.55;animation:smFloat 3.4s ease-in-out infinite}
+/* spanduk judul */
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .ab-head{position:relative;overflow:hidden;margin:0 0 12px;padding:12px 12px 12px 64px;border:3px solid #3a2012;border-radius:16px;background:linear-gradient(135deg,var(--sm1),var(--sm2));box-shadow:0 4px 0 #3a201255,0 8px 16px #0003;animation:smDrop .6s cubic-bezier(.2,1.4,.4,1) both}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .ab-head::before{content:"🚉";position:absolute;left:10px;top:50%;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;font-size:26px;background:#fff6dc;border:3px solid #3a2012;border-radius:50%;box-shadow:0 3px 0 #0003;animation:smBob 2.4s ease-in-out infinite}
+body[data-screen="misi_mandiri"] .ab-head::before{content:"📖"}
+body[data-screen="puzzle_stasiun"] .ab-head::before{content:"🧩"}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .ab-head::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff6 50%,transparent 65%);transform:translateX(-120%);animation:smSweep 4.8s ease-in-out infinite;pointer-events:none}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .ab-head .h-title{color:#fff!important;font-size:1.2rem!important;line-height:1.15;text-shadow:0 2px 0 #0006,0 0 12px #0003}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .ab-head .small{color:#fff!important;opacity:.95;font-size:.78rem!important;line-height:1.3;margin-top:3px!important}
+/* kartu isi muncul bergantian, melayang saat disentuh */
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .rt-card,
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .rt-g{position:relative;border:3px solid var(--sm1)!important;border-radius:14px!important;background:linear-gradient(#fffdf6,#fff3d8)!important;box-shadow:0 4px 0 color-mix(in srgb,var(--sm1) 55%,#3a2012),0 8px 14px #0002!important;animation:smRise .55s cubic-bezier(.2,1.2,.4,1) both;transition:transform .18s,box-shadow .18s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .rt-card:nth-of-type(2){animation-delay:.08s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .rt-card:nth-of-type(3){animation-delay:.16s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .rt-card:nth-of-type(4){animation-delay:.24s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .rt-card:nth-of-type(n+5){animation-delay:.32s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .rt-card:hover{transform:translateY(-3px)}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .rt-card>b:first-child{display:block;margin:-2px -2px 6px;padding:4px 8px;border-radius:9px;background:linear-gradient(90deg,var(--sm1),color-mix(in srgb,var(--sm1) 55%,#fff));color:#fff!important;text-shadow:0 1px 0 #0005}
+/* tabel (pembagian tugas, ceklis) */
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:10px}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) th{background:var(--sm1)!important;color:#fff!important;text-shadow:0 1px 0 #0004}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) tbody tr{animation:smRise .4s both}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) tbody tr:nth-child(2){animation-delay:.06s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) tbody tr:nth-child(3){animation-delay:.12s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) tbody tr:nth-child(4){animation-delay:.18s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) tbody tr:nth-child(n+5){animation-delay:.24s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) tbody tr:hover{background:#fff1b8}
+/* tombol utama berdenyut, ceklis memantul */
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .btn.green,
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .btn.blue{animation:smPulse 2.2s ease-in-out infinite}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .btn{transition:transform .15s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .btn:active{transform:scale(.94)}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) input[type=checkbox]{accent-color:var(--sm1);width:20px;height:20px;transition:transform .2s}
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) input[type=checkbox]:checked{animation:smPop .45s cubic-bezier(.2,1.6,.4,1)}
+/* pilihan kelas berdenyut halus agar terlihat */
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .panel select,
+:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) .panel .pick{animation:smGlow 2.4s ease-in-out infinite}
+@keyframes smDrop{from{opacity:0;transform:translateY(-22px) scale(.96)}}
+@keyframes smRise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes smBob{50%{transform:translateY(-5px) rotate(-6deg)}}
+@keyframes smSweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes smFloat{50%{transform:translateY(-12px) rotate(14deg)}}
+@keyframes smPulse{50%{transform:scale(1.04);filter:brightness(1.1)}}
+@keyframes smPop{50%{transform:scale(1.5) rotate(10deg)}}
+@keyframes smGlow{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--sm1) 40%,transparent)}}
+@media (prefers-reduced-motion:reduce){:is(body[data-screen="stasiun"],body[data-screen="misi_mandiri"],body[data-screen="puzzle_stasiun"]) *{animation:none!important}}
