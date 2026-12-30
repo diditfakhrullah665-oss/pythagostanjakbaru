@@ -1,7 +1,7 @@
 /* =========================================================
    STATION ROTATION — pembagian kelompok, jadwal rotasi, layar kelas (IFP),
    "Stasiun Saya" untuk siswa, nilai per stasiun, templat rencana pembelajaran,
-   dan Stasiun 2 Puzzle Fisik (unduh PDF, pembagian tugas, ceklis, nilai ke Rekap Nilai).
+   dan Stasiun 2 Puzzle Seru Bab 3 (pembagian tugas, ceklis, nilai ke Rekap Nilai).
    Dimuat SETELAH js/akses_siswa.js (paling akhir). Tidak mengubah berkas lain.
    Data: rooms/{KODE}/rotasi/{kelas}  (lewat PPCloud: Firebase bila diisi, lokal bila tidak)
    Made by Didit Fakhrullah
@@ -37,33 +37,37 @@
   const setTitle = t => { const h = document.getElementById('hudTitle'); if (h) h.textContent = t; };
 
   /* ---------- model data ---------- */
-  const JENIS = { o: 'Online mandiri', g: 'Dipimpin guru', k: 'Kolaborasi', p: 'Praktik fisik' };
+  const JENIS = { o: 'Online mandiri', g: 'Dipimpin guru', k: 'Kolaborasi', p: 'Puzzle kelompok' };
   const IKON = { o: '💻', g: '👩‍🏫', k: '🤝', p: '🧩' };
-  const RUTE = [['', 'Tanpa tombol'], ['peta', 'Peta Petualangan'], ['materi_hub', 'Materi Pembelajaran'], ['buku', 'Buku Digital'], ['kuis', 'Kuis Interaktif'], ['games', 'Game dan Tantangan'], ['jelajah', 'Jelajah Dunia'], ['eksplorasiSlider', 'Eksplorasi Slider'], ['rangka3d', 'Rangka Atap 3D'], ['lkpd', 'LKPD Proyek'], ['misi_mandiri', 'Stasiun 1: Video, Scan AR, Materi'],['scan_ar', 'Scan Kamera AR'], ['lkpd_detektif', 'LKPD Detektif (kartu)'], ['puzzle_stasiun', 'Puzzle Pythagoras (fisik)']];
+  const RUTE = [['', 'Tanpa tombol'], ['peta', 'Peta Petualangan'], ['materi_hub', 'Materi Pembelajaran'], ['buku', 'Buku Digital'], ['kuis', 'Kuis Interaktif'], ['games', 'Game dan Tantangan'], ['jelajah', 'Jelajah Dunia'], ['puzzle_bab', 'Puzzle Seru'], ['misi_mandiri', 'Stasiun 1: Video, Scan AR, Materi'], ['scan_ar', 'Scan Kamera AR'], ['lkpd_detektif', 'LKPD Detektif (kartu)'], ['puzzle_stasiun', 'Stasiun 2: Puzzle Seru (kelompok)']];
   const rLabel = r => (RUTE.filter(x => x[0] === r)[0] || [0, r])[1];
   const DEF_ST = [
     { i: 'A', n: 'Video, Scan AR, Materi', j: 'o', t: 'Tonton video animasi, scan AR puzzle yang sudah disediakan, lalu pelajari materi pembelajaran.', r: 'misi_mandiri' },
-    { i: 'B', n: 'Puzzle Pythagoras (fisik)', j: 'p', t: 'Susun puzzle fisik bersama kelompok di meja. Ceklis hasil dan nama anggota di aplikasi.', r: 'puzzle_stasiun' },
-    { i: 'C', n: 'LKPD Detektif (kartu)', j: 'k', t: 'Cari jawaban di kartu detektif, lalu isi angkanya di LKPD Detektif. Nilai dihitung otomatis di halaman itu.', r: 'lkpd_detektif' }
+    { i: 'B', n: 'Puzzle Seru (kelompok)', j: 'p', t: 'Bagi tugas, kerjakan puzzle di Puzzle Seru bersama kelompok, lalu ceklis nama kalian di aplikasi.', r: 'puzzle_stasiun' },
+    { i: 'C', n: 'LKPD Detektif (kartu)', j: 'k', t: 'Baca kartu detektif kelompokmu, pilih jawaban A, B, atau C di LKPD Detektif. Nilai dihitung otomatis di halaman itu.', r: 'lkpd_detektif' }
   ];
-  const KS0 = [{ a: 1, b: 5 }, { a: 6, b: 10 }, { a: 11, b: 14 }];     // set kartu LKPD Detektif (nomor kartu 1-14)
-  const newDoc = () => ({ v: 1, dur: 15, st: DEF_ST.map(s => Object.assign({}, s)), g: [], run: { on: false, s: 0, a: 0 }, skor: {}, puz: {}, tj: '', tp: 'Teorema Pythagoras' });
+  const KS0 = [{ a: 1, b: 5 }, { a: 6, b: 10 }, { a: 11, b: 15 }];     // set kartu LKPD Detektif (nomor kartu 1-15)
+  const newDoc = () => ({ v: 1, dur: 15, st: DEF_ST.map(s => Object.assign({}, s)), g: [], run: { on: false, s: 0, a: 0 }, skor: {}, puz: {}, tj: '', tp: 'Aku dan Teman-Temanku' });
   const norm = d => {                                // Firebase membuang array/objek kosong: pulihkan bentuknya
     d = d || {};
     const o = newDoc();
     o.dur = Math.max(5, Math.min(60, +d.dur || 15));
     const st = arr(d.st).map((s, i) => ({ i: String(s.i || 'ABCDE'[i] || i + 1), n: String(s.n || ''), j: JENIS[s.j] ? s.j : 'o', t: String(s.t || ''), r: String(s.r || '') }));
     st.forEach(x => { if (x.r === 'misi_mandiri' && (x.t === 'Kerjakan sendiri: baca materi, tonton video animasi, isi tabel eksplorasi, lalu kuis (target skor 70).' || !x.t) && (x.n === 'Misi Belajar Mandiri' || !x.n)) { x.n = 'Video, Scan AR, Materi'; x.t = 'Tonton video animasi, scan AR puzzle yang sudah disediakan, lalu pelajari materi pembelajaran.'; } });   // teks bawaan lama diganti yang baru; teks buatan guru tidak disentuh
+    st.forEach(x => {                                   // nama dan tugas bawaan lama (Pythagoras) diganti Bab 3; teks buatan guru tidak disentuh
+      if (x.r === 'puzzle_stasiun' && (/pythagoras/i.test(x.n) || !x.n)) { x.n = 'Puzzle Seru (kelompok)'; if (!x.t || /puzzle fisik/i.test(x.t)) x.t = 'Bagi tugas, kerjakan puzzle di Puzzle Seru bersama kelompok, lalu ceklis nama kalian di aplikasi.'; }
+      if (x.r === 'lkpd_detektif' && /angkanya/i.test(x.t)) x.t = 'Baca kartu detektif kelompokmu, pilih jawaban A, B, atau C di LKPD Detektif. Nilai dihitung otomatis di halaman itu.';
+    });
     if (st.length) o.st = st;
     o.g = arr(d.g).map(g => { const q = { i: String(g.i), n: String(g.n || ''), m: arr(g.m).map(String) }; const sv = parseInt(g.s, 10); if (sv >= 0) q.s = sv; return q; });
     o.det = d.det && typeof d.det === 'object' ? d.det : {};
     o.mis = d.mis && typeof d.mis === 'object' ? d.mis : {};
-    o.ks = arr(d.ks).map(x => ({ a: Math.max(1, Math.min(14, parseInt(x.a, 10) || 1)), b: Math.max(1, Math.min(14, parseInt(x.b, 10) || 1)) })).map(x => x.a <= x.b ? x : { a: x.b, b: x.a });
+    o.ks = arr(d.ks).map(x => ({ a: Math.max(1, Math.min(15, parseInt(x.a, 10) || 1)), b: Math.max(1, Math.min(15, parseInt(x.b, 10) || 1)) })).map(x => x.a <= x.b ? x : { a: x.b, b: x.a });
     if (!o.ks.length) o.ks = KS0.map(x => Object.assign({}, x));
     o.run = Object.assign({ on: false, s: 0, a: 0 }, d.run || {}); o.run.on = !!o.run.on; o.run.s = +o.run.s || 0; o.run.a = +o.run.a || 0;
     o.skor = d.skor && typeof d.skor === 'object' ? d.skor : {};
     o.puz = d.puz && typeof d.puz === 'object' ? d.puz : {};
-    o.tj = String(d.tj || ''); o.tp = String(d.tp || o.tp);
+    o.tj = String(d.tj || ''); o.tp = (d.tp && !/pythagoras/i.test(d.tp)) ? String(d.tp) : o.tp;
     if (d.evl && typeof d.evl === 'object' && +d.evl.t > 0) o.evl = { t: +d.evl.t, m: Math.max(3, Math.min(30, +d.evl.m || 10)) };   // pemicu Evaluasi Jelajah Dunia
     return o;
   };
@@ -196,8 +200,8 @@
     const unassigned = () => names.filter(n => !d.g.some(g => g.m.some(m => sameN(m, n))));
 
     const ksPanel = () => `<div class="rt-card" style="margin-top:12px"><b>🕵️ Set kartu LKPD Detektif</b>
-      <p class="rt-note" style="margin:4px 0 8px">Tiap kelompok mengerjakan satu set kartu (nomor kartu 1 sampai 14). Kelompok yang lebih banyak dari set akan memakai set secara bergiliran. Pengaturan ini langsung dipakai halaman LKPD Detektif.</p>
-      ${d.ks.map((x, i) => `<div class="rt-row" style="margin:4px 0">Set ${i + 1}: kartu # <input class="rt-in" type="number" min="1" max="14" data-ks="${i}|a" value="${x.a}" style="width:72px"> sampai # <input class="rt-in" type="number" min="1" max="14" data-ks="${i}|b" value="${x.b}" style="width:72px">${d.ks.length > 1 ? `<button class="btn sm" data-rt="ksdel" data-i="${i}">Hapus</button>` : ''}</div>`).join('')}
+      <p class="rt-note" style="margin:4px 0 8px">Tiap kelompok mengerjakan satu set kartu (nomor kartu 1 sampai 15). Kelompok yang lebih banyak dari set akan memakai set secara bergiliran. Pengaturan ini langsung dipakai halaman LKPD Detektif.</p>
+      ${d.ks.map((x, i) => `<div class="rt-row" style="margin:4px 0">Set ${i + 1}: kartu # <input class="rt-in" type="number" min="1" max="15" data-ks="${i}|a" value="${x.a}" style="width:72px"> sampai # <input class="rt-in" type="number" min="1" max="15" data-ks="${i}|b" value="${x.b}" style="width:72px">${d.ks.length > 1 ? `<button class="btn sm" data-rt="ksdel" data-i="${i}">Hapus</button>` : ''}</div>`).join('')}
       <div class="rt-row" style="margin:6px 0"><button class="btn" data-rt="ksadd">＋ Tambah set kartu</button></div>
       ${d.g.length ? `<b style="display:block;margin-top:8px">Set untuk tiap kelompok</b>${d.g.map((g, gi) => `<div class="rt-row" style="margin:4px 0"><span style="min-width:110px">${esc(g.n)}</span><select class="rt-in ks-sel" data-gs="${gi}">${d.ks.map((x, i) => `<option value="${i}" ${detSetOf(d, gi) === i ? 'selected' : ''}>Set ${i + 1} (#${x.a} sampai #${x.b})</option>`).join('')}</select></div>`).join('')}` : '<p class="rt-note">Bagi kelompok dulu untuk mengatur set tiap kelompok.</p>'}</div>`;
     const tabKelBase = () => {
@@ -214,7 +218,7 @@
         <label>Nama</label><input data-f="st|${i}|n" maxlength="40" value="${esc(s.n)}">
         <label>Jenis</label><select data-f="st|${i}|j">${Object.keys(JENIS).map(j => `<option value="${j}" ${j === s.j ? 'selected' : ''}>${IKON[j]} ${JENIS[j]}</option>`).join('')}</select>
         <label>Tugas siswa</label><textarea data-f="st|${i}|t" maxlength="200">${esc(s.t)}</textarea>
-        <label>Tombol langsung ke</label><select data-f="st|${i}|r">${RUTE.map(r => `<option value="${r[0]}" ${r[0] === s.r ? 'selected' : ''}>${r[1]}</option>`).join('')}</select>${s.j === 'o' && s.r !== 'misi_mandiri' ? `<button class="btn gold sm" style="margin:8px 8px 0 0" data-rt="msset" data-i="${i}">📖 Jadikan stasiun 1 (video, scan AR, materi)</button>` : ''}${s.r !== 'puzzle_stasiun' ? `<button class="btn gold sm" style="margin-top:8px" data-rt="pzset" data-i="${i}">🧩 Jadikan stasiun puzzle fisik</button>` : ''}</div>`).join('')}</div>
+        <label>Tombol langsung ke</label><select data-f="st|${i}|r">${RUTE.map(r => `<option value="${r[0]}" ${r[0] === s.r ? 'selected' : ''}>${r[1]}</option>`).join('')}</select>${s.j === 'o' && s.r !== 'misi_mandiri' ? `<button class="btn gold sm" style="margin:8px 8px 0 0" data-rt="msset" data-i="${i}">📖 Jadikan stasiun 1 (video, scan AR, materi)</button>` : ''}${s.r !== 'puzzle_stasiun' ? `<button class="btn gold sm" style="margin-top:8px" data-rt="pzset" data-i="${i}">🧩 Jadikan stasiun Puzzle Seru</button>` : ''}</div>`).join('')}</div>
       <div class="rt-row" style="margin-top:12px;position:sticky;bottom:0;padding:8px 0;background:linear-gradient(transparent,#e8f7e4 40%)"><button class="btn green" data-rt="svst" style="font-size:1.05rem;padding:10px 22px">💾 Simpan &amp; terapkan ke Jadwal</button><span class="small" id="rtSvMsg"></span></div>`;
     const tabJad = () => {
       const rounds = d.st.map((_, i) => i);
@@ -233,10 +237,10 @@
       <div class="rt-scroll"><table class="rt-tb"><thead><tr><th>Kelompok</th>${d.st.map(s => `<th>${esc(s.i)} · ${esc(s.n)}</th>`).join('')}<th>Rata-rata</th></tr></thead><tbody>${d.g.map(g => `<tr><th>${esc(g.n)}</th>${d.st.map(s => `<td><input type="number" min="0" max="100" data-sk="${esc(g.i)}|${esc(s.i)}" value="${esc((d.skor[g.i] || {})[s.i] == null ? '' : d.skor[g.i][s.i])}" aria-label="Nilai ${esc(g.n)} stasiun ${esc(s.i)}"></td>`).join('')}<td data-avg="${esc(g.i)}"><b>${avg(g.i)}</b></td></tr>`).join('')}</tbody></table></div>` : '<p class="err">Bagi kelompok dulu di tab Kelompok.</p>';
     const tplText = () => {
       const S = d.st.length, tot = S * d.dur, lines = [];
-      lines.push('RENCANA PEMBELAJARAN: STATION ROTATION', '', 'Mata pelajaran : Matematika', 'Kelas          : ' + kLabel(k), 'Topik          : ' + (d.tp || '-'), 'Model          : Station Rotation (' + S + ' stasiun x ' + d.dur + ' menit)', 'Alokasi waktu  : ' + (tot + 20) + ' menit (pembukaan 10, rotasi ' + tot + ', penutup 10)', '', 'TUJUAN PEMBELAJARAN', d.tj || '(isi tujuan pembelajaran)', '', 'LANGKAH PEMBELAJARAN', '1. Pembukaan (10 menit): salam, apersepsi, pembagian kelompok, penjelasan aturan rotasi dan tanda bel.', '2. Kegiatan inti, rotasi stasiun (' + tot + ' menit):');
+      lines.push('RENCANA PEMBELAJARAN: STATION ROTATION', '', 'Mata pelajaran : Pendidikan Pancasila', 'Kelas          : ' + kLabel(k), 'Topik          : ' + (d.tp || '-'), 'Model          : Station Rotation (' + S + ' stasiun x ' + d.dur + ' menit)', 'Alokasi waktu  : ' + (tot + 20) + ' menit (pembukaan 10, rotasi ' + tot + ', penutup 10)', '', 'TUJUAN PEMBELAJARAN', d.tj || '(isi tujuan pembelajaran)', '', 'LANGKAH PEMBELAJARAN', '1. Pembukaan (10 menit): salam, apersepsi, pembagian kelompok, penjelasan aturan rotasi dan tanda bel.', '2. Kegiatan inti, rotasi stasiun (' + tot + ' menit):');
       d.st.forEach((_, r) => { lines.push('   Rotasi ' + (r + 1) + ' (' + d.dur + ' menit)'); d.g.forEach((g, gi) => { const s = stOf(d, gi, r); lines.push('     ' + g.n + ' -> Stasiun ' + s.i + ' ' + s.n + ' (' + JENIS[s.j] + '). ' + s.t); }); });
       lines.push('3. Penutup (10 menit): refleksi (menu Refleksi), tiket keluar berupa kuis singkat, penyimpulan bersama.', '', 'PENILAIAN');
-      d.st.forEach(s => lines.push('- Stasiun ' + s.i + ' ' + s.n + ': ' + (s.j === 'p' ? 'ceklis puzzle fisik di aplikasi (otomatis ke Rekap Nilai)' : s.j === 'o' ? (s.r === 'misi_mandiri' ? 'nilai otomatis (materi 20, video 20, scan AR 20, bonus eksplorasi dan kuis)' : 'nilai kuis dan game tercatat di aplikasi; guru mengisi nilai stasiun') : s.j === 'g' ? 'pengamatan dan tanya jawab oleh guru' : 'rubrik hasil kerja kelompok (LKPD)')));
+      d.st.forEach(s => lines.push('- Stasiun ' + s.i + ' ' + s.n + ': ' + (s.j === 'p' ? 'ceklis puzzle kelompok di aplikasi (otomatis ke Rekap Nilai)' : s.j === 'o' ? (s.r === 'misi_mandiri' ? 'nilai otomatis (materi 20, video 20, scan AR 20, bonus jelajah dan kuis)' : 'nilai kuis dan game tercatat di aplikasi; guru mengisi nilai stasiun') : s.j === 'g' ? 'pengamatan dan tanya jawab oleh guru' : 'rubrik hasil kerja kelompok (LKPD)')));
       lines.push('Nilai stasiun dicatat guru di Station Rotation, tab Nilai, dan muncul di Rekap Nilai (kolom Nilai Stasiun).');
       return lines.join('\n');
     };
@@ -325,7 +329,7 @@
           else if (a === 'msset') { const i = +b.dataset.i; if (d.st[i]) { Object.assign(d.st[i], { n: 'Video, Scan AR, Materi', j: 'o', t: 'Tonton video animasi, scan AR puzzle yang sudah disediakan, lalu pelajari materi pembelajaran.', r: 'misi_mandiri' }); saveSoon(); draw(); PP.ui.toast('Stasiun ' + d.st[i].i + ' sekarang video, scan AR, dan materi.'); } }
           else if (a === 'ksadd') { d.ks.push({ a: 1, b: 5 }); saveSoon(); draw(); }
           else if (a === 'ksdel') { const i = +b.dataset.i; if (d.ks.length > 1) { d.ks.splice(i, 1); d.g.forEach(g => { if (g.s >= d.ks.length) delete g.s; else if (g.s > i) g.s--; }); saveSoon(); draw(); } }
-          else if (a === 'pzset') { const i = +b.dataset.i; if (d.st[i]) { Object.assign(d.st[i], { n: 'Puzzle Pythagoras (fisik)', j: 'p', t: 'Susun puzzle fisik bersama kelompok di meja. Ceklis hasil dan nama anggota di aplikasi.', r: 'puzzle_stasiun' }); saveSoon(); draw(); PP.ui.toast('Stasiun ' + d.st[i].i + ' sekarang puzzle fisik.'); } }
+          else if (a === 'pzset') { const i = +b.dataset.i; if (d.st[i]) { Object.assign(d.st[i], { n: 'Puzzle Seru (kelompok)', j: 'p', t: 'Bagi tugas, kerjakan puzzle di Puzzle Seru bersama kelompok, lalu ceklis nama kalian di aplikasi.', r: 'puzzle_stasiun' }); saveSoon(); draw(); PP.ui.toast('Stasiun ' + d.st[i].i + ' sekarang Puzzle Seru.'); } }
           else if (a === 'layar') { setK(k); PP.go('rotasi-layar'); }
           else if (a === 'copy') { const t = tplText(); (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => PP.ui.toast('Teks disalin.'), () => PP.ui.modal('<h3>Salin teks</h3><textarea class="csvbox" readonly rows="10">' + esc(t) + '</textarea><div class="row end"><button class="btn" data-close>Tutup</button></div>')); }
           else if (a === 'doc') { const h = '<html><head><meta charset="utf-8"></head><body><div style="white-space:pre-wrap;font-family:Arial;font-size:11pt">' + esc(tplText()) + '</div></body></html>'; const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob(['\ufeff' + h], { type: 'application/msword' })); l.download = 'rencana_station_rotation_' + k + '.doc'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 3000); }
@@ -335,7 +339,7 @@
           if (t.id === 'rtK') { k = t.value; if (k) setK(k); man = false; pool = []; load(); }
           else if (t.dataset.ma !== undefined) { const g = d.g[+t.dataset.ma], nm = freeNames()[+t.value]; if (g && nm) { g.m.push(nm); saveSoon(); draw(); } }
           else if (t.id === 'rtSc') { const n = +t.value; while (d.st.length < n) { const i = d.st.length; d.st.push({ i: 'ABCDE'[i], n: 'Stasiun ' + 'ABCDE'[i], j: 'o', t: '', r: '' }); } d.st.length = n; saveSoon(); draw(); }
-          else if (t.dataset.ks) { const p = t.dataset.ks.split('|'), x = d.ks[+p[0]]; if (x) { x[p[1]] = Math.max(1, Math.min(14, parseInt(t.value, 10) || 1)); if (x.a > x.b) { if (p[1] === 'a') x.b = x.a; else x.a = x.b; } saveSoon(); draw(); } }
+          else if (t.dataset.ks) { const p = t.dataset.ks.split('|'), x = d.ks[+p[0]]; if (x) { x[p[1]] = Math.max(1, Math.min(15, parseInt(t.value, 10) || 1)); if (x.a > x.b) { if (p[1] === 'a') x.b = x.a; else x.a = x.b; } saveSoon(); draw(); } }
           else if (t.dataset.gs) { const g = d.g[+t.dataset.gs]; if (g) { g.s = +t.value; saveSoon(); draw(); } }
           else if (t.id === 'rtDur') { d.dur = Math.max(5, Math.min(60, +t.value || 15)); t.value = d.dur; saveSoon(); }
         });
@@ -439,26 +443,24 @@
   };
 
   /* =====================================================
-     STASIUN 2: PUZZLE FISIK (disusun di meja, aplikasi untuk petunjuk dan ceklis)
+     STASIUN 2: PUZZLE SERU (dikerjakan kelompok, aplikasi untuk pembagian tugas dan ceklis)
      Data: rotasi/{kelas}/puz/{idKelompok} = { n, ex:{hash:nama}, ab:{hash:1}, as:{p0:{hash:1}}, ok:{p0:{hash:1}} }
      Kunci memakai hash nama (bukan nama) karena nama boleh memuat titik. Nilai kelompok ikut ke skor stasiun.
      ===================================================== */
-  const PDF_PUZZLE = 'puzzle-pythagoras-stasiun2.pdf';
-  const MISS_TXT = 'File PDF belum ada di situs. Unggah file bernama ' + PDF_PUZZLE + ' ke repo GitHub, di folder yang sama dengan index.html.';
   const PZ = [
-    { n: 'Puzzle 1', t: 'Bukti Bingkai I', g: 'Isi bingkai (a + b) × (a + b) dengan 4 segitiga siku-siku dan 1 persegi miring.', q: 'Berapa sisi persegi miring di tengah? Mengapa luasnya disebut c²?' },
-    { n: 'Puzzle 2', t: 'Bukti Bingkai II', g: 'Isi bingkai yang sama dengan persegi a², persegi b², dan 4 segitiga yang sama.', q: 'Bingkai dan 4 segitiganya sama. Apa kesimpulan tentang c², a², dan b²?' },
-    { n: 'Puzzle 3', t: 'Persegi pada Sisi', g: 'Persegi a² utuh dan 4 puing persegi b² disusun menutup persegi c².', q: 'Mengapa a² + b² sama dengan c²? Tunjukkan dengan pecahanmu.' },
-    { n: 'Puzzle 4', t: 'Kenali Sisi dan Teorema', g: 'Pasang nama sisi alas, tegak, miring, lalu susun c² = a² + b².', q: 'Sisi mana yang berhadapan dengan sudut siku-siku? Mengapa selalu paling panjang?' },
-    { n: 'Puzzle 5', t: 'Rumus Mencari Sisi', g: 'Susun rumus untuk mencari sisi miring, sisi tegak, dan sisi alas.', q: 'Mengapa mencari sisi miring dijumlah, sedangkan mencari sisi tegak atau alas dikurangi?' }
+    { n: 'Puzzle 1', t: 'Susun Gambar', g: 'Susun potongan gambar sampai utuh, lalu baca keterangannya.', q: 'Gambar apa yang kamu susun? Apa hubungannya dengan hobi, ciri fisik, budaya, atau agama?' },
+    { n: 'Puzzle 2', t: 'Susun Huruf', g: 'Susun huruf yang acak menjadi kata yang benar.', q: 'Kata apa yang kamu temukan? Jelaskan artinya dengan kalimatmu sendiri.' },
+    { n: 'Puzzle 3', t: 'Pasang Kartu', g: 'Buka dua kartu dan temukan pasangan yang sama.', q: 'Pasangan mana yang paling sulit kamu temukan? Mengapa?' },
+    { n: 'Puzzle 4', t: 'Hubungkan', g: 'Hubungkan gambar dengan nama atau keterangan yang cocok.', q: 'Apa yang kamu pelajari tentang perbedaan dan persamaan di antara teman-teman kita?' },
+    { n: 'Puzzle 5', t: 'Setuju atau Tidak?', g: 'Baca pernyataan, lalu pilih setuju atau tidak setuju.', q: 'Satu sikap baik apa yang bisa kamu lakukan kepada teman yang berbeda darimu?' },
+    { n: 'Puzzle 6', t: 'Cari Kata', g: 'Temukan kata-kata tersembunyi di dalam kotak huruf.', q: 'Sebutkan tiga kata yang kamu temukan dan kaitkan dengan Bab 3.' }
   ];
   const STEPS = [
-    'Ambil lembar WADAH dan amplop PECAHAN sesuai nomor puzzle tugasmu (lihat tabel Pembagian tugas).',
-    'Jika pecahan belum digunting, gunting mengikuti tanda ✂. Garis hitam putus-putus untuk tepi pecahan, garis merah putus-putus untuk memisahkan pecahan.',
-    'Letakkan wadah di meja dengan gambar menghadap ke atas. Susun pecahan ke dalam wadah. Jangan membalik pecahan.',
-    'Pecahan benar bila semuanya terpakai, tidak ada celah, dan tidak ada yang bertumpuk.',
-    'Isi jawaban di lembar wadah, lalu jelaskan hasilnya kepada anggota kelompok.',
-    'Minta satu anggota memeriksa susunanmu. Bila sudah benar, ketuk kotak ceklis namamu di bawah.'
+    'Buka Puzzle Seru dengan tombol di atas. Pilih nama puzzle sesuai tugasmu (lihat tabel Pembagian tugas).',
+    'Pilih tema yang sama dengan kelompokmu atau tema yang ditentukan guru: hobi, ciri fisik, suku, budaya, atau agama.',
+    'Kerjakan puzzle sampai selesai. Boleh dibantu teman bila ada yang kesulitan.',
+    'Jelaskan hasilnya kepada anggota kelompok dengan kalimatmu sendiri (lihat pertanyaan di tiap puzzle).',
+    'Minta satu anggota memeriksa hasilmu. Bila sudah benar, ketuk kotak ceklis namamu di bawah.'
   ];
   const oo = o => (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
   const hid = s => { s = String(s).trim().toLowerCase(); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'n' + (h >>> 0).toString(36); };
@@ -500,13 +502,12 @@
   const pzStation = d => d.st.filter(s => s.r === 'puzzle_stasiun')[0] || null;
 
   /* =====================================================
-     STASIUN 1: MISI BELAJAR MANDIRI (baca, video animasi, eksplorasi, kuis) — dikerjakan sendiri di perangkat
+     STASIUN 1: MISI BELAJAR MANDIRI (baca, video animasi, scan AR, jelajah, kuis) — dikerjakan sendiri di perangkat
      Data: rotasi/{kelas}/mis/{idKelompok}/{hashNama} = { b:1, v:1, e:1, q:skorKuisTerbaik, t:waktu }
-     Nilai siswa = Baca 10 + Video 10 + Eksplorasi 20 + Kuis 60% dari skor. Nilai kelompok = rata-rata anggota.
+     Nilai siswa = Materi 20 + Video 20 + Scan AR 20 + bonus Jelajah 10 + Kuis 30% dari skor. Nilai kelompok = rata-rata anggota.
      Pemutar video berada di kartu tersendiri yang tidak ikut digambar ulang, supaya video tidak terputus.
      ===================================================== */
   const MIS_KKM = 70;
-  const MIS_TAB = [{ a: 3, b: 4 }, { a: 5, b: 12 }];
   const misRec = (d, gid, h) => oo(oo(oo(d && d.mis)[gid])[h]);
   const misNilai = r => Math.round((r.b ? 20 : 0) + (r.v ? 20 : 0) + (r.a ? 20 : 0) + (r.e ? 10 : 0) + 0.3 * Math.max(0, Math.min(100, +r.q || 0)));   // materi 20, video 20, scan AR 20, bonus eksplorasi 10 dan kuis 30
   const misStat = (d, gid) => {
@@ -577,9 +578,8 @@
       vidBuilt = true; stage(); updVid();
     };
     const classPick = () => '<label class="ab-f">Kelas<select class="rt-in" id="msK"><option value="">— pilih kelas —</option>' + PPAbsen.KELAS.map(c => '<option value="' + c + '" ' + (c === k ? 'selected' : '') + '>' + esc(kLabel(c)) + '</option>').join('') + '</select></label>';
-    const head = '<div class="ab-head"><div><h2 class="h-title" style="margin:0">Stasiun 1: Video, Scan AR, Materi</h2><p class="small" style="margin:0">Kerjakan sendiri di perangkatmu: tonton video, scan AR puzzle, lalu pelajari materi.</p></div></div>';
+    const head = '<div class="ab-head"><div><h2 class="h-title" style="margin:0">Stasiun 1: Video, Scan AR, Materi</h2><p class="small" style="margin:0">Kerjakan sendiri di perangkatmu: tonton video, scan AR, lalu pelajari materi.</p></div></div>';
     const chip = (ok, t) => '<span style="display:inline-block;margin:2px 4px 2px 0;padding:1px 9px;border-radius:999px;border:1.5px solid ' + (ok ? '#2e8b3a' : '#a89a80') + ';background:' + (ok ? '#c9efc2' : '#fff7e0') + ';font-size:.85rem;font-weight:700;line-height:1.5;white-space:nowrap">' + (ok ? '✓ ' : '○ ') + t + '</span>';
-    const tabel = r => '<div class="rt-scroll"><table class="rt-tb"><thead><tr><th>a</th><th>b</th><th>a²</th><th>b²</th><th>c²</th></tr></thead><tbody>' + MIS_TAB.map((x, i) => '<tr><td>' + x.a + '</td><td>' + x.b + '</td>' + ['a2', 'b2', 'c2'].map(f => '<td><input class="rt-in" type="number" inputmode="numeric" data-mt="' + i + '|' + f + '" style="width:76px"' + (r.e ? ' disabled value="' + (f === 'a2' ? x.a * x.a : f === 'b2' ? x.b * x.b : x.a * x.a + x.b * x.b) + '"' : '') + '></td>').join('') + '</tr>').join('') + '</tbody></table></div>';
     const draw = () => {
       const A = $('#msA'), B = $('#msB'), V = $('#msV'); if (!A || !B || !V) return;
       const hideVid = () => { V.hidden = true; };
@@ -595,12 +595,12 @@
         V.hidden = false; if (!vidBuilt) buildVid(); else updVid();
         if (!nm()) a += '<p class="err">Namamu belum terbaca. Masuk dulu dari beranda.</p>';
         if (!g) a += classPick() + '<p class="rt-note">Namamu belum ada di kelompok kelas ini, jadi nilai misi belum masuk ke kelompok. Tetap kerjakan, lalu beri tahu gurumu.</p>';
-        b += '<div class="rt-card"><b>② Scan AR puzzle</b><p class="small" style="margin:4px 0 8px">Buka Scan Kamera AR, arahkan ke kode QR puzzle yang sudah disediakan, lalu lihat modelnya.</p><div class="rt-row"><button class="btn green" data-go="scan_ar">📷 Buka Scan AR</button><button class="btn" data-ms="a">' + (r.a ? '✅ Sudah scan' : 'Tandai sudah scan') + '</button></div></div>';
-        b += '<div class="rt-card"><b>③ Pelajari materi</b><p class="small" style="margin:4px 0 8px">Pelajari teorema Pythagoras: sisi alas, sisi tegak, dan sisi miring.</p><div class="rt-row"><button class="btn green" data-go="materi_hub">📖 Buka materi</button><button class="btn" data-ms="b">' + (r.b ? '✅ Sudah dibaca' : 'Tandai sudah baca') + '</button></div></div>';
+        b += '<div class="rt-card"><b>② Scan AR</b><p class="small" style="margin:4px 0 8px">Buka Scan Kamera AR, arahkan ke kode QR yang sudah disediakan, lalu lihat tokoh 3D-nya.</p><div class="rt-row"><button class="btn green" data-go="scan_ar">📷 Buka Scan AR</button><button class="btn" data-ms="a">' + (r.a ? '✅ Sudah scan' : 'Tandai sudah scan') + '</button></div></div>';
+        b += '<div class="rt-card"><b>③ Pelajari materi</b><p class="small" style="margin:4px 0 8px">Pelajari Bab 3 Aku dan Teman-Temanku: hobi, ciri fisik, budaya, dan agama teman-temanku.</p><div class="rt-row"><button class="btn green" data-go="materi_hub">📖 Buka materi</button><button class="btn" data-ms="b">' + (r.b ? '✅ Sudah dibaca' : 'Tandai sudah baca') + '</button></div></div>';
         b += '<p class="rt-note" style="margin:4px 0 0"><b>➕ Tambahan</b> (boleh dikerjakan kalau sempat, nilainya jadi bonus)</p>';
-        b += '<div class="rt-card"><b>➕ Eksplorasi</b><p class="small" style="margin:4px 0 8px">Geser sisi segitiga di Eksplorasi, lalu isi tabel pengamatan ini. Ingat: a² + b² = c².</p><div class="rt-row"><button class="btn green" data-go="eksplorasiSlider">🔬 Buka eksplorasi</button></div>' + tabel(r) + (r.e ? '<p style="margin:6px 0 0"><b>✅ Tabel benar. Eksplorasi selesai.</b></p>' : '<div class="rt-row" style="margin-top:8px"><button class="btn" data-ms="chk">Periksa tabel</button></div><p class="rt-note" id="msMsg" style="margin:6px 0 0"></p>') + '</div>';
+        b += '<div class="rt-card"><b>➕ Jelajah Dunia</b><p class="small" style="margin:4px 0 8px">Jelajahi Dunia Teman-Temanku: kenali hobi, ciri fisik, budaya, dan agama teman-temanmu. Tandai bila sudah menjelajah.</p><div class="rt-row"><button class="btn green" data-go="jelajah">🌏 Buka Jelajah Dunia</button><button class="btn" data-ms="e">' + (r.e ? '✅ Sudah menjelajah' : 'Tandai sudah menjelajah') + '</button></div></div>';
         b += '<div class="rt-card"><b>➕ Kuis</b><p class="small" style="margin:4px 0 8px">Kerjakan kuis interaktif. Target skor minimal ' + MIS_KKM + '. Skor terbaik dicatat otomatis.</p><div class="rt-row"><button class="btn green" data-go="kuis">📝 Buka kuis</button></div><p style="margin:8px 0 0">Skor terbaikmu: <b>' + qb + '</b> (' + quizTry() + ' percobaan) ' + (qb >= MIS_KKM ? '✅ Target tercapai' : '· belum mencapai target') + '</p></div>';
-        b += '<div class="rt-card"><b>🎯 Nilai misimu: ' + mine + '</b><p class="rt-note" style="margin:4px 0 0">Materi 20 + Video 20 + Scan AR 20, bonus Eksplorasi 10 dan Kuis 30% dari skor. Nilai masuk ke Rekap Nilai.</p></div>';
+        b += '<div class="rt-card"><b>🎯 Nilai misimu: ' + mine + '</b><p class="rt-note" style="margin:4px 0 0">Materi 20 + Video 20 + Scan AR 20, bonus Jelajah 10 dan Kuis 30% dari skor. Nilai masuk ke Rekap Nilai.</p></div>';
         if (g) { const S = misStat(d, g.i); b += '<div class="rt-card"><b>👥 ' + esc(g.n) + '</b><div class="rt-chips" style="margin-top:6px">' + S.rows.map(x => chip(x.done, esc(x.n) + ' · ' + x.nilai)).join('') + '</div><p style="margin:8px 0 0"><b>Nilai kelompok: ' + S.avg + '</b> (' + S.nDone + ' dari ' + S.rows.length + ' anggota tuntas)</p></div>'; }
       }
       A.innerHTML = a; B.innerHTML = b;
@@ -617,12 +617,7 @@
         box.innerHTML = '<div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000"><iframe title="' + esc(v.title) + '" src="https://www.youtube-nocookie.com/embed/' + esc(yt) + '?rel=0&playsinline=1" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p class="small" style="margin:6px 0 0">' + esc(v.title) + '</p>';
         return;
       }
-      if (a === 'chk') {
-        let all = true, bad = 0;
-        MIS_TAB.forEach((x, i) => { const exp = { a2: x.a * x.a, b2: x.b * x.b, c2: x.a * x.a + x.b * x.b }; ['a2', 'b2', 'c2'].forEach(f => { const inp = $('[data-mt="' + i + '|' + f + '"]'); const ok = inp && inp.value !== '' && +inp.value === exp[f]; if (inp) inp.style.outline = ok ? '3px solid #3ba55c' : '3px solid #d2402f'; if (!ok) { all = false; bad++; } }); });
-        if (all) { save({ e: 1 }); PP.ui.toast('Tabel benar. Eksplorasi selesai.'); return draw(); }
-        const m = $('#msMsg'); if (m) m.textContent = bad + ' kotak masih salah (garis merah). Hitung ulang: a² = a × a, b² = b × b, c² = a² + b².';
-      }
+      if (a === 'e') { save({ e: rec().e ? 0 : 1 }); return draw(); }
     };
     const watch = () => {
       stop && stop(); stop = null; if (!k) { draw(); return; }
@@ -669,7 +664,7 @@
   };
 
   PP.screens.puzzle_stasiun = function () {
-    let k = pickKelas(), d = null, gid = '', stop = null, root = null, busy = 0, pend = false, iv = 0, miss = false, sigKey = ''; const bag = [];
+    let k = pickKelas(), d = null, gid = '', stop = null, root = null, busy = 0, pend = false, iv = 0, sigKey = ''; const bag = [];
     const $ = s => root && root.querySelector(s);
     const nm = () => String(PP.nm ? PP.nm() : '').trim();
     const LSG = 'pp_puz_g_';
@@ -692,21 +687,8 @@
       const sc = pzStat(d, gid).score; d.skor = d.skor || {}; d.skor[gid] = d.skor[gid] || {}; d.skor[gid][st.i] = sc;
       wr(() => C().put('rotasi/' + k + '/skor/' + gid + '/' + st.i, sc));
     };
-    const noPdf = () => {
-      miss = true; const n = $('#pzPdfNote'); if (n) { n.textContent = MISS_TXT; n.style.display = 'block'; }
-      PP.ui.toast('PDF belum diunggah ke situs.');
-    };
-    const pdfAda = async () => { try { const r = await fetch(PDF_PUZZLE, { method: 'HEAD', cache: 'no-cache' }); return r.ok; } catch (e) { return false; } };
-    const download = async () => {
-      try {
-        const r = await fetch(PDF_PUZZLE, { cache: 'no-cache' }); if (!r.ok) return noPdf();
-        const b = await r.blob(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = PDF_PUZZLE; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        PP.ui.toast('PDF puzzle diunduh.');
-      } catch (e) { if (await pdfAda()) { try { window.open(PDF_PUZZLE, '_blank'); } catch (x) { } } else noPdf(); }
-    };
-    const bukaTab = async () => { if (await pdfAda()) { try { window.open(PDF_PUZZLE, '_blank'); } catch (e) { } } else noPdf(); };
-    const head = '<div class="ab-head"><div><h2 class="h-title" style="margin:0">Stasiun 2: Puzzle Pythagoras</h2><p class="small" style="margin:0">Puzzle disusun langsung di meja. Aplikasi ini untuk petunjuk dan ceklis.</p></div></div>';
-    const dlCard = () => '<div class="rt-card"><b>📄 Puzzle fisik (PDF)</b><p class="small" style="margin:4px 0 8px">12 halaman: 5 puzzle, tiap puzzle punya wadah dan pecahan bertanda gunting. Cetak ukuran 100% (Actual size).</p><div class="rt-row"><button class="btn green" data-pz="dl">⬇ Unduh PDF puzzle</button><button class="btn" data-pz="open">↗ Buka di tab baru</button></div><p class="err" id="pzPdfNote" style="display:' + (miss ? 'block' : 'none') + ';margin:8px 0 0">' + (miss ? esc(MISS_TXT) : '') + '</p></div>';
+    const head = '<div class="ab-head"><div><h2 class="h-title" style="margin:0">Stasiun 2: Puzzle Seru</h2><p class="small" style="margin:0">Kerjakan puzzle bersama kelompok. Aplikasi ini untuk pembagian tugas dan ceklis.</p></div></div>';
+    const dlCard = () => '<div class="rt-card"><b>🧩 Puzzle Seru</b><p class="small" style="margin:4px 0 8px">Enam puzzle bergambar tentang hobi, ciri fisik, suku, budaya, dan agama. Kerjakan sesuai pembagian tugas.</p><div class="rt-row"><button class="btn green" data-go="puzzle_bab">▶ Buka Puzzle Seru</button></div></div>';
     const classPick = () => '<label class="ab-f">Kelas<select class="rt-in" id="pzK"><option value="">— pilih kelas —</option>' + PPAbsen.KELAS.map(c => '<option value="' + c + '" ' + (c === k ? 'selected' : '') + '>' + esc(kLabel(c)) + '</option>').join('') + '</select></label>';
     const steps = () => '<div class="rt-card"><b>Petunjuk menyusun puzzle</b><ol style="margin:6px 0 0 18px;padding:0">' + STEPS.map(s => '<li style="margin:4px 0">' + esc(s) + '</li>').join('') + '</ol>' +
       '<div style="margin-top:8px">' + PZ.map(p => '<details style="margin:4px 0"><summary><b>' + esc(p.n) + ' · ' + esc(p.t) + '</b></summary><p class="small" style="margin:4px 0">' + esc(p.g) + '</p><p class="small" style="margin:4px 0"><b>Jelaskan:</b> ' + esc(p.q) + '</p></details>').join('') + '</div></div>';
@@ -732,7 +714,7 @@
         '<tr><th>Puzzle tuntas</th>' + PZ.map((_, i) => '<td style="text-align:center">' + (S.done(i) ? '✅' : '') + '</td>').join('') + '<td><b>' + S.nDone + '/' + PZ.length + '</b></td></tr></tbody></table></div>' +
         '<div class="bar" style="margin:8px 0"><i style="width:' + S.score + '%"></i></div><p style="margin:0"><b>Nilai kelompok: ' + S.score + '</b> (' + S.nDone + ' dari ' + PZ.length + ' puzzle tuntas)</p>' +
         (S.nDone === PZ.length ? '<p style="margin:6px 0 0"><b>🎉 Semua puzzle selesai. Hebat!</b></p>' : '') +
-        '<p class="rt-note" style="margin:6px 0 0">' + (manual ? 'Kelompok tulis sendiri: nilai belum masuk Rekap Nilai karena kelompok ini tidak ada di daftar guru.' : stn ? 'Nilai kelompok masuk Rekap Nilai (Nilai Stasiun ' + esc(stn.i) + ', Nilai Stasiun, dan Nilai Puzzle tiap siswa).' : (isGuru() ? 'Stasiun puzzle belum dihubungkan. Di Station Rotation, tab Stasiun, pilih tombol langsung ke "Puzzle Pythagoras (fisik)".' : 'Nilai individu tetap masuk Rekap Nilai.')) + '</p>' +
+        '<p class="rt-note" style="margin:6px 0 0">' + (manual ? 'Kelompok tulis sendiri: nilai belum masuk Rekap Nilai karena kelompok ini tidak ada di daftar guru.' : stn ? 'Nilai kelompok masuk Rekap Nilai (Nilai Stasiun ' + esc(stn.i) + ', Nilai Stasiun, dan Nilai Puzzle tiap siswa).' : (isGuru() ? 'Stasiun puzzle belum dihubungkan. Di Station Rotation, tab Stasiun, pilih tombol langsung ke "Stasiun 2: Puzzle Seru (kelompok)".' : 'Nilai individu tetap masuk Rekap Nilai.')) + '</p>' +
         (isGuru() ? '<div class="rt-row" style="margin-top:8px"><button class="btn" data-pz="clear">Hapus semua ceklis kelompok ini</button></div>' : '') + '</div>';
       return h;
     };
@@ -765,8 +747,6 @@
     };
     const act2 = async s => {
       const p = s.split('|'), a = p[0];
-      if (a === 'dl') return download();
-      if (a === 'open') return bukaTab();
       if (a === 'login') return needGuru(draw);
       if (!d) return;
       if (a === 'pick') { gid = p[1]; setSel(gid); return draw(); }
@@ -802,7 +782,7 @@
       html: '<div class="wrap narrow pp-st"><div class="panel fill pad rt scrollbox" id="pzBox"></div></div>',
       unmount() { stop && stop(); clearInterval(iv); unlisten(bag); root = null; },
       mount(r) {
-        root = r; setTitle('Stasiun 2: Puzzle Fisik');
+        root = r; setTitle('Stasiun 2: Puzzle Seru');
         listen(bag, r, 'click', e => { const b = e.target.closest('[data-pz]'); if (b) act2(b.dataset.pz); });
         listen(bag, r, 'change', e => {
           const t = e.target;
@@ -1020,7 +1000,7 @@
       html: '<div class="wrap narrow pp-st"><div class="panel fill pad rt scrollbox"><div class="ab-head"><div><h2 class="h-title" style="margin:0">Stasiun Pembelajaran</h2><p class="small" style="margin:0">Pilih stasiun yang sedang kamu kerjakan.</p></div></div>' +
         '<div class="hub-grid">' +
         card('misi_mandiri', '📖', 'Stasiun 1', 'Misi belajar mandiri: baca, video, eksplorasi, kuis') +
-        card('puzzle_stasiun', '🧩', 'Stasiun 2', 'Puzzle fisik: unduh PDF, ceklis, nama kelompok') +
+        card('puzzle_stasiun', '🧩', 'Stasiun 2', 'Puzzle Seru kelompok: bagi tugas, ceklis, nama kelompok') +
         card('lkpd_detektif', '🕵️', 'Stasiun 3', 'LKPD Detektif: kartu dan nilai kelompok') + '</div>' +
         '<div class="row"><button class="btn green" data-go="' + (isGuru() ? 'rotasi' : 'stasiun') + '">' + (isGuru() ? 'Buka Station Rotation' : 'Stasiun Saya') + '</button></div></div></div>',
       mount() { setTitle('Stasiun 1, 2, 3'); },

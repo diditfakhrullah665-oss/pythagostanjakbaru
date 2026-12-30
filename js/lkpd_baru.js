@@ -9,16 +9,16 @@
 
   /* ---------- latar bergerak: simbol melayang ---------- */
   const fx = el('div', 'lk-fx'); fx.setAttribute('aria-hidden', 'true');
-  const SYM = ['a²', 'b²', 'c²', '△', '🔍', '√', '90°', '👣', 'π', '?', '🕵️', 'a²+b²=c²'];
+  const SYM = ['🎨', '⚽', '📖', '🤝', '🔍', '🕌', '⛪', '🛕', '❤️', '?', '🕵️', '⭐'];
   for (let i = 0; i < 16; i++) { const s = el('span', '', SYM[i % SYM.length]); s.style.cssText = '--x:' + Math.round(Math.random() * 96) + '%;--d:' + (9 + Math.random() * 10).toFixed(1) + 's;--w:' + (-Math.random() * 14).toFixed(1) + 's;--z:' + (0.8 + Math.random() * 1.1).toFixed(2) + ';--r:' + Math.round(Math.random() * 60 - 30) + 'deg'; fx.appendChild(s); }
   document.body.insertBefore(fx, document.body.firstChild);
 
   /* ---------- banner ---------- */
   const hero = el('div', 'lk-hero', '<span class="lk-glass" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="26" cy="26" r="17" fill="#cdeeff" fill-opacity=".55" stroke="#3a2012" stroke-width="5"/><path d="M16 20 A12 12 0 0 1 28 14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M39 39 L57 57" stroke="#3a2012" stroke-width="9" stroke-linecap="round"/><path d="M39 39 L57 57" stroke="#c68240" stroke-width="4" stroke-linecap="round"/></svg></span>' +
-    '<div class="lk-ht"><h1>Markas Detektif Pythagoras</h1><p id="lkSub">Cari jawaban di kartu fisik, foto kartunya, lalu isi angkanya di sini.</p></div>' +
+    '<div class="lk-ht"><h1>Markas Detektif Bab 3</h1><p id="lkSub">Baca kasus di kartu fisik, foto kartunya, lalu pilih jawabannya di sini.</p></div>' +
     '<span class="lk-badge" aria-hidden="true">KASUS<br>AKTIF</span><i class="lk-sweep"></i>');
   wrap.insertBefore(hero, wrap.firstChild);
-  const SUBS = ['Cari jawaban di kartu fisik, foto kartunya, lalu isi angkanya di sini.', 'Teliti seperti detektif sungguhan. Satu petunjuk bisa mengubah segalanya!', 'Kerja sama tim: waktu 15 menit mulai saat misi dimulai.'];
+  const SUBS = ['Baca kasus di kartu fisik, foto kartunya, lalu pilih jawabannya di sini.', 'Teliti seperti detektif sungguhan. Satu petunjuk bisa mengubah segalanya!', 'Kerja sama tim: waktu 15 menit mulai saat misi dimulai.'];
   let si = 0; setInterval(() => { const s = $('lkSub'); if (!s) return; s.classList.remove('in'); void s.offsetWidth; s.textContent = SUBS[++si % SUBS.length]; s.classList.add('in'); }, 7000);
 
   /* ---------- layar daftar: bagi jadi panel ---------- */

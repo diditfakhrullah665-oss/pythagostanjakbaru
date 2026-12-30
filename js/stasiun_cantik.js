@@ -66,14 +66,14 @@
   document.head.appendChild(css);
 
   const ST = [
-    { go: 'misi_mandiri', ic: '📖', n: 1, t: 'Misi Mandiri', tag: 'Belajar sendiri, pelan tapi pasti', chips: ['📚 Baca materi', '🎬 Tonton video', '🧪 Eksplorasi', '❓ Kuis'], go2: 'Mulai Stasiun 1' },
-    { go: 'puzzle_stasiun', ic: '🧩', n: 2, t: 'Puzzle Fisik', tag: 'Susun bersama teman satu kelompok', chips: ['📄 Unduh PDF', '✅ Ceklis', '👥 Nama kelompok'], go2: 'Mulai Stasiun 2' },
-    { go: 'lkpd_detektif', ic: '🕵️', n: 3, t: 'LKPD Detektif', tag: 'Pecahkan kasus lewat kartu', chips: ['🃏 Kartu detektif', '✍️ Isi LKPD', '⭐ Nilai kelompok'], go2: 'Mulai Stasiun 3' }
+    { go: 'misi_mandiri', ic: '📖', n: 1, t: 'Video, Scan AR, Materi', tag: 'Belajar sendiri, pelan tapi pasti', chips: ['📚 Baca materi', '🎬 Tonton video', '📷 Scan AR', '❓ Kuis'], go2: 'Mulai Stasiun 1' },
+    { go: 'puzzle_stasiun', ic: '🧩', n: 2, t: 'Puzzle Seru', tag: 'Bermain puzzle bersama teman satu kelompok', chips: ['🧩 Bagi tugas', '✅ Ceklis', '👥 Nama kelompok'], go2: 'Mulai Stasiun 2' },
+    { go: 'lkpd_detektif', ic: '🕵️', n: 3, t: 'LKPD Detektif', tag: 'Pecahkan kasus lewat kartu', chips: ['🃏 Kartu detektif', '✍️ Pilih A, B, C', '⭐ Nilai kelompok'], go2: 'Mulai Stasiun 3' }
   ];
   PP.screens.stasiun_hub = function () {
     const base = orig.apply(this, arguments), guru = PP.isTeacher(), nm = esc(PP.nm()), me = PP.me();
     const MSG = guru ? ['Selamat mengajar, ' + nm + '! Pantau tiap kelompok di Station Rotation.', 'Atur kelompok, jadwal, dan timer lewat tombol biru di bawah.', 'Setiap kelompok berpindah stasiun saat bel berbunyi. Semangat! 🌟']
-      : ['Semangat, ' + nm + '! Satu stasiun, satu langkah ke depan. 🌟', 'Kerjakan stasiun yang sedang menyala untuk kelompokmu.', 'Urutan tiap kelompok bisa berbeda. Cek di Stasiun Saya, ya!', 'Kamu pasti bisa! Pythagoras itu seru kalau dikerjakan bersama. 💪', 'Pindah stasiun hanya saat waktu habis. Tetap fokus!'];
+      : ['Semangat, ' + nm + '! Satu stasiun, satu langkah ke depan. 🌟', 'Kerjakan stasiun yang sedang menyala untuk kelompokmu.', 'Urutan tiap kelompok bisa berbeda. Cek di Stasiun Saya, ya!', 'Kamu pasti bisa! Berteman itu seru kalau dikerjakan bersama. 💪', 'Pindah stasiun hanya saat waktu habis. Tetap fokus!'];
     const card = s => `<button type="button" class="stx-card" data-go="${s.go}"><span class="stx-no">STASIUN ${s.n}</span><span class="stx-ico">${s.ic}</span><span class="stx-t">${s.t}</span><span class="stx-tag">${s.tag}</span><span class="stx-chips">${s.chips.map(c => `<span class="stx-chip">${c}</span>`).join('')}</span><span class="stx-go">${s.go2} <b>➜</b></span></button>`;
     const html = `<div class="wrap"><div class="stx">
       <div class="stx-ban"><span class="ic">🧭</span><div><h2>Stasiun Pembelajaran</h2><p>Pilih stasiun yang sedang kamu kerjakan. Ikuti urutan yang menyala untuk kelompokmu.</p></div></div>

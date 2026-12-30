@@ -17,7 +17,7 @@
 
   const ov = el('div'); ov.id = 'pg'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Panel Guru LKPD Detektif');
   ov.innerHTML =
-    '<div class="pg-bar"><span class="pg-logo">' + ICON + '</span><div class="pg-tt"><h2>Panel Guru</h2><p>LKPD Detektif Pythagoras</p></div><button type="button" class="pg-x" id="pgX">✕ Tutup</button></div>' +
+    '<div class="pg-bar"><span class="pg-logo">' + ICON + '</span><div class="pg-tt"><h2>Panel Guru</h2><p>LKPD Detektif Bab 3</p></div><button type="button" class="pg-x" id="pgX">✕ Tutup</button></div>' +
     '<div class="pg-main"><nav class="pg-nav" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="pg-tab ' + t[3] + '" data-t="' + t[0] + '"><span class="pg-ti">' + t[1] + '</span><span class="pg-tl"><span class="pg-lg">' + t[2] + '</span><span class="pg-sh2">' + t[4] + '</span></span></button>').join('') + '</nav>' +
     '<div class="pg-body" id="pgBody">' +
     '<section class="pg-sec" data-t="home"><div class="pg-card pg-gate"><h3>🔑 Buka Panel Guru</h3><p class="pg-d">Masukkan kode guru untuk membuka rekap dan fitur penilaian. Bila Anda sudah masuk sebagai guru di aplikasi, panel terbuka otomatis.</p><div class="pg-gr" id="pgGate"></div></div>' +
@@ -30,7 +30,7 @@
     '<section class="pg-sec" data-t="rekap"><div class="pg-tool" id="pgRT"></div><div class="pg-empty">Belum ada data. Buka kunci dulu di Beranda.</div><div id="pgRK"></div></section>' +
     '<section class="pg-sec" data-t="pres"><div id="pgPR"></div></section>' +
     '<section class="pg-sec" data-t="cetak"><div class="pg-card"><h3>🖨️ Cetak Rekap Nilai</h3><p class="pg-d">Mencetak tabel nilai kelompok yang sedang tampil di tab Rekap & Nilai.</p><div class="pg-tool"><button type="button" class="pg-b" id="pgPrint">🖨️ Cetak rekap</button><button type="button" class="pg-b alt" data-go="rekap">Lihat rekap</button></div><p class="sync" id="pgPM"></p></div>' +
-    '<div class="pg-card"><h3>📥 Kartu Detektif</h3><p class="pg-d">Kartu fisik untuk dicetak siswa.</p><div class="pg-tool"><a class="pg-b" href="kartu-detektif-pythagoras.pdf" target="_blank" rel="noopener">Lihat PDF kartu</a><a class="pg-b alt" href="kartu-detektif-pythagoras.pdf" download="Kartu-Detektif-Pythagoras.pdf">Unduh PDF</a></div></div></section>' +
+    '<div class="pg-card"><h3>📥 Kartu Detektif</h3><p class="pg-d">Kartu fisik untuk dicetak siswa.</p><div class="pg-tool"><a class="pg-b" href="kartu-detektif-bab3.pdf" target="_blank" rel="noopener">Lihat PDF kartu</a><a class="pg-b alt" href="kartu-detektif-bab3.pdf" download="Kartu-Detektif-Bab3.pdf">Unduh PDF</a></div></div></section>' +
     '<section class="pg-sec" data-t="aman"><div class="pg-card"><h3>🔐 Ganti Password Guru</h3><p class="pg-note">Buka kunci dulu di Beranda, lalu bagian ganti password muncul di sini.</p><div id="pgPW"></div></div></section>' +
     '</div></div><button type="button" class="pg-hint" id="pgHint" hidden><i>▼</i> Masih ada di bawah</button>';
   document.body.appendChild(ov);
@@ -91,7 +91,7 @@
     if (!t) { m.className = 'sync no'; m.textContent = 'Belum ada rekap. Buka kunci di Beranda lebih dulu.'; return; }
     const rows = [...t.querySelectorAll('tr')].map((tr, i) => '<tr>' + [...tr.children].slice(0, i ? 5 : 5).map(c => { const inp = c.querySelector('input'); return '<' + (i ? 'td' : 'th') + '>' + (inp ? inp.value : c.textContent).replace(/</g, '&lt;') + '</' + (i ? 'td' : 'th') + '>'; }).join('') + '</tr>').join('');
     let pa = $('pgPrintArea'); if (!pa) { pa = el('div'); pa.id = 'pgPrintArea'; document.body.appendChild(pa); }
-    pa.innerHTML = '<h1>Rekap Nilai LKPD Detektif Pythagoras</h1><p>Dicetak: ' + new Date().toLocaleString('id-ID') + '</p><table>' + rows + '</table>';
+    pa.innerHTML = '<h1>Rekap Nilai LKPD Detektif Bab 3</h1><p>Dicetak: ' + new Date().toLocaleString('id-ID') + '</p><table>' + rows + '</table>';
     m.textContent = ''; document.documentElement.classList.add('pg-printing');
     setTimeout(() => { try { window.print(); } catch (e) { m.className = 'sync no'; m.textContent = 'Cetak tidak tersedia di tampilan ini. Unduh rekap Excel lalu cetak dari sana.'; } document.documentElement.classList.remove('pg-printing'); }, 60);
   };

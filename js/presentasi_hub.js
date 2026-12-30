@@ -5,14 +5,14 @@
 (function () {
   'use strict';
   PP.screens = PP.screens || {};
-  const PDF = 'kartu-detektif-pythagoras.pdf';   // file ada di folder utama repo (sebelumnya salah mengarah ke media/ sehingga 404)
+  const PDF = 'kartu-detektif-bab3.pdf';   // file ada di folder utama repo (sebelumnya salah mengarah ke media/ sehingga 404)
 
 
   /* ---------- PDF Kartu Detektif: unduh yang tahan banting + penampil di dalam game ----------
      Layar IFP / WebView sekolah sering memblokir unduhan atau tidak punya penampil PDF bawaan.
      Jalur 1: ambil berkas lalu simpan lewat blob. Jalur 2: tautan langsung. Jalur 3: penampil pdf.js (lokal, tanpa internet). */
   async function unduhPdf() {
-    const NAMA = 'Kartu-Detektif-Pythagoras.pdf';
+    const NAMA = 'Kartu-Detektif-Bab3.pdf';
     try {
       const r = await fetch(PDF, { cache: 'no-cache' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -36,13 +36,13 @@
     return window.pdfjsLib;
   }
   function bukaPdf() {
-    PP.ui.modal(`<div class="pdfv" role="dialog" aria-label="Kartu Detektif Pythagoras (PDF)">
+    PP.ui.modal(`<div class="pdfv" role="dialog" aria-label="Kartu Detektif Bab 3 (PDF)">
       <div class="pdfv-bar"><b>🔍 Kartu Detektif</b><span class="pdfv-cnt" id="pvPg" aria-live="polite">Memuat…</span>
         <span class="pdfv-ctl"><button type="button" class="nosfx" id="pvOut" aria-label="Perkecil">－</button><button type="button" class="nosfx" id="pvIn" aria-label="Perbesar">＋</button><button type="button" class="nosfx" id="pvPrint">🖨 Cetak</button><button type="button" class="nosfx" data-close aria-label="Tutup">✕</button></span></div>
       <div class="pdfv-body" id="pvBody"><p class="small" style="text-align:center;padding:24px">Memuat kartu…</p></div></div>`, { cls: 'pdfv-modal' });
     const body = document.getElementById('pvBody'), pg = document.getElementById('pvPg');
     let doc = null, scale = 1, token = 0;
-    const gagal = (m) => { body.innerHTML = `<div class="pdfv-err"><p><b>${m}</b></p><p class="small">Kartu tidak bisa ditampilkan di perangkat ini. Coba salah satu cara ini:</p><p><a class="btn gold" href="${PDF}" target="_blank" rel="noopener">↗ Buka PDF</a> <a class="btn" href="${PDF}" download="Kartu-Detektif-Pythagoras.pdf">⬇ Unduh</a></p></div>`; pg.textContent = ''; };
+    const gagal = (m) => { body.innerHTML = `<div class="pdfv-err"><p><b>${m}</b></p><p class="small">Kartu tidak bisa ditampilkan di perangkat ini. Coba salah satu cara ini:</p><p><a class="btn gold" href="${PDF}" target="_blank" rel="noopener">↗ Buka PDF</a> <a class="btn" href="${PDF}" download="Kartu-Detektif-Bab3.pdf">⬇ Unduh</a></p></div>`; pg.textContent = ''; };
     const gambar = async () => {
       if (!doc) return; const my = ++token; body.innerHTML = ''; const w = Math.max(280, body.clientWidth - 24);
       for (let i = 1; i <= doc.numPages; i++) {
