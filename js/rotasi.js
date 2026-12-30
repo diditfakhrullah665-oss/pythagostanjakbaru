@@ -46,7 +46,7 @@
     { i: 'B', n: 'Puzzle Pythagoras (fisik)', j: 'p', t: 'Susun puzzle fisik bersama kelompok di meja. Ceklis hasil dan nama anggota di aplikasi.', r: 'puzzle_stasiun' },
     { i: 'C', n: 'LKPD Detektif (kartu)', j: 'k', t: 'Cari jawaban di kartu detektif, lalu isi angkanya di LKPD Detektif. Nilai dihitung otomatis di halaman itu.', r: 'lkpd_detektif' }
   ];
-  const KS0 = [{ a: 1, b: 5 }, { a: 6, b: 10 }, { a: 11, b: 14 }];     // set kartu LKPD Detektif (nomor kartu 1-14)
+  const KS0 = [{ a: 1, b: 5 }, { a: 6, b: 10 }, { a: 11, b: 15 }];     // set kartu LKPD Detektif (nomor kartu 1-15)
   const newDoc = () => ({ v: 1, dur: 15, st: DEF_ST.map(s => Object.assign({}, s)), g: [], run: { on: false, s: 0, a: 0 }, skor: {}, puz: {}, tj: '', tp: 'Teorema Pythagoras' });
   const norm = d => {                                // Firebase membuang array/objek kosong: pulihkan bentuknya
     d = d || {};
@@ -58,7 +58,7 @@
     o.g = arr(d.g).map(g => { const q = { i: String(g.i), n: String(g.n || ''), m: arr(g.m).map(String) }; const sv = parseInt(g.s, 10); if (sv >= 0) q.s = sv; return q; });
     o.det = d.det && typeof d.det === 'object' ? d.det : {};
     o.mis = d.mis && typeof d.mis === 'object' ? d.mis : {};
-    o.ks = arr(d.ks).map(x => ({ a: Math.max(1, Math.min(14, parseInt(x.a, 10) || 1)), b: Math.max(1, Math.min(14, parseInt(x.b, 10) || 1)) })).map(x => x.a <= x.b ? x : { a: x.b, b: x.a });
+    o.ks = arr(d.ks).map(x => ({ a: Math.max(1, Math.min(15, parseInt(x.a, 10) || 1)), b: Math.max(1, Math.min(15, parseInt(x.b, 10) || 1)) })).map(x => x.a <= x.b ? x : { a: x.b, b: x.a });
     if (!o.ks.length) o.ks = KS0.map(x => Object.assign({}, x));
     o.run = Object.assign({ on: false, s: 0, a: 0 }, d.run || {}); o.run.on = !!o.run.on; o.run.s = +o.run.s || 0; o.run.a = +o.run.a || 0;
     o.skor = d.skor && typeof d.skor === 'object' ? d.skor : {};
@@ -196,8 +196,8 @@
     const unassigned = () => names.filter(n => !d.g.some(g => g.m.some(m => sameN(m, n))));
 
     const ksPanel = () => `<div class="rt-card" style="margin-top:12px"><b>🕵️ Set kartu LKPD Detektif</b>
-      <p class="rt-note" style="margin:4px 0 8px">Tiap kelompok mengerjakan satu set kartu (nomor kartu 1 sampai 14). Kelompok yang lebih banyak dari set akan memakai set secara bergiliran. Pengaturan ini langsung dipakai halaman LKPD Detektif.</p>
-      ${d.ks.map((x, i) => `<div class="rt-row" style="margin:4px 0">Set ${i + 1}: kartu # <input class="rt-in" type="number" min="1" max="14" data-ks="${i}|a" value="${x.a}" style="width:72px"> sampai # <input class="rt-in" type="number" min="1" max="14" data-ks="${i}|b" value="${x.b}" style="width:72px">${d.ks.length > 1 ? `<button class="btn sm" data-rt="ksdel" data-i="${i}">Hapus</button>` : ''}</div>`).join('')}
+      <p class="rt-note" style="margin:4px 0 8px">Tiap kelompok mengerjakan satu set kartu (nomor kartu 1 sampai 15). Kelompok yang lebih banyak dari set akan memakai set secara bergiliran. Pengaturan ini langsung dipakai halaman LKPD Detektif.</p>
+      ${d.ks.map((x, i) => `<div class="rt-row" style="margin:4px 0">Set ${i + 1}: kartu # <input class="rt-in" type="number" min="1" max="15" data-ks="${i}|a" value="${x.a}" style="width:72px"> sampai # <input class="rt-in" type="number" min="1" max="15" data-ks="${i}|b" value="${x.b}" style="width:72px">${d.ks.length > 1 ? `<button class="btn sm" data-rt="ksdel" data-i="${i}">Hapus</button>` : ''}</div>`).join('')}
       <div class="rt-row" style="margin:6px 0"><button class="btn" data-rt="ksadd">＋ Tambah set kartu</button></div>
       ${d.g.length ? `<b style="display:block;margin-top:8px">Set untuk tiap kelompok</b>${d.g.map((g, gi) => `<div class="rt-row" style="margin:4px 0"><span style="min-width:110px">${esc(g.n)}</span><select class="rt-in ks-sel" data-gs="${gi}">${d.ks.map((x, i) => `<option value="${i}" ${detSetOf(d, gi) === i ? 'selected' : ''}>Set ${i + 1} (#${x.a} sampai #${x.b})</option>`).join('')}</select></div>`).join('')}` : '<p class="rt-note">Bagi kelompok dulu untuk mengatur set tiap kelompok.</p>'}</div>`;
     const tabKelBase = () => {
@@ -335,7 +335,7 @@
           if (t.id === 'rtK') { k = t.value; if (k) setK(k); man = false; pool = []; load(); }
           else if (t.dataset.ma !== undefined) { const g = d.g[+t.dataset.ma], nm = freeNames()[+t.value]; if (g && nm) { g.m.push(nm); saveSoon(); draw(); } }
           else if (t.id === 'rtSc') { const n = +t.value; while (d.st.length < n) { const i = d.st.length; d.st.push({ i: 'ABCDE'[i], n: 'Stasiun ' + 'ABCDE'[i], j: 'o', t: '', r: '' }); } d.st.length = n; saveSoon(); draw(); }
-          else if (t.dataset.ks) { const p = t.dataset.ks.split('|'), x = d.ks[+p[0]]; if (x) { x[p[1]] = Math.max(1, Math.min(14, parseInt(t.value, 10) || 1)); if (x.a > x.b) { if (p[1] === 'a') x.b = x.a; else x.a = x.b; } saveSoon(); draw(); } }
+          else if (t.dataset.ks) { const p = t.dataset.ks.split('|'), x = d.ks[+p[0]]; if (x) { x[p[1]] = Math.max(1, Math.min(15, parseInt(t.value, 10) || 1)); if (x.a > x.b) { if (p[1] === 'a') x.b = x.a; else x.a = x.b; } saveSoon(); draw(); } }
           else if (t.dataset.gs) { const g = d.g[+t.dataset.gs]; if (g) { g.s = +t.value; saveSoon(); draw(); } }
           else if (t.id === 'rtDur') { d.dur = Math.max(5, Math.min(60, +t.value || 15)); t.value = d.dur; saveSoon(); }
         });
