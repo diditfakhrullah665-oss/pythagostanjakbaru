@@ -129,8 +129,11 @@
     return {
       html: '<div class="wrap"><div class="panel fill pad rk"><div class="rk-head"><span class="rk-ic"><img src="assets/lomba/ikon/ikon_rapor.png" alt="" class="px"></span><div><h2 class="h-title" style="margin:0">Riwayat Nilai Saya</h2><p class="small" style="margin:0">Hasil belajarmu dalam game ini.</p></div></div><div class="rk-body" id="rkSw"></div></div></div>',
       mount(root) {
-        try { PPRapor.push(true); } catch (e) { }                         // tetap kirim nilai ke guru seperti sebelumnya
+        try { window.PPJejak && PPJejak.sinkron(); PPRapor.push(true); } catch (e) { }                         // tetap kirim nilai ke guru seperti sebelumnya
         const box = root.querySelector('#rkSw');
+        const tarikBtn = document.createElement('button'); tarikBtn.className = 'btn green sm'; tarikBtn.textContent = '🔄 Tarik nilai terbaru'; tarikBtn.style.margin = '0 0 6px';
+        tarikBtn.onclick = async () => { tarikBtn.disabled = true; tarikBtn.textContent = 'Menarik nilai…'; try { await PPJejak.tarik(); } catch (e) { } PP.go('rekap'); };
+        box.parentNode.insertBefore(tarikBtn, box);
         try {
           const r = Object.assign({ id: PPNet.id() }, PPRapor.mine());
           const rows = (window.PPRekapX ? PPRekapX.cols([r]) : PPRapor.HEAD).map(c => '<tr><th scope="row">' + esc(c[1]) + '</th><td>' + esc(PPRapor.cell(r, c[0])) + '</td></tr>').join('');

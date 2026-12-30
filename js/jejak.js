@@ -134,7 +134,7 @@
 
   /* ---------- 3. kuis interaktif (kemajuan sebelum selesai) ---------- */
   let lastAtt = null, lastSig = '';
-  setInterval(() => {
+  const tickKuis = () => {
     try {
       if (!S() || !reg() || !window.PP) return;
       const q = S().data.quiz; if (!q) return;
@@ -154,11 +154,12 @@
         if (d) J.hasil('kuis', 'Kuis Interaktif', 'Kuis', { soal: N, dijawab: d, benar: b, skor: Math.round(b / N * 100) });
       }
     } catch (e) { }
-  }, 1500);
+  };
+  setInterval(tickKuis, 1500);
 
   /* ---------- 3b. Jelajah Dunia, Desa Teman-Temanku, Petualangan Bab 3 ---------- */
   let tl = null, sigD = '', sigP = '';
-  setInterval(() => {
+  const tickLain = () => {
     try {
       if (!S() || !reg()) return;
       const d = S().data, t = d.tally || { correct: 0, wrong: 0 };
@@ -181,7 +182,10 @@
         const sg = p.selesai + '/' + p.bintang; if (sg !== sigP) { sigP = sg; J.hasil('petualangan', 'Petualangan Bab 3', 'Petualangan', { soal: 25, dijawab: p.selesai, benar: p.selesai, skor: Math.min(100, p.bintang | 0), sel: p.selesai >= 25 ? 1 : 0 }); }
       }
     } catch (e) { }
-  }, 2000);
+  };
+  setInterval(tickLain, 2000);
+  /* tarik nilai terbaru: baca ulang semua sumber sekarang juga (tanpa menunggu pemeriksaan berkala) */
+  J.sinkron = function () { try { lastSig = ''; sigD = ''; sigP = ''; tickKuis(); tickLain(); try { S().save(); } catch (e) { } } catch (e) { } };
 
   /* ---------- 4. pesan dari Desa ---------- */
   addEventListener('message', e => {
@@ -201,6 +205,23 @@
       }
     } catch (x) { }
   });
+
+  /* daftar rincian fitur (✓ = pernah dibuka) untuk Program Penilaian dan Rekap siswa */
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  J.rincianHtml = function () {
+    const all = J.all(), ks = Object.keys(all).filter(k => all[k] && all[k].l && (all[k].c > 0 || all[k].d > 0));
+    if (!ks.length) return '<p class="small">Belum ada fitur yang dibuka. Buka fitur di aplikasi, lalu tekan <b>Tarik nilai terbaru</b>.</p>';
+    const grp = {}; ks.forEach(k => { const o = all[k]; (grp[o.g || 'Lainnya'] = grp[o.g || 'Lainnya'] || []).push(o); });
+    const tot = ks.length, sel = ks.filter(k => all[k].q).length;
+    return `<p class="small" style="margin:2px 0 6px"><b>${tot}</b> fitur sudah dibuka · <b>${sel}</b> sudah selesai dikerjakan</p>` +
+      Object.keys(grp).sort().map(g => `<h4 class="nl-h" style="margin:8px 0 4px">${esc(g)}</h4><div class="tbl-wrap" style="overflow-x:auto"><table class="tbl" style="font-size:.85em;width:100%"><thead><tr><th>Fitur</th><th>✓</th><th>Benar / Dijawab</th><th>Skor</th></tr></thead><tbody>` +
+        grp[g].sort((a, b) => String(a.l).localeCompare(String(b.l))).map(o => `<tr><td>${esc(o.l)}</td><td>✓</td><td>${o.s ? o.b + ' / ' + o.d + (o.d < o.s ? ' <small>(dari ' + o.s + ')</small>' : '') : '-'}</td><td>${o.s ? Math.round(o.bk || o.k || 0) : '-'}</td></tr>`).join('') + '</tbody></table></div>').join('');
+  };
+  J.tarik = async function () {
+    J.sinkron();
+    try { if (window.PPRapor && PPRapor.push) await PPRapor.push(true); } catch (e) { }
+    try { PP.ui.toast('Nilai terbaru sudah ditarik dan dikirim ke guru.'); } catch (e) { }
+  };
 
   window.PPJejak = J;
 })();

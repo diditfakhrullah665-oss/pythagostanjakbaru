@@ -268,6 +268,7 @@
       'Game & Kuis': `<div class="nl-g nl-g2"><section class="nl-c"><h4>🎮 Skor Game</h4>${tbl(['Game', 'Terbaik', 'Bintang', 'Benar', 'Salah'], gr)}</section>
         <section class="nl-c"><h4>📝 Kuis Interaktif</h4>
         ${q ? `<div class="tbl-wrap"><table class="tbl"><tbody><tr><td>Nilai terbaik</td><td><b>${q.score}</b> (${S.predikat(q.score).t})</td></tr><tr><td>Benar / Salah / Kosong</td><td>${q.correct} / ${q.wrong} / ${q.blank}</td></tr><tr><td>Jumlah percobaan</td><td>${d.quiz.attempts}</td></tr></tbody></table></div>` : '<p class="muted">Kuis belum dikerjakan.</p><button class="btn sm green" data-go="kuis">Kerjakan Kuis</button>'}</section></div>`,
+      'Rincian Fitur': `<div class="no-print" style="margin:0 0 6px"><button class="btn green sm" data-tarik>🔄 Tarik nilai terbaru</button></div><div id="rpRinci">${window.PPJejak ? PPJejak.rincianHtml() : ''}</div>`,
       'Lencana': `<h4 class="nl-h">🎖 Lencana <b>${Object.keys(d.badges).length}/${PP.BADGES.length}</b></h4>
         <div class="badges nl-badges">${PP.BADGES.map(b => `<div class="badge ${d.badges[b.id] ? 'got' : ''}" title="${b.desc}">${PP.img(b.icon)}<b>${b.name}</b><span>${b.desc}</span></div>`).join('')}</div>`,
       'Refleksi': d.reflection ? `<h3 class="h-sub">Refleksi</h3>${d.reflection.mood && MOOD(d.reflection.mood.k) ? `<div class="rp-mood">${PP.moodFace(d.reflection.mood.k, 'still')}<div><b>Perasaan belajar: ${MOOD(d.reflection.mood.k).n}</b><span class="small muted">Dipilih ${moodTime(d.reflection.mood.t)}</span></div></div>` : '<p class="small muted">Perasaan belajar belum dipilih.</p>'}<ol class="small">${RQ.map((x, i) => `<li><b>${x}</b><br>${PP.esc((d.reflection.a || [])[i]) || '-'}</li>`).join('')}</ol>` : '<p class="muted">Refleksi belum diisi. <button class="btn sm green" data-go="refleksi">Isi Refleksi</button></p>'
@@ -283,10 +284,16 @@
         <div class="row center no-print" style="margin:4px 0 0">${IN_VIEWER ? '' : '<button class="btn green sm" data-act="print">Cetak</button><button class="btn blue sm" data-act="csv-dl">Unduh CSV</button>'}<button class="btn sm ${IN_VIEWER ? 'blue' : ''}" data-act="csv-copy">Salin CSV</button></div>
       </div></div>`,
       mount(root) {
+        PP.$$('[data-tarik]', root).forEach(b => b.onclick = async () => {
+          b.disabled = true; b.textContent = 'Menarik nilai…';
+          try { await PPJejak.tarik(); } catch (e) { }
+          const on = (PP.$('[data-rp].on', root) || {}).dataset; sessionStorage.setItem('pp_nilai_tab', on ? on.rp : '0'); PP.go('nilai');
+        });
         PP.$$('[data-rp]', root).forEach(b => b.onclick = () => {
           PP.$$('[data-rp]', root).forEach(x => x.classList.toggle('on', x === b));
           PP.$$('.rp-pane', root).forEach(p => p.hidden = p.dataset.p !== b.dataset.rp);
         });
+        try { const t = sessionStorage.getItem('pp_nilai_tab'); if (t) { sessionStorage.removeItem('pp_nilai_tab'); const b = root.querySelector('[data-rp="' + t + '"]'); b && b.click(); } } catch (e) { }
       }
     };
   };

@@ -56,3 +56,10 @@
 .sd-read { border-radius: 20px; box-shadow: 0 6px 0 #c9902a, 0 14px 24px rgba(120, 70, 10, .18); }
 .sd-book { border-radius: 16px; background: linear-gradient(90deg, #fff3cc, #ffe7a3); }
 @media (prefers-reduced-motion: reduce) { .sd-emo span, .sd-ans summary { animation: none !important; } }
+
+/* Program Penilaian di HP: isi tidak melebihi lebar layar */
+#report { max-width: 100%; min-width: 0; overflow: hidden; box-sizing: border-box; }
+#report .scrollbox, #report .rp-pane, #report .tbl-wrap { min-width: 0; max-width: 100%; }
+#report .tbl { table-layout: auto; max-width: 100%; }
+#report .fin-stats { flex-wrap: wrap; }
+#report .tabs { flex-wrap: wrap; justify-content: center; }
