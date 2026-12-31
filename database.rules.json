@@ -595,6 +595,14 @@
                 }
               }
             }
+          },
+          "koreksi": {
+            "$uid": {
+              "$fid": {
+                ".write": "$room.matches(/^[A-Z0-9]{3,10}$/) && $uid.matches(/^p[a-z0-9]{6,24}$/) && $fid.matches(/^[A-Za-z0-9_-]{1,40}$/)",
+                ".validate": "newData.val() === null || newData.hasChildren()"
+              }
+            }
           }
         }
       },
