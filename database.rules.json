@@ -378,6 +378,18 @@
                   ".validate": "newData.isString() && newData.val().length <= 500"
                 }
               }
+            },
+            "notes": {
+              "$id": {
+                ".write": "$room.matches(/^[A-Z0-9]{3,10}$/)",
+                ".validate": "newData.hasChildren(['b'])",
+                "t": {
+                  ".validate": "newData.isString() && newData.val().length <= 80"
+                },
+                "b": {
+                  ".validate": "newData.isString() && newData.val().length <= 2500"
+                }
+              }
             }
           },
           "qr": {
@@ -548,7 +560,7 @@
           },
           "rotasi": {
             "$kelas": {
-              ".write": "$room.matches(/^[A-Z0-9]{3,10}$/) && $kelas.matches(/^[7-9][A-J]$/)",
+              ".write": "$room.matches(/^[A-Z0-9]{3,10}$/) && $kelas.matches(/^[2][A-J]$/)",
               ".validate": "newData.hasChildren() || newData.val() === null"
             }
           },
@@ -581,6 +593,14 @@
                 "$other": {
                   ".validate": false
                 }
+              }
+            }
+          },
+          "koreksi": {
+            "$uid": {
+              "$fid": {
+                ".write": "$room.matches(/^[A-Z0-9]{3,10}$/) && $uid.matches(/^p[a-z0-9]{6,24}$/) && $fid.matches(/^[A-Za-z0-9_-]{1,40}$/)",
+                ".validate": "newData.val() === null || newData.hasChildren()"
               }
             }
           }
