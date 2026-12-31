@@ -30,6 +30,13 @@
   const a0 = R.all;
   R.all = async function () {
     const r = await a0.apply(this, arguments);
+    /* data perangkat ini (guru atau siswa) selalu yang terbaru: gantikan baris lama di server, atau tambahkan bila belum ada */
+    try {
+      if (window.PP && PP.registered && PP.registered() && window.PPNet && PPNet.id()) {
+        const me = Object.assign({ id: PPNet.id() }, R.mine()), i = r.rows.findIndex(x => x.id === me.id);
+        if (i >= 0) r.rows[i] = Object.assign({}, r.rows[i], me); else r.rows.push(me);
+      }
+    } catch (e) { }
     try {
       const ko = await C().get('koreksi');
       if (ko && typeof ko === 'object') r.rows.forEach(row => X.apply(row, ko[row.id]));
