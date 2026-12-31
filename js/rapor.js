@@ -29,14 +29,36 @@
     return o;
   };
   let timer = 0, lastJson = '', pushRetry = 0;
+  /* status kirim ke guru: dipakai untuk pemberitahuan dan tampilan di layar nilai */
+  R.status = { ok: null, t: 0, err: '', lokal: false };
+  const note = {};
+  const toast = (key, gap, msg) => { const t = Date.now(); if (note[key] && t - note[key] < gap) return; note[key] = t; try { PP.ui.toast(msg); } catch (e) { } };
+  R.statusHtml = function () {
+    const s = R.status, jam = s.t ? new Date(s.t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+    if (s.lokal) return '<p class="small" style="margin:2px 0 8px"><b>⚠️ Mode lokal:</b> nilai hanya tersimpan di perangkat ini, belum terhubung ke guru.</p>';
+    if (s.ok === true) return '<p class="small" style="margin:2px 0 8px">✅ Nilai tersimpan dan terkirim ke guru pukul <b>' + jam + '</b>.</p>';
+    if (s.ok === false) return '<p class="small" style="margin:2px 0 8px"><b>⚠️ Nilai belum terkirim ke guru</b> (' + (s.err || 'tidak diketahui') + '). Tekan <b>Tarik nilai terbaru</b> untuk mengirim ulang.</p>';
+    return '<p class="small" style="margin:2px 0 8px">⏳ Menunggu pengiriman nilai ke guru…</p>';
+  };
   R.push = async function (force) {
     try {
-      if (!S() || !window.PP || !PP.registered || !PP.registered() || !window.PPNet || !window.PPCloud) return;
+      if (!S() || !window.PP || !PP.registered || !PP.registered() || !window.PPNet || !window.PPCloud) return false;
+      if (!C().online()) { R.status.lokal = true; toast('lokal', 600000, 'Mode lokal: nilai hanya tersimpan di perangkat ini dan belum terkirim ke guru.'); return false; }
+      R.status.lokal = false;
       const id = PPNet.id(), rec = R.mine(), js = JSON.stringify(Object.assign({}, rec, { ts: 0 }));
-      if (!force && js === lastJson) return; lastJson = js;
-      const ok = await C().put('rapor/' + id, rec);
-      if (!ok && pushRetry < 5) { pushRetry++; setTimeout(() => R.push(true), 5000 * pushRetry); } else pushRetry = 0;
-    } catch (e) { }
+      if (!force && js === lastJson) return R.status.ok === true; const berubah = js !== lastJson; lastJson = js;
+      const ok = await C().put('rapor/' + id, rec), was = R.status.ok;
+      if (ok) {
+        R.status = { ok: true, t: Date.now(), err: '', lokal: false }; pushRetry = 0; note.gagal = 0;
+        if (berubah && was !== null) toast('ok', 90000, '✅ Nilai tersimpan dan terkirim ke guru.');
+        return true;
+      }
+      R.status = { ok: false, t: R.status.t, err: C().lastError || 'koneksi gagal', lokal: false };
+      lastJson = '';                                                // izinkan kirim ulang walau isi sama
+      toast('gagal', 60000, '⚠️ Nilai belum terkirim ke guru (' + R.status.err + '). Aplikasi akan mencoba lagi otomatis.');
+      if (pushRetry < 5) { pushRetry++; setTimeout(() => R.push(true), 5000 * pushRetry); } else pushRetry = 0;
+      return false;
+    } catch (e) { return false; }
   };
   const later = () => { clearTimeout(timer); timer = setTimeout(R.push, 2000); };
   setTimeout(() => {
@@ -45,7 +67,7 @@
       // Push saat pertama kali halaman siap (force=true agar selalu kirim)
       setTimeout(() => R.push(true), 2000);
       // Push ulang tiap 60 detik agar data selalu fresh di server
-      setInterval(() => { if (!document.hidden) R.push(false); }, 60000);
+      setInterval(() => { if (!document.hidden) R.push(R.status.ok === false); }, 60000);
     } catch (e) { }
   }, 0);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) R.push(true); else R.push(); });

@@ -40,7 +40,7 @@
   };
   /* ---- API ---- */
   C.get = async p => { if (!C.online()) return lget(p); try { return await req('GET', url(p)); } catch (e) { return undefined; } };   // undefined = gagal jaringan
-  C.put = async (p, v) => { if (!C.online()) { lset(p, v); const ok = saveLocal(); bc && bc.postMessage({ p }); return ok; } try { await req('PUT', url(p), v); return true; } catch (e) { return false; } };
+  C.put = async (p, v) => { if (!C.online()) { lset(p, v); const ok = saveLocal(); bc && bc.postMessage({ p }); return ok; } try { await req('PUT', url(p), v); C.lastError = ''; return true; } catch (e) { C.lastError = e && e.status ? 'server menolak (kode ' + e.status + ')' : (e && e.name === 'AbortError' ? 'koneksi terlalu lambat' : 'tidak ada koneksi internet'); return false; } };
   C.patch = async (p, v) => { if (!C.online()) { lset(p, v, true); const ok = saveLocal(); bc && bc.postMessage({ p }); return ok; } try { await req('PATCH', url(p), v); return true; } catch (e) { return false; } };
   C.del = async p => { if (!C.online()) { lset(p, null); const ok = saveLocal(); bc && bc.postMessage({ p }); return ok; } try { await req('DELETE', url(p)); return true; } catch (e) { return false; } };
   C.keys = async p => {               // hanya nama kunci (hemat kuota), untuk daftar besar seperti galeri QR
