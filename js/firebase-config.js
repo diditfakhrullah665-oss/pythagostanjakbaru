@@ -13,9 +13,9 @@
    root        : nama folder induk di database (boleh dibiarkan).
    ========================================================= */
 window.PP_FIREBASE = {
-  apiKey: "AIzaSyA56Ov-sD99GXS6tA0iTcYy8iitUzKzMvQ",
-  databaseURL: 'https://pythagorasgame123-default-rtdb.asia-southeast1.firebasedatabase.app',
-  storageBucket: 'pythagorasgame123.appspot.com',  // untuk unggah video guru (opsional)
+  projectId: 'aplikasidisapa',
+  databaseURL: 'https://aplikasidisapa-default-rtdb.asia-southeast1.firebasedatabase.app',
+  storageBucket: 'aplikasidisapa.appspot.com',  // untuk unggah video guru dan LKPD (opsional). Cek nama bucket di Console > Storage.
   root: 'pythagoras',
   defaultRoom: 'UMUM'      // server umum bila siswa tidak mengisi kode ruangan
 };
