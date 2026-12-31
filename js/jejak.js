@@ -34,7 +34,7 @@
     refleksi: ['Refleksi', 'Penutup'], perasaan: ['Perasaan Belajar', 'Penutup'], nilai: ['Program Penilaian', 'Penutup'], laporan: ['Sertifikat dan Rapor', 'Penutup'],
     misi: ['Misi Harian', 'Penghargaan'], toko: ['Toko Kostum', 'Penghargaan'], lencana: ['Koleksi Lencana', 'Penghargaan'], koleksi: ['Koleksi', 'Penghargaan'], papan: ['Peringkat Pemain', 'Penghargaan'],
     pengaturan: ['Pengaturan Akun', 'Pembuka'],
-    planning: ['Planning Pembelajaran', 'Guru']
+    planning: ['Planning Pembelajaran', 'Guru'], rekap: ['Rekap Nilai', 'Guru'], aktivitas: ['Aktivitas', 'Belajar'], ringkasan: ['Ringkasan', 'Penutup'], desa_rekap: ['Rekap Desa', 'Petualangan']
   };
   /* stasiun di dalam Desa (id desa -> id catatan) */
   const DESA = { kj: ['kj', 'Kartu Jawab Gambar (Tebak Gambar)', 'Game Desa'], mp: ['ms', 'Monopoli Sahabat', 'Game Desa'], ts: ['tb', 'Tebak Siapa Aku', 'Game Desa'], as: ['asm', 'Asesmen Sumatif', 'Asesmen'], tv: ['tv', 'Video Berita', 'Game Desa'] };

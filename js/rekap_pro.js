@@ -30,6 +30,13 @@
   const a0 = R.all;
   R.all = async function () {
     const r = await a0.apply(this, arguments);
+    /* data perangkat ini (guru atau siswa) selalu yang terbaru: gantikan baris lama di server, atau tambahkan bila belum ada */
+    try {
+      if (window.PP && PP.registered && PP.registered() && window.PPNet && PPNet.id()) {
+        const me = Object.assign({ id: PPNet.id() }, R.mine()), i = r.rows.findIndex(x => x.id === me.id);
+        if (i >= 0) r.rows[i] = Object.assign({}, r.rows[i], me); else r.rows.push(me);
+      }
+    } catch (e) { }
     try {
       const ko = await C().get('koreksi');
       if (ko && typeof ko === 'object') r.rows.forEach(row => X.apply(row, ko[row.id]));
@@ -55,18 +62,24 @@
   };
   const c0 = R.cell;
   R.cell = function (r, k) {
-    if (typeof k === 'string' && k.slice(0, 2) === 'j:') return jjCell(r.jj && r.jj[k.slice(2)]);
+    if (k === 'fj') return Object.keys(r.jj || {}).length || '';
+    if (typeof k === 'string' && k.slice(0, 2) === 'j:') return jjCell(r.jj && r.jj[k.slice(2)]) || '—';
     return c0.apply(this, arguments);
   };
   const ALWAYS = { n: 1, k: 1, pr: 1, fn: 1 };
   const empty = v => v === '' || v == null || v === 0 || v === '0';
+  /* fitur utama selalu tampil di Rekap Kelas (— = belum dibuka), supaya guru melihat cakupan data walau belum ada yang mengerjakan */
+  const CORE = [['materi_hub', 'Materi Pembelajaran'], ['buku', 'Buku Digital'], ['kuis', 'Kuis Interaktif'], ['puzzle_bab', 'Puzzle Seru'], ['jelajah', 'Jelajah Dunia'],
+    ['lkpd_detektif', 'LKPD Detektif'], ['kj', 'Kartu Jawab Gambar'], ['ms', 'Monopoli Sahabat'], ['tb', 'Tebak Siapa Aku'], ['asm', 'Asesmen Sumatif'], ['misi_mandiri', 'Stasiun 1'], ['puzzle_stasiun', 'Stasiun 2']];
+  X.CORE = CORE;
   X.cols = function (rows) {
     rows = rows || [];
     const base = R.HEAD.filter(c => ALWAYS[c[0]] || rows.some(r => !empty(R.cell(r, c[0]))));
-    const seen = {}, lab = {};
+    const seen = {}, lab = {}, core = {}; CORE.forEach(c => core[c[0]] = 1);
     rows.forEach(r => Object.keys(r.jj || {}).forEach(k => { seen[k] = (seen[k] || 0) + 1; lab[k] = r.jj[k]; }));
-    const fi = base.findIndex(c => c[0] === 'fn'), dyn = Object.keys(seen).sort((a, b) => ((lab[a].g || '').localeCompare(lab[b].g || '')) || a.localeCompare(b, 'id', { numeric: true }))
-      .map(k => ['j:' + k, '✓ ' + (lab[k].l || k)]);
+    const fi = base.findIndex(c => c[0] === 'fn'), dyn = [['fj', 'Fitur dibuka (jumlah)']].concat(CORE.map(c => ['j:' + c[0], '✓ ' + ((lab[c[0]] && lab[c[0]].l) || c[1])]))
+      .concat(Object.keys(seen).filter(k => !core[k]).sort((a, b) => ((lab[a].g || '').localeCompare(lab[b].g || '')) || a.localeCompare(b, 'id', { numeric: true }))
+      .map(k => ['j:' + k, '✓ ' + (lab[k].l || k)]));
     const out = base.slice(); out.splice(fi < 0 ? out.length : fi, 0, ...dyn); return out;
   };
 
