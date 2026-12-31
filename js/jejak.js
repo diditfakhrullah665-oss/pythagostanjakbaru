@@ -209,18 +209,22 @@
   /* daftar rincian fitur (✓ = pernah dibuka) untuk Program Penilaian dan Rekap siswa */
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   J.rincianHtml = function () {
+    const sh = (window.PPRapor && PPRapor.statusHtml) ? PPRapor.statusHtml() : '';
     const all = J.all(), ks = Object.keys(all).filter(k => all[k] && all[k].l && (all[k].c > 0 || all[k].d > 0));
-    if (!ks.length) return '<p class="small">Belum ada fitur yang dibuka. Buka fitur di aplikasi, lalu tekan <b>Tarik nilai terbaru</b>.</p>';
+    if (!ks.length) return sh + '<p class="small">Belum ada fitur yang dibuka. Buka fitur di aplikasi, lalu tekan <b>Tarik nilai terbaru</b>.</p>';
     const grp = {}; ks.forEach(k => { const o = all[k]; (grp[o.g || 'Lainnya'] = grp[o.g || 'Lainnya'] || []).push(o); });
     const tot = ks.length, sel = ks.filter(k => all[k].q).length;
-    return `<p class="small" style="margin:2px 0 6px"><b>${tot}</b> fitur sudah dibuka · <b>${sel}</b> sudah selesai dikerjakan</p>` +
+    return sh + `<p class="small" style="margin:2px 0 6px"><b>${tot}</b> fitur sudah dibuka · <b>${sel}</b> sudah selesai dikerjakan</p>` +
       Object.keys(grp).sort().map(g => `<h4 class="nl-h" style="margin:8px 0 4px">${esc(g)}</h4><div class="tbl-wrap" style="overflow-x:auto"><table class="tbl" style="font-size:.85em;width:100%"><thead><tr><th>Fitur</th><th>✓</th><th>Benar / Dijawab</th><th>Skor</th></tr></thead><tbody>` +
         grp[g].sort((a, b) => String(a.l).localeCompare(String(b.l))).map(o => `<tr><td>${esc(o.l)}</td><td>✓</td><td>${o.s ? o.b + ' / ' + o.d + (o.d < o.s ? ' <small>(dari ' + o.s + ')</small>' : '') : '-'}</td><td>${o.s ? Math.round(o.bk || o.k || 0) : '-'}</td></tr>`).join('') + '</tbody></table></div>').join('');
   };
   J.tarik = async function () {
     J.sinkron();
-    try { if (window.PPRapor && PPRapor.push) await PPRapor.push(true); } catch (e) { }
-    try { PP.ui.toast('Nilai terbaru sudah ditarik dan dikirim ke guru.'); } catch (e) { }
+    let ok = false; try { if (window.PPRapor && PPRapor.push) ok = await PPRapor.push(true); } catch (e) { }
+    try {
+      const s = (window.PPRapor && PPRapor.status) || {};
+      PP.ui.toast(ok ? '✅ Nilai terbaru sudah ditarik dan dikirim ke guru.' : s.lokal ? '⚠️ Mode lokal: nilai hanya tersimpan di perangkat ini.' : '⚠️ Nilai tersimpan di perangkat tetapi belum terkirim ke guru (' + (s.err || 'koneksi gagal') + ').');
+    } catch (e) { }
   };
 
   window.PPJejak = J;
