@@ -37,7 +37,7 @@
     planning: ['Planning Pembelajaran', 'Guru'], rekap: ['Rekap Nilai', 'Guru'], aktivitas: ['Aktivitas', 'Belajar'], ringkasan: ['Ringkasan', 'Penutup'], desa_rekap: ['Rekap Desa', 'Petualangan']
   };
   /* stasiun di dalam Desa (id desa -> id catatan) */
-  const DESA = { kj: ['kj', 'Kartu Jawab Gambar (Tebak Gambar)', 'Game Desa'], mp: ['ms', 'Monopoli Sahabat', 'Game Desa'], ts: ['tb', 'Tebak Siapa Aku', 'Game Desa'], as: ['asm', 'Asesmen Sumatif', 'Asesmen'], tv: ['tv', 'Video Berita', 'Game Desa'] };
+  const DESA = { kj: ['kj', 'Kartu Jawab Gambar (Tebak Gambar)', 'Game Desa'], mp: ['ms', 'Monopoli Sahabat', 'Game Desa'], ts: ['tb', 'Tebak Siapa Aku', 'Game Desa'], as: ['asm', 'Asesmen Sumatif', 'Asesmen'], tv: ['tv', 'TV Belajar', 'Game Desa'] };
   const PAKET = { pg: 'Pilihan Ganda', cr: 'Pilihan Ganda Cerita', ur: 'Uraian', acak: '15 Soal Acak' };
 
   const reg = () => { try { return !!(S() && S().data && S().data.registered); } catch (e) { return false; } };
