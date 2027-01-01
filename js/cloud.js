@@ -20,6 +20,7 @@
   C.room = () => { const n = N(); if (!n) return 'LOKAL'; return n.room() || (n.configured() ? n.defaultRoom() : 'LOKAL'); };
   const clean = p => String(p || '').replace(/^\/+|\/+$/g, '');
   const url = p => `${String(CFG().databaseURL).trim().replace(/\/+$/, '')}/${encodeURIComponent(CFG().root || 'pythagoras')}/rooms/${C.room()}/${clean(p)}.json`;
+  C.url = url;
   async function req(method, u, body) {
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const t = setTimeout(() => ctl && ctl.abort(), 12000);
