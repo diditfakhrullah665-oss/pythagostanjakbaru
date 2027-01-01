@@ -3860,9 +3860,9 @@ function lembarCanvas(p){
 function gCetak(box){
   var hal=Math.ceil(KARTU.length/4); box.appendChild(el('h2',null,'Cetak kartu')); box.firstChild.style.fontSize='2.6cqw';
   var p=el('p',null,'Cetak di kertas A4 mendatar, lalu potong. '+KARTU.length+' kartu di '+hal+' lembar. Lembar urut menurut tema.'); p.style.cssText='margin:0;font-size:1.5cqw;color:var(--ink2)'; box.appendChild(p);
-  var g=el('div'); g.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2cqw;flex:1;min-height:0'; box.appendChild(g);
+  var g=el('div'); g.style.cssText='display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:1.2cqw;flex:1;min-height:0;overflow-y:auto;padding:.4cqw'; box.appendChild(g);
   for(var i=0;i<hal;i++) (function(i){ var d=el('div','sheet'); var cv=document.createElement('canvas'); cv.width=420; cv.height=297; var c=cv.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,420,297); for(var j=0;j<4;j++){ var K=KARTU[i*4+j]; if(!K) break; c.drawImage(K.canvas,22+(j%2)*190,18+Math.floor(j/2)*130,176,110); } d.appendChild(cv);
-    var b=el('button','btn bi sm','Lembar '+(i+1)+' ('+KARTU[i*4].no+'-'+KARTU[Math.min(KARTU.length,i*4+4)-1].no+')'); b.onclick=function(){ unduhCanvas(lembarCanvas(i),'lembar-kartu-'+(i+1)+'.png'); }; d.appendChild(b); g.appendChild(d); })(i);
+    var b=el('button','btn bi sm'); var n1=KARTU[i*4].no,n2=KARTU[Math.min(KARTU.length,i*4+4)-1].no; b.style.cssText='flex-direction:column;gap:0;line-height:1.15;width:100%;padding-left:.4cqw;padding-right:.4cqw'; var b1=el('b',null,'Lembar '+(i+1)); var b2=el('span',null,(n2-n1+1)+' kartu: '+n1+'-'+n2); b2.style.cssText='font-size:.8em;font-weight:700;opacity:.9'; b.appendChild(b1); b.appendChild(b2); b.onclick=function(){ unduhCanvas(lembarCanvas(i),'lembar-kartu-'+(i+1)+'.png'); }; d.appendChild(b); g.appendChild(d); })(i);
 }
 async function simpanFile(nama,data){
   var dl=null; try{ dl=(window.claude&&claude.use)?await claude.use('downloads'):null; }catch(e){ dl=null; }
