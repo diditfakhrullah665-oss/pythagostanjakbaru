@@ -60,14 +60,14 @@
   }
 
   PP.screens.rekap = function () {
-    let tab = 'kelas', sel = new Set(), rows = [], ab = {}, kf = '', sortK = 'k', sortD = 1, q = '', loading = false, unG = null, stop = null;
+    let tab = 'kelas', sel = new Set(), rows = [], ab = {}, kf = '', sortK = 'k', sortD = 1, q = '', loading = false, unG = null, stop = null, pstop = null;
     let COL = PPRapor.HEAD;
     return {
       html: `<div class="wrap"><div class="panel fill pad rk"><div class="rk-head"><span class="rk-ic"><img src="assets/lomba/ikon/ikon_rapor.png" alt="" class="px"></span><div><h2 class="h-title" style="margin:0">Rekap Nilai</h2><p class="small" style="margin:0">Semua kategori nilai dalam game, siap dicetak atau diunduh.</p></div></div>
         <div class="gr-bar" id="rkGr"></div>
-        <div class="ab-tabs"><button class="ab-tab on" data-rk="kelas">Rekap Kelas (Guru)</button><button class="ab-tab" data-rk="rinci">Rincian Fitur</button><button class="ab-tab" data-rk="saya">Data Saya</button></div>
+        <div class="ab-tabs"><button class="ab-tab on" data-rk="kelas">Rekap Kelas (Guru)</button><button class="ab-tab" data-rk="rinci">Rincian Fitur</button><button class="ab-tab" data-rk="pantau">🟢 Pantau Langsung</button><button class="ab-tab" data-rk="saya">Data Saya</button></div>
         <div class="rk-body" id="rkBody"></div></div></div>`,
-      unmount() { unG && unG(); },
+      unmount() { unG && unG(); if (pstop) { pstop(); pstop = null; } },
       mount(root) {
         const body = PP.$('#rkBody', root);
         unG = PPGuru.bar(PP.$('#rkGr', root));
@@ -90,6 +90,12 @@
         const draw = () => {
           PP.$$('[data-rk]', root).forEach(b => b.classList.toggle('on', b.dataset.rk === tab));
           if (tab === 'kelas' && !PPGuru.isGuru()) { body.innerHTML = `<div class="rk-lock"><img class="px" src="assets/lomba/ikon/ikon_pin_guru.png" alt=""><h3>Khusus Guru</h3><p class="small">Rekap seluruh kelas memuat data semua siswa, jadi hanya bisa dibuka dengan akun guru.</p><button class="btn green" data-rkin>Masuk Guru</button></div>`; PP.$('[data-rkin]', body).onclick = () => PPGuru.login(ok => ok && load()); return; }
+          if (pstop) { pstop(); pstop = null; }
+          if (tab === 'pantau') {
+            if (!PPGuru.isGuru()) { body.innerHTML = '<div class="rk-lock"><h3>Khusus Guru</h3><p class="small">Pantau siswa langsung hanya bisa dibuka oleh guru. Masuk sebagai guru dulu di bagian atas layar.</p></div>'; return; }
+            if (loading) { body.innerHTML = '<p class="small">Mengambil daftar siswa…</p>'; return; }
+            return void (pstop = window.PPPantau ? PPPantau.draw(body, { rows: rows }) : null);
+          }
           if (tab === 'rinci') {
             const gr = PPGuru.isGuru();
             return PPRekapX.drawRinci(body, { guru: gr, rows: gr ? rows : [myRow()], sub: sub(), reload: load, host: body });
@@ -162,11 +168,11 @@
           };
         };
         const load = async () => {
-          if ((tab !== 'kelas' && tab !== 'rinci') || !PPGuru.isGuru()) return draw(); loading = true; draw();
+          if ((tab !== 'kelas' && tab !== 'rinci' && tab !== 'pantau') || !PPGuru.isGuru()) return draw(); loading = true; draw();
           try { const r = await PPRapor.all(); rows = r.rows; ab = r.ab; } catch (e) { PP.ui.toast('Data belum bisa diambil. Periksa koneksi.'); }
           loading = false; draw();
         };
-        PP.$$('[data-rk]', root).forEach(b => b.onclick = () => { tab = b.dataset.rk; (tab === 'kelas' || tab === 'rinci') ? load() : draw(); });
+        PP.$$('[data-rk]', root).forEach(b => b.onclick = () => { tab = b.dataset.rk; (tab === 'kelas' || tab === 'rinci' || tab === 'pantau') ? load() : draw(); });
         const off = PPGuru.onChange(() => load()); const prev = unG; unG = () => { prev && prev(); off(); };
         PPRapor.push(true); load();
       }

@@ -366,6 +366,39 @@
               }
             }
           },
+          "online": {
+            "$pid": {
+              ".write": "$room.matches(/^[A-Z0-9]{3,10}$/) && $pid.matches(/^p[a-z0-9]{6,24}$/)",
+              ".validate": "newData.hasChildren(['n','ts'])",
+              "n": {
+                ".validate": "newData.isString() && newData.val().length <= 40"
+              },
+              "k": {
+                ".validate": "newData.isString() && newData.val().length <= 12"
+              },
+              "sk": {
+                ".validate": "newData.isString() && newData.val().length <= 60"
+              },
+              "a": {
+                ".validate": "newData.isString() && newData.val().length <= 60"
+              },
+              "g": {
+                ".validate": "newData.isString() && newData.val().length <= 30"
+              },
+              "r": {
+                ".validate": "newData.isString() && newData.val().length <= 1"
+              },
+              "h": {
+                ".validate": "newData.isNumber()"
+              },
+              "x": {
+                ".validate": "newData.isNumber()"
+              },
+              "ts": {
+                ".validate": "newData.isNumber()"
+              }
+            }
+          },
           "eks3d": {
             "links": {
               "$id": {
