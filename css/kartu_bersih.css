@@ -104,3 +104,20 @@ body[data-screen="materi_hub"] #npcFloat { display: none !important; }
   .mx-chip img { width: clamp(20px, 3.8vh, 30px); height: clamp(20px, 3.8vh, 30px); }
   .mx-chip { padding: 2px 1px; }
 }
+
+/* HP tegak: kartu Bagian A/B/C tidak lagi dipaksa muat satu layar (ikon terpotong).
+   Tinggi kartu mengikuti isi, ikon dan nama selalu utuh, halaman boleh digulir. */
+@media (max-aspect-ratio: 1/1) {
+  .mx-wrap { height: 100%; max-height: 100%; box-sizing: border-box; overflow-y: auto !important; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .mx-page { flex: none; min-height: min-content; }
+  .mx-grid { flex: none; grid-template-rows: none; grid-auto-rows: auto; gap: 10px; padding: 4px 2px 8px; }
+  .mx-bab { grid-template-rows: auto auto; padding: 10px 10px 12px; row-gap: 8px; }
+  .mx-btns { grid-auto-rows: auto; gap: 8px; }
+  .mx-bab:nth-child(3) .mx-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx-chip { min-height: 64px; padding: 6px 4px 5px; gap: 3px; }
+  .mx-chip img { width: 30px; height: 30px; }
+  .mx-chip span { font-size: .68rem; line-height: 1.1; }
+  .mx-chip i { top: -6px; right: -4px; }
+  .mx-bab:nth-child(3) .mx-chip { flex-direction: row; justify-content: flex-start; text-align: left; gap: 8px; padding: 6px 10px 6px 8px; min-height: 52px; }
+  .mx-bab:nth-child(3) .mx-chip span { flex: 1; }
+}
