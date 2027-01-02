@@ -54,7 +54,7 @@
   };
 
   /* ---------- 2. kolom dinamis ---------- */
-  const statusTxt = o => o.q ? 'Selesai' : (o.d > 0 ? 'Belum selesai' : 'Hanya dibuka');
+  const statusTxt = o => o.q ? 'Selesai' : (o.d > 0 ? 'Belum selesai' : '');   /* fitur tanpa penilaian: cukup tanda ✓ */
   const jjCell = o => {
     if (!o) return '';
     if (o.s > 0 || o.d > 0) return '✓ ' + o.d + '/' + o.s + ' dijawab · ' + o.b + ' benar · skor ' + o.k + (o.q ? '' : ' (belum selesai)');

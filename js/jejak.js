@@ -216,7 +216,7 @@
     const tot = ks.length, sel = ks.filter(k => all[k].q).length;
     return sh + `<p class="small" style="margin:2px 0 6px"><b>${tot}</b> fitur sudah dibuka · <b>${sel}</b> sudah selesai dikerjakan</p>` +
       Object.keys(grp).sort().map(g => `<h4 class="nl-h" style="margin:8px 0 4px">${esc(g)}</h4><div class="tbl-wrap" style="overflow-x:auto"><table class="tbl" style="font-size:.85em;width:100%"><thead><tr><th>Fitur</th><th>✓</th><th>Benar / Dijawab</th><th>Skor</th></tr></thead><tbody>` +
-        grp[g].sort((a, b) => String(a.l).localeCompare(String(b.l))).map(o => `<tr><td>${esc(o.l)}</td><td>✓</td><td>${o.s ? o.b + ' / ' + o.d + (o.d < o.s ? ' <small>(dari ' + o.s + ')</small>' : '') : '-'}</td><td>${o.s ? Math.round(o.bk || o.k || 0) : '-'}</td></tr>`).join('') + '</tbody></table></div>').join('');
+        grp[g].sort((a, b) => String(a.l).localeCompare(String(b.l))).map(o => `<tr><td>${esc(o.l)}</td><td>✓</td><td>${o.s ? o.b + ' / ' + o.d + (o.d < o.s ? ' <small>(dari ' + o.s + ')</small>' : '') : ''}</td><td>${o.s ? Math.round(o.bk || o.k || 0) : ''}</td></tr>`).join('') + '</tbody></table></div>').join('');
   };
   J.tarik = async function () {
     J.sinkron();
