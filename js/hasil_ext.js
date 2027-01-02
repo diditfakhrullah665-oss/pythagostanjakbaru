@@ -57,7 +57,7 @@
   /* ---------- kolom Rekap ---------- */
   const R = window.PPRapor; if (!R) return;
   const PUZ = ['hobi1', 'hobi2', 'agm1', 'agm2', 'agm3'];
-  const KEYS = ['kj', 'kjn', 'tb', 'tbn', 'ap', 'ac', 'au', 'ar', 'aw', 'ms', 'msn', 'pz', 'sk', 'lt', 'ds'];
+  const KEYS = ['kj', 'kjn', 'tb', 'tbn', 'ap', 'ac', 'au', 'ar', 'aw', 'ms', 'msn', 'pz', 'sb', 'lt', 'ds'];
   const m0 = R.mine;
   R.mine = function () {
     const o = m0.apply(this, arguments);
@@ -67,7 +67,7 @@
       o.ap = b(a.pg); o.ac = b(a.cr); o.au = b(a.ur); o.ar = b(a.acak);
       o.aw = ['pg', 'cr', 'ur', 'acak'].filter(k => a[k] && a[k].w).length;
       o.ms = b(e.ms); o.msn = e.ms ? e.ms.n | 0 : 0;
-      o.pz = PUZ.filter(k => d['pz_' + k]).length; o.sk = d.pz_sikap ? 1 : 0;
+      o.pz = PUZ.filter(k => d['pz_' + k]).length; o.sb = d.pz_sikap ? 1 : 0;   /* dulu o.sk: menimpa kolom sk (sekolah) sehingga server menolak rapor (401) */
       o.lt = Object.keys(d.latihan || {}).filter(k => d.latihan[k]).length;
       o.ds = e.ds ? Math.min(e.ds.n | 0, 999) : 0;
     } catch (x) { }
@@ -79,7 +79,7 @@
     ['kj', 'Kartu Jawab Gambar (terbaik)'], ['kjn', 'Kartu Jawab (kali main)'], ['tb', 'Tebak Siapa Aku (terbaik)'], ['tbn', 'Tebak Siapa Aku (kali main)'],
     ['ap', 'Asesmen Pilihan Ganda'], ['ac', 'Asesmen Cerita'], ['au', 'Asesmen Uraian'], ['ar', 'Asesmen 15 Soal Acak'], ['aw', 'Asesmen menunggu dinilai guru'],
     ['ms', 'Monopoli Sahabat (% benar)'], ['msn', 'Monopoli (kali main)'],
-    ['pz', 'Puzzle Eksplorasi (dari 5)'], ['sk', 'Game Sikap Baik'], ['lt', 'Latihan Eksplorasi (dari 15)'], ['ds', 'Kegiatan Desa selesai']
+    ['pz', 'Puzzle Eksplorasi (dari 5)'], ['sb', 'Game Sikap Baik'], ['lt', 'Latihan Eksplorasi (dari 15)'], ['ds', 'Kegiatan Desa selesai']
   ];
   const fi = R.HEAD.findIndex(h => h[0] === 'fn');
   R.HEAD.splice(fi < 0 ? R.HEAD.length : fi, 0, ...NEW.filter(n => !R.HEAD.some(h => h[0] === n[0])));
@@ -88,7 +88,7 @@
     if (KEYS.indexOf(k) < 0) return c0.apply(this, arguments);
     const v = r[k];
     if (v == null || v < 0) return '';
-    if (k === 'sk') return v ? 'Selesai' : 'Belum';
+    if (k === 'sb') return v ? 'Selesai' : 'Belum';
     if (k === 'aw') return v ? v + ' paket' : '';
     return v;
   };
